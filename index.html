@@ -1635,7 +1635,7 @@
     'O-657e9acc': { titulo: 'Coleccionador Lugares emblemáticos · 25 colones', den: 25, mm: [118, 152, 14], img: 'lugares', color: [34, 58, 120],
       huecos: [['Provincia de Limon', .302, .150], ['Provincia de Puntarenas', .702, .150], ['Provincia de Guanacaste', .303, .373], ['Provincia de Heredia', .714, .374], ['Provincia de Cartago', .310, .602], ['Provincia de Alajuela', .721, .604], ['Provincia de San Jose', .315, .837], [null, .735, .840]] },
     'O-mwm6detr': { titulo: 'Coleccionador Hitos de nuestra historia · 500 colones', den: 500, mm: [127, 156, 14], img: 'hitos', color: [30, 50, 110],
-      huecos: [['200 años de Independencia', .283, .192], ['75 años de Abolicion del Ejercito', .719, .192], [null, .502, .470], ['175 años de Fundacion de la Republica', .289, .758], ['200 años de Anexion del Partido de Nicoya', .729, .758]] }
+      huecos: [['200 años de Independencia', .283, .192], ['75 años de Abolicion del Ejercito', .719, .192], [null, .502, .470, 'privado:escudo500-2021.jpg'], ['175 años de Fundacion de la Republica', .289, .758], ['200 años de Anexion del Partido de Nicoya', .729, .758]] }
   };
   function llenarAlbum(V, id) {
     const A = ALBUM[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, [an, la, gr] = A.mm, w = an * P, hd = la * P, hb = gr * P, tc = 2.5 * P, H0 = hb + tc, yTope = H0 / 2 - hb;
@@ -1649,11 +1649,13 @@
     const izq = el('div', 'vtCara'); izq.style.cssText = `width:${w}px;height:${hd}px;margin:${-hd / 2}px 0 0 ${-w / 2}px;background:url("img/museo/${A.img}-izq.webp") center/100% 100%,${fondo};transform:rotateZ(180deg) translate3d(${-w / 2}px,-0.4px,0) rotateX(90deg)`;
     piv.append(tapa, izq);
     const M = MEDIDAS_MONEDA[A.den], mon = el('div', 'vtCubo');
-    for (const [n, fx, fy] of A.huecos) {
+    for (const [n, fx, fy, cara] of A.huecos) {
       const par = n ? Object.values(MONEDA_IMG).find(x => x[0] === n) : Object.values(MONEDA_IMG).find(x => DENOM_COLECCION[(H.piezas.find(p => p.moneda === x[0]) || {}).coleccion] === A.den);
       if (!par) continue;
       const m = monedaSolida(par[0], par[1], A.den, caraSinColor(par[0]) ? 'mate' : 'color', V.hd);
-      m.style.transform = `translate3d(${fx * w}px,${yTope - (M.g / 2 + 0.2) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n ? '' : ' rotateY(180deg)');
+      // moneda con cara propia (la de 500 del escudo nacional 2021): esa cara arriba
+      if (cara) { const fr = m.querySelector('.vtMonedaCara'), im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; fr.style.backgroundBlendMode = 'normal'; fr.style.filter = 'none'; }; ponerRef(im, cara); }
+      m.style.transform = `translate3d(${fx * w}px,${yTope - (M.g / 2 + 0.2) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n || cara ? '' : ' rotateY(180deg)');
       mon.appendChild(m);
     }
     const g = el('div', 'vtCubo'); g.append(base, piv, mon); caja.appendChild(g);
