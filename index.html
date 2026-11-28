@@ -1534,8 +1534,45 @@
     ajustarEscena(V, window.innerWidth - 40, window.innerHeight - 60, params[3] === 'acrilico', 1.9);
   }
   // arma en la escena V el acrilico (modo 'acrilico', con acabado color / espejo / mate) o el estuche (con el certificado de la pieza)
+  // coleccionadores que vendio el Museo del BCCR: caja con tapa (fotos de Miguel enderezadas: portada, tapa por dentro y base
+  // con el mapa) y las monedas en 3D en sus huecos (proof a color o MS). x, y = centro del hueco en fraccion de la base.
+  const COLECCIONADOR = {
+    'O-2a01cc85': { titulo: 'Coleccionador Fauna PROOF', portada: 'fauna-proof-portada', dentro: 'fauna-tapa-dentro', base: 'fauna-base', acabado: 'color', den: 50, color: [24, 48, 30], mm: [160, 160, 34, 17] },
+    'O-51a96a29': { titulo: 'Coleccionador Fauna MS', portada: 'fauna-ms-portada', dentro: 'fauna-tapa-dentro', base: 'fauna-base', acabado: 'mate', den: 50, color: [24, 48, 30], mm: [160, 160, 34, 17] }
+  };
+  const HUECOS_FAUNA = [['Rana Calzonuda', .607, .165], ['Lagartija o Anolis', .128, .336], ['Tortuga Carey', .340, .447], ['Conejo de Monte', .627, .443], ['Cangrejo Marinera', .828, .422], ['Mariposa Amorfo', .697, .714], [null, .132, .848]];
+  for (const k of ['O-2a01cc85', 'O-51a96a29']) COLECCIONADOR[k].huecos = HUECOS_FAUNA;
+  function llenarColeccionador(V, id) {
+    const C = COLECCIONADOR[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, [an, la, al, tp] = C.mm, w = an * P, hd = la * P, H0 = al * P, hb = (al - tp) * P, ht = tp * P;
+    const brillo = 'linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%,rgba(255,255,255,.04) 70%,rgba(255,255,255,0))', fondo = `rgb(${C.color})`;
+    const lado = `background:${brillo},${fondo};border:1px solid rgba(255,255,255,.08)`, yTope = H0 / 2 - hb;
+    const base = cubo(w, hb, hd, { f: lado, b: lado, l: lado, r: lado, u: `background:${fondo}`,
+      t: `background:url("img/museo/${C.base}.webp") center/100% 100%,${fondo};box-shadow:inset 0 0 0 ${3 * P}px ${fondo},inset 0 0 ${5 * P}px rgba(0,0,0,.55)` });
+    base.style.transform = `translateY(${H0 / 2 - hb / 2}px)`;
+    const tapa = cubo(w, ht, hd, { f: lado, b: lado, l: lado, r: lado, t: `background:url("img/museo/${C.portada}.webp") center/100% 100%,${fondo}`,
+      u: `background:url("img/museo/${C.dentro}.webp") center/100% 100%,${fondo};box-shadow:inset 0 0 0 ${3 * P}px ${fondo}` });
+    const bis = el('div', 'vtCubo vtBisagra'); bis.appendChild(tapa); tapa.style.transform = `translate3d(0,${-ht / 2}px,${hd / 2}px)`;
+    // las monedas acostadas en sus huecos (la del valor, con el 50 hacia arriba)
+    const M = MEDIDAS_MONEDA[C.den], mon = el('div', 'vtCubo');
+    for (const [n, fx, fy] of C.huecos) {
+      const par = n ? Object.values(MONEDA_IMG).find(x => x[0] === n) : Object.values(MONEDA_IMG).find(x => DENOM_COLECCION[(H.piezas.find(p => p.moneda === x[0]) || {}).coleccion] === C.den);
+      if (!par) continue;
+      const m = monedaSolida(par[0], par[1], C.den, C.acabado === 'mate' && !caraSinColor(par[0]) ? 'color' : C.acabado, V.hd);
+      m.style.transform = `translate3d(${(fx - .5) * w}px,${yTope - (M.g / 2 + 0.3) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n ? '' : ' rotateY(180deg)');
+      mon.appendChild(m);
+    }
+    const cajaG = el('div', 'vtCubo'); cajaG.append(base, bis, mon); caja.appendChild(cajaG);
+    let abierto = false;
+    const poner = () => { bis.style.transform = `translate3d(0,${yTope}px,${-hd / 2}px) rotateX(${abierto ? 105 : 0}deg)`; };
+    poner(); V._abrirCerrar = () => { abierto = !abierto; poner(); };
+    V._rx0 = -30; V._ry0 = 0;
+    V.querySelector('.vtNota').textContent = C.titulo + ' · caja ' + an + ' × ' + la + ' × ' + al + ' mm (aproximado, medido en las fotos) · monedas a escala · gira solo · clic: abrir y cerrar la tapa · arrástrelo para inclinarlo';
+    if (V._modo !== 'c') { V._modo = 'c'; V._rx = V._rx0; V._ry = V._ry0; }
+    V.giro();
+  }
   function llenarEscena(V, nombre, archivo, den, modo, acabado, pieza) {
     V.vaciar(); V._params = [nombre, archivo, den, modo, acabado, pieza];
+    if (modo === 'coleccionador') return llenarColeccionador(V, pieza);
     const enAcrilico = modo === 'acrilico', caja = V.querySelector('.vtVaiven');
     const P = PX_VIT, moneda = monedaSolida(nombre, archivo, den, acabado, V.hd), M = MEDIDAS_MONEDA[den], mm = n => String(n).replace('.', ',');
     if (enAcrilico) {
@@ -1686,7 +1723,11 @@
     vitrina.classList.add('abierta');
   }
   // 3D de una casilla de la hoja (Estuche o Acrilico) para su ficha: la version y el certificado salen de esa pieza
+  // estuches que estan en otras secciones (no en la hoja): su moneda de la hoja (el certificado sale con la serie de la foto)
+  const ESTUCHE_OTRA = { 'O-cb800b24': 'Provincia de Cartago' };
   function pieza3dHoja(id) {
+    if (COLECCIONADOR[id]) return { nombre: id, archivo: '', den: COLECCIONADOR[id].den, modo: 'coleccionador', acabado: COLECCIONADOR[id].acabado, pieza: id };
+    if (ESTUCHE_OTRA[id]) { const n = ESTUCHE_OTRA[id], par = Object.values(MONEDA_IMG).find(x => x[0] === n), pz = H.piezas.find(x => x.moneda === n); const den = pz && DENOM_COLECCION[pz.coleccion]; return par && MEDIDAS_MONEDA[den] ? { nombre: n, archivo: par[1], den, modo: 'estuche', acabado: 'color', pieza: null } : null; }
     const p = base[id]; if (!p || p.otra || (p.tipo !== 'Estuche' && p.tipo !== 'Acrílico')) return null;
     const par = Object.values(MONEDA_IMG).find(x => x[0] === p.moneda); if (!par) return null;
     const den = DENOM_COLECCION[p.coleccion]; if (!MEDIDAS_MONEDA[den]) return null;
@@ -2010,7 +2051,7 @@
     // o el acrilico con la version de esta pieza); las fotos siguen despues y el contador cuenta el 3D
     if (fichaEscena) { fichaEscena.parentNode && fichaEscena.parentNode.remove(); fichaEscena = null; }
     const p3 = pieza3dHoja(id);
-    if (p3 && CON3D.has(p3.nombre)) {
+    if (p3 && (p3.modo === 'coleccionador' || CON3D.has(p3.nombre))) {
       const v3 = el('div', 'vista3d vtFicha'), V = nuevaEscena(); v3.appendChild(V); caja.appendChild(v3); fichaEscena = V;
       llenarEscena(V, p3.nombre, p3.archivo, p3.den, p3.modo, p3.acabado, p3.pieza);
       requestAnimationFrame(() => ajustarEscena(V, caja.clientWidth - 10, caja.clientHeight - 10, p3.modo === 'acrilico'));
