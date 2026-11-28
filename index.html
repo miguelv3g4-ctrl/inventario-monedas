@@ -221,6 +221,8 @@
   .vtGiro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; scale: var(--k); }
   .vtVaiven, .vtCubo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
   .vtVaiven { animation: vtVuelta 16s linear infinite; } /* la pieza da la vuelta completa sola */
+  .vtCont.vtMece .vtVaiven { animation: vtMece 9s ease-in-out infinite alternate; }
+  @keyframes vtMece { from { transform: rotateY(-35deg); } to { transform: rotateY(35deg); } }
   @keyframes vtVuelta { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
   .vtBisagra { transition: transform 1.1s ease-in-out; }
   .vtDesliza { transition: transform 1.2s ease-in-out; }
@@ -1506,7 +1508,7 @@
     esc.addEventListener('dblclick', e => { e.stopPropagation(); clearTimeout(reloj); if (V.alDoble) V.alDoble(); });
     esc.addEventListener('wheel', e => { if (!completa) return; e.preventDefault(); V.zoom = Math.max(.5, Math.min(5, V.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); V.aplicarK(); }, { passive: false });
     V.alDoble = completa ? null : () => { if (V._params) pantallaCompleta(V._params, V); };
-    V.vaciar = () => { clearTimeout(reloj); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
+    V.vaciar = () => { clearTimeout(reloj); V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
     return V;
   }
   // el mismo 3D en pantalla completa, con imagenes de mejor resolucion; doble clic, Esc o la X lo cierran
@@ -1565,8 +1567,8 @@
     let abierto = false;
     const poner = () => { mon.style.visibility = abierto ? 'visible' : 'hidden'; mon.style.transition = `visibility 0s ${abierto ? 0 : 1}s`; bis.style.transform = `translate3d(0,${yTope}px,${-hd / 2}px) rotateX(${abierto ? 105 : 0}deg)`; };
     poner(); V._abrirCerrar = () => { abierto = !abierto; poner(); };
-    V._rx0 = -30; V._ry0 = 0;
-    V.querySelector('.vtNota').textContent = C.titulo + ' · caja ' + an + ' × ' + la + ' × ' + al + ' mm (aproximado, medido en las fotos) · monedas a escala · gira solo · clic: abrir y cerrar la tapa · arrástrelo para inclinarlo';
+    V._rx0 = -30; V._ry0 = 0; V.classList.add('vtMece');
+    V.querySelector('.vtNota').textContent = C.titulo + ' · caja ' + an + ' × ' + la + ' × ' + al + ' mm (aproximado, medido en las fotos) · monedas a escala · se mece de frente · clic: abrir y cerrar la tapa · arrástrelo para inclinarlo';
     if (V._modo !== 'c') { V._modo = 'c'; V._rx = V._rx0; V._ry = V._ry0; }
     V.giro();
   }
@@ -1663,8 +1665,8 @@
     const poner = () => { mon.style.visibility = abierto ? 'visible' : 'hidden'; mon.style.transition = `visibility 0s ${abierto ? .2 : 1}s`; piv.style.transform = `translate3d(0,${yTope}px,0) rotateZ(${abierto ? -180 : 0}deg)`; g.style.transform = `translateX(${abierto ? 0 : -w / 2}px)`; };
     piv.style.transition = 'transform 1.1s ease'; g.style.transition = 'transform 1.1s ease';
     poner(); V._abrirCerrar = () => { abierto = !abierto; poner(); };
-    V._rx0 = -35; V._ry0 = 0;
-    V.querySelector('.vtNota').textContent = A.titulo + ' · ' + an + ' × ' + la + ' mm (aproximado, medido en las fotos) · monedas a escala · gira solo · clic: abrir y cerrar · arrástrelo para inclinarlo';
+    V._rx0 = -35; V._ry0 = 0; V.classList.add('vtMece');
+    V.querySelector('.vtNota').textContent = A.titulo + ' · ' + an + ' × ' + la + ' mm (aproximado, medido en las fotos) · monedas a escala · se mece de frente · clic: abrir y cerrar · arrástrelo para inclinarlo';
     if (V._modo !== 'l') { V._modo = 'l'; V._rx = V._rx0; V._ry = V._ry0; }
     V.giro();
   }
@@ -1691,8 +1693,8 @@
       const tela = esProv ? { img: 'fieltro-gris', rgb: [48, 49, 53], orilla: 'rgba(0,0,0,.45)' } : { img: 'terciopelo-negro', rgb: [14, 14, 16], orilla: 'rgba(120,120,128,.32)' };
       const CAP = 44, cR = CAP / 2 * P + 0.6, nXmm = 14.4, nYmm = -16.6, nX = (0.5 + nXmm / E.ancho) * 100, nY = (0.5 + nYmm / E.largo) * 100, nR = 9.3 * P;
       const hoyo = (x, y, r) => `radial-gradient(circle at ${x}% ${y}%,transparent ${r}px,#000 ${r + 0.8}px)`;
-      const mascara = hoyo(50, 50, cR) + (esProv ? ',' + hoyo(100 - nX, 100 - nY, nR) : ''); // la cara de arriba se ve girada 180°
-      const sombraHoyo = `radial-gradient(circle at 50% 50%,rgba(0,0,0,.65) ${cR}px,rgba(0,0,0,0) ${cR + 2.5 * P}px)` + (esProv ? `,radial-gradient(circle at ${100 - nX}% ${100 - nY}%,rgba(0,0,0,.6) ${nR}px,rgba(0,0,0,0) ${nR + 2 * P}px)` : '');
+      const mascara = hoyo(50, 50, cR) + (esProv ? ',' + hoyo(nX, nY, nR) : '');
+      const sombraHoyo = `radial-gradient(circle at 50% 50%,rgba(0,0,0,.65) ${cR}px,rgba(0,0,0,0) ${cR + 2.5 * P}px)` + (esProv ? `,radial-gradient(circle at ${nX}% ${nY}%,rgba(0,0,0,.6) ${nR}px,rgba(0,0,0,0) ${nR + 2 * P}px)` : '');
       const base = cubo(w, hb, hd, { f: lado, b: lado, l: lado, r: lado, u: `background:${negro}`,
         t: `background:${sombraHoyo},radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.07),rgba(255,255,255,0) 62%),url("img/estuches/${tela.img}.webp") 0 0/${14 * P}px repeat,rgb(${tela.rgb});box-shadow:inset 0 0 ${2 * P}px ${tela.orilla},inset 0 0 ${6 * P}px rgba(0,0,0,.6),inset 0 0 0 ${3 * P}px ${negro};-webkit-mask-image:${mascara};mask-image:${mascara};-webkit-mask-composite:source-in;mask-composite:intersect` });
       base.style.transform = `translateY(${H0 / 2 - hb / 2}px)`;
