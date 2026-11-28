@@ -6070,8 +6070,8 @@
     "grosor3d": 2.2
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0085cc125-escudo.jpg",
-    "reverso": "privado:cara3d-O-x0085cc125-reverso.jpg",
+    "escudo": "privado:cara3d-O-x0085cc125-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-x0085cc125-reverso-e.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -6777,8 +6777,8 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xd20f2c5d2-escudo.webp",
-    "reverso": "fotos-3d/O-xd20f2c5d2-reverso.webp",
+    "escudo": "fotos-3d/O-xd20f2c5d2-escudo-e.webp",
+    "reverso": "fotos-3d/O-xd20f2c5d2-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -6839,7 +6839,7 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xd7c4d06a4-escudo.webp",
+    "escudo": "fotos-3d/O-xd7c4d06a4-escudo-e.webp",
     "reverso": "fotos-3d/O-xd7c4d06a4-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -6900,7 +6900,7 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x109cb7dca-escudo.webp",
+    "escudo": "fotos-3d/O-x109cb7dca-escudo-e.webp",
     "reverso": "fotos-3d/O-x109cb7dca-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -6962,7 +6962,7 @@
    },
    "caras3d": {
     "escudo": "fotos-3d/O-x7567e6ed2-escudo.webp",
-    "reverso": "fotos-3d/O-x7567e6ed2-reverso.webp",
+    "reverso": "fotos-3d/O-x7567e6ed2-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -7019,8 +7019,8 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xead7a029a-escudo.webp",
-    "reverso": "fotos-3d/O-xead7a029a-reverso.webp",
+    "escudo": "fotos-3d/O-xead7a029a-escudo-e.webp",
+    "reverso": "fotos-3d/O-xead7a029a-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -7137,7 +7137,7 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x561dfed7f-escudo.webp",
+    "escudo": "fotos-3d/O-x561dfed7f-escudo-e.webp",
     "reverso": "fotos-3d/O-x561dfed7f-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7352,8 +7352,8 @@
     "grosor3d": 1.37
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xe0aaf7616-escudo.jpg",
-    "reverso": "privado:cara3d-O-xe0aaf7616-reverso.jpg",
+    "escudo": "privado:cara3d-O-xe0aaf7616-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-xe0aaf7616-reverso-e.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -7402,8 +7402,8 @@
     "grosor3d": 1.36
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x8a6998b28-escudo.jpg",
-    "reverso": "privado:cara3d-O-x8a6998b28-reverso.jpg",
+    "escudo": "privado:cara3d-O-x8a6998b28-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-x8a6998b28-reverso-e.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -7462,8 +7462,8 @@
     "grosor3d": 1.36
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xb067abf23-escudo.webp",
-    "reverso": "fotos-3d/O-xb067abf23-reverso.webp",
+    "escudo": "fotos-3d/O-xb067abf23-escudo-e.webp",
+    "reverso": "fotos-3d/O-xb067abf23-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -7520,7 +7520,7 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x11bee65fb-escudo.webp",
+    "escudo": "fotos-3d/O-x11bee65fb-escudo-e.webp",
     "reverso": "fotos-3d/O-x11bee65fb-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7581,7 +7581,7 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x2bfc2e585-escudo.webp",
+    "escudo": "fotos-3d/O-x2bfc2e585-escudo-e.webp",
     "reverso": "fotos-3d/O-x2bfc2e585-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7650,7 +7650,7 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xfd1398080-escudo.jpg",
+    "escudo": "privado:cara3d-O-xfd1398080-escudo-e.jpg",
     "reverso": "privado:cara3d-O-xfd1398080-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7715,7 +7715,7 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb55357d3b-escudo.jpg",
+    "escudo": "privado:cara3d-O-xb55357d3b-escudo-e.jpg",
     "reverso": "privado:cara3d-O-xb55357d3b-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7834,7 +7834,7 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x8ce0a9cbe-escudo.webp",
+    "escudo": "fotos-3d/O-x8ce0a9cbe-escudo-e.webp",
     "reverso": "fotos-3d/O-x8ce0a9cbe-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -7998,7 +7998,7 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x1562341e0-escudo.jpg",
-    "reverso": "privado:cara3d-O-x1562341e0-reverso.jpg",
+    "reverso": "privado:cara3d-O-x1562341e0-reverso-e.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -8058,7 +8058,7 @@
     "grosor3d": 1.61
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xb2a0db2d6-escudo.webp",
+    "escudo": "fotos-3d/O-xb2a0db2d6-escudo-e.webp",
     "reverso": "fotos-3d/O-xb2a0db2d6-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -8177,8 +8177,8 @@
     "grosor3d": 1.61
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x847ed7e7c-escudo.webp",
-    "reverso": "fotos-3d/O-x847ed7e7c-reverso.webp",
+    "escudo": "fotos-3d/O-x847ed7e7c-escudo-e.webp",
+    "reverso": "fotos-3d/O-x847ed7e7c-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -8302,7 +8302,7 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x19b5a2c7f-escudo.webp",
+    "escudo": "fotos-3d/O-x19b5a2c7f-escudo-e.webp",
     "reverso": "fotos-3d/O-x19b5a2c7f-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -8490,7 +8490,7 @@
     "grosor3d": 1.54
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1d00c2792-escudo.jpg",
+    "escudo": "privado:cara3d-O-x1d00c2792-escudo-e.jpg",
     "reverso": "privado:cara3d-O-x1d00c2792-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -8548,7 +8548,7 @@
     "grosor3d": 1.73
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xeb9bba39d-escudo.webp",
+    "escudo": "fotos-3d/O-xeb9bba39d-escudo-e.webp",
     "reverso": "fotos-3d/O-xeb9bba39d-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -8633,7 +8633,7 @@
    },
    "caras3d": {
     "escudo": "fotos-3d/O-x97e4c2697-escudo.webp",
-    "reverso": "fotos-3d/O-x97e4c2697-reverso.webp",
+    "reverso": "fotos-3d/O-x97e4c2697-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -8685,7 +8685,7 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x0357cfcad-escudo.jpg",
-    "reverso": "fotos-3d/O-x0357cfcad-reverso.webp",
+    "reverso": "fotos-3d/O-x0357cfcad-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -8742,8 +8742,8 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x4ff6ed81f-escudo.webp",
-    "reverso": "fotos-3d/O-x4ff6ed81f-reverso.webp",
+    "escudo": "fotos-3d/O-x4ff6ed81f-escudo-e.webp",
+    "reverso": "fotos-3d/O-x4ff6ed81f-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -8800,7 +8800,7 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xead69f4e3-escudo.webp",
+    "escudo": "fotos-3d/O-xead69f4e3-escudo-e.webp",
     "reverso": "fotos-3d/O-xead69f4e3-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -9034,7 +9034,7 @@
     "grosor3d": 1.55
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x6ddfa1ed1-escudo.jpg",
+    "escudo": "privado:cara3d-O-x6ddfa1ed1-escudo-e.jpg",
     "reverso": "privado:cara3d-O-x6ddfa1ed1-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -9244,8 +9244,8 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xdf61763bf-escudo.webp",
-    "reverso": "fotos-3d/O-xdf61763bf-reverso.webp",
+    "escudo": "fotos-3d/O-xdf61763bf-escudo-e.webp",
+    "reverso": "fotos-3d/O-xdf61763bf-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -9303,8 +9303,8 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x51beaee62-escudo.webp",
-    "reverso": "fotos-3d/O-x51beaee62-reverso.webp",
+    "escudo": "fotos-3d/O-x51beaee62-escudo-e.webp",
+    "reverso": "fotos-3d/O-x51beaee62-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -9362,8 +9362,8 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xc36b26f4f-escudo.webp",
-    "reverso": "fotos-3d/O-xc36b26f4f-reverso.webp",
+    "escudo": "fotos-3d/O-xc36b26f4f-escudo-e.webp",
+    "reverso": "fotos-3d/O-xc36b26f4f-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -9412,7 +9412,7 @@
     "grosor3d": 1.48
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xe27fb207b-escudo.jpg",
+    "escudo": "privado:cara3d-O-xe27fb207b-escudo-e.jpg",
     "reverso": "privado:cara3d-O-xe27fb207b-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -9523,7 +9523,7 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x7a50c185a-escudo.jpg",
-    "reverso": "privado:cara3d-O-x7a50c185a-reverso.jpg",
+    "reverso": "privado:cara3d-O-x7a50c185a-reverso-e.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
@@ -9580,7 +9580,7 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x23d1289ee-escudo.webp",
+    "escudo": "fotos-3d/O-x23d1289ee-escudo-e.webp",
     "reverso": "fotos-3d/O-x23d1289ee-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -9691,7 +9691,7 @@
     "grosor3d": 1.64
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x69eae3145-escudo.webp",
+    "escudo": "fotos-3d/O-x69eae3145-escudo-e.webp",
     "reverso": "fotos-3d/O-x69eae3145-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -14342,7 +14342,7 @@
     "grosor3d": 1.02
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x83a8e659f-escudo.webp",
+    "escudo": "fotos-3d/O-x83a8e659f-escudo-e.webp",
     "reverso": "fotos-3d/O-x83a8e659f-reverso.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
@@ -14446,8 +14446,8 @@
     "grosor3d": 1.68
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x5b5bad0ec-escudo.webp",
-    "reverso": "fotos-3d/O-x5b5bad0ec-reverso.webp",
+    "escudo": "fotos-3d/O-x5b5bad0ec-escudo-e.webp",
+    "reverso": "fotos-3d/O-x5b5bad0ec-reverso-e.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
    }
   },
