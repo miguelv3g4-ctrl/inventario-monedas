@@ -2852,11 +2852,11 @@
     "metal": "acero inoxidable",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
-   "caras3dPendiente": {
-    "escudo": "privado:cara3d-O-x5acb39897-escudo-f.jpg",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x5acb39897-escudo-r.jpg",
     "reverso": "privado:cara3d-O-x5acb39897-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
+    "fuenteEscudo": "Foto del 5 céntimos 1953 de acero de Miguel con la fecha corregida a 1958"
    }
   },
   "O-x58dfa2f51": {
@@ -4363,11 +4363,11 @@
     "metal": "cobre-níquel",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
-   "caras3dPendiente": {
-    "escudo": "privado:cara3d-O-x17a69bd37-escudo-f.jpg",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x17a69bd37-escudo-r.jpg",
     "reverso": "privado:cara3d-O-x17a69bd37-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
+    "fuenteEscudo": "Foto de 25 céntimos 1969 con la fecha corregida a 1976 por Miguel (edición de imagen)"
    }
   },
   "O-xae37c1a00": {
@@ -5902,11 +5902,11 @@
     "metal": "acero inoxidable",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
-   "caras3dPendiente": {
-    "escudo": "privado:cara3d-O-x36a873a9a-escudo-f.jpg",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x36a873a9a-escudo-r.jpg",
     "reverso": "privado:cara3d-O-x36a873a9a-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
+    "fuenteEscudo": "Foto de 1 colón 1994 (barco pequeño) con la fecha corregida a 1984 por Miguel"
    }
   },
   "O-xc3cc41333": {
