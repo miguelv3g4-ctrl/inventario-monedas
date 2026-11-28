@@ -5547,11 +5547,11 @@
     "metal": "cobre-níquel",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
-   "caras3dPendiente": {
-    "escudo": "privado:cara3d-O-x87a884449-escudo-f.jpg",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x87a884449-escudo-r.jpg",
     "reverso": "privado:cara3d-O-x87a884449-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
+    "fuenteEscudo": "Foto de 1 colón 1965 con la fecha corregida a 1968 por Miguel (edición de imagen)"
    }
   },
   "O-x5f1dafc47": {
