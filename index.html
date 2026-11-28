@@ -1334,7 +1334,7 @@
   }
   function caraSinColor(nombre) {
     const o = (datos.otras || []).find(o => o.seccion === 'ms-sueltas' && (o.nombre || '').startsWith(nombre + ' ·'));
-    const c = o && reg(o.id).caras3d; return c && /^fotos-3d\//.test(c.escudo || '') ? c.escudo : null;
+    const c = o && reg(o.id).caras3d; return c && /^fotos-3d\//.test(c.escudo || '') ? c.escudo : (c && c.disenoWeb ? 'data:,' : null); // sin foto propia: la del BCCR (disenoWeb) se pone al cargar
   }
   // foto grande y completa del diseño sin color (privada, de la web del BCCR): si se puede cargar, reemplaza a la de caraSinColor
   function caraSinColorWeb(nombre) {
@@ -1436,7 +1436,7 @@
     'provincia-de-alajuela': { anio: 2023, tiraje: 7000, texto: 'El Volcán Arenal, en el norte de Alajuela, es uno de los volcanes más conocidos del país por su forma de cono casi perfecta.' },
     'provincia-de-san-jose': { anio: 2023, tiraje: 7000, texto: 'El Teatro Nacional, en el centro de San José, se inauguró en 1897 y es uno de los edificios más bellos e importantes de Costa Rica.' },
     'swing-criollo': { anio: 2025, tiraje: 7000, texto: 'El swing criollo es un baile costarricense que nació en los salones de baile de San José. Es parte del patrimonio cultural inmaterial del país.' },
-    'calipso': { tiraje: 7000, texto: 'El calipso limonense es la música de la comunidad afrocaribeña de Limón, que cuenta con humor la vida diaria. Walter Ferguson es su gran figura.' }
+    'calipso': { anio: 2025, tiraje: 7000, texto: 'El calipso limonense es la música de la comunidad afrocaribeña de Limón, que cuenta con humor la vida diaria. Walter Ferguson es su gran figura.' }
   };
   // la funda de color (aparte de la tarjeta blanca del certificado) que se abre como un librito, igual en las cuatro familias
   // (fotos de anuncios: 500, fauna, provincias y patrimonio): por fuera la moneda y su nombre; por dentro, a la izquierda las
