@@ -1558,7 +1558,7 @@
       const par = n ? Object.values(MONEDA_IMG).find(x => x[0] === n) : Object.values(MONEDA_IMG).find(x => DENOM_COLECCION[(H.piezas.find(p => p.moneda === x[0]) || {}).coleccion] === C.den);
       if (!par) continue;
       const m = monedaSolida(par[0], par[1], C.den, C.acabado === 'mate' && !caraSinColor(par[0]) ? 'color' : C.acabado, V.hd);
-      m.style.transform = `translate3d(${(fx - .5) * w}px,${yTope - (M.g / 2 + 0.3) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n ? '' : ' rotateY(180deg)');
+      m.style.transform = `translate3d(${(fx - .5) * w}px,${yTope - (M.g / 2 + 0.3) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n ? '' : ' rotateX(180deg)');
       mon.appendChild(m);
     }
     const cajaG = el('div', 'vtCubo'); cajaG.append(base, bis, mon); caja.appendChild(cajaG);
@@ -1655,7 +1655,7 @@
       const m = monedaSolida(par[0], par[1], A.den, caraSinColor(par[0]) ? 'mate' : 'color', V.hd);
       // moneda con cara propia (la de 500 del escudo nacional 2021): esa cara arriba
       if (cara) { const fr = m.querySelector('.vtMonedaCara'), im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; fr.style.backgroundBlendMode = 'normal'; fr.style.filter = 'none'; }; ponerRef(im, cara); }
-      m.style.transform = `translate3d(${fx * w}px,${yTope - (M.g / 2 + 0.2) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n || cara ? '' : ' rotateY(180deg)');
+      m.style.transform = `translate3d(${fx * w}px,${yTope - (M.g / 2 + 0.2) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n || cara ? '' : ' rotateX(180deg)');
       mon.appendChild(m);
     }
     const g = el('div', 'vtCubo'); g.append(base, piv, mon); caja.appendChild(g);
