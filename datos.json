@@ -13722,7 +13722,25 @@
    "fechaValor": "2026-11-23",
    "costo": 1000,
    "origen": "Banco Central de Costa Rica (emisión)",
-   "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 100 colones. Año de emisión: 2025."
+   "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 100 colones. Año de emisión: 2025.",
+   "caras3d": {
+    "escudo": "privado:ms-web-swing.jpg",
+    "reverso": "privado:cara3d-valor-100.jpg",
+    "nombres": [
+     "Valor",
+     "Diseño"
+    ],
+    "disenoWeb": "privado:ms-web-swing.jpg",
+    "fuenteDisenoWeb": "Foto de la moneda MS del sitio del BCCR; se usa en el 3D y en el acrílico."
+   },
+   "medida3d": {
+    "diametro": 26.5,
+    "grosor": 2,
+    "canto": "Estriado",
+    "grosor3d": 1.77,
+    "metal": "latón con níquel",
+    "fuente": "BCCR: 26,5 mm, 8,3 g, cobre, zinc y níquel, canto estriado continuo; grosor 2 mm; grosor3d = peso / (densidad × área)."
+   }
   },
   "O-ms3b4bcc9d9": {
    "tengo": false,
@@ -13732,7 +13750,25 @@
    "tengo": true,
    "valor": 1000,
    "costo": 1000,
-   "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 100 colones. Año de emisión: 202X."
+   "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 100 colones. Año de emisión: 202X.",
+   "caras3d": {
+    "escudo": "privado:ms-web-calipso.jpg",
+    "reverso": "privado:cara3d-valor-100.jpg",
+    "nombres": [
+     "Valor",
+     "Diseño"
+    ],
+    "disenoWeb": "privado:ms-web-calipso.jpg",
+    "fuenteDisenoWeb": "Foto de la moneda MS del sitio del BCCR; se usa en el 3D y en el acrílico."
+   },
+   "medida3d": {
+    "diametro": 26.5,
+    "grosor": 2,
+    "canto": "Estriado",
+    "grosor3d": 1.77,
+    "metal": "latón con níquel",
+    "fuente": "BCCR: 26,5 mm, 8,3 g, cobre, zinc y níquel, canto estriado continuo; grosor 2 mm; grosor3d = peso / (densidad × área)."
+   }
   },
   "O-ms7128eb503": {
    "tengo": false,
