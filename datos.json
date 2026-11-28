@@ -8380,7 +8380,20 @@
    "costo": 60000,
    "fechaCompra": "2022-03-21",
    "origen": "reventa",
-   "notas": "Material: Plata · Peso: 28,28 g · Diámetro: 38,60 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 colones\"."
+   "notas": "Material: Plata · Peso: 28,28 g · Diámetro: 38,60 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 colones\".",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x003714af8-escudo.jpg",
+    "reverso": "privado:cara3d-O-x003714af8-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 38.61,
+    "grosor": 2.33,
+    "canto": "Estriado",
+    "grosor3d": 2.33,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 56815 (KM 200a): 38,61 mm, 28,28 g, plata 0,925, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-xbec1cd63b": {
    "tengo": true,
@@ -8801,7 +8814,20 @@
     "privado:manati1974-proof-escudo.jpg"
    ],
    "valor": 90000,
-   "costo": 90000
+   "costo": 90000,
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x6907c6691-escudo.jpg",
+    "reverso": "privado:cara3d-O-x6907c6691-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 42,
+    "grosor": 2.44,
+    "canto": "Estriado",
+    "grosor3d": 2.44,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 17166 (KM 201a): 42 mm, 35 g, plata 0,925, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-x322208290": {
    "tengo": true,
@@ -8820,7 +8846,20 @@
    "costo": 60000,
    "fechaCompra": "2022-09-01",
    "origen": "reventa",
-   "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado PROOF · Tiraje: 5 000\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos)."
+   "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado PROOF · Tiraje: 5 000\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos).",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x322208290-escudo.jpg",
+    "reverso": "privado:cara3d-O-x322208290-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 42,
+    "grosor": 2.49,
+    "canto": "Estriado",
+    "grosor3d": 2.44,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 26951 (KM 206): 42 mm, 35 g, 2,49 mm, plata 0,925, canto estriado. Fotos: las de Miguel / de la venta. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-x41fa83d24": {
    "tengo": true,
@@ -14132,7 +14171,20 @@
    "costo": 45000,
    "fechaCompra": "2022-03-21",
    "origen": "reventa",
-   "notas": "Material: Plata (0,500) · Peso: 25,55 g · Diámetro: 38,60 mm · Acabado mate (sin brillo espejo) · Tiraje: 7 599\nFuente: Excel monedas costa rica, hoja \"50 colones\"."
+   "notas": "Material: Plata (0,500) · Peso: 25,55 g · Diámetro: 38,60 mm · Acabado mate (sin brillo espejo) · Tiraje: 7 599\nFuente: Excel monedas costa rica, hoja \"50 colones\".",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x003714af8m-escudo.jpg",
+    "reverso": "privado:cara3d-O-x003714af8m-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 38.6,
+    "grosor": 2.25,
+    "canto": "Estriado",
+    "grosor3d": 2.25,
+    "metal": "plata (0,500)",
+    "fuente": "Numista N# 136973 (KM 200): 38,6 mm, 25,55 g, plata 0,500, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-x6907c6691m": {
    "tengo": true,
@@ -14144,7 +14196,20 @@
     "privado:manati1974-mate-escudo.jpg"
    ],
    "valor": 90000,
-   "costo": 90000
+   "costo": 90000,
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x6907c6691m-escudo.jpg",
+    "reverso": "privado:cara3d-O-x6907c6691m-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 42,
+    "grosor": 2.36,
+    "canto": "Estriado",
+    "grosor3d": 2.36,
+    "metal": "plata (0,500)",
+    "fuente": "Numista N# 47634 (KM 201): 42 mm, 31,65 g, plata 0,500, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-x322208290m": {
    "tengo": true,
@@ -14162,7 +14227,20 @@
    "costo": 60000,
    "fechaCompra": "2022-09-01",
    "origen": "reventa",
-   "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado normal (sin brillo espejo) · Tiraje: 9 500\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos)."
+   "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado normal (sin brillo espejo) · Tiraje: 9 500\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos).",
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x322208290m-escudo.jpg",
+    "reverso": "privado:cara3d-O-x322208290m-reverso.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 42,
+    "grosor": 2.49,
+    "canto": "Estriado",
+    "grosor3d": 2.44,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 26951 (KM 206): 42 mm, 35 g, 2,49 mm, plata 0,925, canto estriado. grosor3d = peso / (densidad × área)."
+   }
   },
   "O-x83a8e659f": {
    "tengo": true,
