@@ -8848,8 +8848,8 @@
    "origen": "reventa",
    "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado PROOF · Tiraje: 5 000\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos).",
    "caras3d": {
-    "escudo": "privado:cara3d-O-x322208290-escudo.jpg",
-    "reverso": "privado:cara3d-O-x322208290-reverso.jpg",
+    "escudo": "privado:cara3d-O-x322208290-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-x322208290-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "medida3d": {
@@ -14227,7 +14227,7 @@
    "notas": "Material: Plata (0,500) · Peso: 25,55 g · Diámetro: 38,60 mm · Acabado mate (sin brillo espejo) · Tiraje: 7 599\nFuente: Excel monedas costa rica, hoja \"50 colones\".",
    "caras3d": {
     "escudo": "privado:cara3d-O-x003714af8m-escudo.jpg",
-    "reverso": "privado:cara3d-O-x003714af8m-reverso.jpg",
+    "reverso": "privado:cara3d-O-x003714af8m-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "medida3d": {
@@ -14252,7 +14252,7 @@
    "costo": 90000,
    "caras3d": {
     "escudo": "privado:cara3d-O-x6907c6691m-escudo.jpg",
-    "reverso": "privado:cara3d-O-x6907c6691m-reverso.jpg",
+    "reverso": "privado:cara3d-O-x6907c6691m-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "medida3d": {
@@ -14282,8 +14282,8 @@
    "origen": "reventa",
    "notas": "Material: Plata (0,925) · Peso: 35,00 g · Diámetro: 42,00 mm · Canto: Estriado · Acabado normal (sin brillo espejo) · Tiraje: 9 500\nFuente: Excel monedas costa rica, hoja \"100 colones\".\nPrecio: la mitad del par (valor ₡360 000 y costo ₡240 000 por las dos).",
    "caras3d": {
-    "escudo": "privado:cara3d-O-x322208290m-escudo.jpg",
-    "reverso": "privado:cara3d-O-x322208290m-reverso.jpg",
+    "escudo": "privado:cara3d-O-x322208290m-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-x322208290m-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "medida3d": {
