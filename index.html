@@ -1570,42 +1570,73 @@
     if (V._modo !== 'c') { V._modo = 'c'; V._rx = V._rx0; V._ry = V._ry0; }
     V.giro();
   }
+  // un acrilico completo (las dos mitades, capsula, moneda, imanes y grabado) como pieza suelta: lo usa el acrilico y los sets
+  function acrilicoPieza(nombre, archivo, den, acabado, hd) {
+    const P = PX_VIT, moneda = monedaSolida(nombre, archivo, den, acabado, hd), M = MEDIDAS_MONEDA[den];
+    const A = ACRILICO, w = A.ancho * P, h = A.alto * P, d = A.grueso * P;
+    const vidrio = 'background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(200,225,255,.08));border:1px solid rgba(235,245,255,.5);box-shadow:inset 0 0 10px rgba(255,255,255,.18);-webkit-backface-visibility:visible;backface-visibility:visible';
+    const canto = 'background:linear-gradient(90deg,rgba(190,225,240,.38),rgba(235,250,255,.2) 50%,rgba(190,225,240,.38));border:1px solid rgba(235,245,255,.55);-webkit-backface-visibility:visible;backface-visibility:visible';
+    // dos acrilicos (frente y fondo) que encierran la capsula: se ven las dos mitades con su union al centro del grueso
+    const junta = 0.5 * P, dm = (d - junta) / 2, interior = 'background:rgba(255,255,255,.04);border:1px solid rgba(235,245,255,.6);box-shadow:inset 0 0 6px rgba(255,255,255,.22);-webkit-backface-visibility:visible;backface-visibility:visible';
+    const mitadF = cubo(w, h, dm, { f: vidrio, b: interior, l: canto, r: canto, t: canto, u: canto }), mitadB = cubo(w, h, dm, { f: interior, b: vidrio, l: canto, r: canto, t: canto, u: canto });
+    mitadF.style.transform = `translateZ(${(d + junta) / 4}px)`; mitadB.style.transform = `translateZ(${-(d + junta) / 4}px)`;
+    const bloque = el('div', 'vtCubo'); bloque.append(mitadF, mitadB);
+    const cy = (A.centroY - A.alto / 2) * P;
+    moneda.style.transform = `translateY(${cy}px)`;
+    // capsula redonda con su aro (a media altura del bloque) y las dos tapas transparentes
+    const cap = el('div', 'vtCubo'); cap.style.transform = `translateY(${cy}px)`;
+    const CD = A.capsula * P, tz = (M.g / 2 + 1.5) * P;
+    cap.append(disco('vtAro', CD), disco('vtAro vtAroIn', (M.d + 3) * P), disco('vtTapaCap', CD - 6, `translateZ(${tz}px)`), disco('vtTapaCap', CD - 6, `rotateY(180deg) translateZ(${tz}px)`));
+    // imanes de las esquinas: cilindros metalicos que atraviesan todo el acrilico (se ven por delante, por detras, en la union
+    // y a traves del acrilico por los lados); juntan las dos mitades
+    const tor = el('div', 'vtCubo'), TD = A.tornillo * P, ox = w / 2 - (A.margen + A.tornillo / 2) * P, oy = h / 2 - (A.margen + A.tornillo / 2) * P;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const x = sx * ox, y = sy * oy;
+      for (const s of [1, -1]) tor.appendChild(disco('vtTornillo', TD, `translate3d(${x}px,${y}px,${s * (d / 2 + 0.3)}px)` + (s < 0 ? ' rotateY(180deg)' : '')));
+      const NI = 14, anchoI = Math.PI * TD / NI + 0.5;
+      for (let i = 0; i < NI; i++) { const a = i * 360 / NI, t = el('div', 'vtImanLado'); t.style.cssText = `width:${anchoI.toFixed(2)}px;height:${d}px;margin:${-d / 2}px 0 0 ${-anchoI / 2}px;background:linear-gradient(90deg,rgba(${150 + 70 * Math.cos(a * Math.PI / 180) | 0},${155 + 70 * Math.cos(a * Math.PI / 180) | 0},${162 + 65 * Math.cos(a * Math.PI / 180) | 0},.9),rgba(120,125,132,.9));transform:translate3d(${x}px,${y}px,0) rotateZ(${a}deg) translateY(${TD / 2}px) rotateX(90deg)`; tor.appendChild(t); }
+    }
+    // grabado: logo del BCCR (sacado de la tapa del estuche) y el texto; por detras se ve al reves, a traves del acrilico
+    const gw = w - 14 * P, gr = el('div', 'vtCara vtGrabado');
+    gr.style.cssText = `width:${gw}px;margin-left:${-gw / 2}px;top:${(A.alto * 0.63 - A.alto / 2) * P}px;transform:translateZ(${d / 2 + 0.2}px);font-size:${2.1 * P}px;-webkit-backface-visibility:visible;backface-visibility:visible`;
+    const lg = el('img'); lg.src = 'img/estuches/logo-bccr.webp'; lg.alt = 'Banco Central de Costa Rica'; lg.draggable = false; lg.style.width = (30 * P) + 'px';
+    gr.append(lg, el('b', '', 'Moneda conmemorativa'));
+    for (const l of GRABADO[nombre] || [nombre]) gr.appendChild(el('span', ITALICA.test(l) ? 'it' : '', l));
+    const g = el('div', 'vtCubo'); g.append(bloque, cap, moneda, tor, gr); return g;
+  }
+  // sets en acrilico del Museo: una bandeja con 12 acrilicos (2 columnas x 6 filas, como en las fotos de Miguel), cada uno con su
+  // moneda en su version: color = PROOF a color, espejo = BU (proof sin color), mate = MS
+  const SET_ACRILICO = {
+    'O-8b56f948': { titulo: 'Set Acrílico Fauna PROOF y BU', den: 50, piezas: ['Mariposa Amorfo', 'Rana Calzonuda', 'Tortuga Carey', 'Lagartija o Anolis', 'Cangrejo Marinera', 'Conejo de Monte'].flatMap(n => [[n, 'espejo'], [n, 'color']]) },
+    'O-788b93d2': { titulo: 'Set Hitos Históricos PROOF, BU y MS', den: 500, piezas: ['200 años de Independencia', '175 años de Fundacion de la Republica', '75 años de Abolicion del Ejercito', '200 años de Anexion del Partido de Nicoya'].flatMap(n => [[n, 'color'], [n, 'espejo'], [n, 'mate']]) }
+  };
+  function llenarSet(V, id) {
+    const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, A = ACRILICO, sep = 4, cols = 2, filas = Math.ceil(S.piezas.length / cols);
+    const W = cols * A.ancho + (cols - 1) * sep, Hh = filas * A.alto + (filas - 1) * sep, esc = 0.19;
+    const g = el('div', 'vtCubo'); g.style.transform = `scale(${esc})`;
+    // bandeja: placa de atras transparente con orilla de madera
+    const bw = (W + 14) * P, bh = (Hh + 14) * P, bd = 6 * P, madera = 'background:linear-gradient(90deg,#6b4a2b,#8a6340 50%,#5e4126);border:1px solid rgba(0,0,0,.3)';
+    const placa = cubo(bw, bh, bd, { f: 'background:rgba(255,255,255,.06);border:1px solid rgba(235,245,255,.4)', b: 'background:rgba(255,255,255,.06)', l: madera, r: madera, t: madera, u: madera });
+    placa.style.transform = `translateZ(${-(A.grueso / 2 + 3.5) * P}px)`; g.appendChild(placa);
+    S.piezas.forEach(([n, acabado], i) => {
+      const par = Object.values(MONEDA_IMG).find(x => x[0] === n); if (!par) return;
+      const ac = acabado !== 'color' && !caraSinColor(n) ? 'color' : acabado, c = i % cols, f = Math.floor(i / cols);
+      const a = acrilicoPieza(n, par[1], S.den, ac, V.hd); a.style.transform = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,0)`; g.appendChild(a);
+    });
+    caja.appendChild(g);
+    V._rx0 = -10; V._ry0 = 0; V._abrirCerrar = null;
+    V.querySelector('.vtNota').textContent = S.titulo + ' · 12 acrílicos de ' + A.ancho + ' × ' + A.alto + ' mm en su bandeja (a escala entre sí) · gira solo · arrástrelo para inclinarlo';
+    if (V._modo !== 's') { V._modo = 's'; V._rx = V._rx0; V._ry = V._ry0; }
+    V.giro();
+  }
   function llenarEscena(V, nombre, archivo, den, modo, acabado, pieza) {
     V.vaciar(); V._params = [nombre, archivo, den, modo, acabado, pieza];
     if (modo === 'coleccionador') return llenarColeccionador(V, pieza);
+    if (modo === 'set') return llenarSet(V, pieza);
     const enAcrilico = modo === 'acrilico', caja = V.querySelector('.vtVaiven');
     const P = PX_VIT, moneda = monedaSolida(nombre, archivo, den, acabado, V.hd), M = MEDIDAS_MONEDA[den], mm = n => String(n).replace('.', ',');
     if (enAcrilico) {
-      const A = ACRILICO, w = A.ancho * P, h = A.alto * P, d = A.grueso * P;
-      const vidrio = 'background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(200,225,255,.08));border:1px solid rgba(235,245,255,.5);box-shadow:inset 0 0 10px rgba(255,255,255,.18);-webkit-backface-visibility:visible;backface-visibility:visible';
-      const canto = 'background:linear-gradient(90deg,rgba(190,225,240,.38),rgba(235,250,255,.2) 50%,rgba(190,225,240,.38));border:1px solid rgba(235,245,255,.55);-webkit-backface-visibility:visible;backface-visibility:visible';
-      // dos acrilicos (frente y fondo) que encierran la capsula: se ven las dos mitades con su union al centro del grueso
-      const junta = 0.5 * P, dm = (d - junta) / 2, interior = 'background:rgba(255,255,255,.04);border:1px solid rgba(235,245,255,.6);box-shadow:inset 0 0 6px rgba(255,255,255,.22);-webkit-backface-visibility:visible;backface-visibility:visible';
-      const mitadF = cubo(w, h, dm, { f: vidrio, b: interior, l: canto, r: canto, t: canto, u: canto }), mitadB = cubo(w, h, dm, { f: interior, b: vidrio, l: canto, r: canto, t: canto, u: canto });
-      mitadF.style.transform = `translateZ(${(d + junta) / 4}px)`; mitadB.style.transform = `translateZ(${-(d + junta) / 4}px)`;
-      const bloque = el('div', 'vtCubo'); bloque.append(mitadF, mitadB);
-      const cy = (A.centroY - A.alto / 2) * P;
-      moneda.style.transform = `translateY(${cy}px)`;
-      // capsula redonda con su aro (a media altura del bloque) y las dos tapas transparentes
-      const cap = el('div', 'vtCubo'); cap.style.transform = `translateY(${cy}px)`;
-      const CD = A.capsula * P, tz = (M.g / 2 + 1.5) * P;
-      cap.append(disco('vtAro', CD), disco('vtAro vtAroIn', (M.d + 3) * P), disco('vtTapaCap', CD - 6, `translateZ(${tz}px)`), disco('vtTapaCap', CD - 6, `rotateY(180deg) translateZ(${tz}px)`));
-      // imanes de las esquinas: cilindros metalicos que atraviesan todo el acrilico (se ven por delante, por detras, en la union
-      // y a traves del acrilico por los lados); juntan las dos mitades
-      const tor = el('div', 'vtCubo'), TD = A.tornillo * P, ox = w / 2 - (A.margen + A.tornillo / 2) * P, oy = h / 2 - (A.margen + A.tornillo / 2) * P;
-      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-        const x = sx * ox, y = sy * oy;
-        for (const s of [1, -1]) tor.appendChild(disco('vtTornillo', TD, `translate3d(${x}px,${y}px,${s * (d / 2 + 0.3)}px)` + (s < 0 ? ' rotateY(180deg)' : '')));
-        const NI = 14, anchoI = Math.PI * TD / NI + 0.5;
-        for (let i = 0; i < NI; i++) { const a = i * 360 / NI, t = el('div', 'vtImanLado'); t.style.cssText = `width:${anchoI.toFixed(2)}px;height:${d}px;margin:${-d / 2}px 0 0 ${-anchoI / 2}px;background:linear-gradient(90deg,rgba(${150 + 70 * Math.cos(a * Math.PI / 180) | 0},${155 + 70 * Math.cos(a * Math.PI / 180) | 0},${162 + 65 * Math.cos(a * Math.PI / 180) | 0},.9),rgba(120,125,132,.9));transform:translate3d(${x}px,${y}px,0) rotateZ(${a}deg) translateY(${TD / 2}px) rotateX(90deg)`; tor.appendChild(t); }
-      }
-      // grabado: logo del BCCR (sacado de la tapa del estuche) y el texto; por detras se ve al reves, a traves del acrilico
-      const gw = w - 14 * P, gr = el('div', 'vtCara vtGrabado');
-      gr.style.cssText = `width:${gw}px;margin-left:${-gw / 2}px;top:${(A.alto * 0.63 - A.alto / 2) * P}px;transform:translateZ(${d / 2 + 0.2}px);font-size:${2.1 * P}px;-webkit-backface-visibility:visible;backface-visibility:visible`;
-      const lg = el('img'); lg.src = 'img/estuches/logo-bccr.webp'; lg.alt = 'Banco Central de Costa Rica'; lg.draggable = false; lg.style.width = (30 * P) + 'px';
-      gr.append(lg, el('b', '', 'Moneda conmemorativa'));
-      for (const l of GRABADO[nombre] || [nombre]) gr.appendChild(el('span', ITALICA.test(l) ? 'it' : '', l));
-      caja.append(bloque, cap, moneda, tor, gr);
+      const A = ACRILICO; caja.appendChild(acrilicoPieza(nombre, archivo, den, acabado, V.hd));
       V._rx0 = -8; V._ry0 = 0;
       V.querySelector('.vtNota').textContent = 'Acrílico ' + A.ancho + ' × ' + A.alto + ' × ' + A.grueso + ' mm (medido en sus fotos con regla, aproximado) · moneda ' + mm(M.d) + ' mm, a la misma escala · gira solo; arrástrelo para inclinarlo';
     } else {
@@ -1726,6 +1757,7 @@
   // estuches que estan en otras secciones (no en la hoja): su moneda de la hoja (el certificado sale con la serie de la foto)
   const ESTUCHE_OTRA = { 'O-cb800b24': 'Provincia de Cartago' };
   function pieza3dHoja(id) {
+    if (SET_ACRILICO[id]) return { nombre: id, archivo: '', den: SET_ACRILICO[id].den, modo: 'set', acabado: 'color', pieza: id };
     if (COLECCIONADOR[id]) return { nombre: id, archivo: '', den: COLECCIONADOR[id].den, modo: 'coleccionador', acabado: COLECCIONADOR[id].acabado, pieza: id };
     if (ESTUCHE_OTRA[id]) { const n = ESTUCHE_OTRA[id], par = Object.values(MONEDA_IMG).find(x => x[0] === n), pz = H.piezas.find(x => x.moneda === n); const den = pz && DENOM_COLECCION[pz.coleccion]; return par && MEDIDAS_MONEDA[den] ? { nombre: n, archivo: par[1], den, modo: 'estuche', acabado: 'color', pieza: null } : null; }
     const p = base[id]; if (!p || p.otra || (p.tipo !== 'Estuche' && p.tipo !== 'Acrílico')) return null;
@@ -2051,7 +2083,7 @@
     // o el acrilico con la version de esta pieza); las fotos siguen despues y el contador cuenta el 3D
     if (fichaEscena) { fichaEscena.parentNode && fichaEscena.parentNode.remove(); fichaEscena = null; }
     const p3 = pieza3dHoja(id);
-    if (p3 && (p3.modo === 'coleccionador' || CON3D.has(p3.nombre))) {
+    if (p3 && (p3.modo === 'coleccionador' || p3.modo === 'set' || CON3D.has(p3.nombre))) {
       const v3 = el('div', 'vista3d vtFicha'), V = nuevaEscena(); v3.appendChild(V); caja.appendChild(v3); fichaEscena = V;
       llenarEscena(V, p3.nombre, p3.archivo, p3.den, p3.modo, p3.acabado, p3.pieza);
       requestAnimationFrame(() => ajustarEscena(V, caja.clientWidth - 10, caja.clientHeight - 10, p3.modo === 'acrilico'));
