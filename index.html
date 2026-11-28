@@ -1629,10 +1629,48 @@
     if (V._modo !== 's') { V._modo = 's'; V._rx = V._rx0; V._ry = V._ry0; }
     V.giro();
   }
+  // coleccionadores tipo libro del Museo (Lugares emblematicos 25 y Hitos 500): portada, pagina izquierda con la informacion y
+  // pagina derecha con la espuma negra y las monedas MS en 3D (fotos de Miguel enderezadas); se abre como un libro hacia la izquierda
+  const ALBUM = {
+    'O-657e9acc': { titulo: 'Coleccionador Lugares emblemáticos · 25 colones', den: 25, mm: [118, 152, 14], img: 'lugares', color: [34, 58, 120],
+      huecos: [['Provincia de Limon', .302, .150], ['Provincia de Puntarenas', .702, .150], ['Provincia de Guanacaste', .303, .373], ['Provincia de Heredia', .714, .374], ['Provincia de Cartago', .310, .602], ['Provincia de Alajuela', .721, .604], ['Provincia de San Jose', .315, .837], [null, .735, .840]] },
+    'O-mwm6detr': { titulo: 'Coleccionador Hitos de nuestra historia · 500 colones', den: 500, mm: [127, 156, 14], img: 'hitos', color: [30, 50, 110],
+      huecos: [['200 años de Independencia', .283, .192], ['75 años de Abolicion del Ejercito', .719, .192], [null, .502, .470], ['175 años de Fundacion de la Republica', .289, .758], ['200 años de Anexion del Partido de Nicoya', .729, .758]] }
+  };
+  function llenarAlbum(V, id) {
+    const A = ALBUM[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, [an, la, gr] = A.mm, w = an * P, hd = la * P, hb = gr * P, tc = 2.5 * P, H0 = hb + tc, yTope = H0 / 2 - hb;
+    const fondo = `rgb(${A.color})`, lomo = `background:linear-gradient(90deg,rgb(${A.color.map(c => c * .7 | 0)}),${fondo});border:1px solid rgba(255,255,255,.08)`, hojas = 'background:repeating-linear-gradient(0deg,#e9e6df 0 1px,#cfcac0 1px 2px)';
+    // libro abierto hacia la izquierda: la base (hojas y espuma) a la derecha del lomo; la tapa gira sobre el lomo
+    const base = cubo(w, hb, hd, { f: hojas, b: lomo, l: lomo, r: hojas, u: `background:${fondo}`, t: `background:url("img/museo/${A.img}-der.webp") center/100% 100%,#111` });
+    base.style.transform = `translate3d(${w / 2}px,${H0 / 2 - hb / 2}px,0)`;
+    const piv = el('div', 'vtCubo'), tapa = cubo(w, tc, hd, { f: lomo, b: lomo, l: lomo, r: lomo, t: `background:url("img/museo/${A.img}-portada.webp") center/100% 100%,${fondo}` });
+    tapa.style.transform = `translate3d(${w / 2}px,${-tc / 2}px,0)`;
+    // pagina izquierda (por dentro de la tapa): se ve derecha al abrir (girada 180° para compensar el giro de la tapa)
+    const izq = el('div', 'vtCara'); izq.style.cssText = `width:${w}px;height:${hd}px;margin:${-hd / 2}px 0 0 ${-w / 2}px;background:url("img/museo/${A.img}-izq.webp") center/100% 100%,${fondo};transform:rotateZ(180deg) translate3d(${-w / 2}px,-0.4px,0) rotateX(90deg)`;
+    piv.append(tapa, izq);
+    const M = MEDIDAS_MONEDA[A.den], mon = el('div', 'vtCubo');
+    for (const [n, fx, fy] of A.huecos) {
+      const par = n ? Object.values(MONEDA_IMG).find(x => x[0] === n) : Object.values(MONEDA_IMG).find(x => DENOM_COLECCION[(H.piezas.find(p => p.moneda === x[0]) || {}).coleccion] === A.den);
+      if (!par) continue;
+      const m = monedaSolida(par[0], par[1], A.den, caraSinColor(par[0]) ? 'mate' : 'color', V.hd);
+      m.style.transform = `translate3d(${fx * w}px,${yTope - (M.g / 2 + 0.2) * P}px,${(fy - .5) * hd}px) rotateX(90deg)` + (n ? '' : ' rotateY(180deg)');
+      mon.appendChild(m);
+    }
+    const g = el('div', 'vtCubo'); g.append(base, piv, mon); caja.appendChild(g);
+    let abierto = false;
+    const poner = () => { piv.style.transform = `translate3d(0,${yTope}px,0) rotateZ(${abierto ? -180 : 0}deg)`; g.style.transform = `translateX(${abierto ? 0 : -w / 2}px)`; };
+    piv.style.transition = 'transform 1.1s ease'; g.style.transition = 'transform 1.1s ease';
+    poner(); V._abrirCerrar = () => { abierto = !abierto; poner(); };
+    V._rx0 = -35; V._ry0 = 0;
+    V.querySelector('.vtNota').textContent = A.titulo + ' · ' + an + ' × ' + la + ' mm (aproximado, medido en las fotos) · monedas a escala · gira solo · clic: abrir y cerrar · arrástrelo para inclinarlo';
+    if (V._modo !== 'l') { V._modo = 'l'; V._rx = V._rx0; V._ry = V._ry0; }
+    V.giro();
+  }
   function llenarEscena(V, nombre, archivo, den, modo, acabado, pieza) {
     V.vaciar(); V._params = [nombre, archivo, den, modo, acabado, pieza];
     if (modo === 'coleccionador') return llenarColeccionador(V, pieza);
     if (modo === 'set') return llenarSet(V, pieza);
+    if (modo === 'album') return llenarAlbum(V, pieza);
     const enAcrilico = modo === 'acrilico', caja = V.querySelector('.vtVaiven');
     const P = PX_VIT, moneda = monedaSolida(nombre, archivo, den, acabado, V.hd), M = MEDIDAS_MONEDA[den], mm = n => String(n).replace('.', ',');
     if (enAcrilico) {
@@ -1757,6 +1795,7 @@
   // estuches que estan en otras secciones (no en la hoja): su moneda de la hoja (el certificado sale con la serie de la foto)
   const ESTUCHE_OTRA = { 'O-cb800b24': 'Provincia de Cartago' };
   function pieza3dHoja(id) {
+    if (ALBUM[id]) return { nombre: id, archivo: '', den: ALBUM[id].den, modo: 'album', acabado: 'mate', pieza: id };
     if (SET_ACRILICO[id]) return { nombre: id, archivo: '', den: SET_ACRILICO[id].den, modo: 'set', acabado: 'color', pieza: id };
     if (COLECCIONADOR[id]) return { nombre: id, archivo: '', den: COLECCIONADOR[id].den, modo: 'coleccionador', acabado: COLECCIONADOR[id].acabado, pieza: id };
     if (ESTUCHE_OTRA[id]) { const n = ESTUCHE_OTRA[id], par = Object.values(MONEDA_IMG).find(x => x[0] === n), pz = H.piezas.find(x => x.moneda === n); const den = pz && DENOM_COLECCION[pz.coleccion]; return par && MEDIDAS_MONEDA[den] ? { nombre: n, archivo: par[1], den, modo: 'estuche', acabado: 'color', pieza: null } : null; }
@@ -2083,7 +2122,7 @@
     // o el acrilico con la version de esta pieza); las fotos siguen despues y el contador cuenta el 3D
     if (fichaEscena) { fichaEscena.parentNode && fichaEscena.parentNode.remove(); fichaEscena = null; }
     const p3 = pieza3dHoja(id);
-    if (p3 && (p3.modo === 'coleccionador' || p3.modo === 'set' || CON3D.has(p3.nombre))) {
+    if (p3 && (p3.modo === 'coleccionador' || p3.modo === 'set' || p3.modo === 'album' || CON3D.has(p3.nombre))) {
       const v3 = el('div', 'vista3d vtFicha'), V = nuevaEscena(); v3.appendChild(V); caja.appendChild(v3); fichaEscena = V;
       llenarEscena(V, p3.nombre, p3.archivo, p3.den, p3.modo, p3.acabado, p3.pieza);
       requestAnimationFrame(() => ajustarEscena(V, caja.clientWidth - 10, caja.clientHeight - 10, p3.modo === 'acrilico'));
