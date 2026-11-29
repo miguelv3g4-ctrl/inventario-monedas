@@ -4011,7 +4011,7 @@
    }
   },
   "O-x09ee32428": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 3,33 g · Diámetro: 23,00 mm · Canto: Liso con inscripción\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
