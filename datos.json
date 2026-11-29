@@ -17302,10 +17302,76 @@
     "grosor": 0.1,
     "fuente": "aprox. (familia de biodiversidad); caras de referencia sin número de serie"
    }
+  },
+  "O-fanglo1": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Fórmula (billete que nunca se firmó ni circuló) del Banco Anglo Costarricense, 1 colón del 23 de junio de 1917, serie A, número 060436. Al frente, un retrato; atrás, una figura sentada. Impreso por la American Bank Note Company (Nueva York).\nCatálogo: Pick P-S121r.\nFotos propias (29/11/2026), del álbum.",
+   "fotos": [
+    "O-fanglo1-billete-1.jpg",
+    "O-fanglo1-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-fanglo1-billete-1.jpg",
+    "O-fanglo1-billete-2.jpg"
+   ],
+   "origen": "colección",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-fanglo1-a.webp",
+    "reverso": "fotos-3d/b-O-fanglo1-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   }
+  },
+  "O-fbcr5p": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Fórmula del Banco de Costa Rica, 5 pesos del 1 de abril de 1899, número 73600. Al frente, un león; tiene un sello morado en la esquina. Impreso por la American Bank Note Company (Nueva York).\nCatálogo: Pick P-S163r.\nFotos propias (29/11/2026), del álbum.\nFalta la foto de atrás para armar el 3D.",
+   "fotos": [
+    "O-fbcr5p-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-fbcr5p-billete-1.jpg"
+   ],
+   "origen": "colección"
+  },
+  "O-fanglo5": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Fórmula del Banco Anglo Costarricense, 5 colones (serie de 1903-1917), número 149235, con un retrato al centro y bordes naranja.\nCatálogo: Pick P-S122r.\nFotos propias (29/11/2026), del álbum.\nFalta la foto de atrás para armar el 3D.",
+   "fotos": [
+    "O-fanglo5-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-fanglo5-billete-1.jpg"
+   ],
+   "origen": "colección"
   }
  },
  "sueltas": {},
  "otras": [
+  {
+   "id": "O-fanglo5",
+   "nombre": "Fórmula · 5 colones Banco Anglo Costarricense · Nº 149235",
+   "categoria": "Fórmulas",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-fbcr5p",
+   "nombre": "Fórmula · 5 pesos Banco de Costa Rica 1899 (el león) · Nº 73600",
+   "categoria": "Fórmulas",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-fanglo1",
+   "nombre": "Fórmula · 1 colón Banco Anglo Costarricense 1917 · Nº 060436",
+   "categoria": "Fórmulas",
+   "seccion": "billetes"
+  },
   {
    "id": "O-d3b64175",
    "nombre": "10 colones 30 de junio de 1970. Serie C 4025777",
