@@ -487,7 +487,7 @@
       const R = M.diametro / 2, H = M.grosor3d || M.grosor, g = new THREE.Group(), seg = 160; // grosor promedio real (por peso y metal): la de 1 colón se ve gruesa y las demás más delgadas
       const caraMat = tx => new THREE.MeshPhysicalMaterial({ map: tx, bumpMap: tx, bumpScale: 1.2, metalness: .85, roughness: .36, clearcoat: .25, clearcoatRoughness: .2, envMapIntensity: 1.2 });
       const frente = new THREE.Mesh(new THREE.CircleGeometry(R, seg), caraMat(txR)); frente.position.z = H / 2; g.add(frente); // cara principal: el número, centrado y legible
-      const atras = new THREE.Mesh(new THREE.CircleGeometry(R, seg), caraMat(txE)); atras.rotation.x = Math.PI; atras.position.z = -H / 2; g.add(atras); // escudo girado 180° respecto al número (alineación de moneda)
+      const atras = new THREE.Mesh(new THREE.CircleGeometry(R, seg), caraMat(txE)); atras.rotation.y = Math.PI; atras.position.z = -H / 2; g.add(atras); // el escudo queda derecho al dar vuelta la moneda de lado (Miguel: el escudo es lo atrayente, nunca de cabeza)
       // canto: estriado (con estrías de verdad) o liso
       const estriado = /estriado/i.test(M.canto || ''), segm = /segmentado/i.test(M.canto || '') /* tramos con estrías y tramos lisos, 8 de cada uno */, nEst = estriado ? Math.round(Math.PI * M.diametro / .6) : 0, segC = estriado ? nEst * 4 : seg;
       const cg = new THREE.CylinderGeometry(R, R, H, segC, 1, true); cg.rotateX(Math.PI / 2);
