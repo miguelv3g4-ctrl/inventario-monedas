@@ -3544,7 +3544,7 @@
    }
   },
   "O-x22b6dee50": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
