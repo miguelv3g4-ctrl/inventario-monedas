@@ -15990,15 +15990,14 @@
    "cantidad": 1
   },
   "O-3da65515": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1993,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-265.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.",
+   "notas": "Familia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-265.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nEl mío: número A 42689814.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
    "fotosCompra": [
-    "privado:ref-billete-O-3da65515-1.jpg",
-    "privado:ref-billete-O-3da65515-2.jpg"
+    "O-3da65515-billete-1.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-3da65515-1.jpg",
+    "anverso": "fotos-3d/b-O-3da65515-a.webp",
     "reverso": "privado:b3d-ref-billete-O-3da65515-2.jpg"
    },
    "medida3d": {
@@ -16006,26 +16005,35 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-3da65515-billete-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-81ab79ed": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1993,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-266.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.",
+   "notas": "Familia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-266.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nEl mío: número A 13982712.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-81ab79ed-n1.jpg",
-    "privado:ref-billete-O-81ab79ed-n2.jpg"
+    "O-81ab79ed-billete-1.jpg",
+    "O-81ab79ed-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-81ab79ed-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-81ab79ed-n2.jpg"
+    "anverso": "fotos-3d/b-O-81ab79ed-a.webp",
+    "reverso": "fotos-3d/b-O-81ab79ed-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-81ab79ed-billete-1.jpg",
+    "O-81ab79ed-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-e4ded366": {
    "tengo": false,
@@ -16142,34 +16150,38 @@
    }
   },
   "O-10f61ea8": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2009,
-   "notas": "Billete que todavía falta en la colección.\nBilletes de papel con personajes de la historia y ecosistemas de Costa Rica.\nEmisión del Banco Central de Costa Rica, años 2009-2015.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-278.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 031 900 000.\nLa serie A tiene dos firmas (2009 y 2012).",
+   "notas": "Billetes de papel con personajes de la historia y ecosistemas de Costa Rica.\nEmisión del Banco Central de Costa Rica, años 2009-2015.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-278.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 031 900 000.\nLa serie A tiene dos firmas (2009 y 2012).\nEl mío: número A 011808671.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-10f61ea8-1.jpg",
-    "privado:ref-billete-O-10f61ea8-2.jpg"
+    "O-10f61ea8-billete-1.jpg",
+    "O-10f61ea8-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-10f61ea8-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-10f61ea8-2.jpg"
+    "anverso": "fotos-3d/b-O-10f61ea8-a.webp",
+    "reverso": "fotos-3d/b-O-10f61ea8-r.webp"
    },
    "medida3d": {
     "ancho": 153,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox. (familia de biodiversidad); caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-10f61ea8-billete-1.jpg",
+    "O-10f61ea8-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-3b385d72": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2009,
-   "notas": "Billete que todavía falta en la colección.\nBilletes de papel con personajes de la historia y ecosistemas de Costa Rica.\nEmisión del Banco Central de Costa Rica, años 2009-2015.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-279.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 010 650 000.\nDe esta serie solo hay una firma.",
+   "notas": "Billetes de papel con personajes de la historia y ecosistemas de Costa Rica.\nEmisión del Banco Central de Costa Rica, años 2009-2015.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-279.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 010 650 000.\nDe esta serie solo hay una firma.\nEl mío.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
    "fotosCompra": [
-    "privado:ref-billete-O-3b385d72-1.jpg",
-    "privado:ref-billete-O-3b385d72-2.jpg"
+    "O-3b385d72-billete-1.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-3b385d72-1.jpg",
+    "anverso": "fotos-3d/b-O-3b385d72-a.webp",
     "reverso": "privado:b3d-ref-billete-O-3b385d72-2.jpg"
    },
    "medida3d": {
@@ -16177,35 +16189,45 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox. (familia de biodiversidad); caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-3b385d72-billete-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-5559cb3c": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2018,
-   "notas": "Billete que todavía falta en la colección.\nBilletes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W282.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie C, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 044 894 523.\nDe esta serie solo hay una firma.",
+   "notas": "Billetes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W282.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie C, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 044 894 523.\nDe esta serie solo hay una firma.\nEl mío: número de serie que termina en 4748.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-5559cb3c-1.jpg"
+    "O-5559cb3c-billete-1.jpg",
+    "O-5559cb3c-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-web-5000pol-frente.jpg",
-    "reverso": "privado:b3d-web-5000pol-reverso.jpg"
+    "anverso": "fotos-3d/b-O-5559cb3c-a.webp",
+    "reverso": "fotos-3d/b-O-5559cb3c-r.webp"
    },
    "medida3d": {
     "ancho": 139,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-5559cb3c-billete-1.jpg",
+    "O-5559cb3c-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-d60930f7": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2018,
-   "notas": "Billete que todavía falta en la colección.\nBilletes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W283.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2019. Números de serie de 000 000 001 a 069 164 800.\nLa serie B tiene dos firmas (2019 y 2022).",
+   "notas": "Billetes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W283.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2019. Números de serie de 000 000 001 a 069 164 800.\nLa serie B tiene dos firmas (2019 y 2022).\nEl mío. En la foto no se lee el número de serie, así que falta confirmar si es de las firmas de 2019 o de 2022.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
    "fotosCompra": [
-    "privado:ref-billete-O-d60930f7-1.jpg"
+    "O-d60930f7-billete-1.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-web-10000pol-frente.jpg",
+    "anverso": "fotos-3d/b-O-d60930f7-a.webp",
     "reverso": "privado:b3d-web-10000pol-reverso.jpg"
    },
    "medida3d": {
@@ -16213,7 +16235,11 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-d60930f7-billete-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-41ae872b": {
    "tengo": false,
@@ -17394,23 +17420,28 @@
    }
   },
   "O-bf20ka12": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2012,
-   "notas": "Billete que todavía falta en la colección.\nSerie A, firmas de Rodrigo Bolaños y Félix Delgado (presidente y gerente del Banco Central), emisión de 2012. Números de serie de 031 900 001 a 053 691 250.\nLa serie A tiene dos firmas (2009 y 2012).\nLa imagen es de referencia (Numista): el diseño es el mismo, cambian las firmas y los números.",
+   "notas": "Serie A, firmas de Rodrigo Bolaños y Félix Delgado (presidente y gerente del Banco Central), emisión de 2012. Números de serie de 031 900 001 a 053 691 250.\nLa serie A tiene dos firmas (2009 y 2012).\nLa imagen es de referencia (Numista): el diseño es el mismo, cambian las firmas y los números.\nEl mío: número A 049461106.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:b3d-ref-billete-O-10f61ea8-1.jpg",
-    "privado:b3d-ref-billete-O-10f61ea8-2.jpg"
+    "O-bf20ka12-billete-1.jpg",
+    "O-bf20ka12-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-10f61ea8-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-10f61ea8-2.jpg"
+    "anverso": "fotos-3d/b-O-bf20ka12-a.webp",
+    "reverso": "fotos-3d/b-O-bf20ka12-r.webp"
    },
    "medida3d": {
     "ancho": 153,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox. (familia de biodiversidad); caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-bf20ka12-billete-1.jpg",
+    "O-bf20ka12-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-fanglo1": {
    "tengo": true,
@@ -18033,6 +18064,97 @@
    "tengo": true,
    "cantidad": 1,
    "notas": "Banco Central de Costa Rica, 500 colones serie D (1994), número D 09743226.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+  },
+  "O-bm2000a23335851": {
+   "fotos": [
+    "O-bm2000a23335851-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-bm2000a23335851-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Banco Central de Costa Rica, 2 000 colones con Mauro Fernández (familia 1997-2005), número A 23335851.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+  },
+  "O-bm5000b15235388": {
+   "fotos": [
+    "O-bm5000b15235388-billete-1.jpg",
+    "O-bm5000b15235388-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-bm5000b15235388-billete-1.jpg",
+    "O-bm5000b15235388-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-bm5000b15235388-a.webp",
+    "reverso": "fotos-3d/b-O-bm5000b15235388-r.webp"
+   },
+   "medida3d": {
+    "ancho": 157,
+    "alto": 66,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número B 15235388.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-bm5000c08735250": {
+   "fotos": [
+    "O-bm5000c08735250-billete-1.jpg",
+    "O-bm5000c08735250-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-bm5000c08735250-billete-1.jpg",
+    "O-bm5000c08735250-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-bm5000c08735250-a.webp",
+    "reverso": "fotos-3d/b-O-bm5000c08735250-r.webp"
+   },
+   "medida3d": {
+    "ancho": 157,
+    "alto": 66,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 08735250.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-bm5000c13750051": {
+   "fotos": [
+    "O-bm5000c13750051-billete-1.jpg",
+    "O-bm5000c13750051-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-bm5000c13750051-billete-1.jpg",
+    "O-bm5000c13750051-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-bm5000c13750051-a.webp",
+    "reverso": "fotos-3d/b-O-bm5000c13750051-r.webp"
+   },
+   "medida3d": {
+    "ancho": 157,
+    "alto": 66,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 13750051.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-bm10kemma58536838": {
+   "fotos": [
+    "O-bm10kemma58536838-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-bm10kemma58536838-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Banco Central de Costa Rica, 10 000 colones con Emma Gamboa, número A 58536838.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
   }
  },
  "sueltas": {},
@@ -20948,6 +21070,12 @@
    "seccion": "billetes"
   },
   {
+   "id": "O-bm10kemma58536838",
+   "nombre": "10 000 colones papel (Emma Gamboa / puma). Serie A 58536838",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-651bdef0",
    "nombre": "1000 colones papel serie A · firmas Gutiérrez y González (2009)",
    "categoria": "Billetes",
@@ -21363,11 +21491,35 @@
    "ref": "privado:ref-billete-O-3da65515-1.jpg"
   },
   {
+   "id": "O-bm2000a23335851",
+   "nombre": "2 000 colones (Mauro Fernández, 1997-2005). Serie A 23335851",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-81ab79ed",
    "nombre": "5 000 colones · Emisión 1993-2007 (1993-2007)",
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "privado:ref-billete-O-81ab79ed-n1.jpg"
+  },
+  {
+   "id": "O-bm5000b15235388",
+   "nombre": "5 000 colones (figura precolombina). Serie B 15235388",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-bm5000c08735250",
+   "nombre": "5 000 colones (figura precolombina). Serie C 08735250",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-bm5000c13750051",
+   "nombre": "5 000 colones (figura precolombina). Serie C 13750051",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-e4ded366",
