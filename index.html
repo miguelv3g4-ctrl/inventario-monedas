@@ -2029,11 +2029,15 @@
   // regla de Miguel: billetes de la misma serie con otra firma que también tengo valen 30 % más (juntar las firmas es lo difícil)
   const serieFirmas = p => { const m = p && p.seccion === 'billetes' && /^(.*? serie [A-Z]) · firmas (.+?) \(/.exec(p.moneda); return m ? [m[1], m[2]] : null; };
   // y otra regla: si tengo todas las series que han salido de ese billete (A, B, C...), cada uno vale 20 % más. Los porcentajes se suman (30 % + 20 % = 50 %)
-  const lotes = p => { const k = serieFirmas(p); if (!k) return null; const m = /^([\d ]+) colones .*? serie ([A-Z])$/.exec(k[0]); return m ? { den: m[1].replace(/ /g, ''), serie: m[2] } : null; };
+  const lotes = p => { const k = serieFirmas(p); if (k) { const m = /^([\d ]+) colones .*? serie ([A-Z])$/.exec(k[0]); return m ? { den: m[1].replace(/ /g, ''), serie: m[2], fam: 'm' } : null; }
+    // billetes clásicos del Banco Central (de 1950 en adelante, sin resello ni conmemorativos): 10 colones serie A, B, C, D…
+    const n = (p && p.seccion === 'billetes' && p.moneda) || ''; if (!n || /resell|provisional|conmemorativ|aniversario|centenario|pol[ií]mero|firmas|f[oó]rmula|papel/i.test(n)) return null;
+    const y = +((/\b(19[5-9]\d|200\d)\b/.exec(n) || [])[1] || reg(p.id).anio || 0); if (y < 1950) return null;
+    const d = /(?:^|\s)(\d[\d ]*?)\s+colones/i.exec(n), s = /\bserie ([A-Z])\b/i.exec(n); return d && s ? { den: d[1].replace(/ /g, ''), serie: s[1].toUpperCase(), fam: 'c' } : null; };
   const lo = id => tengo(id) && !reg(id).vendida;
-  const extrasBillete = p => { const k = serieFirmas(p); if (!k || !lo(p.id)) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
-    const firmas = otros.some(o => { const j = serieFirmas(o); return lo(o.id) && j && j[0] === k[0] && j[1] !== k[1]; });
-    const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)) ? [...todas].sort() : false; }
+  const extrasBillete = p => { const k = serieFirmas(p); if (!lo(p.id) || (!k && !lotes(p))) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
+    const firmas = !!k && otros.some(o => { const j = serieFirmas(o); return lo(o.id) && j && j[0] === k[0] && j[1] !== k[1]; });
+    const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den || j.fam !== l.fam) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)) ? [...todas].sort() : false; }
     return { firmas, series }; };
   const listaSeries = s => s.length > 1 ? s.slice(0, -1).join(', ') + ' y ' + s[s.length - 1] : s[0];
   const textoCombo = p => { const e = extrasBillete(p); return e.series ? '★ Combo de todas las series: ' + listaSeries(e.series) + ' completas' : ''; };
