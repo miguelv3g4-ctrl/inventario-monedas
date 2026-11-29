@@ -16061,7 +16061,10 @@
     "O-56373a2c-billete-1.jpg",
     "O-56373a2c-billete-2.jpg"
    ],
-   "cantidad": 1
+   "km": "65000",
+   "valor": 65000,
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "mercado numismatico"
   },
   "O-145b1cf2": {
    "tengo": false,
