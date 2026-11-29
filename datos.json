@@ -19229,6 +19229,51 @@
    "fotosCompra": [
     "O-plata1921-1.jpg"
    ]
+  },
+  "O-xvar1946cospel": {
+   "tengo": true,
+   "cantidad": 1,
+   "km": "KM# 180",
+   "notas": "Variante con error de cospel: la moneda se acuñó sobre un cospel (el disco de metal) defectuoso. En mi álbum está en su cartón verde con la etiqueta «10 centimos 1946 / Error de Cospel»; hay más de una.\nPeso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso (según el cartón).\nFalta contar cuántas hay y fotografiarlas de cerca.",
+   "fotos": [
+    "privado:carton-O-xvar1946cospel.jpg"
+   ],
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x05f454d6e-escudo-e.jpg",
+    "reverso": "privado:cara3d-O-x05f454d6e-reverso-e.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+   },
+   "medida3d": {
+    "diametro": 18,
+    "grosor": 0.92,
+    "canto": "Liso",
+    "grosor3d": 0.92,
+    "metal": "latón",
+    "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
+   }
+  },
+  "O-xvar1947micro": {
+   "tengo": true,
+   "cantidad": 1,
+   "km": "KM# 180",
+   "notas": "Variante con microletras E-B-C (letras muy pequeñas en la moneda). En mi álbum está en su cartón verde con la etiqueta «10 centimos 1947 / Microletras E-B-C»; hay más de una.\nPeso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso (según el cartón).\nFalta contar cuántas hay y fotografiarlas de cerca.",
+   "fotos": [
+    "privado:carton-O-xvar1947micro.jpg"
+   ],
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x423988bbf-escudo-r.jpg",
+    "reverso": "privado:cara3d-O-x423988bbf-reverso-e.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+   },
+   "medida3d": {
+    "diametro": 18,
+    "grosor": 0.92,
+    "canto": "Liso",
+    "grosor3d": 0.92,
+    "metal": "latón",
+    "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
+   }
   }
  },
  "sueltas": {},
@@ -20073,8 +20118,22 @@
    "ref": "privado:cat-16.jpg"
   },
   {
+   "id": "O-xvar1946cospel",
+   "nombre": "10 céntimos 1946 · Error de cospel",
+   "categoria": "10 céntimos",
+   "seccion": "antano",
+   "ref": "privado:cat-16.jpg"
+  },
+  {
    "id": "O-x423988bbf",
    "nombre": "10 céntimos 1947",
+   "categoria": "10 céntimos",
+   "seccion": "antano",
+   "ref": "privado:anio-O-x423988bbf-0.jpg"
+  },
+  {
+   "id": "O-xvar1947micro",
+   "nombre": "10 céntimos 1947 · Microletras E-B-C",
    "categoria": "10 céntimos",
    "seccion": "antano",
    "ref": "privado:anio-O-x423988bbf-0.jpg"
