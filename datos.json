@@ -9810,7 +9810,7 @@
    }
   },
   "O-x2a2b56013": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre Niquel · Peso: 3.8 · Diámetro: 20mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
    "costo": 30000,
    "valor": 42000,
