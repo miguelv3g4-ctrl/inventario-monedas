@@ -440,6 +440,7 @@
   .tarjeta .tx { padding: 8px 10px; font-size: 14px; color: #e8e2d0; display: flex; flex-direction: column; gap: 3px; }
   .tarjeta .tx b { color: var(--oro); font-weight: normal; }
   .tarjeta .tx small { color: var(--gris); font-size: 12px; }
+  .tarjeta .tx small.combo { color: #f5c542; font-weight: 700; } /* billete con todas sus series: combo completo */
   .tarjeta { position: relative; }
   .tarjeta .tengo { position: absolute; top: 6px; left: 6px; display: flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, .78); border: 1px solid var(--linea); border-radius: 4px; padding: 3px 8px 3px 5px; font-size: 13px; color: var(--oro); cursor: pointer; z-index: 1; }
   .tarjeta .tengo input { width: 16px; height: 16px; margin: 0; accent-color: var(--oro); cursor: pointer; }
@@ -1990,8 +1991,10 @@
   const lo = id => tengo(id) && !reg(id).vendida;
   const extrasBillete = p => { const k = serieFirmas(p); if (!k || !lo(p.id)) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
     const firmas = otros.some(o => { const j = serieFirmas(o); return lo(o.id) && j && j[0] === k[0] && j[1] !== k[1]; });
-    const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)); }
+    const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)) ? [...todas].sort() : false; }
     return { firmas, series }; };
+  const listaSeries = s => s.length > 1 ? s.slice(0, -1).join(', ') + ' y ' + s[s.length - 1] : s[0];
+  const textoCombo = p => { const e = extrasBillete(p); return e.series ? '★ Combo de todas las series: ' + listaSeries(e.series) + ' completas' : ''; };
   const bonoFirmas = p => { const e = extrasBillete(p); return 1 + (e.firmas ? .3 : 0) + (e.series ? .2 : 0); };
   const valorT = p => precioT(p.id, 'valor', valorU(p)) * bonoFirmas(p), costoT = id => precioT(id, 'costo', reg(id).costo || 0);
   function sumas(lista) {
@@ -2162,7 +2165,7 @@
     const det = $('vDetalle'); det.textContent = '';
     if (esValor && conTabs) for (const v of r.variantes) { if (!(typeof v.valor === 'number' || v.estadoMS)) continue; const q = v.cantidad ?? 1; renglon(det, v.nombre.replace(/ · \d+$/, ''), typeof v.valor === 'number' ? q + ' × ' + fmt(v.valor) + ' = ' + fmt(q * v.valor) : q + ' (precio por definir)'); }
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
-    if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); }
+    if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) { renglon(det, 'Combo', 'Todas las series completas: ' + listaSeries(e.series)); renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); } }
     renglon(det, 'Catálogo', [r.km, r.fo].filter(Boolean).join(' · '));
     if (esValor) { renglon(det, 'Fecha del valor', r.valor ? fecha(hoy()) : fecha(r.fechaValor)); /* el valor actual siempre al dia de hoy */ renglon(det, 'Fuente', r.fuenteValor); if (!conTabs && r.valor && r.costo) renglon(det, 'Frente a lo que costó', conSigno(r.valor - r.costo)); }
     else { renglon(det, 'Fecha en que la conseguí', fecha(r.fechaCompra) || 'Sin fecha todavía (agrégala en «Cambiar datos y fotos»)'); renglon(det, 'Comprada a', r.origen); if (r.valor && r.costo) renglon(det, 'Valor actual', fmt(r.valor)); }
@@ -2533,6 +2536,7 @@
       }
       const tx = el('div', 'tx');
       tx.append(el('span', '', p.moneda), el('small', '', p.coleccion + (reg(p.id).km ? ' · ' + reg(p.id).km : '') + (cant(p.id) > 1 ? ' · ' + cant(p.id) + ' unidades' : '')));
+      { const c = textoCombo(p); if (c) tx.appendChild(el('small', 'combo', c)); }
       if (tengo(p.id)) tx.appendChild(el('small', 'fechaCons', 'Conseguida: ' + (fecha(r.fechaCompra) || 'sin fecha')));
       { const g = /Grado estimado( del lote)?[^:]*: ([^.]*?)(?: \(lote\))?\. Nivel: (.*?)\. Detalle/.exec(r.notas || ''); if (g) tx.appendChild(el('small', 'fechaCons', 'Grado' + (g[1] ? ' del lote' : '') + ': ' + g[2] + ' · ' + g[3].replace(/ \([^)]*\)/g, ''))); }
       if (p.seccion === 'ms-sueltas') {
