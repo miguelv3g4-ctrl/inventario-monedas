@@ -17894,7 +17894,7 @@
    "cantidad": 1
   },
   "O-bn360920": {
-   "tengo": true,
+   "tengo": false,
    "anio": 1962,
    "notas": "Al frente, el retrato del escritor Aquileo J. Echeverría; atrás, un campesino con su carreta de bueyes. Lo imprimió De La Rue (Inglaterra).\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-229 (Numista N# 360920).\nImágenes de referencia de Numista, solo para reconocer el billete.\nEl mío: número B 3761116.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
@@ -17915,7 +17915,9 @@
     "O-bn360920-billete-1.jpg",
     "O-bn360920-billete-2.jpg"
    ],
-   "cantidad": 1
+   "valor": 60000,
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "mercado numismatico"
   },
   "O-bn219375": {
    "tengo": true,
