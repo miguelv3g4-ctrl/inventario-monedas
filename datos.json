@@ -1953,7 +1953,7 @@
   },
   "O-xf0a1ca1eb": {
    "tengo": true,
-   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 4500,
    "km": "KM# 145",
@@ -1983,6 +1983,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-xf0a1ca1eb.jpg",
+    "privado:cartonkm-O-xf0a1ca1eb.jpg",
     "O-xf0a1ca1eb-especial-1.jpg",
     "O-xf0a1ca1eb-especial-2.jpg"
    ],
@@ -2003,7 +2005,7 @@
   },
   "O-xc9390bfc0": {
    "tengo": true,
-   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nFotos propias (22/11/2026): monedas de plata de 5 céntimos de diferentes años; la de la izquierda es de 1910, el año de la otra no se lee en la foto.",
+   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nFotos propias (22/11/2026): monedas de plata de 5 céntimos de diferentes años; la de la izquierda es de 1910, el año de la otra no se lee en la foto.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 4000,
    "km": "KM# 145",
@@ -2014,6 +2016,8 @@
    "fechaValor": "2026-11-20",
    "fuenteValor": "Precio revendedor",
    "fotos": [
+    "privado:carton-O-xc9390bfc0.jpg",
+    "privado:cartonkm-O-xc9390bfc0.jpg",
     "O-xc9390bfc0-mia-14.jpg"
    ],
    "medida3d": {
@@ -2032,7 +2036,7 @@
   },
   "O-x9ce4b4b70": {
    "tengo": true,
-   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 4750,
    "km": "KM# 145",
@@ -2055,11 +2059,15 @@
     "reverso": "privado:cara3d-O-x9ce4b4b70-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1912"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x9ce4b4b70.jpg",
+    "privado:cartonkm-O-x9ce4b4b70.jpg"
+   ]
   },
   "O-x2be4f4499": {
    "tengo": true,
-   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 5750,
    "km": "KM# 145",
@@ -2082,7 +2090,11 @@
     "reverso": "privado:cara3d-O-x2be4f4499-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1914"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x2be4f4499.jpg",
+    "privado:cartonkm-O-x2be4f4499.jpg"
+   ]
   },
   "O-xe851380f9": {
    "tengo": false,
@@ -2188,7 +2200,7 @@
   },
   "O-xc48e91c0a": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2216,6 +2228,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-xc48e91c0a.jpg",
+    "privado:cartonkm-O-xc48e91c0a.jpg",
     "O-xc48e91c0a-especial-8.jpg"
    ],
    "medida3d": {
@@ -2241,7 +2255,7 @@
   },
   "O-x259014684": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2271,6 +2285,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-x259014684.jpg",
+    "privado:cartonkm-O-x259014684.jpg",
     "O-x259014684-especial-7.jpg"
    ],
    "medida3d": {
@@ -2290,7 +2306,7 @@
   },
   "O-x63c69a828": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2312,11 +2328,15 @@
     "reverso": "privado:cara3d-O-x63c69a828-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1922"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x63c69a828.jpg",
+    "privado:cartonkm-O-x63c69a828.jpg"
+   ]
   },
   "O-x67a29eb8e": {
    "tengo": true,
-   "notas": "Material: Bronce · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Bronce · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2337,11 +2357,15 @@
     "escudo": "privado:cara3d-O-x67a29eb8e-escudo.jpg",
     "reverso": "privado:cara3d-O-x67a29eb8e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x67a29eb8e.jpg",
+    "privado:cartonkm-O-x67a29eb8e.jpg"
+   ]
   },
   "O-xd8457527a": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2364,11 +2388,15 @@
     "reverso": "privado:cara3d-O-xd8457527a-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1936"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xd8457527a.jpg",
+    "privado:cartonkm-O-xd8457527a.jpg"
+   ]
   },
   "O-x9bc0d15da": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2396,11 +2424,15 @@
     "reverso": "privado:cara3d-O-x9bc0d15da-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x9bc0d15da.jpg",
+    "privado:cartonkm-O-x9bc0d15da.jpg"
+   ]
   },
   "O-x585474041": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2422,11 +2454,15 @@
     "escudo": "privado:cara3d-O-x585474041-escudo.jpg",
     "reverso": "privado:cara3d-O-x585474041-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x585474041.jpg",
+    "privado:cartonkm-O-x585474041.jpg"
+   ]
   },
   "O-xb8bc35bde": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2448,11 +2484,15 @@
     "reverso": "privado:cara3d-O-xb8bc35bde-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1941"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xb8bc35bde.jpg",
+    "privado:cartonkm-O-xb8bc35bde.jpg"
+   ]
   },
   "O-xf7ba06e9b": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2494,6 +2534,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-xf7ba06e9b.jpg",
+    "privado:cartonkm-O-xf7ba06e9b.jpg",
     "O-xf7ba06e9b-especial-1.jpg",
     "O-xf7ba06e9b-especial-2.jpg"
    ],
@@ -2513,7 +2555,7 @@
   },
   "O-xf2e01c902": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2555,6 +2597,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-xf2e01c902.jpg",
+    "privado:cartonkm-O-xf2e01c902.jpg",
     "O-xf2e01c902-especial-1.jpg",
     "O-xf2e01c902-especial-2.jpg"
    ],
@@ -2575,7 +2619,7 @@
   },
   "O-x80946433b": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2603,11 +2647,15 @@
     "reverso": "privado:cara3d-O-x80946433b-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x80946433b.jpg",
+    "privado:cartonkm-O-x80946433b.jpg"
+   ]
   },
   "O-x91db8b50f": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2635,11 +2683,15 @@
     "reverso": "privado:cara3d-O-x91db8b50f-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x91db8b50f.jpg",
+    "privado:cartonkm-O-x91db8b50f.jpg"
+   ]
   },
   "O-x40c414f10": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 14,50 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2661,11 +2713,15 @@
     "escudo": "privado:cara3d-O-x40c414f10-escudo.jpg",
     "reverso": "privado:cara3d-O-x40c414f10-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x40c414f10.jpg",
+    "privado:cartonkm-O-x40c414f10.jpg"
+   ]
   },
   "O-x1ca9dd607": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 6,55 a 12,00 euros (KM# 184A).",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 6,55 a 12,00 euros (KM# 184A).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2706,6 +2762,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-x1ca9dd607.jpg",
+    "privado:cartonkm-O-x1ca9dd607.jpg",
     "O-x1ca9dd607-especial-1.jpg"
    ],
    "medida3d": {
@@ -2724,7 +2782,7 @@
   },
   "O-x9dcbdff87": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 0,56 a 2,00 euros (KM# 184.1, 1951-1967).",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 0,56 a 2,00 euros (KM# 184.1, 1951-1967).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -2765,6 +2823,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-x9dcbdff87.jpg",
+    "privado:cartonkm-O-x9dcbdff87.jpg",
     "O-x9dcbdff87-especial-1.jpg"
    ],
    "medida3d": {
@@ -2783,7 +2843,7 @@
   },
   "O-xe3d47d8e0": {
    "tengo": true,
-   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.1a",
@@ -2807,11 +2867,15 @@
     "reverso": "privado:cara3d-O-xe3d47d8e0-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xe3d47d8e0.jpg",
+    "privado:cartonkm-O-xe3d47d8e0.jpg"
+   ]
   },
   "O-x5acb39897": {
    "tengo": true,
-   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.1a",
@@ -2859,11 +2923,15 @@
     "reverso": "privado:cara3d-O-x5acb39897-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto del 5 céntimos 1953 de acero de Miguel con la fecha corregida a 1958"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x5acb39897.jpg",
+    "privado:cartonkm-O-x5acb39897.jpg"
+   ]
   },
   "O-x58dfa2f51": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.1",
@@ -2911,11 +2979,15 @@
     "reverso": "privado:cara3d-O-x58dfa2f51-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x58dfa2f51.jpg",
+    "privado:cartonkm-O-x58dfa2f51.jpg"
+   ]
   },
   "O-x15d4420cd": {
    "tengo": true,
-   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Acero inoxidable · Peso: 0,88 g · Diámetro: 14,92 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.1a",
@@ -2960,6 +3032,8 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-x15d4420cd.jpg",
+    "privado:cartonkm-O-x15d4420cd.jpg",
     "O-x15d4420cd-especial-1.jpg",
     "O-x15d4420cd-especial-2.jpg"
    ],
@@ -2979,7 +3053,7 @@
   },
   "O-x5a5f0dfd0": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.1",
@@ -3027,12 +3101,16 @@
     "reverso": "privado:cara3d-O-x5a5f0dfd0-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x5a5f0dfd0.jpg",
+    "privado:cartonkm-O-x5a5f0dfd0.jpg"
+   ]
   },
   "O-x15e385cd4": {
    "tengo": true,
    "cantidad": 12,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.2",
@@ -3056,12 +3134,16 @@
     "reverso": "privado:cara3d-O-x15e385cd4-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (5 Centimos 1969, KM 184.2)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x15e385cd4.jpg",
+    "privado:cartonkm-O-x15e385cd4.jpg"
+   ]
   },
   "O-x1e8fa5618": {
    "tengo": true,
    "cantidad": 12,
-   "notas": "Material: Cobre-níquel · Peso: 1,02 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,02 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.3",
@@ -3085,12 +3167,16 @@
     "reverso": "privado:cara3d-O-x1e8fa5618-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x1e8fa5618.jpg",
+    "privado:cartonkm-O-x1e8fa5618.jpg"
+   ]
   },
   "O-xb543d373e": {
    "tengo": true,
    "cantidad": 19,
-   "notas": "Material: Cobre-níquel · Peso: 1,02 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,02 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.3",
@@ -3113,7 +3199,11 @@
     "escudo": "privado:cara3d-O-xb543d373e-escudo.jpg",
     "reverso": "privado:cara3d-O-xb543d373e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xb543d373e.jpg",
+    "privado:cartonkm-O-xb543d373e.jpg"
+   ]
   },
   "O-xc51d3a03e": {
    "tengo": true,
@@ -3127,7 +3217,7 @@
    "fuenteValor": "Precio revendedor",
    "costo": 100,
    "origen": "reventa",
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "fo": "FO# 6826",
    "medida3d": {
     "diametro": 15,
@@ -3142,11 +3232,15 @@
     "reverso": "privado:cara3d-O-xc51d3a03e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xc51d3a03e.jpg",
+    "privado:cartonkm-O-xc51d3a03e.jpg"
+   ]
   },
   "O-xc8e07e657": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.2",
@@ -3171,12 +3265,16 @@
     "reverso": "privado:cara3d-O-xc8e07e657-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xc8e07e657.jpg",
+    "privado:cartonkm-O-xc8e07e657.jpg"
+   ]
   },
   "O-xdb6ad18f5": {
    "tengo": true,
    "cantidad": 3,
-   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor",
+   "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nRepetidas: 2\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 184.3a",
@@ -3199,11 +3297,14 @@
     "escudo": "privado:cara3d-O-xdb6ad18f5-escudo.jpg",
     "reverso": "privado:cara3d-O-xdb6ad18f5-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xdb6ad18f5.jpg"
+   ]
   },
   "O-x0dd39db09": {
    "tengo": true,
-   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -3226,11 +3327,15 @@
     "reverso": "privado:cara3d-O-x0dd39db09-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1905"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x0dd39db09.jpg",
+    "privado:cartonkm-O-x0dd39db09.jpg"
+   ]
   },
   "O-x122bd88e1": {
    "tengo": true,
-   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -3251,11 +3356,15 @@
     "escudo": "privado:cara3d-O-x122bd88e1-escudo.jpg",
     "reverso": "privado:cara3d-O-x122bd88e1-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x122bd88e1.jpg",
+    "privado:cartonkm-O-x122bd88e1.jpg"
+   ]
   },
   "O-xcf60cf766": {
    "tengo": true,
-   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -3283,11 +3392,15 @@
     "reverso": "privado:cara3d-O-xcf60cf766-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xcf60cf766.jpg",
+    "privado:cartonkm-O-xcf60cf766.jpg"
+   ]
   },
   "O-x3b6dc64b2": {
    "tengo": true,
-   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor",
+   "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 7500,
    "km": "KM# 146",
@@ -3310,11 +3423,15 @@
     "reverso": "privado:cara3d-O-x3b6dc64b2-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1914"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x3b6dc64b2.jpg",
+    "privado:cartonkm-O-x3b6dc64b2.jpg"
+   ]
   },
   "O-xb402c067e": {
    "tengo": true,
-   "notas": "Material: Plata (0,500) · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Plata (0,500) · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -3342,6 +3459,7 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-xb402c067e.jpg",
     "O-xb402c067e-especial-10.jpg"
    ],
    "medida3d": {
@@ -3360,7 +3478,7 @@
   },
   "O-x26a905aee": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3383,11 +3501,14 @@
     "reverso": "privado:cara3d-O-x26a905aee-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1920"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x26a905aee.jpg"
+   ]
   },
   "O-x92c19e6f8": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3410,11 +3531,14 @@
     "reverso": "privado:cara3d-O-x92c19e6f8-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1921"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x92c19e6f8.jpg"
+   ]
   },
   "O-xb16bfbae6": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3436,11 +3560,14 @@
     "escudo": "privado:cara3d-O-xb16bfbae6-escudo.jpg",
     "reverso": "privado:cara3d-O-xb16bfbae6-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xb16bfbae6.jpg"
+   ]
   },
   "O-xf2c633f9a": {
    "tengo": true,
-   "notas": "Material: Bronce · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor",
+   "notas": "Material: Bronce · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 2750,
    "km": "KM# 170",
@@ -3462,11 +3589,14 @@
     "escudo": "privado:cara3d-O-xf2c633f9a-escudo-e.jpg",
     "reverso": "privado:cara3d-O-xf2c633f9a-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xf2c633f9a.jpg"
+   ]
   },
   "O-xf50ceb0b7": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 2000,
    "km": "KM# 174",
@@ -3489,11 +3619,14 @@
     "escudo": "privado:cara3d-O-xf50ceb0b7-escudo.jpg",
     "reverso": "privado:cara3d-O-xf50ceb0b7-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xf50ceb0b7.jpg"
+   ]
   },
   "O-x69fd1edf2": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3515,11 +3648,14 @@
     "reverso": "privado:cara3d-O-x69fd1edf2-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1941"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x69fd1edf2.jpg"
+   ]
   },
   "O-x2e49f64bd": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 1500,
    "km": "KM# 180",
@@ -3543,11 +3679,14 @@
     "reverso": "privado:cara3d-O-x2e49f64bd-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1942"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x2e49f64bd.jpg"
+   ]
   },
   "O-x22b6dee50": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3575,11 +3714,14 @@
     "reverso": "privado:cara3d-O-x22b6dee50-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x22b6dee50.jpg"
+   ]
   },
   "O-x05f454d6e": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3601,11 +3743,14 @@
     "escudo": "privado:cara3d-O-x05f454d6e-escudo-e.jpg",
     "reverso": "privado:cara3d-O-x05f454d6e-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x05f454d6e.jpg"
+   ]
   },
   "O-x423988bbf": {
    "tengo": true,
-   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor",
+   "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 1250,
    "km": "KM# 180",
@@ -3629,11 +3774,14 @@
     "reverso": "privado:cara3d-O-x423988bbf-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x423988bbf.jpg"
+   ]
   },
   "O-xfb8bde918": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -3655,12 +3803,15 @@
     "escudo": "privado:cara3d-O-xfb8bde918-escudo.jpg",
     "reverso": "privado:cara3d-O-xfb8bde918-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xfb8bde918.jpg"
+   ]
   },
   "O-xcf8b0e40e": {
    "tengo": true,
    "cantidad": 38,
-   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 38 (conteo del 22/11/2026).",
+   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 38 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.1a",
@@ -3683,12 +3834,15 @@
     "escudo": "privado:cara3d-O-xcf8b0e40e-escudo.jpg",
     "reverso": "privado:cara3d-O-xcf8b0e40e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xcf8b0e40e.jpg"
+   ]
   },
   "O-xc3d7fba09": {
    "tengo": true,
    "cantidad": 100,
-   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 100 (conteo del 22/11/2026).",
+   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 100 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.1a",
@@ -3712,12 +3866,15 @@
     "reverso": "privado:cara3d-O-xc3d7fba09-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xc3d7fba09.jpg"
+   ]
   },
   "O-x22cea2e08": {
    "tengo": true,
    "cantidad": 80,
-   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 80 (conteo del 22/11/2026).",
+   "notas": "Material: Acero inoxidable · Peso: 1,75 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 80 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.1a",
@@ -3748,6 +3905,7 @@
     }
    ],
    "fotos": [
+    "privado:carton-O-x22cea2e08.jpg",
     "O-x22cea2e08-especial-1.jpg",
     "O-x22cea2e08-especial-2.jpg"
    ],
@@ -3769,7 +3927,7 @@
   "O-x929b5dfa3": {
    "tengo": true,
    "cantidad": 145,
-   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 145 (conteo del 22/11/2026).",
+   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 145 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2",
@@ -3793,12 +3951,15 @@
     "reverso": "privado:cara3d-O-x929b5dfa3-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x929b5dfa3.jpg"
+   ]
   },
   "O-x1606e6042": {
    "tengo": true,
    "cantidad": 315,
-   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 315 (conteo del 22/11/2026).",
+   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 315 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2",
@@ -3822,12 +3983,15 @@
     "reverso": "privado:cara3d-O-x1606e6042-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x1606e6042.jpg"
+   ]
   },
   "O-x305516372": {
    "tengo": true,
    "cantidad": 80,
-   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 80 (conteo del 22/11/2026).",
+   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 80 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2",
@@ -3851,12 +4015,15 @@
     "reverso": "privado:cara3d-O-x305516372-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x305516372.jpg"
+   ]
   },
   "O-x7bf3b5c37": {
    "tengo": true,
    "cantidad": 180,
-   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 180 (conteo del 22/11/2026).",
+   "notas": "Material: Cobre-níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 180 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2",
@@ -3879,12 +4046,15 @@
     "escudo": "privado:cara3d-O-x7bf3b5c37-escudo.jpg",
     "reverso": "privado:cara3d-O-x7bf3b5c37-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-x7bf3b5c37.jpg"
+   ]
   },
   "O-xd066553eb": {
    "tengo": true,
    "cantidad": 200,
-   "notas": "Material: Acero bañado en níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 200 (conteo del 22/11/2026).",
+   "notas": "Material: Acero bañado en níquel · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 200 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2b",
@@ -3907,12 +4077,15 @@
     "escudo": "privado:cara3d-O-xd066553eb-escudo.jpg",
     "reverso": "privado:cara3d-O-xd066553eb-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xd066553eb.jpg"
+   ]
   },
   "O-xbe0d3afec": {
    "tengo": true,
    "cantidad": 225,
-   "notas": "Material: Aluminio · Peso: 0,60 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 225 (conteo del 22/11/2026).",
+   "notas": "Material: Aluminio · Peso: 0,60 g · Diámetro: 18,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nPrecio revendedor\nCantidad aproximada en la caja: 225 (conteo del 22/11/2026).\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 100,
    "valor": 100,
    "km": "KM# 185.2a",
@@ -3935,7 +4108,10 @@
     "escudo": "privado:cara3d-O-xbe0d3afec-escudo.jpg",
     "reverso": "privado:cara3d-O-xbe0d3afec-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "privado:carton-O-xbe0d3afec.jpg"
+   ]
   },
   "O-x4cfb888e8": {
    "tengo": true,
