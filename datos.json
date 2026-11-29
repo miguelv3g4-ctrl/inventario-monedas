@@ -3490,7 +3490,7 @@
    }
   },
   "O-x69fd1edf2": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Latón · Peso: 2,00 g · Diámetro: 18,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
