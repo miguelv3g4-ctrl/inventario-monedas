@@ -1798,18 +1798,20 @@
    "valor": 7000,
    "costo": 7000,
    "fotos": [
+    "O-74a0cea4-billete-3.jpg",
     "5-colones-1981-serie-d-37485492.jpg",
     "5-colones-1981-serie-d-37485492-2.jpg"
    ],
    "fotosCompra": [
     "5-colones-1981-serie-d-37485492.jpg",
-    "5-colones-1981-serie-d-37485492-2.jpg"
+    "5-colones-1981-serie-d-37485492-2.jpg",
+    "O-74a0cea4-billete-3.jpg"
    ],
-   "notas": "Código: 5 colones 81 Serie D\nMoneda conmemorativa de 5 colones, año 1981. Serie D 37485492. Producto: 5 colones 1981. Serie D 37485492. Categoría: Sin categoria. Código: 5 colones 81 Serie D. Precio de venta: ₡7 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 35 a AU 55. Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Arrugas leves en el frente, colores vivos; foto recortada y desenfocada.",
+   "notas": "Código: 5 colones 81 Serie D\nMoneda conmemorativa de 5 colones, año 1981. Serie D 37485492. Producto: 5 colones 1981. Serie D 37485492. Categoría: Sin categoria. Código: 5 colones 81 Serie D. Precio de venta: ₡7 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 35 a AU 55. Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Arrugas leves en el frente, colores vivos; foto recortada y desenfocada.\nFoto nueva del álbum (29/11/2026): el número se lee D 37485498.",
    "origen": "reventa",
    "caras3d": {
-    "anverso": "fotos-3d/b-5-colones-1981-serie-d-3-62e4f.webp",
-    "reverso": "fotos-3d/b-5-colones-1981-serie-d-3-50f22.webp"
+    "anverso": "fotos-3d/b-O-74a0cea4-a.webp",
+    "reverso": "fotos-3d/b-O-74a0cea4-r.webp"
    },
    "medida3d": {
     "ancho": 155,
@@ -15519,23 +15521,28 @@
    }
   },
   "O-53b29994": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1967,
-   "notas": "Billete que todavía falta en la colección.\nBillete de 2 colones con resello provisional.\nEmisión del Banco Central de Costa Rica, años 1967.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-235.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.",
+   "notas": "Billete de 2 colones con resello provisional.\nEmisión del Banco Central de Costa Rica, años 1967.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-235.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nEl mío: número 1785325, resello «Banco Central de Costa Rica · Serie provisional».\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-53b29994-1.jpg",
-    "privado:ref-billete-O-53b29994-2.jpg"
+    "O-53b29994-billete-1.jpg",
+    "O-53b29994-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-53b29994-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-53b29994-2.jpg"
+    "anverso": "fotos-3d/b-O-53b29994-a.webp",
+    "reverso": "fotos-3d/b-O-53b29994-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-53b29994-billete-1.jpg",
+    "O-53b29994-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-eeebee54": {
    "tengo": false,
@@ -17114,23 +17121,26 @@
    }
   },
   "O-bn202475": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1958,
-   "notas": "Billete que todavía falta en la colección.\nAl frente, el retrato de Braulio Carrillo; atrás, un trabajador del café. Lo imprimió Waterlow & Sons (Inglaterra).\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-227 (Numista N# 202475).\nImágenes de referencia de Numista, solo para reconocer el billete.",
+   "notas": "Al frente, el retrato de Braulio Carrillo; atrás, un trabajador del café. Lo imprimió Waterlow & Sons (Inglaterra).\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-227 (Numista N# 202475).\nImágenes de referencia de Numista, solo para reconocer el billete.\nEl mío: en el álbum solo salió la foto de atrás (el campesino con el «5» y la «V»).\nFoto propia del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:b3d-bn202475-a.jpg",
-    "privado:b3d-bn202475-r.jpg"
+    "O-bn202475-billete-1.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-bn202475-a.jpg",
-    "reverso": "privado:b3d-bn202475-r.jpg"
+    "reverso": "fotos-3d/b-O-bn202475-r.webp"
    },
    "medida3d": {
     "ancho": 153,
     "alto": 65,
     "grosor": 0.1,
     "fuente": "Numista N# 202475"
-   }
+   },
+   "fotos": [
+    "O-bn202475-billete-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-bn360920": {
    "tengo": false,
@@ -17350,6 +17360,182 @@
     "O-fanglo5-billete-1.jpg"
    ],
    "origen": "colección"
+  },
+  "O-b2f1353869": {
+   "fotos": [
+    "O-b2f1353869-billete-1.jpg",
+    "O-b2f1353869-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b2f1353869-billete-1.jpg",
+    "O-b2f1353869-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b2f1353869-a.webp",
+    "reverso": "fotos-3d/b-O-b2f1353869-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 65,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 1353869 (14 de diciembre de 1949).\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b2f547714": {
+   "fotos": [
+    "O-b2f547714-billete-1.jpg",
+    "O-b2f547714-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b2f547714-billete-1.jpg",
+    "O-b2f547714-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b2f547714-a.webp",
+    "reverso": "fotos-3d/b-O-b2f547714-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 65,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 547714.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b5c3214674": {
+   "fotos": [
+    "O-b5c3214674-billete-1.jpg",
+    "O-b5c3214674-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5c3214674-billete-1.jpg",
+    "O-b5c3214674-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5c3214674-a.webp",
+    "reverso": "fotos-3d/b-O-b5c3214674-r.webp"
+   },
+   "medida3d": {
+    "ancho": 157,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 3214674.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b5c5377723": {
+   "fotos": [
+    "O-b5c5377723-billete-1.jpg",
+    "O-b5c5377723-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5c5377723-billete-1.jpg",
+    "O-b5c5377723-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5c5377723-a.webp",
+    "reverso": "fotos-3d/b-O-b5c5377723-r.webp"
+   },
+   "medida3d": {
+    "ancho": 157,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 5377723.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b5d53411456": {
+   "fotos": [
+    "O-b5d53411456-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5d53411456-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5d53411456-a.webp",
+    "reverso": "fotos-3d/b-O-b5d53411456-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie D (Rafael Yglesias), número D 53411456.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b5d59737317": {
+   "fotos": [
+    "O-b5d59737317-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5d59737317-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5d59737317-a.webp",
+    "reverso": "fotos-3d/b-O-b5d59737317-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie D, 4 de octubre de 1989, número D 59737317.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b5d59524421": {
+   "fotos": [
+    "O-b5d59524421-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5d59524421-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5d59524421-a.webp",
+    "reverso": "fotos-3d/b-O-b5d59524421-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie D, 4 de octubre de 1989, número D 59524421.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b5d64204999": {
+   "fotos": [
+    "O-b5d64204999-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b5d64204999-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b5d64204999-a.webp",
+    "reverso": "fotos-3d/b-O-b5d64204999-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 5 colones serie D, 15 de enero de 1992, número D 64204999.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
   }
  },
  "sueltas": {},
@@ -17435,6 +17621,12 @@
    "ref": "referencias/billete-5-colones-1968-1992.jpg"
   },
   {
+   "id": "O-b5d64204999",
+   "nombre": "5 colones 15 de enero de 1992. Serie D 64204999",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-ac12e42d",
    "nombre": "5 colones serie A. Serie 721080",
    "categoria": "Billetes",
@@ -17443,6 +17635,18 @@
   {
    "id": "O-6640c50d",
    "nombre": "5 colones 29 de mayo de 1967. Serie C 4661482",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b5c3214674",
+   "nombre": "5 colones 9 de junio de 1965. Serie C 3214674",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b5c5377723",
+   "nombre": "5 colones. Serie C 5377723",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -17486,6 +17690,18 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "referencias/billete-2-colones-serie-f.jpg"
+  },
+  {
+   "id": "O-b2f1353869",
+   "nombre": "Dos colones. Serie F 1353869",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b2f547714",
+   "nombre": "Dos colones. Serie F 547714",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-51a96a29",
@@ -17763,6 +17979,24 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "referencias/billete-5-colones-1968-1992.jpg"
+  },
+  {
+   "id": "O-b5d53411456",
+   "nombre": "5 colones. Serie D 53411456",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b5d59737317",
+   "nombre": "5 colones 4 de octubre de 1989. Serie D 59737317",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b5d59524421",
+   "nombre": "5 colones 4 de octubre de 1989. Serie D 59524421",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-cb800b24",
