@@ -517,10 +517,10 @@
       const { nombre, M, billete } = info, mm = v => String(v).replace('.', ',');
       document.getElementById('v3dNombre').textContent = nombre;
       document.getElementById('v3dDatos').textContent = billete ? 'Tamaño ' + mm(M.ancho) + ' × ' + mm(M.alto) + ' mm' + (/aprox/.test(M.fuente || '') ? ' (aproximado)' : '') + ' · sin canto: es una hoja impresa por los dos lados'
-        : 'Diámetro ' + mm(M.diametro) + ' mm · grosor ' + mm(M.grosor3d || M.grosor) + ' mm · canto ' + (M.canto || 'liso').toLowerCase() + (M.metal ? ' · ' + M.metal : '');
+        : 'Diámetro ' + mm(M.diametro) + ' mm · grosor ' + mm(M.grosor3d || M.grosor) + ' mm · canto ' + (M.canto || 'liso').toLowerCase() + (M.metal ? ' · ' + M.metal : '') + (info.medalla ? ' · alineación medalla' : '');
       const bv = k => capa.querySelector('[data-v="' + k + '"]');
       bv('reverso').textContent = info.nombres[0]; bv('escudo').textContent = info.nombres[1]; bv('canto').hidden = billete;
-      capa.querySelector('.v3dNota').textContent = billete ? 'Tamaño real: la regla mide 5 cm. Arrastra para girarlo y usa la rueda o dos dedos para acercarte.' : 'Tamaño a escala: todas las monedas se ven con la misma regla, así se pueden comparar entre sí. Arrastra para girarla y usa la rueda o dos dedos para acercarte.';
+      capa.querySelector('.v3dNota').textContent = billete ? 'Tamaño real: la regla mide 5 cm. Arrastra para girarlo y usa la rueda o dos dedos para acercarte.' : (info.medalla ? 'Alineación medalla: al girarla de lado, como página de libro, las dos caras quedan al derecho. ' : '') + 'Tamaño a escala: todas las monedas se ven con la misma regla, así se pueden comparar entre sí. Arrastra para girarla y usa la rueda o dos dedos para acercarte.';
       lienzo.setAttribute('aria-label', billete ? 'Billete en 3D' : 'Moneda en 3D');
       capa.hidden = false; window.VISOR3D_ABIERTO = true; aviso.hidden = false; aviso.textContent = billete ? 'Armando el billete…' : 'Armando la moneda…';
       try {
@@ -1074,7 +1074,7 @@
   window.infoPieza3d = (id, vi) => { // monedas: caras escudo y número; billetes: frente y reverso (cada pestaña puede tener su propio billete)
     const r = reg(id), v = (r.variantes || [])[vi], c = (v && v.caras3d) || r.caras3d; if (!c || !r.medida3d) return null;
     const billete = !!r.medida3d.ancho, propia = !!(v && v.caras3d);
-    return { r, M: r.medida3d, billete, caras: billete ? [c.anverso, c.reverso] : [c.escudo, c.reverso], clave: id + (propia ? '#' + vi : ''), nombres: c.nombres || (billete ? ['Frente', 'Reverso'] : ['Número', 'Escudo']),
+    return { r, M: r.medida3d, billete, medalla: !billete && c.alineacion === 'medalla', caras: billete ? [c.anverso, c.reverso] : [c.escudo, c.reverso], clave: id + (propia ? '#' + vi : ''), nombres: c.nombres || (billete ? ['Frente', 'Reverso'] : ['Número', 'Escudo']),
       nombre: ((datos.otras.find(o => o.id === id) || {}).nombre || id) + (propia ? ' · ' + v.nombre.replace(/ · \d+$/, '') : '') }; };
   const buscarEnInternet = p => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent('Costa Rica ' + p.moneda + (p.tipo === 'Estuche' || p.tipo === 'Acrílico' ? ' ' + p.tipo : ''));
   const reg = id => datos.piezas[id] || {};
@@ -2113,7 +2113,7 @@
     }
     const inf3 = window.infoPieza3d(id, varSel);
     if (inf3) { // moneda o billete en 3D: es lo primero que se ve al abrir la ficha
-      const vs = varSel, v3 = el('div', 'vista3d'), et = el('span', 'marca3d', inf3.billete ? '3D · toca para verlo en grande' : '3D · toca para verla grande'); v3.append(et); caja.appendChild(v3);
+      const vs = varSel, v3 = el('div', 'vista3d'), et = el('span', 'marca3d', inf3.billete ? '3D · toca para verlo en grande' : inf3.medalla ? '3D · alineación medalla · toca para verla grande' : '3D · toca para verla grande'); v3.append(et); caja.appendChild(v3);
       v3.onclick = () => window.abrirMoneda3D && window.abrirMoneda3D(id, vs);
       const m3 = el('span', 'mini mini3d activa', '3D'); m3.title = inf3.billete ? 'Billete en 3D' : 'Moneda en 3D';
       const mostrar3d = si => { v3.hidden = !si; m3.classList.toggle('activa', si); if (si) [...minis.children].forEach(m => m !== m3 && m.classList.remove('activa')); };

@@ -5002,7 +5002,8 @@
    "caras3d": {
     "escudo": "privado:cara3d-O-xeb403d2e8-escudo.jpg",
     "reverso": "privado:cara3d-O-xeb403d2e8-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "montaje": "Alineación medalla: las dos caras quedan al derecho al girarla de lado. Las de 50 céntimos de 1965 son las únicas de Costa Rica que salieron todas así.",
+    "alineacion": "medalla"
    }
   },
   "O-xa5ccc1c22": {
