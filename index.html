@@ -1606,15 +1606,16 @@
     for (const l of GRABADO[nombre] || [nombre]) gr.appendChild(el('span', ITALICA.test(l) ? 'it' : '', l));
     const g = el('div', 'vtCubo'); g.append(bloque, cap, moneda, tor, gr); return g;
   }
-  // sets en acrilico del Museo: una bandeja con 12 acrilicos (2 columnas x 6 filas, como en las fotos de Miguel), cada uno con su
+  // sets en acrilico del Museo: una bandeja con 12 acrilicos (cols por set; 2 si no se dice), cada uno con su
   // moneda en su version: color = PROOF a color, espejo = BU (proof sin color), mate = MS
   const SET_ACRILICO = {
-    'O-8b56f948': { titulo: 'Set Acrílico Fauna PROOF y BU', den: 50, piezas: ['Mariposa Amorfo', 'Rana Calzonuda', 'Tortuga Carey', 'Lagartija o Anolis', 'Cangrejo Marinera', 'Conejo de Monte'].flatMap(n => [[n, 'espejo'], [n, 'color']]) },
+    // fauna: acostado, 2 filas de 6 (arriba PROOF a color, abajo BU), como en las fotos de Miguel
+    'O-8b56f948': { titulo: 'Set Acrílico Fauna PROOF y BU', den: 50, cols: 6, piezas: ['color', 'espejo'].flatMap(ac => ['Mariposa Amorfo', 'Rana Calzonuda', 'Tortuga Carey', 'Lagartija o Anolis', 'Cangrejo Marinera', 'Conejo de Monte'].map(n => [n, ac])) },
     'O-788b93d2': { titulo: 'Set Hitos Históricos PROOF, BU y MS', den: 500, piezas: ['200 años de Independencia', '175 años de Fundacion de la Republica', '75 años de Abolicion del Ejercito', '200 años de Anexion del Partido de Nicoya'].flatMap(n => [[n, 'color'], [n, 'espejo'], [n, 'mate']]) }
   };
   function llenarSet(V, id) {
-    const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, A = ACRILICO, sep = 4, cols = 2, filas = Math.ceil(S.piezas.length / cols);
-    const W = cols * A.ancho + (cols - 1) * sep, Hh = filas * A.alto + (filas - 1) * sep, esc = 0.19;
+    const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, A = ACRILICO, sep = 4, cols = S.cols || 2, filas = Math.ceil(S.piezas.length / cols);
+    const W = cols * A.ancho + (cols - 1) * sep, Hh = filas * A.alto + (filas - 1) * sep, esc = 0.19 * 536 / Math.max(W, Hh); // 536 mm = alto del set de 2 x 6 parado: mismo tamano en pantalla
     const g = el('div', 'vtCubo'); g.style.transform = `scale(${esc})`;
     // bandeja: placa de atras transparente con orilla de madera
     const bw = (W + 14) * P, bh = (Hh + 14) * P, bd = 6 * P, madera = 'background:linear-gradient(90deg,#6b4a2b,#8a6340 50%,#5e4126);border:1px solid rgba(0,0,0,.3)';
