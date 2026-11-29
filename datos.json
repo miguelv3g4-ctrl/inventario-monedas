@@ -18943,6 +18943,71 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 20 colones serie C, 7 de abril de 1983, número C 29684209.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-u1e22067679": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 1 dólar de Estados Unidos (Federal Reserve Note), número E 22067679 I.\nFotos propias del álbum (29/11/2026).",
+   "fotos": [
+    "O-u1e22067679-billete-1.jpg",
+    "O-u1e22067679-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u1e22067679-billete-1.jpg",
+    "O-u1e22067679-billete-2.jpg"
+   ]
+  },
+  "O-u2a30263231": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 2 dólares de Estados Unidos de 1953 (United States Note, con el sello rojo), número A 30263231 A. Atrás, Monticello, la casa de Thomas Jefferson. Es más antiguo y más buscado que los de ahora.\nFotos propias del álbum (29/11/2026).",
+   "fotos": [
+    "O-u2a30263231-billete-1.jpg",
+    "O-u2a30263231-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u2a30263231-billete-1.jpg",
+    "O-u2a30263231-billete-2.jpg"
+   ]
+  },
+  "O-u2b51545564": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 2 dólares de Estados Unidos (Federal Reserve Note), número B 51545564 A. Atrás, la firma de la Declaración de Independencia.\nFotos propias del álbum (29/11/2026).",
+   "fotos": [
+    "O-u2b51545564-billete-1.jpg",
+    "O-u2b51545564-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u2b51545564-billete-1.jpg",
+    "O-u2b51545564-billete-2.jpg"
+   ]
+  },
+  "O-u2h04417106": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 2 dólares de Estados Unidos (Federal Reserve Note), número H 04417106 A.\nFotos propias del álbum (29/11/2026).",
+   "fotos": [
+    "O-u2h04417106-billete-1.jpg",
+    "O-u2h04417106-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u2h04417106-billete-1.jpg",
+    "O-u2h04417106-billete-2.jpg"
+   ]
+  },
+  "O-g5dorado": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de recuerdo hecho en lámina dorada que copia el 5 colones serie D (Rafael Yglesias, con la Alegoría del café atrás). No es dinero de verdad: es un adorno de colección.\nFotos propias del álbum (29/11/2026).",
+   "fotos": [
+    "O-g5dorado-billete-1.jpg",
+    "O-g5dorado-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-g5dorado-billete-1.jpg",
+    "O-g5dorado-billete-2.jpg"
+   ]
   }
  },
  "sueltas": {},
@@ -19377,6 +19442,12 @@
   {
    "id": "O-c1202898",
    "nombre": "Fantasia 5 colones",
+   "categoria": "Replicas",
+   "seccion": "replicas"
+  },
+  {
+   "id": "O-g5dorado",
+   "nombre": "5 colones dorado (recuerdo, lámina de oro)",
    "categoria": "Replicas",
    "seccion": "replicas"
   },
@@ -21894,8 +21965,32 @@
    "seccion": "coleccion-extranjera"
   },
   {
+   "id": "O-u1e22067679",
+   "nombre": "1 dólar de Estados Unidos. Serie E 22067679 I",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
    "id": "O-a628e8e4",
    "nombre": "2 dólares de Estados Unidos. Serie L 16919995 A",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-u2a30263231",
+   "nombre": "2 dólares de Estados Unidos 1953 · sello rojo. Serie A 30263231 A",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-u2b51545564",
+   "nombre": "2 dólares de Estados Unidos. Serie B 51545564 A",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-u2h04417106",
+   "nombre": "2 dólares de Estados Unidos. Serie H 04417106 A",
    "categoria": "Estados Unidos",
    "seccion": "coleccion-extranjera"
   },
