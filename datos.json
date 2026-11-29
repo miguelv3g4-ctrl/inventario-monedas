@@ -15335,7 +15335,7 @@
   },
   "O-a5ae9afe": {
    "tengo": true,
-   "cantidad": 6,
+   "cantidad": 7,
    "fotos": [
     "O-a5ae9afe-billete-1.jpg",
     "O-a5ae9afe-billete-2.jpg",
@@ -15345,7 +15345,9 @@
     "O-a5ae9afe-billete-6.jpg",
     "O-a5ae9afe-billete-7.jpg",
     "O-a5ae9afe-billete-8.jpg",
-    "O-a5ae9afe-billete-9.jpg"
+    "O-a5ae9afe-billete-9.jpg",
+    "O-a5ae9afe-billete-10.jpg",
+    "O-a5ae9afe-billete-11.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; polímero; serie B, acuerdo del 14 de setiembre de 2018.\nValor: el billete 2000 B serie 020252020 (radar y fecha) vale 60 000 colones; a los otros dos les falta el monto.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nValor de reventa: 10 000 colones cada billete; el 2000 B serie 020252020 (serie rara y que forma fecha) vale 60 000.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 043 569 009.\nLa serie B tiene dos firmas (2018 y 2022).",
    "variantes": [
@@ -15423,6 +15425,19 @@
      "caras3d": {
       "anverso": "fotos-3d/b-O-a5ae9afe-billete-1.webp",
       "reverso": "fotos-3d/b-O-a5ae9afe-billete-9.webp"
+     }
+    },
+    {
+     "nombre": "2000 B serie 029057070 · Serie semi repetidora",
+     "explicacion": "Billete con número de serie B029057070; polímero; serie B, acuerdo del 14 de setiembre de 2018. Fotos: frente y reverso. ¿Por qué es especial? Es una serie semi repetidora: al final del número, el 70 sale dos veces seguidas (…7070). A los coleccionistas les gustan estos números y por eso el billete vale más que uno común.",
+     "fotos": [
+      "O-a5ae9afe-billete-10.jpg",
+      "O-a5ae9afe-billete-11.jpg"
+     ],
+     "notas": "Billete con número de serie B029057070; polímero; serie B, acuerdo del 14 de setiembre de 2018. Fotos: frente y reverso. ¿Por qué es especial? Es una serie semi repetidora: al final del número, el 70 sale dos veces seguidas (…7070). A los coleccionistas les gustan estos números y por eso el billete vale más que uno común.\nFotos propias (30/11/2026). Falta el monto de este billete.",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-a5ae9afe-billete-10.webp",
+      "reverso": "fotos-3d/b-O-a5ae9afe-billete-11.webp"
      }
     }
    ],
@@ -19274,6 +19289,32 @@
     "metal": "latón",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    }
+  },
+  "O-u1k71992742": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 1 dólar de Estados Unidos (Federal Reserve Note), serie 2017 A, número K 71992742 A. Firmas de Jovita Carranza y Steven T. Mnuchin.\nFotos propias (30/11/2026). El reverso se emparejó por el orden de las fotos.",
+   "fotos": [
+    "O-u1k71992742-billete-1.jpg",
+    "O-u1k71992742-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u1k71992742-billete-1.jpg",
+    "O-u1k71992742-billete-2.jpg"
+   ]
+  },
+  "O-u1l18960803": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Billete de 1 dólar de Estados Unidos (Federal Reserve Note), serie 2017 A, número L 18960803 F. Firmas de Jovita Carranza y Steven T. Mnuchin.\nFotos propias (30/11/2026). El reverso se emparejó por el orden de las fotos.",
+   "fotos": [
+    "O-u1l18960803-billete-1.jpg",
+    "O-u1l18960803-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-u1l18960803-billete-1.jpg",
+    "O-u1l18960803-billete-2.jpg"
+   ]
   }
  },
  "sueltas": {},
@@ -22253,6 +22294,18 @@
   {
    "id": "O-u1e22067679",
    "nombre": "1 dólar de Estados Unidos. Serie E 22067679 I",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-u1k71992742",
+   "nombre": "1 dólar de Estados Unidos 2017 A. Serie K 71992742 A",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-u1l18960803",
+   "nombre": "1 dólar de Estados Unidos 2017 A. Serie L 18960803 F",
    "categoria": "Estados Unidos",
    "seccion": "coleccion-extranjera"
   },
