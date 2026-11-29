@@ -526,7 +526,7 @@
       return g; }
     const armarPieza = (info, t0, t1) => info.billete ? armarBillete(info.M, t0, t1) : armarMoneda(info.M, t0, t1);
     // distancia de la cámara: monedas con la misma regla (44 mm de alto); billetes completos en pantalla, también a escala real
-    const distPara = (info, aspecto) => { const alto = info.billete ? Math.max(info.M.alto, info.M.ancho / Math.max(.3, aspecto)) * 1.14 : VISTA; return (alto / 2) / Math.tan(15 * Math.PI / 180); };
+    const distPara = (info, aspecto) => { const alto = info.billete ? Math.max(info.M.alto, info.M.ancho / Math.max(.3, aspecto)) * 1.14 : VISTA; return (alto / 2) / Math.tan(15 * Math.PI / 180) + (info.billete ? info.M.ancho * .3 : 0); }; // billetes: un poco más lejos para que al girar de lado no se salgan de la pantalla
     function liberar() { if (!R3 || !R3.moneda) return; R3.moneda.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); R3.grupo.remove(R3.moneda); R3.moneda = null; }
     function cerrar() { capa.hidden = true; window.VISOR3D_ABIERTO = false; FAM = null; famVer(); if (R3) { R3.renderer.setAnimationLoop(null); liberar(); } }
     document.getElementById('v3dCerrar').onclick = cerrar;
@@ -578,7 +578,8 @@
     // ----- la moneda en la ficha: misma escala (44 mm de alto), girando de lado como el escudo del menú
     let F3 = null; const texturas = {};
     async function texturasDe(info) { const k = info.clave; if (texturas[k]) return texturas[k];
-      const [u0, u1] = await Promise.all(info.caras.map(c => window.urlRef(c))); if (!u0 || !u1) throw new Error('privada');
+      const V3D = '20261129c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+      const [u0, u1] = await Promise.all(info.caras.map(c => window.urlRef(c).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + V3D : u))); if (!u0 || !u1) throw new Error('privada');
       return (texturas[k] = await Promise.all([cargarTex(u0), cargarTex(u1)])); }
     window.ponerMoneda3D = async (id, cont, vi) => {
       const info = window.infoPieza3d && window.infoPieza3d(id, vi); if (!info) return;

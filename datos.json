@@ -16072,8 +16072,8 @@
     "privado:ref-billete-O-145b1cf2-n2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-145b1cf2-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-145b1cf2-n2.jpg"
+    "anverso": "privado:b3d-ref-billete-O-145b1cf2-n1-e.jpg",
+    "reverso": "privado:b3d-ref-billete-O-145b1cf2-n2-e.jpg"
    },
    "medida3d": {
     "ancho": 155,
