@@ -14982,12 +14982,15 @@
   },
   "O-55fda5b4": {
    "tengo": true,
-   "cantidad": 2,
+   "cantidad": 5,
    "fotos": [
     "O-55fda5b4-billete-3.jpg",
     "O-55fda5b4-billete-4.jpg",
     "O-55fda5b4-billete-5.jpg",
-    "O-55fda5b4-billete-6.jpg"
+    "O-55fda5b4-billete-6.jpg",
+    "O-55fda5b4-billete-5.jpg",
+    "O-55fda5b4-billete-6.jpg",
+    "O-55fda5b4-billete-7.jpg"
    ],
    "valor": 15000,
    "fechaValor": "2026-11-22",
@@ -15023,6 +15026,42 @@
       "anverso": "fotos-3d/b-O-55fda5b4-billete-5.webp",
       "reverso": "fotos-3d/b-O-55fda5b4-billete-6.webp"
      }
+    },
+    {
+     "nombre": "5000 B serie 000143232 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie B000143232; papel; serie B, firmas Bolaños y Delgado (2012). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-55fda5b4-billete-5.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-55fda5b4-billete-3.webp",
+      "reverso": "fotos-3d/b-O-55fda5b4-billete-5.webp"
+     }
+    },
+    {
+     "nombre": "5000 B serie 002136132",
+     "explicacion": "Billete con número de serie B002136132; papel; serie B, firmas Bolaños y Delgado (2012). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-55fda5b4-billete-6.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-55fda5b4-billete-3.webp",
+      "reverso": "fotos-3d/b-O-55fda5b4-billete-6.webp"
+     }
+    },
+    {
+     "nombre": "5000 B serie 004039553",
+     "explicacion": "Billete con número de serie B004039553; papel; serie B, firmas Bolaños y Delgado (2012). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-55fda5b4-billete-7.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-55fda5b4-billete-3.webp",
+      "reverso": "fotos-3d/b-O-55fda5b4-billete-7.webp"
+     }
     }
    ],
    "anio": 2011,
@@ -15039,10 +15078,12 @@
   },
   "O-00d26b62": {
    "tengo": true,
-   "cantidad": 1,
+   "cantidad": 3,
    "fotos": [
     "O-00d26b62-billete-1.jpg",
-    "O-00d26b62-billete-2.jpg"
+    "O-00d26b62-billete-2.jpg",
+    "O-00d26b62-billete-3.jpg",
+    "O-00d26b62-billete-4.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; papel con ventana transparente; serie A.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nValor de reventa: 20 000 colones.\nSerie A, firmas de Olivier Castro y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2014. Números de serie de 086 000 001 a 120 498 995.\nLa serie A tiene dos firmas (2009 y 2014).",
    "variantes": [
@@ -15057,6 +15098,30 @@
      "caras3d": {
       "anverso": "fotos-3d/b-O-00d26b62-billete-1.webp",
       "reverso": "fotos-3d/b-O-00d26b62-billete-2.webp"
+     }
+    },
+    {
+     "nombre": "10 000 A serie 110808111",
+     "explicacion": "Billete con número de serie A110808111; papel; serie A, firmas Castro y Prado (2014). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-00d26b62-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-00d26b62-billete-1.webp",
+      "reverso": "fotos-3d/b-O-00d26b62-billete-3.webp"
+     }
+    },
+    {
+     "nombre": "10 000 A serie 111638485",
+     "explicacion": "Billete con número de serie A111638485; papel; serie A, firmas Castro y Prado (2014). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-00d26b62-billete-4.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-00d26b62-billete-1.webp",
+      "reverso": "fotos-3d/b-O-00d26b62-billete-4.webp"
      }
     }
    ],
@@ -15481,10 +15546,15 @@
   },
   "O-186c13b1": {
    "tengo": true,
-   "cantidad": 1,
+   "cantidad": 6,
    "fotos": [
     "O-186c13b1-billete-1.jpg",
-    "O-186c13b1-billete-2.jpg"
+    "O-186c13b1-billete-2.jpg",
+    "O-186c13b1-billete-3.jpg",
+    "O-186c13b1-billete-4.jpg",
+    "O-186c13b1-billete-5.jpg",
+    "O-186c13b1-billete-6.jpg",
+    "O-186c13b1-billete-7.jpg"
    ],
    "valor": 15000,
    "fechaValor": "2026-11-22",
@@ -15505,6 +15575,66 @@
      "caras3d": {
       "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
       "reverso": "fotos-3d/b-O-186c13b1-billete-2.webp"
+     }
+    },
+    {
+     "nombre": "5000 A serie 000299465 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie A000299465; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-186c13b1-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
+      "reverso": "fotos-3d/b-O-186c13b1-billete-3.webp"
+     }
+    },
+    {
+     "nombre": "5000 A serie 003159385 · Serie rara (casi consecutivo con A003159388)",
+     "explicacion": "Billete con número de serie A003159385; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-186c13b1-billete-4.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
+      "reverso": "fotos-3d/b-O-186c13b1-billete-4.webp"
+     }
+    },
+    {
+     "nombre": "5000 A serie 003159388 · Serie rara (casi consecutivo con A003159385)",
+     "explicacion": "Billete con número de serie A003159388; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-186c13b1-billete-5.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
+      "reverso": "fotos-3d/b-O-186c13b1-billete-5.webp"
+     }
+    },
+    {
+     "nombre": "5000 A serie 005241631",
+     "explicacion": "Billete con número de serie A005241631; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-186c13b1-billete-6.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
+      "reverso": "fotos-3d/b-O-186c13b1-billete-6.webp"
+     }
+    },
+    {
+     "nombre": "5000 A serie 006941167",
+     "explicacion": "Billete con número de serie A006941167; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-186c13b1-billete-7.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-186c13b1-billete-1.webp",
+      "reverso": "fotos-3d/b-O-186c13b1-billete-7.webp"
      }
     }
    ],
@@ -17790,12 +17920,14 @@
    }
   },
   "O-bf10ka09": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2009,
-   "notas": "Billete que todavía falta en la colección.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 086 000 000.\nLa serie A tiene dos firmas (2009 y 2014).\nLa imagen es de referencia (Numista): el diseño es el mismo, cambian las firmas y los números.",
+   "notas": "Serie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 086 000 000.\nLa serie A tiene dos firmas (2009 y 2014).\nLos míos tienen fotos propias del álbum (29/11/2026), del lado del número; el frente del 3D es la imagen de referencia de Numista.",
    "fotosCompra": [
     "privado:b3d-bn205027-a.jpg",
-    "privado:b3d-bn205027-r.jpg"
+    "privado:b3d-bn205027-r.jpg",
+    "O-bf10ka09-billete-1.jpg",
+    "O-bf10ka09-billete-2.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-bn205027-a.jpg",
@@ -17806,7 +17938,38 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista"
-   }
+   },
+   "variantes": [
+    {
+     "nombre": "10 000 A serie 038811444",
+     "explicacion": "Billete con número de serie A038811444; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf10ka09-billete-1.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205027-a.jpg",
+      "reverso": "fotos-3d/b-O-bf10ka09-billete-1.webp"
+     }
+    },
+    {
+     "nombre": "10 000 A serie 083519842",
+     "explicacion": "Billete con número de serie A083519842; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf10ka09-billete-2.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205027-a.jpg",
+      "reverso": "fotos-3d/b-O-bf10ka09-billete-2.webp"
+     }
+    }
+   ],
+   "fotos": [
+    "O-bf10ka09-billete-1.jpg",
+    "O-bf10ka09-billete-2.jpg"
+   ],
+   "cantidad": 2
   },
   "O-bf10kb22": {
    "tengo": false,
