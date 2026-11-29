@@ -2721,7 +2721,7 @@
    }
   },
   "O-x9dcbdff87": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 0,56 a 2,00 euros (KM# 184.1, 1951-1967).",
    "costo": 3500,
    "valor": 4900,
