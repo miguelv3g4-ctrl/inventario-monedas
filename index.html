@@ -1983,7 +1983,17 @@
   const valorU = p => { const r = reg(p.id); if (r.circulada && r.valorCirculada) return r.valorCirculada; return r.valor || (p.seccion === 'ms-sueltas' ? PRECIO_MS[denomMS(p)] || 0 : 0); }; // circulada: precio de MS circulada
   // total de una tarjeta: las pestañas con precio propio cuentan aparte; el resto de las piezas, al precio de la tarjeta
   const precioT = (id, campo, unit) => { const vs = (reg(id).variantes || []).filter(v => typeof v[campo] === 'number'), q = cant(id); if (!vs.length) return unit * q; const k = vs.reduce((s, v) => s + (v.cantidad ?? 1), 0); return vs.reduce((s, v) => s + v[campo] * (v.cantidad ?? 1), 0) + Math.max(0, q - k) * unit; };
-  const valorT = p => precioT(p.id, 'valor', valorU(p)), costoT = id => precioT(id, 'costo', reg(id).costo || 0);
+  // regla de Miguel: billetes de la misma serie con otra firma que también tengo valen 30 % más (juntar las firmas es lo difícil)
+  const serieFirmas = p => { const m = p && p.seccion === 'billetes' && /^(.*? serie [A-Z]) · firmas (.+?) \(/.exec(p.moneda); return m ? [m[1], m[2]] : null; };
+  // y otra regla: si tengo todas las series que han salido de ese billete (A, B, C...), cada uno vale 20 % más. Los porcentajes se suman (30 % + 20 % = 50 %)
+  const lotes = p => { const k = serieFirmas(p); if (!k) return null; const m = /^([\d ]+) colones .*? serie ([A-Z])$/.exec(k[0]); return m ? { den: m[1].replace(/ /g, ''), serie: m[2] } : null; };
+  const lo = id => tengo(id) && !reg(id).vendida;
+  const extrasBillete = p => { const k = serieFirmas(p); if (!k || !lo(p.id)) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
+    const firmas = otros.some(o => { const j = serieFirmas(o); return lo(o.id) && j && j[0] === k[0] && j[1] !== k[1]; });
+    const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)); }
+    return { firmas, series }; };
+  const bonoFirmas = p => { const e = extrasBillete(p); return 1 + (e.firmas ? .3 : 0) + (e.series ? .2 : 0); };
+  const valorT = p => precioT(p.id, 'valor', valorU(p)) * bonoFirmas(p), costoT = id => precioT(id, 'costo', reg(id).costo || 0);
   function sumas(lista) {
     let n = 0, inv = 0, val = 0;
     for (const p of lista) { const r = reg(p.id), q = cant(p.id); if (tengo(p.id) && !r.vendida) { n += q; val += valorT(p); } if (tengo(p.id) || r.vendida) inv += costoT(p.id); } // invertido: solo lo que se tiene o se vendio
@@ -2146,12 +2156,13 @@
     }
     const esMS = base[id].seccion === 'ms-sueltas';
     const conTabs = (r.variantes || []).some(v => typeof v.valor === 'number' || v.estadoMS); // pestañas con su propio precio y cantidad: se muestra el total
-    const monto = esValor ? (conTabs ? valorT(base[id]) : esMS || r.valorCirculada ? valorU(base[id]) : r.valor) : (conTabs ? costoT(id) : r.costo);
+    const monto = esValor ? (conTabs ? valorT(base[id]) : esMS || r.valorCirculada ? valorU(base[id]) : r.valor && r.valor * bonoFirmas(base[id])) : (conTabs ? costoT(id) : r.costo);
     $('vRotulo').textContent = esValor ? (conTabs ? 'Valor de todas mis monedas' : esMS ? 'Precio por pieza' : 'Valor actual de la moneda') : (conTabs ? 'Lo que costaron todas' : 'Precio al que la compré');
     $('vPrecio').textContent = monto ? fmt(monto) : r.textoPrecio ? r.textoPrecio : r.enColeccion ? 'Ver valor en colección completa' : 'Sin precio todavía'; $('vPrecio').classList.toggle('vacio', !monto);
     const det = $('vDetalle'); det.textContent = '';
     if (esValor && conTabs) for (const v of r.variantes) { if (!(typeof v.valor === 'number' || v.estadoMS)) continue; const q = v.cantidad ?? 1; renglon(det, v.nombre.replace(/ · \d+$/, ''), typeof v.valor === 'number' ? q + ' × ' + fmt(v.valor) + ' = ' + fmt(q * v.valor) : q + ' (precio por definir)'); }
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
+    if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); }
     renglon(det, 'Catálogo', [r.km, r.fo].filter(Boolean).join(' · '));
     if (esValor) { renglon(det, 'Fecha del valor', r.valor ? fecha(hoy()) : fecha(r.fechaValor)); /* el valor actual siempre al dia de hoy */ renglon(det, 'Fuente', r.fuenteValor); if (!conTabs && r.valor && r.costo) renglon(det, 'Frente a lo que costó', conSigno(r.valor - r.costo)); }
     else { renglon(det, 'Fecha en que la conseguí', fecha(r.fechaCompra) || 'Sin fecha todavía (agrégala en «Cambiar datos y fotos»)'); renglon(det, 'Comprada a', r.origen); if (r.valor && r.costo) renglon(det, 'Valor actual', fmt(r.valor)); }
@@ -2530,7 +2541,7 @@
         tx.appendChild(el('small', 'msCant', 'Cantidad: ' + q + (q === 1 ? ' pieza' : ' piezas')));
         tx.appendChild(el('b', r.vendida ? 'vend' : '', r.vendida ? 'Vendida' : u ? q + ' × ' + fmt(u) + ' = ' + fmt(u * q) : 'Sin precio'));
       } else {
-      const precio = el('b', r.vendida ? 'vend' : '', r.vendida ? 'Vendida' : (r.variantes || []).some(v => typeof v.valor === 'number' || v.estadoMS) ? fmt(valorT(p)) + ' · ' + cant(p.id) + (cant(p.id) === 1 ? ' unidad' : ' unidades') : r.valor ? fmt(r.valor) + (cant(p.id) > 1 ? ' c/u' : '') : r.textoPrecio ? r.textoPrecio : r.enColeccion ? 'Ver valor en colección completa' : 'Sin precio');
+      const precio = el('b', r.vendida ? 'vend' : '', r.vendida ? 'Vendida' : (r.variantes || []).some(v => typeof v.valor === 'number' || v.estadoMS) ? fmt(valorT(p)) + ' · ' + cant(p.id) + (cant(p.id) === 1 ? ' unidad' : ' unidades') : r.valor ? fmt(r.valor * bonoFirmas(p)) + (cant(p.id) > 1 ? ' c/u' : '') : r.textoPrecio ? r.textoPrecio : r.enColeccion ? 'Ver valor en colección completa' : 'Sin precio');
       tx.appendChild(precio);
       }
       // fotos de la pieza: flechas en la tarjeta para pasarlas, y al tocar la foto se abre el visor con todas
