@@ -14758,12 +14758,20 @@
   },
   "O-f2e2bbd5": {
    "tengo": true,
-   "cantidad": 2,
+   "cantidad": 10,
    "fotos": [
     "O-f2e2bbd5-billete-3.jpg",
     "O-f2e2bbd5-billete-4.jpg",
     "O-f2e2bbd5-billete-5.jpg",
-    "O-f2e2bbd5-billete-6.jpg"
+    "O-f2e2bbd5-billete-6.jpg",
+    "O-f2e2bbd5-billete-5.jpg",
+    "O-f2e2bbd5-billete-6.jpg",
+    "O-f2e2bbd5-billete-7.jpg",
+    "O-f2e2bbd5-billete-8.jpg",
+    "O-f2e2bbd5-billete-9.jpg",
+    "O-f2e2bbd5-billete-10.jpg",
+    "O-f2e2bbd5-billete-11.jpg",
+    "O-f2e2bbd5-billete-12.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; papel con ventana transparente; serie A y B.\nValor: falta el monto.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nSerie B, firmas de Rodrigo Bolaños y Félix Delgado (presidente y gerente del Banco Central), emisión de 2013. Números de serie de 000 000 001 a 021 599 999.\nDe esta serie solo hay una firma.",
    "variantes": [
@@ -14794,6 +14802,102 @@
       "anverso": "fotos-3d/b-O-f2e2bbd5-billete-5.webp",
       "reverso": "fotos-3d/b-O-f2e2bbd5-billete-6.webp"
      }
+    },
+    {
+     "nombre": "1000 B serie 000187187 · Serie rara (número bajo y repetida 187-187)",
+     "explicacion": "Billete con número de serie B000187187; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-5.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-5.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 000565852 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie B000565852; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-6.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-6.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 001736258",
+     "explicacion": "Billete con número de serie B001736258; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-7.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-7.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 004053240",
+     "explicacion": "Billete con número de serie B004053240; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-8.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-8.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 016181774",
+     "explicacion": "Billete con número de serie B016181774; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-9.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-9.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 016526459",
+     "explicacion": "Billete con número de serie B016526459; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-10.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-10.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 018821225",
+     "explicacion": "Billete con número de serie B018821225; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-11.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-11.webp"
+     }
+    },
+    {
+     "nombre": "1000 B serie 020385878",
+     "explicacion": "Billete con número de serie B020385878; papel; serie B, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-f2e2bbd5-billete-12.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-f2e2bbd5-billete-3.webp",
+      "reverso": "fotos-3d/b-O-f2e2bbd5-billete-12.webp"
+     }
     }
    ],
    "fechaValor": "2026-11-22",
@@ -14814,7 +14918,9 @@
    "tengo": true,
    "fotos": [
     "O-70300eba-billete-1.jpg",
-    "O-70300eba-billete-2.jpg"
+    "O-70300eba-billete-2.jpg",
+    "O-70300eba-billete-3.jpg",
+    "O-70300eba-billete-4.jpg"
    ],
    "valor": 10000,
    "fechaValor": "2026-11-22",
@@ -14835,6 +14941,30 @@
       "anverso": "fotos-3d/b-O-70300eba-billete-1.webp",
       "reverso": "fotos-3d/b-O-70300eba-billete-2.webp"
      }
+    },
+    {
+     "nombre": "2000 A serie 071244857",
+     "explicacion": "Billete con número de serie A071244857; papel; serie A, firmas Castro y Prado (2015). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-70300eba-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-70300eba-billete-1.webp",
+      "reverso": "fotos-3d/b-O-70300eba-billete-3.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 080772834",
+     "explicacion": "Billete con número de serie A080772834; papel; serie A, firmas Castro y Prado (2015). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-70300eba-billete-4.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-70300eba-billete-1.webp",
+      "reverso": "fotos-3d/b-O-70300eba-billete-4.webp"
+     }
     }
    ],
    "anio": 2011,
@@ -14847,7 +14977,8 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Wikipedia"
-   }
+   },
+   "cantidad": 3
   },
   "O-55fda5b4": {
    "tengo": true,
@@ -14946,14 +15077,17 @@
   },
   "O-a5ae9afe": {
    "tengo": true,
-   "cantidad": 3,
+   "cantidad": 6,
    "fotos": [
     "O-a5ae9afe-billete-1.jpg",
     "O-a5ae9afe-billete-2.jpg",
     "O-a5ae9afe-billete-3.jpg",
     "O-a5ae9afe-billete-4.jpg",
     "O-a5ae9afe-billete-5.jpg",
-    "O-a5ae9afe-billete-6.jpg"
+    "O-a5ae9afe-billete-6.jpg",
+    "O-a5ae9afe-billete-7.jpg",
+    "O-a5ae9afe-billete-8.jpg",
+    "O-a5ae9afe-billete-9.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; polímero; serie B, acuerdo del 14 de setiembre de 2018.\nValor: el billete 2000 B serie 020252020 (radar y fecha) vale 60 000 colones; a los otros dos les falta el monto.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nValor de reventa: 10 000 colones cada billete; el 2000 B serie 020252020 (serie rara y que forma fecha) vale 60 000.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 043 569 009.\nLa serie B tiene dos firmas (2018 y 2022).",
    "variantes": [
@@ -14996,6 +15130,42 @@
       "anverso": "fotos-3d/b-O-a5ae9afe-billete-5.webp",
       "reverso": "fotos-3d/b-O-a5ae9afe-billete-6.webp"
      }
+    },
+    {
+     "nombre": "2000 B serie 000634944 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie B000634944; polímero; serie B, firmas Cubero y Prado (2018). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-a5ae9afe-billete-7.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-a5ae9afe-billete-1.webp",
+      "reverso": "fotos-3d/b-O-a5ae9afe-billete-7.webp"
+     }
+    },
+    {
+     "nombre": "2000 B serie 000702796 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie B000702796; polímero; serie B, firmas Cubero y Prado (2018). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-a5ae9afe-billete-8.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-a5ae9afe-billete-1.webp",
+      "reverso": "fotos-3d/b-O-a5ae9afe-billete-8.webp"
+     }
+    },
+    {
+     "nombre": "2000 B serie 008100816",
+     "explicacion": "Billete con número de serie B008100816; polímero; serie B, firmas Cubero y Prado (2018). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-a5ae9afe-billete-9.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-a5ae9afe-billete-1.webp",
+      "reverso": "fotos-3d/b-O-a5ae9afe-billete-9.webp"
+     }
     }
    ],
    "valor": 10000,
@@ -15015,7 +15185,7 @@
   },
   "O-20887687": {
    "tengo": true,
-   "cantidad": 8,
+   "cantidad": 14,
    "fotos": [
     "O-20887687-billete-1.jpg",
     "O-20887687-billete-2.jpg",
@@ -15032,7 +15202,13 @@
     "O-20887687-billete-13.jpg",
     "O-20887687-billete-14.jpg",
     "O-20887687-billete-15.jpg",
-    "O-20887687-billete-16.jpg"
+    "O-20887687-billete-16.jpg",
+    "O-20887687-billete-17.jpg",
+    "O-20887687-billete-18.jpg",
+    "O-20887687-billete-19.jpg",
+    "O-20887687-billete-20.jpg",
+    "O-20887687-billete-21.jpg",
+    "O-20887687-billete-22.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; polímero; serie C, acuerdo del 20 de setiembre de 2019.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nValor de reventa: 7000 colones cada billete.\nSerie C, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2019. Números de serie de 000 000 001 a 049 075 117.\nDe esta serie solo hay una firma.",
    "variantes": [
@@ -15144,6 +15320,78 @@
      "caras3d": {
       "anverso": "fotos-3d/b-O-20887687-billete-15.webp",
       "reverso": "fotos-3d/b-O-20887687-billete-16.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 000171942 · Serie rara (número bajo)",
+     "explicacion": "Billete con número de serie C000171942; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-17.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-17.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 001136699",
+     "explicacion": "Billete con número de serie C001136699; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-18.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-18.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 006440088",
+     "explicacion": "Billete con número de serie C006440088; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-19.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-19.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 015150057",
+     "explicacion": "Billete con número de serie C015150057; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-20.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-20.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 022107784",
+     "explicacion": "Billete con número de serie C022107784; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-21.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-21.webp"
+     }
+    },
+    {
+     "nombre": "1000 C serie 034346484",
+     "explicacion": "Billete con número de serie C034346484; polímero; serie C, firmas Cubero y Prado (2019). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-20887687-billete-22.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-20887687-billete-1.webp",
+      "reverso": "fotos-3d/b-O-20887687-billete-22.webp"
      }
     }
    ],
@@ -15274,10 +15522,14 @@
   },
   "O-651bdef0": {
    "tengo": true,
-   "cantidad": 1,
+   "cantidad": 5,
    "fotos": [
     "O-651bdef0-billete-1.jpg",
-    "O-651bdef0-billete-2.jpg"
+    "O-651bdef0-billete-2.jpg",
+    "O-651bdef0-billete-3.jpg",
+    "O-651bdef0-billete-4.jpg",
+    "O-651bdef0-billete-5.jpg",
+    "O-651bdef0-billete-6.jpg"
    ],
    "notas": "Billetes modernos de Costa Rica; papel con ventana transparente; serie A y B.\nValor: falta el monto.\nFotos propias (22/11/2026): frente y reverso de cada billete; el frente no lleva serie, se emparejó por orden de las fotos, desgaste y ventana.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 042 000 000.\nDe esta serie solo hay una firma.",
    "variantes": [
@@ -15293,6 +15545,54 @@
      "caras3d": {
       "anverso": "fotos-3d/b-O-651bdef0-billete-1.webp",
       "reverso": "fotos-3d/b-O-651bdef0-billete-2.webp"
+     }
+    },
+    {
+     "nombre": "1000 A serie 018889893",
+     "explicacion": "Billete con número de serie A018889893; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-651bdef0-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-651bdef0-billete-1.webp",
+      "reverso": "fotos-3d/b-O-651bdef0-billete-3.webp"
+     }
+    },
+    {
+     "nombre": "1000 A serie 028746781",
+     "explicacion": "Billete con número de serie A028746781; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-651bdef0-billete-4.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-651bdef0-billete-1.webp",
+      "reverso": "fotos-3d/b-O-651bdef0-billete-4.webp"
+     }
+    },
+    {
+     "nombre": "1000 A serie 036748860",
+     "explicacion": "Billete con número de serie A036748860; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-651bdef0-billete-5.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-651bdef0-billete-1.webp",
+      "reverso": "fotos-3d/b-O-651bdef0-billete-5.webp"
+     }
+    },
+    {
+     "nombre": "1000 A serie 039367463",
+     "explicacion": "Billete con número de serie A039367463; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-651bdef0-billete-6.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "fotos-3d/b-O-651bdef0-billete-1.webp",
+      "reverso": "fotos-3d/b-O-651bdef0-billete-6.webp"
      }
     }
    ],
@@ -17325,12 +17625,15 @@
    "cantidad": 1
   },
   "O-bf2000a09": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2009,
-   "notas": "Billete que todavía falta en la colección.\nSerie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 041 400 000.\nLa serie A tiene tres firmas distintas (2009, 2013 y 2015): tener las tres es difícil.\nLa imagen es de referencia (Numista): el diseño es el mismo, cambian las firmas y los números.",
+   "notas": "Serie A, firmas de Francisco de Paula Gutiérrez y Roy González (presidente y gerente del Banco Central), emisión de 2009. Números de serie de 000 000 001 a 041 400 000.\nLa serie A tiene tres firmas distintas (2009, 2013 y 2015): tener las tres es difícil.\nLos míos tienen fotos propias del álbum (29/11/2026), del lado del número; el frente del 3D es la imagen de referencia de Numista.",
    "fotosCompra": [
     "privado:b3d-bn205013-a.jpg",
-    "privado:b3d-bn205013-r.jpg"
+    "privado:b3d-bn205013-r.jpg",
+    "O-bf2000a09-billete-1.jpg",
+    "O-bf2000a09-billete-2.jpg",
+    "O-bf2000a09-billete-3.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-bn205013-a.jpg",
@@ -17341,15 +17644,63 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista"
-   }
+   },
+   "variantes": [
+    {
+     "nombre": "2000 A serie 004047163",
+     "explicacion": "Billete con número de serie A004047163; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a09-billete-1.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a09-billete-1.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 007361040",
+     "explicacion": "Billete con número de serie A007361040; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a09-billete-2.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a09-billete-2.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 009089539",
+     "explicacion": "Billete con número de serie A009089539; papel; serie A, firmas Gutiérrez y González (2009). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a09-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a09-billete-3.webp"
+     }
+    }
+   ],
+   "fotos": [
+    "O-bf2000a09-billete-1.jpg",
+    "O-bf2000a09-billete-2.jpg",
+    "O-bf2000a09-billete-3.jpg"
+   ],
+   "cantidad": 3
   },
   "O-bf2000a13": {
-   "tengo": false,
+   "tengo": true,
    "anio": 2013,
-   "notas": "Billete que todavía falta en la colección.\nSerie A, firmas de Rodrigo Bolaños y Félix Delgado (presidente y gerente del Banco Central), emisión de 2013. Números de serie de 041 400 001 a 063 000 000.\nLa serie A tiene tres firmas distintas (2009, 2013 y 2015): tener las tres es difícil.\nLa imagen es de referencia (Numista): el diseño es el mismo, cambian las firmas y los números.",
+   "notas": "Serie A, firmas de Rodrigo Bolaños y Félix Delgado (presidente y gerente del Banco Central), emisión de 2013. Números de serie de 041 400 001 a 063 000 000.\nLa serie A tiene tres firmas distintas (2009, 2013 y 2015): tener las tres es difícil.\nLos míos tienen fotos propias del álbum (29/11/2026), del lado del número; el frente del 3D es la imagen de referencia de Numista.",
    "fotosCompra": [
     "privado:b3d-bn205013-a.jpg",
-    "privado:b3d-bn205013-r.jpg"
+    "privado:b3d-bn205013-r.jpg",
+    "O-bf2000a13-billete-1.jpg",
+    "O-bf2000a13-billete-2.jpg",
+    "O-bf2000a13-billete-3.jpg",
+    "O-bf2000a13-billete-4.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-bn205013-a.jpg",
@@ -17360,7 +17711,64 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista"
-   }
+   },
+   "variantes": [
+    {
+     "nombre": "2000 A serie 051022723",
+     "explicacion": "Billete con número de serie A051022723; papel; serie A, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a13-billete-1.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a13-billete-1.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 053584692",
+     "explicacion": "Billete con número de serie A053584692; papel; serie A, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a13-billete-2.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a13-billete-2.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 060621713",
+     "explicacion": "Billete con número de serie A060621713; papel; serie A, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a13-billete-3.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a13-billete-3.webp"
+     }
+    },
+    {
+     "nombre": "2000 A serie 062771037",
+     "explicacion": "Billete con número de serie A062771037; papel; serie A, firmas Bolaños y Delgado (2013). Foto del lado del número (álbum, 29/11/2026); el frente del 3D es el de la tarjeta.",
+     "fotos": [
+      "O-bf2000a13-billete-4.jpg"
+     ],
+     "notas": "",
+     "caras3d": {
+      "anverso": "privado:b3d-bn205013-a.jpg",
+      "reverso": "fotos-3d/b-O-bf2000a13-billete-4.webp"
+     }
+    }
+   ],
+   "fotos": [
+    "O-bf2000a13-billete-1.jpg",
+    "O-bf2000a13-billete-2.jpg",
+    "O-bf2000a13-billete-3.jpg",
+    "O-bf2000a13-billete-4.jpg"
+   ],
+   "cantidad": 4
   },
   "O-bf2000b22": {
    "tengo": false,
