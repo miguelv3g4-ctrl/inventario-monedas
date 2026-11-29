@@ -3988,7 +3988,7 @@
   },
   "O-x672ef19a2": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 3,45 g · Diámetro: 23,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Cobre-níquel · Peso: 3,45 g · Diámetro: 23,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.\nFotos propias de la carpeta (29/11/2026), pequeñas.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -4010,7 +4010,11 @@
     "escudo": "privado:cara3d-O-x672ef19a2-escudo.jpg",
     "reverso": "privado:cara3d-O-x672ef19a2-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x672ef19a2-album-1.jpg",
+    "O-x672ef19a2-album-2.jpg"
+   ]
   },
   "O-x09ee32428": {
    "tengo": true,
@@ -4295,7 +4299,7 @@
   },
   "O-x87cb49299": {
    "tengo": true,
-   "notas": "Material: Cobre-níquel · Peso: 3,38 g · Diámetro: 23,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Cobre-níquel · Peso: 3,38 g · Diámetro: 23,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.\nFoto propia de la carpeta (29/11/2026), pequeña.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -4317,7 +4321,10 @@
     "escudo": "privado:cara3d-O-x87cb49299-escudo.jpg",
     "reverso": "privado:cara3d-O-x87cb49299-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x87cb49299-album-1.jpg"
+   ]
   },
   "O-xccdcad173": {
    "tengo": true,
@@ -9813,7 +9820,7 @@
   },
   "O-x2a2b56013": {
    "tengo": true,
-   "notas": "Material: Cobre Niquel · Peso: 3.8 · Diámetro: 20mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Cobre Niquel · Peso: 3.8 · Diámetro: 20mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia de la carpeta (29/11/2026), pequeña.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -9834,7 +9841,10 @@
     "escudo": "privado:cara3d-O-x2a2b56013-escudo.jpg",
     "reverso": "privado:cara3d-O-x2a2b56013-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x2a2b56013-album-1.jpg"
+   ]
   },
   "O-x9c1f9f746": {
    "tengo": false,
@@ -19008,6 +19018,41 @@
     "O-g5dorado-billete-1.jpg",
     "O-g5dorado-billete-2.jpg"
    ]
+  },
+  "O-medalla500": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Medalla dorada: de un lado una orquídea y «Descubrimiento de Costa Rica · 500 años»; del otro el escudo, «1502 Costa Rica» y «Quinientos años». Falta confirmar quién la emitió y su material.\nFoto propia de la carpeta (29/11/2026), pequeña.",
+   "fotos": [
+    "O-medalla500-1.jpg",
+    "O-medalla500-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-medalla500-1.jpg",
+    "O-medalla500-2.jpg"
+   ]
+  },
+  "O-morgan": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Dólar Morgan de plata de Estados Unidos (1878-1921). En la foto solo se ve el lado del águila; falta ver el año del otro lado.\nFoto propia de la carpeta (29/11/2026), pequeña.",
+   "fotos": [
+    "O-morgan-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-morgan-1.jpg"
+   ]
+  },
+  "O-plata1921": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Moneda de plata de 1921 con una figura sentada. Parece extranjera (quizá de Perú); falta identificarla con una foto de cerca.\nFoto propia de la carpeta (29/11/2026), pequeña.",
+   "fotos": [
+    "O-plata1921-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-plata1921-1.jpg"
+   ]
   }
  },
  "sueltas": {},
@@ -19510,6 +19555,12 @@
    "id": "O-cb800b24",
    "nombre": "Provincia Cartago. Series 2036 y 4493/7000",
    "categoria": "Sin categoria",
+   "seccion": "conmemorativas"
+  },
+  {
+   "id": "O-medalla500",
+   "nombre": "Medalla 500 años del Descubrimiento de Costa Rica (1502-2002) · por confirmar",
+   "categoria": "Medallas",
    "seccion": "conmemorativas"
   },
   {
@@ -22004,6 +22055,18 @@
    "id": "O-74fecfbd",
    "nombre": "10 dólares de Estados Unidos. Serie PK 34156448 B",
    "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-morgan",
+   "nombre": "1 dólar Morgan de plata (Estados Unidos) · año por confirmar",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-plata1921",
+   "nombre": "Moneda de plata de 1921 con figura sentada · por identificar",
+   "categoria": "Por identificar",
    "seccion": "coleccion-extranjera"
   },
   {
