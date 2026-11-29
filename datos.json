@@ -350,7 +350,6 @@
   },
   "O-ac12e42d": {
    "tengo": true,
-   "cantidad": 1,
    "valor": 70000,
    "costo": 70000,
    "fotos": [
@@ -373,7 +372,8 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista"
-   }
+   },
+   "fechaValor": "2026-11-29"
   },
   "O-6640c50d": {
    "tengo": true,
@@ -19437,7 +19437,7 @@
   },
   {
    "id": "O-ac12e42d",
-   "nombre": "5 colones serie A. Serie 721080",
+   "nombre": "5 colones serie A. Serie C (1958-1962)Serie 721080",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
