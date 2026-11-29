@@ -15469,42 +15469,52 @@
    "cantidad": 1
   },
   "O-a06e774d": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1951,
-   "notas": "Billete que todavía falta en la colección.\nLa primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-225.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.",
+   "notas": "La primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-225.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nEl mío: número A 415145 (26 de abril de 1977). Tiene algo escrito a mano.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-a06e774d-1.jpg",
-    "privado:ref-billete-O-a06e774d-2.jpg"
+    "O-a06e774d-billete-1.jpg",
+    "O-a06e774d-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-a06e774d-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-a06e774d-2.jpg"
+    "anverso": "fotos-3d/b-O-a06e774d-a.webp",
+    "reverso": "fotos-3d/b-O-a06e774d-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 68,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-a06e774d-billete-1.jpg",
+    "O-a06e774d-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-778f88b4": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1951,
-   "notas": "Billete que todavía falta en la colección.\nLa primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-226.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.",
+   "notas": "La primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-226.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nEl mío: número A 386370 (4 de abril de 1974).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-778f88b4-1.jpg",
-    "privado:ref-billete-O-778f88b4-2.jpg"
+    "O-778f88b4-billete-1.jpg",
+    "O-778f88b4-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-778f88b4-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-778f88b4-2.jpg"
+    "anverso": "fotos-3d/b-O-778f88b4-a.webp",
+    "reverso": "fotos-3d/b-O-778f88b4-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-778f88b4-billete-1.jpg",
+    "O-778f88b4-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-f422598c": {
    "tengo": true,
@@ -15736,23 +15746,28 @@
    }
   },
   "O-f5e815f9": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1975,
-   "notas": "Billete que todavía falta en la colección.\nNueva familia de billetes de denominaciones altas.\nEmisión del Banco Central de Costa Rica, años 1975-1988.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-250.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nSerie según Numista: Serie B (1975-1985).",
+   "notas": "Nueva familia de billetes de denominaciones altas.\nEmisión del Banco Central de Costa Rica, años 1975-1988.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-250.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nSerie según Numista: Serie B (1975-1985).\nEl mío: número B 11565597.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-f5e815f9-n1.jpg",
-    "privado:ref-billete-O-f5e815f9-n2.jpg"
+    "O-f5e815f9-billete-1.jpg",
+    "O-f5e815f9-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-f5e815f9-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-f5e815f9-n2.jpg"
+    "anverso": "fotos-3d/b-O-f5e815f9-a.webp",
+    "reverso": "fotos-3d/b-O-f5e815f9-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-f5e815f9-billete-1.jpg",
+    "O-f5e815f9-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-d425fe52": {
    "tengo": false,
@@ -15812,23 +15827,28 @@
    }
   },
   "O-98b5aef2": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1983,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes de los años ochenta.\nEmisión del Banco Central de Costa Rica, años 1983-1990.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-256.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nSerie según Numista: Serie C (1986-1990).",
+   "notas": "Familia de billetes de los años ochenta.\nEmisión del Banco Central de Costa Rica, años 1983-1990.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-256.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nSerie según Numista: Serie C (1986-1990).\nEl mío: número C 00523690 (19 de noviembre de 1986).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-98b5aef2-1.jpg",
-    "privado:ref-billete-O-98b5aef2-2.jpg"
+    "O-98b5aef2-billete-1.jpg",
+    "O-98b5aef2-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-98b5aef2-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-98b5aef2-2.jpg"
+    "anverso": "fotos-3d/b-O-98b5aef2-a.webp",
+    "reverso": "fotos-3d/b-O-98b5aef2-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-98b5aef2-billete-1.jpg",
+    "O-98b5aef2-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-d520f6d6": {
    "tengo": true,
@@ -15855,42 +15875,52 @@
    "cantidad": 1
   },
   "O-738fe285": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1990,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes de inicios de los noventa.\nEmisión del Banco Central de Costa Rica, años 1990-1995.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-258.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.",
+   "notas": "Familia de billetes de inicios de los noventa.\nEmisión del Banco Central de Costa Rica, años 1990-1995.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-258.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nEl mío: número G 02231028 (17 de junio de 1992).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-738fe285-n1.jpg",
-    "privado:ref-billete-O-738fe285-n2.jpg"
+    "O-738fe285-billete-1.jpg",
+    "O-738fe285-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-738fe285-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-738fe285-n2.jpg"
+    "anverso": "fotos-3d/b-O-738fe285-a.webp",
+    "reverso": "fotos-3d/b-O-738fe285-r.webp"
    },
    "medida3d": {
     "ancho": 157,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-738fe285-billete-1.jpg",
+    "O-738fe285-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-1cdfe314": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1990,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes de inicios de los noventa.\nEmisión del Banco Central de Costa Rica, años 1990-1995.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-259.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nSerie según Numista: Serie C (1990-1994).",
+   "notas": "Familia de billetes de inicios de los noventa.\nEmisión del Banco Central de Costa Rica, años 1990-1995.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-259.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nSerie según Numista: Serie C (1990-1994).\nEl mío: número C 23488396 (24 de abril de 1990).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-1cdfe314-1.jpg",
-    "privado:ref-billete-O-1cdfe314-2.jpg"
+    "O-1cdfe314-billete-1.jpg",
+    "O-1cdfe314-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-1cdfe314-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-1cdfe314-2.jpg"
+    "anverso": "fotos-3d/b-O-1cdfe314-a.webp",
+    "reverso": "fotos-3d/b-O-1cdfe314-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-1cdfe314-billete-1.jpg",
+    "O-1cdfe314-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-0b550b44": {
    "tengo": false,
@@ -15912,42 +15942,52 @@
    }
   },
   "O-3b57f770": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1993,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-261.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.",
+   "notas": "Familia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-261.\nImágenes de referencia de internet (catálogo banknote.ws), solo para reconocer el billete.\nEl mío: número H 12841214 (28 de setiembre de 1993).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-3b57f770-1.jpg",
-    "privado:ref-billete-O-3b57f770-2.jpg"
+    "O-3b57f770-billete-1.jpg",
+    "O-3b57f770-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-3b57f770-1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-3b57f770-2.jpg"
+    "anverso": "fotos-3d/b-O-3b57f770-a.webp",
+    "reverso": "fotos-3d/b-O-3b57f770-r.webp"
    },
    "medida3d": {
     "ancho": 157,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-3b57f770-billete-1.jpg",
+    "O-3b57f770-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-4467cbac": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1993,
-   "notas": "Billete que todavía falta en la colección.\nFamilia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-264.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nSerie según Numista: Serie D (1997-2005).",
+   "notas": "Familia de billetes que circuló hasta la llegada de la familia de 2011.\nEmisión del Banco Central de Costa Rica, años 1993-2007.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-264.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nSerie según Numista: Serie D (1997-2005).\nEl mío: número D 96527469 (27 de setiembre de 2004).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-4467cbac-n1.jpg",
-    "privado:ref-billete-O-4467cbac-n2.jpg"
+    "O-4467cbac-billete-1.jpg",
+    "O-4467cbac-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-4467cbac-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-4467cbac-n2.jpg"
+    "anverso": "fotos-3d/b-O-4467cbac-a.webp",
+    "reverso": "fotos-3d/b-O-4467cbac-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-4467cbac-billete-1.jpg",
+    "O-4467cbac-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-3da65515": {
    "tengo": false,
@@ -17235,23 +17275,28 @@
    "cantidad": 1
   },
   "O-bn220972": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1966,
-   "notas": "Billete que todavía falta en la colección.\nAl frente, el retrato de Juan Rafael Mora Porras; atrás, el monumento a Juan Santamaría. Lo imprimió De La Rue.\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-234 (Numista N# 220972).\nImágenes de referencia de Numista, solo para reconocer el billete.",
+   "notas": "Al frente, el retrato de Juan Rafael Mora Porras; atrás, el monumento a Juan Santamaría. Lo imprimió De La Rue.\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-234 (Numista N# 220972).\nImágenes de referencia de Numista, solo para reconocer el billete.\nEl mío: número C 0932853 (21 de agosto de 1966).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:b3d-bn220972-a.jpg",
-    "privado:b3d-bn220972-r.jpg"
+    "O-bn220972-billete-1.jpg",
+    "O-bn220972-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-bn220972-a.jpg",
-    "reverso": "privado:b3d-bn220972-r.jpg"
+    "anverso": "fotos-3d/b-O-bn220972-a.webp",
+    "reverso": "fotos-3d/b-O-bn220972-r.webp"
    },
    "medida3d": {
     "ancho": 156,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista N# 220972"
-   }
+   },
+   "fotos": [
+    "O-bn220972-billete-1.jpg",
+    "O-bn220972-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-bf2000a09": {
    "tengo": false,
@@ -17820,6 +17865,174 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 50 colones serie E, 7 de julio de 1993, número E 54060989. Tiene manchas.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b100a0029782": {
+   "fotos": [
+    "O-b100a0029782-billete-1.jpg",
+    "O-b100a0029782-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b100a0029782-billete-1.jpg",
+    "O-b100a0029782-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b100a0029782-a.webp",
+    "reverso": "fotos-3d/b-O-b100a0029782-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie A (1952-1960), con Juan Rafael Mora Porras. Número A 0029782.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b100b0810788": {
+   "fotos": [
+    "O-b100b0810788-billete-1.jpg",
+    "O-b100b0810788-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b100b0810788-billete-1.jpg",
+    "O-b100b0810788-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b100b0810788-a.webp",
+    "reverso": "fotos-3d/b-O-b100b0810788-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie B (1961-1966), número B 0810788.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b100d6170126": {
+   "fotos": [
+    "O-b100d6170126-billete-1.jpg",
+    "O-b100d6170126-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b100d6170126-billete-1.jpg",
+    "O-b100d6170126-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b100d6170126-a.webp",
+    "reverso": "fotos-3d/b-O-b100d6170126-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno. Número D 6170126.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b500b0986688": {
+   "fotos": [
+    "O-b500b0986688-billete-1.jpg",
+    "O-b500b0986688-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b500b0986688-billete-1.jpg",
+    "O-b500b0986688-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b500b0986688-a.webp",
+    "reverso": "fotos-3d/b-O-b500b0986688-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 500 colones serie B (1979-1985), con Manuel María Gutiérrez. Número B 0986688.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b500b3306138": {
+   "fotos": [
+    "O-b500b3306138-billete-1.jpg",
+    "O-b500b3306138-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b500b3306138-billete-1.jpg",
+    "O-b500b3306138-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b500b3306138-a.webp",
+    "reverso": "fotos-3d/b-O-b500b3306138-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 3306138.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b500b4056008": {
+   "fotos": [
+    "O-b500b4056008-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b500b4056008-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b500b4056008-a.webp",
+    "reverso": "fotos-3d/b-O-b500b4056008-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 4056008.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b500c9271577": {
+   "fotos": [
+    "O-b500c9271577-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b500c9271577-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b500c9271577-a.webp",
+    "reverso": "fotos-3d/b-O-b500c9271577-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 500 colones serie C (1987-1989), número C 9271577.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de un 500 serie B (mismo reverso del Teatro Nacional)."
+  },
+  "O-b500d09743226": {
+   "fotos": [
+    "O-b500d09743226-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b500d09743226-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Banco Central de Costa Rica, 500 colones serie D (1994), número D 09743226.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
   }
  },
  "sueltas": {},
@@ -17869,8 +18082,20 @@
    "ref": "referencias/billete-100-colones-serie-g.jpg"
   },
   {
+   "id": "O-b100a0029782",
+   "nombre": "100 colones 1955. Serie A 0029782",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-120c952c",
    "nombre": "100 colones 1963. Serie C 1215808",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b100b0810788",
+   "nombre": "100 colones 9 de setiembre de 1964. Serie B 0810788",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -17880,6 +18105,12 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "referencias/billete-100-colones-serie-d.jpg"
+  },
+  {
+   "id": "O-b100d6170126",
+   "nombre": "100 colones 15 de junio de 1974. Serie D 6170126",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-291535b1",
@@ -20639,6 +20870,12 @@
    "seccion": "billetes"
   },
   {
+   "id": "O-b500d09743226",
+   "nombre": "500 colones 6 de julio de 1994. Serie D 09743226",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-85083fd8",
    "nombre": "500 colones 21 de enero de 1987. Serie C 0887511",
    "categoria": "Billetes",
@@ -20651,8 +20888,32 @@
    "seccion": "billetes"
   },
   {
+   "id": "O-b500b0986688",
+   "nombre": "500 colones. Serie B 0986688",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b500b3306138",
+   "nombre": "500 colones 18 de marzo de 1982. Serie B 3306138",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b500b4056008",
+   "nombre": "500 colones 1984. Serie B 4056008",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-b421bb1e",
    "nombre": "500 colones 14 de junio de 1989. Serie C 9747717 y C 9022206",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b500c9271577",
+   "nombre": "500 colones 14 de junio de 1989. Serie C 9271577",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
