@@ -3200,7 +3200,7 @@
    }
   },
   "O-x0dd39db09": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Plata · Peso: 2,00 g · Diámetro: 17,50 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"10 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 4500,
    "valor": 6300,
