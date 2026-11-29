@@ -180,6 +180,10 @@
   #sGrid .nivel .etapaDesc { flex-basis: 100%; color: var(--gris); font-size: 13px; line-height: 1.4; } /* la explicación de la etapa, debajo y a todo lo ancho */
   #sGrid .nivel span { color: var(--gris); font-size: 14px; }
   #sGrid .nivel .fam3d { margin-left: auto; }
+  #sGrid .tarjetaColeccion3d { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; padding: 14px; text-align: center; cursor: pointer; border: 2px solid var(--oro); border-radius: 10px; background: radial-gradient(ellipse at 50% 35%, #3a2d12, #120e07 75%); color: #e9e1d2; font: inherit; }
+  #sGrid .tarjetaColeccion3d:hover { box-shadow: 0 0 14px rgba(212, 175, 55, .45); }
+  #sGrid .tarjetaColeccion3d .ic3d { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--oro); color: var(--oro); font-weight: 700; font-size: 20px; }
+  #sGrid .tarjetaColeccion3d b { color: var(--oro); font-size: 15px; line-height: 1.3; } #sGrid .tarjetaColeccion3d small { color: var(--gris); font-size: 12px; }
   #sGrid .denomFila { grid-column: 1 / -1; color: var(--oro); font-size: 14px; padding: 4px 2px 0; border-bottom: 1px dashed rgba(212, 175, 55, .35); }
   #sGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
   #sVacia { color: var(--gris); text-align: center; padding: 40px 10px; font-size: 16px; display: none; }
@@ -2782,7 +2786,19 @@
           b.onclick = () => window.abrirFamilia3D && window.abrirFamilia3D(tit, con3d.map(({ p, info }) => { const f = fechaB(p); return { id: p.id, cara: info.caras[0], nombre: p.moneda, sub: (f < 99999999 ? String(Math.floor(f / 1e4)) : 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta') }; }));
           tt.appendChild(b); }
         tt.appendChild(el('small', 'etapaDesc', desc)); g.appendChild(tt);
-        let dAnt = null; for (const p of grupo) { const d = den(p); if (grupo.length >= 8 && d !== dAnt) { g.appendChild(el('div', 'denomFila', d < 1e8 ? String(d).replace(/\B(?=(\d{3})+$)/g, ' ') + (d === 1 ? ' colón' : ' colones') : 'Otros')); dAnt = d; } g.appendChild(tarjeta(p)); }
+        const nomDen = d => d < 1e8 ? String(d).replace(/\B(?=(\d{3})+$)/g, ' ') + (d === 1 ? ' colón' : ' colones') : 'Otros';
+        // valor con todas las series completas (Miguel): al principio, una tarjeta que abre el 3D de la colección, una serie tras otra;
+        // si una serie tiene su tarjeta «Colección completa», va solo esa (no cada billete suelto)
+        const tarjetaColeccion = d => { const sub = grupo.filter(q => den(q) === d && lotes(q)); if (!sub.some(q => extrasBillete(q).series)) return null;
+          const porSerie = {}; for (const q of sub) (porSerie[lotes(q).serie] = porSerie[lotes(q).serie] || []).push(q);
+          const lista3d = []; for (const sr of Object.keys(porSerie).sort()) { const qs = porSerie[sr], comp = qs.filter(q => /colecci[oó]n completa/i.test(q.moneda));
+            for (const q of (comp.length ? comp : qs).sort((a, b) => fechaB(a) - fechaB(b))) { const info = window.infoPieza3d && window.infoPieza3d(q.id); if (!info) continue; const f = fechaB(q);
+              lista3d.push({ id: q.id, cara: info.caras[0], nombre: q.moneda, sub: 'Serie ' + sr + (f < 99999999 ? ' · ' + Math.floor(f / 1e4) : '') }); } }
+          const series = Object.keys(porSerie).sort(); if (!lista3d.length || series.length < 2) return null;
+          const t = el('button', 'tarjetaColeccion3d'); t.type = 'button';
+          t.append(el('span', 'ic3d', '3D'), el('b', '', 'Ver todos los 3D de la colección de ' + nomDen(d)), el('small', '', 'Series ' + listaSeries(series) + ' · ' + lista3d.length + ' billetes, uno tras otro'));
+          t.onclick = () => window.abrirFamilia3D && window.abrirFamilia3D('Colección de ' + nomDen(d) + ' · series ' + listaSeries(series), lista3d); return t; };
+        let dAnt = null; for (const p of grupo) { const d = den(p); if (d !== dAnt) { if (grupo.length >= 8) g.appendChild(el('div', 'denomFila', nomDen(d))); const tc = tarjetaColeccion(d); if (tc) g.appendChild(tc); dAnt = d; } g.appendChild(tarjeta(p)); }
       }
     } else if (sc.id === 'billetes' || sc.id === 'antano') {
       // billetes por etapas de la historia del dinero en Costa Rica; dentro de cada una, por denominación y fecha
