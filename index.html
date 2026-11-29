@@ -182,6 +182,25 @@
   #sGrid .nivel .fam3d { margin-left: auto; }
   #sGrid .tarjetaColeccion3d { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; padding: 14px; text-align: center; cursor: pointer; border: 2px solid var(--oro); border-radius: 10px; background: radial-gradient(ellipse at 50% 35%, #3a2d12, #120e07 75%); color: #e9e1d2; font: inherit; }
   #sGrid .tarjetaColeccion3d:hover { box-shadow: 0 0 14px rgba(212, 175, 55, .45); }
+  #sGrid .tarjetaColeccion3d.apagada { cursor: default; border-color: #4a4232; background: #15120c; filter: grayscale(.8); opacity: .7; box-shadow: none; }
+  #sGrid .tarjetaColeccion3d.apagada .ic3d, #sGrid .tarjetaColeccion3d.apagada b { color: #8f8572; border-color: #5a5140; }
+  /* galería 3D de una colección: todos juntos, se voltean al pasar el cursor */
+  #galeria3d { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; gap: 10px; padding: 12px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); background: radial-gradient(ellipse 70% 55% at 50% 40%, #1d1810, #070605 75%); color: #e9e1d2; }
+  #galeria3d[hidden] { display: none; }
+  .g3Cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .g3Cab b { display: block; color: var(--oro); font-size: 18px; } .g3Cab span { color: var(--gris); font-size: 13px; }
+  #g3Grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px 18px; align-content: start; padding: 8px 6px 20px; }
+  .g3Item { display: flex; flex-direction: column; gap: 5px; } .g3Item b { font-size: 13px; line-height: 1.3; } .g3Item small { color: var(--gris); font-size: 12px; }
+  .g3Bil { perspective: 1400px; cursor: pointer; user-select: none; -webkit-user-select: none; border-radius: 4px; }
+  .g3In { position: relative; width: 100%; transition: transform .6s ease; transform-style: preserve-3d; }
+  .g3Bil.volteado .g3In { transform: rotateY(180deg); }
+  .g3Cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; background: #1b1710 center / 100% 100% no-repeat; box-shadow: 0 8px 18px rgba(0, 0, 0, .65); display: grid; place-items: center; color: var(--gris); font-size: 12px; text-align: center; }
+  .g3Atras { transform: rotateY(180deg); }
+  .g3Bil.fijo { outline: 2px solid var(--oro); outline-offset: 5px; }
+  #g3Zoom { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(0, 0, 0, .9); }
+  #g3Zoom[hidden] { display: none; }
+  .g3ZoomCaja { width: min(92vw, calc(78vh * var(--asp, 2.3))); display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .g3ZoomCaja .g3Bil { width: 100%; } .g3ZoomCaja b { color: var(--oro); font-size: 16px; } .g3ZoomCaja small { color: var(--gris); font-size: 13px; }
+  #g3ZoomCerrar { position: absolute; top: 12px; right: 16px; }
   #sGrid .tarjetaColeccion3d .ic3d { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--oro); color: var(--oro); font-weight: 700; font-size: 20px; }
   #sGrid .tarjetaColeccion3d b { color: var(--oro); font-size: 15px; line-height: 1.3; } #sGrid .tarjetaColeccion3d small { color: var(--gris); font-size: 12px; }
   #sGrid .denomFila { grid-column: 1 / -1; color: var(--oro); font-size: 14px; padding: 4px 2px 0; border-bottom: 1px dashed rgba(212, 175, 55, .35); }
@@ -582,7 +601,7 @@
     // ----- la moneda en la ficha: misma escala (44 mm de alto), girando de lado como el escudo del menú
     let F3 = null; const texturas = {};
     async function texturasDe(info) { const k = info.clave; if (texturas[k]) return texturas[k];
-      const V3D = '20261129d'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+      const V3D = window.V3D; // el número está junto a la galería 3D (subirlo cuando se rehagan las caras)
       const [u0, u1] = await Promise.all(info.caras.map(c => window.urlRef(c).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + V3D : u))); if (!u0 || !u1) throw new Error('privada');
       return (texturas[k] = await Promise.all([cargarTex(u0), cargarTex(u1)])); }
     window.ponerMoneda3D = async (id, cont, vi) => {
@@ -816,6 +835,11 @@
   </div>
 </div>
 <div id="aviso"></div>
+<div id="galeria3d" hidden>
+  <div class="g3Cab"><div><b id="g3Tit"></b><span>Pasa el cursor sobre un billete para ver el reverso · un clic lo deja fijo y otro lo suelta · doble clic para verlo en grande</span></div><button id="g3Cerrar" type="button">Cerrar</button></div>
+  <div id="g3Grid"></div>
+  <div id="g3Zoom" hidden><div class="g3ZoomCaja"></div><button type="button" id="g3ZoomCerrar">Cerrar</button></div>
+</div>
 <div id="visor3d" hidden>
   <div class="v3dCab"><div class="v3dTit"><b id="v3dNombre"></b><span id="v3dDatos"></span></div><button id="v3dCerrar" type="button">Cerrar</button></div>
   <div class="v3dCuerpo">
@@ -2787,17 +2811,22 @@
           tt.appendChild(b); }
         tt.appendChild(el('small', 'etapaDesc', desc)); g.appendChild(tt);
         const nomDen = d => d < 1e8 ? String(d).replace(/\B(?=(\d{3})+$)/g, ' ') + (d === 1 ? ' colón' : ' colones') : 'Otros';
-        // valor con todas las series completas (Miguel): al principio, una tarjeta que abre el 3D de la colección, una serie tras otra;
-        // si una serie tiene su tarjeta «Colección completa», va solo esa (no cada billete suelto)
-        const tarjetaColeccion = d => { const sub = grupo.filter(q => den(q) === d && lotes(q)); if (!sub.some(q => extrasBillete(q).series)) return null;
-          const porSerie = {}; for (const q of sub) (porSerie[lotes(q).serie] = porSerie[lotes(q).serie] || []).push(q);
-          const lista3d = []; for (const sr of Object.keys(porSerie).sort()) { const qs = porSerie[sr], comp = qs.filter(q => /colecci[oó]n completa/i.test(q.moneda));
-            for (const q of (comp.length ? comp : qs).sort((a, b) => fechaB(a) - fechaB(b))) { const info = window.infoPieza3d && window.infoPieza3d(q.id); if (!info) continue; const f = fechaB(q);
-              lista3d.push({ id: q.id, cara: info.caras[0], nombre: q.moneda, sub: 'Serie ' + sr + (f < 99999999 ? ' · ' + Math.floor(f / 1e4) : '') }); } }
-          const series = Object.keys(porSerie).sort(); if (!lista3d.length || series.length < 2) return null;
-          const t = el('button', 'tarjetaColeccion3d'); t.type = 'button';
-          t.append(el('span', 'ic3d', '3D'), el('b', '', 'Ver todos los 3D de la colección de ' + nomDen(d)), el('small', '', 'Series ' + listaSeries(series) + ' · ' + lista3d.length + ' billetes, uno tras otro'));
-          t.onclick = () => window.abrirFamilia3D && window.abrirFamilia3D('Colección de ' + nomDen(d) + ' · series ' + listaSeries(series), lista3d); return t; };
+        // cada valor lleva al principio la tarjeta «Ver todos los 3D de la colección» (Miguel): se enciende cuando la colección está completa
+        // (todas las series, o todas las tarjetas si el valor no tiene series); abre la galería con todos juntos (una serie tras otra;
+        // si una serie tiene su tarjeta «Colección completa», va solo esa y no cada billete suelto)
+        const tarjetaColeccion = d => { let sub = grupo.filter(q => den(q) === d); if (sub.some(q => lotes(q))) sub = sub.filter(q => lotes(q)); /* con series: cuentan las series (como el combo) */ if (!sub.length) return null;
+          const grupos = {}, orden = []; for (const q of sub) { const l = lotes(q), k = l ? 'Serie ' + l.serie : q.moneda; if (!grupos[k]) { grupos[k] = []; orden.push(k); } grupos[k].push(q); }
+          const claves = orden.every(k => /^Serie /.test(k)) ? orden.slice().sort() : orden, faltan = claves.filter(k => !grupos[k].some(q => lo(q.id)));
+          const items = []; for (const k of claves) { const qs = grupos[k], comp = qs.filter(q => /colecci[oó]n completa/i.test(q.moneda));
+            for (const q of (comp.length ? comp : qs).slice().sort((a, b) => fechaB(a) - fechaB(b))) { const info = window.infoPieza3d && window.infoPieza3d(q.id); if (!info) continue; const f = fechaB(q);
+              items.push({ id: q.id, a: info.caras[0], r: info.caras[1], M: info.M, nombre: q.moneda, sub: (/^Serie /.test(k) ? k + ' · ' : '') + (f < 99999999 ? String(Math.floor(f / 1e4)) : 'sin año') }); } }
+          const series = claves.filter(k => /^Serie /.test(k)).map(k => k.slice(6)), completa = !faltan.length && items.length > 0;
+          const t = el('button', 'tarjetaColeccion3d' + (completa ? '' : ' apagada')); t.type = 'button';
+          const corto = k => k.length > 28 ? k.slice(0, 26) + '…' : k, lf = faltan.slice(0, 3).map(corto).join(', ') + (faltan.length > 3 ? ' y ' + (faltan.length - 3) + ' más' : '');
+          t.append(el('span', 'ic3d', '3D'), el('b', '', 'Ver todos los 3D de la colección de ' + nomDen(d)),
+            el('small', '', completa ? (series.length ? 'Series ' + listaSeries(series) + ' · ' : '') + items.length + (items.length === 1 ? ' billete' : ' billetes') + ' juntos' : faltan.length ? 'Se enciende cuando completes la colección · falta: ' + lf : 'Todavía no hay 3D de estos billetes'));
+          if (completa) t.onclick = () => abrirGaleria3D('Colección de ' + nomDen(d) + (series.length ? ' · series ' + listaSeries(series) : ''), items); else { t.disabled = true; t.title = 'Te falta: ' + faltan.join(', '); }
+          return t; };
         let dAnt = null; for (const p of grupo) { const d = den(p); if (d !== dAnt) { if (grupo.length >= 8) g.appendChild(el('div', 'denomFila', nomDen(d))); const tc = tarjetaColeccion(d); if (tc) g.appendChild(tc); dAnt = d; } g.appendChild(tarjeta(p)); }
       }
     } else if (sc.id === 'billetes' || sc.id === 'antano') {
@@ -2828,6 +2857,37 @@
     $('sVacia').style.display = todasSec.length ? 'none' : 'block';
     const t = sumas(todasSec); $('sPiezas').textContent = t.n; $('sVal').textContent = fmt(t.val); $('sInv').textContent = fmt(t.inv);
   }
+  // ---------- galería 3D de una colección (Miguel): todos los billetes juntos; al pasar el cursor se voltean y muestran el reverso,
+  // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
+  window.V3D = '20261129d'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+  const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
+  function billeteVolteable(x, grande) {
+    const b = el('div', 'g3Bil'), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
+    inn.style.aspectRatio = (x.M && x.M.ancho || 155) + ' / ' + (x.M && x.M.alto || 67);
+    const pon = (div, rf) => urlCara(rf).then(u => { if (u) div.style.backgroundImage = 'url("' + u + '")'; else div.textContent = 'Entra con la clave para ver esta cara'; });
+    pon(fa, x.a); pon(fr, x.r); inn.append(fa, fr); b.appendChild(inn);
+    let fijo = false; const tactil = window.matchMedia && matchMedia('(hover: none)').matches;
+    b.addEventListener('mouseenter', () => { if (!fijo && !tactil) b.classList.add('volteado'); });
+    b.addEventListener('mouseleave', () => { if (!fijo) b.classList.remove('volteado'); });
+    b.addEventListener('click', () => { if (tactil) { b.classList.toggle('volteado'); return; } fijo = !fijo; b.classList.toggle('fijo', fijo); });
+    if (!grande) b.addEventListener('dblclick', () => zoomGaleria(x));
+    return b;
+  }
+  function zoomGaleria(x) {
+    const z = $('g3Zoom'), c = z.querySelector('.g3ZoomCaja'); c.textContent = '';
+    c.style.setProperty('--asp', String((x.M && x.M.ancho || 155) / (x.M && x.M.alto || 67)));
+    const ver = el('button', '', 'Verlo en 3D (girar y acercar)'); ver.type = 'button'; ver.onclick = () => window.abrirMoneda3D && window.abrirMoneda3D(x.id);
+    c.append(billeteVolteable(x, true), el('b', '', x.nombre), el('small', '', x.sub + ' · pasa el cursor para ver el reverso; un clic lo deja fijo'), ver); z.hidden = false;
+  }
+  function abrirGaleria3D(titulo, items) {
+    $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = '';
+    for (const x of items) { const it = el('div', 'g3Item'); it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); gr.appendChild(it); }
+    $('g3Zoom').hidden = true; $('galeria3d').hidden = false;
+  }
+  $('g3Cerrar').onclick = () => { $('galeria3d').hidden = true; };
+  $('g3ZoomCerrar').onclick = () => { $('g3Zoom').hidden = true; };
+  $('g3Zoom').addEventListener('click', e => { if (e.target === $('g3Zoom')) $('g3Zoom').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || window.VISOR3D_ABIERTO || $('galeria3d').hidden) return; if (!$('g3Zoom').hidden) $('g3Zoom').hidden = true; else $('galeria3d').hidden = true; });
   $('sCat').addEventListener('change', pintarSeccion);
   $('sEstado').addEventListener('change', pintarSeccion);
   $('sNueva').onclick = () => nuevaPieza(seccionActual, $('sCat').value);
