@@ -15388,23 +15388,28 @@
    }
   },
   "O-56373a2c": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1951,
-   "notas": "Billete que todavía falta en la colección.\nLa primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-221.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.",
+   "notas": "La primera familia propia del Banco Central.\nEmisión del Banco Central de Costa Rica, años 1951-1977.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-221.\nImagen de referencia de internet (catálogo numizon), solo para reconocer el billete.\nImagen de referencia: captura de pantalla del catálogo Numista (frente y reverso), solo para reconocer el billete.\nEl mío: número A 3999733 (octubre de 1960).\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:ref-billete-O-56373a2c-n1.jpg",
-    "privado:ref-billete-O-56373a2c-n2.jpg"
+    "O-56373a2c-billete-1.jpg",
+    "O-56373a2c-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-ref-billete-O-56373a2c-n1.jpg",
-    "reverso": "privado:b3d-ref-billete-O-56373a2c-n2.jpg"
+    "anverso": "fotos-3d/b-O-56373a2c-a.webp",
+    "reverso": "fotos-3d/b-O-56373a2c-r.webp"
    },
    "medida3d": {
-    "ancho": 155,
-    "alto": 67,
+    "ancho": 153,
+    "alto": 63,
     "grosor": 0.1,
     "fuente": "aprox.; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-56373a2c-billete-1.jpg",
+    "O-56373a2c-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-145b1cf2": {
    "tengo": false,
@@ -17143,23 +17148,28 @@
    "cantidad": 1
   },
   "O-bn360920": {
-   "tengo": false,
+   "tengo": true,
    "anio": 1962,
-   "notas": "Billete que todavía falta en la colección.\nAl frente, el retrato del escritor Aquileo J. Echeverría; atrás, un campesino con su carreta de bueyes. Lo imprimió De La Rue (Inglaterra).\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-229 (Numista N# 360920).\nImágenes de referencia de Numista, solo para reconocer el billete.",
+   "notas": "Al frente, el retrato del escritor Aquileo J. Echeverría; atrás, un campesino con su carreta de bueyes. Lo imprimió De La Rue (Inglaterra).\nEmisión del Banco Central de Costa Rica.\nCatálogo: Pick P-229 (Numista N# 360920).\nImágenes de referencia de Numista, solo para reconocer el billete.\nEl mío: número B 3761116.\nFotos propias del álbum (29/11/2026).",
    "fotosCompra": [
-    "privado:b3d-bn360920-a.jpg",
-    "privado:b3d-bn360920-r.jpg"
+    "O-bn360920-billete-1.jpg",
+    "O-bn360920-billete-2.jpg"
    ],
    "caras3d": {
-    "anverso": "privado:b3d-bn360920-a.jpg",
-    "reverso": "privado:b3d-bn360920-r.jpg"
+    "anverso": "fotos-3d/b-O-bn360920-a.webp",
+    "reverso": "fotos-3d/b-O-bn360920-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista N# 360920"
-   }
+   },
+   "fotos": [
+    "O-bn360920-billete-1.jpg",
+    "O-bn360920-billete-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-bn219375": {
    "tengo": false,
@@ -17536,6 +17546,52 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 5 colones serie D, 15 de enero de 1992, número D 64204999.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10c1977117": {
+   "fotos": [
+    "O-b10c1977117-billete-1.jpg",
+    "O-b10c1977117-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10c1977117-billete-1.jpg",
+    "O-b10c1977117-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10c1977117-a.webp",
+    "reverso": "fotos-3d/b-O-b10c1977117-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 1977117. Atrás, el edificio del Banco Central.\nFotos propias del álbum (29/11/2026)."
+  },
+  "O-b10c3843866": {
+   "fotos": [
+    "O-b10c3843866-billete-1.jpg",
+    "O-b10c3843866-billete-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10c3843866-billete-1.jpg",
+    "O-b10c3843866-billete-2.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10c3843866-a.webp",
+    "reverso": "fotos-3d/b-O-b10c3843866-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 3843866.\nFotos propias del álbum (29/11/2026)."
   }
  },
  "sueltas": {},
@@ -17564,6 +17620,18 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "referencias/billete-10-colones-serie-c.jpg"
+  },
+  {
+   "id": "O-b10c1977117",
+   "nombre": "10 colones 1969. Serie C 1977117",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b10c3843866",
+   "nombre": "10 colones 1970. Serie C 3843866",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-f10361ec",
