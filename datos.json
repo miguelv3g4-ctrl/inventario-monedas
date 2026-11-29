@@ -18466,7 +18466,6 @@
     "O-b10c1977117-billete-2.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-b10c1977117-a.webp",
     "reverso": "fotos-3d/b-O-b10c1977117-r.webp"
@@ -18477,7 +18476,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 1977117. Atrás, el edificio del Banco Central.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 1977117. Atrás, el edificio del Banco Central.\nFotos propias del álbum (29/11/2026).",
+   "valor": 50000,
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "mercado numismatico"
   },
   "O-b10c3843866": {
    "fotos": [
