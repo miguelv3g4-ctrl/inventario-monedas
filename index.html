@@ -578,7 +578,7 @@
     // ----- la moneda en la ficha: misma escala (44 mm de alto), girando de lado como el escudo del menú
     let F3 = null; const texturas = {};
     async function texturasDe(info) { const k = info.clave; if (texturas[k]) return texturas[k];
-      const V3D = '20261129c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+      const V3D = '20261129d'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
       const [u0, u1] = await Promise.all(info.caras.map(c => window.urlRef(c).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + V3D : u))); if (!u0 || !u1) throw new Error('privada');
       return (texturas[k] = await Promise.all([cargarTex(u0), cargarTex(u1)])); }
     window.ponerMoneda3D = async (id, cont, vi) => {
