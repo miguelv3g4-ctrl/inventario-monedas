@@ -18491,7 +18491,6 @@
     "O-b10c3843866-billete-2.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-b10c3843866-a.webp",
     "reverso": "fotos-3d/b-O-b10c3843866-r.webp"
@@ -18502,7 +18501,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 3843866.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 10 colones serie C (1969-1970), número C 3843866.\nFotos propias del álbum (29/11/2026).",
+   "valor": 50000,
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "mercado numismatico"
   },
   "O-b20b4805026": {
    "fotos": [
