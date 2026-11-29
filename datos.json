@@ -2662,7 +2662,7 @@
    }
   },
   "O-x1ca9dd607": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.\nPrecio de referencia en catálogo: 6,55 a 12,00 euros (KM# 184A).",
    "costo": 3500,
    "valor": 4900,
