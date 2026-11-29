@@ -360,9 +360,9 @@
     "5-colones-serie-a-serie-721080.jpg",
     "5-colones-serie-a-serie-721080-2.jpg"
    ],
-   "notas": "Código: 5 colones Serie A\nBillete de 5 colones. Serie A. Serie 721080. Producto: 5 colones serie A. Serie 721080. Categoría: Billetes. Código: 5 colones Serie A. Precio de venta: ₡70 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): G 4 a VG 8. Nivel: Bueno (G: muy gastado, diseño completo pero borroso) a Muy bueno (VG: muy circulado, sucio y blando). Detalle: Muy gastado y sucio, agujeritos, bordes desgastados; posible NET.",
+   "notas": "Código: 5 colones Serie A\nBillete de 5 colones. Serie A. Serie 721080. Producto: 5 colones serie A. Serie 721080. Categoría: Billetes. Código: 5 colones Serie A. Precio de venta: ₡70 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): G 4 a VG 8. Nivel: Bueno (G: muy gastado, diseño completo pero borroso) a Muy bueno (VG: muy circulado, sucio y blando). Detalle: Muy gastado y sucio, agujeritos, bordes desgastados; posible NET.\nFecha casi borrada («8 de Julio de 195_»): según Numista (N#431520, P# 220), la emisión de julio que encaja es la del 8 de julio de 1953.",
    "origen": "reventa",
-   "anio": 1952,
+   "anio": 1953,
    "caras3d": {
     "anverso": "fotos-3d/b-5-colones-serie-a-serie-721080.webp",
     "reverso": "fotos-3d/b-5-colones-serie-a-serie--cbd57.webp"
@@ -18261,14 +18261,15 @@
   "O-fanglo5": {
    "tengo": true,
    "cantidad": 1,
-   "notas": "Fórmula del Banco Anglo Costarricense, 5 colones (serie de 1903-1917), número 149235, con un retrato al centro y bordes naranja.\nCatálogo: Pick P-S122r.\nFotos propias (29/11/2026), del álbum.\nFalta la foto de atrás para armar el 3D.",
+   "notas": "Fórmula del Banco Anglo Costarricense, 5 colones (serie de 1903-1917), número 149235, con un retrato al centro y bordes naranja.\nCatálogo: Pick P-S122r.\nFotos propias (29/11/2026), del álbum.\nFalta la foto de atrás para armar el 3D.\nFórmula sin fecha llenada («1º de Enero de 19__»); la serie es de 1903-1917.",
    "fotos": [
     "O-fanglo5-billete-1.jpg"
    ],
    "fotosCompra": [
     "O-fanglo5-billete-1.jpg"
    ],
-   "origen": "colección"
+   "origen": "colección",
+   "anio": 1903
   },
   "O-b2f1353869": {
    "fotos": [
@@ -18291,7 +18292,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 1353869 (14 de diciembre de 1949).\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 1353869 (14 de diciembre de 1949).\nFotos propias del álbum (29/11/2026).",
+   "anio": 1949
   },
   "O-b2f547714": {
    "fotos": [
@@ -18314,7 +18316,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 547714.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 547714.\nFotos propias del álbum (29/11/2026).\nFecha casi borrada («_3 de Abril de 194_»): según Numista, la única emisión de abril de la serie F es la del 23 de abril de 1947, con el título «Sub-Gerente» a la derecha, igual que este billete.",
+   "anio": 1947
   },
   "O-b5c3214674": {
    "fotos": [
@@ -18360,7 +18363,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 5377723.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 5377723.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1967
   },
   "O-b5d53411456": {
    "fotos": [
@@ -18381,7 +18385,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 colones serie D (Rafael Yglesias), número D 53411456.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+   "notas": "Banco Central de Costa Rica, 5 colones serie D (Rafael Yglesias), número D 53411456.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual.",
+   "anio": 1985
   },
   "O-b5d59737317": {
    "fotos": [
@@ -18513,7 +18518,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 20 colones serie B (1964-1970), número B 4805026.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 20 colones serie B (1964-1970), número B 4805026.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1970
   },
   "O-b50b2860989": {
    "fotos": [
@@ -18536,7 +18542,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie B (1965-1970), número B 2860989.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie B (1965-1970), número B 2860989.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1971
   },
   "O-b50c3256572": {
    "fotos": [
@@ -18766,7 +18773,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 500 colones serie B (1979-1985), con Manuel María Gutiérrez. Número B 0986688.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 500 colones serie B (1979-1985), con Manuel María Gutiérrez. Número B 0986688.\nFotos propias del álbum (29/11/2026).\nFecha casi borrada («1_ de marzo de 1981»): según Numista, la emisión de marzo de 1981 de la serie B es la del 12 de marzo de 1981.",
+   "anio": 1981
   },
   "O-b500b3306138": {
    "fotos": [
@@ -18876,7 +18884,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número B 15235388.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número B 15235388.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1996
   },
   "O-bm5000c08735250": {
    "fotos": [
@@ -18899,7 +18908,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 08735250.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 08735250.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1999
   },
   "O-bm5000c13750051": {
    "fotos": [
@@ -18922,7 +18932,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 13750051.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 13750051.\nFotos propias del álbum (29/11/2026).",
+   "anio": 1999
   },
   "O-bm10kemma58536838": {
    "fotos": [
@@ -18933,7 +18944,8 @@
    ],
    "tengo": true,
    "cantidad": 1,
-   "notas": "Banco Central de Costa Rica, 10 000 colones con Emma Gamboa, número A 58536838.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+   "notas": "Banco Central de Costa Rica, 10 000 colones con Emma Gamboa, número A 58536838.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
+   "anio": 2005
   },
   "O-b10d1417404": {
    "fotos": [
@@ -19437,7 +19449,7 @@
   },
   {
    "id": "O-ac12e42d",
-   "nombre": "5 colones serie A. Serie C (1938) Serie 721080",
+   "nombre": "5 colones serie A 8 de julio de 1953. Serie 721080",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -19455,7 +19467,7 @@
   },
   {
    "id": "O-b5c5377723",
-   "nombre": "5 colones. Serie C 5377723",
+   "nombre": "5 colones 29 de mayo de 1967. Serie C 5377723",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -19502,13 +19514,13 @@
   },
   {
    "id": "O-b2f1353869",
-   "nombre": "Dos colones. Serie F 1353869",
+   "nombre": "Dos colones 14 de diciembre de 1949. Serie F 1353869",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
   {
    "id": "O-b2f547714",
-   "nombre": "Dos colones. Serie F 547714",
+   "nombre": "Dos colones 23 de abril de 1947. Serie F 547714",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -19797,7 +19809,7 @@
   },
   {
    "id": "O-b5d53411456",
-   "nombre": "5 colones. Serie D 53411456",
+   "nombre": "5 colones 2 de octubre de 1985. Serie D 53411456",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -22257,7 +22269,7 @@
   },
   {
    "id": "O-b500b0986688",
-   "nombre": "500 colones. Serie B 0986688",
+   "nombre": "500 colones 12 de marzo de 1981. Serie B 0986688",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -22365,7 +22377,7 @@
   },
   {
    "id": "O-bm10kemma58536838",
-   "nombre": "10 000 colones papel (Emma Gamboa / puma). Serie A 58536838",
+   "nombre": "10 000 colones papel (Emma Gamboa / puma) 14 de setiembre de 2005. Serie A 58536838",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -22596,7 +22608,7 @@
   },
   {
    "id": "O-b20b4805026",
-   "nombre": "20 colones. Serie B 4805026",
+   "nombre": "20 colones 30 de junio de 1970. Serie B 4805026",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -22609,7 +22621,7 @@
   },
   {
    "id": "O-b50b2860989",
-   "nombre": "50 colones. Serie B 2860989",
+   "nombre": "50 colones 24 de mayo de 1971, con sello de los 150 años de la Independencia. Serie B 2860989",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
@@ -22799,19 +22811,19 @@
   },
   {
    "id": "O-bm5000b15235388",
-   "nombre": "5 000 colones (figura precolombina). Serie B 15235388",
+   "nombre": "5 000 colones (figura precolombina) 27 de marzo de 1996. Serie B 15235388",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
   {
    "id": "O-bm5000c08735250",
-   "nombre": "5 000 colones (figura precolombina). Serie C 08735250",
+   "nombre": "5 000 colones (figura precolombina) 24 de febrero de 1999. Serie C 08735250",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
   {
    "id": "O-bm5000c13750051",
-   "nombre": "5 000 colones (figura precolombina). Serie C 13750051",
+   "nombre": "5 000 colones (figura precolombina) 24 de febrero de 1999. Serie C 13750051",
    "categoria": "Billetes",
    "seccion": "billetes"
   },

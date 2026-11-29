@@ -106,6 +106,25 @@
   #visor3d[hidden] { display: none; }
   .v3dCab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .v3dTit { display: grid; gap: 2px; } .v3dTit b { color: var(--oro); font-size: 18px; } .v3dTit span { color: var(--gris); font-size: 13px; }
+  .v3dCuerpo { flex: 1; min-height: 0; display: flex; gap: 12px; }
+  .v3dPrincipal { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  /* familia de billetes: la lista a un lado y el visor al otro, en la misma pantalla */
+  #v3dFamilia { width: min(330px, 34vw); display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--oro2); border-radius: 8px; background: rgba(0, 0, 0, .35); }
+  #v3dFamilia[hidden] { display: none; }
+  .v3dFamTit { display: grid; gap: 2px; padding: 8px 10px; border-bottom: 1px solid var(--oro2); } .v3dFamTit b { color: var(--oro); font-size: 15px; } .v3dFamTit span { color: var(--gris); font-size: 12px; }
+  #v3dFamLista { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; display: grid; gap: 6px; align-content: start; }
+  #v3dFamLista li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: center; padding: 5px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+  #v3dFamLista li:hover { background: rgba(255, 255, 255, .06); }
+  #v3dFamLista li.activo { border-color: var(--oro); background: rgba(212, 175, 55, .14); }
+  #v3dFamLista img { width: 92px; height: 44px; object-fit: cover; border-radius: 3px; background: #14110a; }
+  #v3dFamLista b { display: block; font-size: 13px; color: #e9e1d2; font-weight: 600; line-height: 1.25; } #v3dFamLista small { color: var(--gris); font-size: 11px; }
+  @media (max-width: 760px) { /* en el celular: el visor arriba y la familia abajo, en una tira que se desliza de lado */
+    .v3dCuerpo { flex-direction: column-reverse; }
+    #v3dFamilia { width: auto; max-height: 132px; }
+    .v3dFamTit { padding: 4px 8px; }
+    #v3dFamLista { grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; overflow-y: hidden; }
+    #v3dFamLista li { grid-template-columns: 1fr; gap: 3px; } #v3dFamLista img { width: 100%; height: 50px; }
+    #v3dFamLista b { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
   .v3dLienzo { position: relative; flex: 1; min-height: 0; }
   #v3dCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
   #v3dAviso { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gris); pointer-events: none; }
@@ -160,6 +179,8 @@
   #sGrid .nivel b { font: 18px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); font-weight: normal; white-space: nowrap; } /* el rango de años en una sola línea */
   #sGrid .nivel .etapaDesc { flex-basis: 100%; color: var(--gris); font-size: 13px; line-height: 1.4; } /* la explicación de la etapa, debajo y a todo lo ancho */
   #sGrid .nivel span { color: var(--gris); font-size: 14px; }
+  #sGrid .nivel .fam3d { margin-left: auto; }
+  #sGrid .denomFila { grid-column: 1 / -1; color: var(--oro); font-size: 14px; padding: 4px 2px 0; border-bottom: 1px dashed rgba(212, 175, 55, .35); }
   #sGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
   #sVacia { color: var(--gris); text-align: center; padding: 40px 10px; font-size: 16px; display: none; }
 
@@ -507,13 +528,13 @@
     // distancia de la cámara: monedas con la misma regla (44 mm de alto); billetes completos en pantalla, también a escala real
     const distPara = (info, aspecto) => { const alto = info.billete ? Math.max(info.M.alto, info.M.ancho / Math.max(.3, aspecto)) * 1.14 : VISTA; return (alto / 2) / Math.tan(15 * Math.PI / 180); };
     function liberar() { if (!R3 || !R3.moneda) return; R3.moneda.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); R3.grupo.remove(R3.moneda); R3.moneda = null; }
-    function cerrar() { capa.hidden = true; window.VISOR3D_ABIERTO = false; if (R3) { R3.renderer.setAnimationLoop(null); liberar(); } }
+    function cerrar() { capa.hidden = true; window.VISOR3D_ABIERTO = false; FAM = null; famVer(); if (R3) { R3.renderer.setAnimationLoop(null); liberar(); } }
     document.getElementById('v3dCerrar').onclick = cerrar;
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capa.hidden) cerrar(); });
     const bGiro = document.getElementById('v3dGiro');
     bGiro.onclick = () => { R3.girando = !R3.girando; bGiro.textContent = R3.girando ? 'Pausar' : 'Girar'; };
     capa.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { R3.girando = false; bGiro.textContent = 'Girar'; R3.vista = b.dataset.v; R3.camara.position.set(0, 0, R3.DIST); R3.ctl.target.set(0, 0, 0); });
-    window.abrirMoneda3D = async (id, vi) => {
+    const abrir3d = async (id, vi) => {
       const info = window.infoPieza3d && window.infoPieza3d(id, vi); if (!info) return;
       const { nombre, M, billete } = info, mm = v => String(v).replace('.', ',');
       document.getElementById('v3dNombre').textContent = nombre;
@@ -537,6 +558,22 @@
           R3.ctl.update(); R3.renderer.render(R3.escena, R3.camara); });
       } catch (e) { aviso.hidden = false; aviso.textContent = (e && e.message) || 'No se pudo armar el 3D.'; }
     };
+    // ----- familia de billetes: lista a un lado, visor al otro; Anterior / Siguiente y las flechas del teclado
+    let FAM = null; const famAside = document.getElementById("v3dFamilia"), famOl = document.getElementById("v3dFamLista"), bAnt = document.getElementById("v3dAnt"), bSig = document.getElementById("v3dSig");
+    function famVer() { const hay = !!FAM; famAside.hidden = !hay; bAnt.hidden = bSig.hidden = !hay || FAM.lista.length < 2; if (R3 && !capa.hidden) ajustar(); }
+    function famIr(i) { if (!FAM) return; const n = FAM.lista.length; FAM.i = ((i % n) + n) % n;
+      famOl.querySelectorAll("li").forEach((li, k) => li.classList.toggle("activo", k === FAM.i));
+      const li = famOl.children[FAM.i]; if (li) li.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      document.getElementById("v3dFamCuenta").textContent = (FAM.i + 1) + " de " + n + " · por valor y fecha";
+      const x = FAM.lista[FAM.i]; abrir3d(x.id, x.vi); }
+    window.abrirFamilia3D = (titulo, lista, i0) => { if (!lista.length) return; FAM = { lista, i: 0 }; famOl.textContent = "";
+      document.getElementById("v3dFamNombre").textContent = titulo;
+      lista.forEach((x, k) => { const li = document.createElement("li"), im = document.createElement("img"), d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("small");
+        im.alt = ""; im.loading = "lazy"; window.urlRef(x.cara).then(u => { if (u) im.src = u; }); b.textContent = x.nombre; s.textContent = x.sub || ""; d.append(b, s); li.append(im, d); li.onclick = () => famIr(k); famOl.appendChild(li); });
+      capa.hidden = false; famVer(); famIr(i0 || 0); };
+    window.abrirMoneda3D = (id, vi) => { FAM = null; famVer(); return abrir3d(id, vi); };
+    bAnt.onclick = () => famIr(FAM.i - 1); bSig.onclick = () => famIr(FAM.i + 1);
+    document.addEventListener("keydown", e => { if (!FAM || capa.hidden) return; if (e.key === "ArrowLeft") famIr(FAM.i - 1); else if (e.key === "ArrowRight") famIr(FAM.i + 1); });
     new ResizeObserver(() => { if (R3 && !capa.hidden) ajustar(); }).observe(lienzo);
     // ----- la moneda en la ficha: misma escala (44 mm de alto), girando de lado como el escudo del menú
     let F3 = null; const texturas = {};
@@ -776,9 +813,14 @@
 <div id="aviso"></div>
 <div id="visor3d" hidden>
   <div class="v3dCab"><div class="v3dTit"><b id="v3dNombre"></b><span id="v3dDatos"></span></div><button id="v3dCerrar" type="button">Cerrar</button></div>
+  <div class="v3dCuerpo">
+  <aside id="v3dFamilia" hidden><div class="v3dFamTit"><b id="v3dFamNombre"></b><span id="v3dFamCuenta"></span></div><ol id="v3dFamLista"></ol></aside>
+  <div class="v3dPrincipal">
   <div class="v3dLienzo"><canvas id="v3dCanvas" aria-label="Moneda en 3D"></canvas><div id="v3dAviso">Armando la moneda…</div><div id="v3dRegla"><i></i><span>10 mm</span></div></div>
-  <div class="v3dBotones"><button type="button" data-v="reverso">Número</button><button type="button" data-v="escudo">Escudo</button><button type="button" data-v="canto">Canto</button><button type="button" id="v3dGiro">Pausar</button></div>
+  <div class="v3dBotones"><button type="button" id="v3dAnt" hidden>◀ Anterior</button><button type="button" data-v="reverso">Número</button><button type="button" data-v="escudo">Escudo</button><button type="button" data-v="canto">Canto</button><button type="button" id="v3dGiro">Pausar</button><button type="button" id="v3dSig" hidden>Siguiente ▶</button></div>
   <p class="v3dNota">Tamaño a escala: todas las monedas se ven con la misma regla, así se pueden comparar entre sí. Arrastra para girarla y usa la rueda o dos dedos para acercarte.</p>
+  </div>
+  </div>
 </div>
 <div class="capa" id="menu">
   <div class="arriba">
@@ -2708,6 +2750,34 @@
         if (sc.id === 'ms-sueltas') { const s = sumas(grupo); resumen += ' · ' + s.n + (s.n === 1 ? ' pieza' : ' piezas') + (s.val ? ' · ' + fmt(s.val) : ''); }
         const t = el('div', 'nivel'); t.append(el('b', '', col ? denom : 'Otras'), el('span', '', resumen)); g.appendChild(t);
         for (const p of grupo.sort((a, b) => columnaHoja(a) - columnaHoja(b) || ordenHoja(a) - ordenHoja(b))) g.appendChild(tarjeta(p));
+      }
+    } else if (sc.id === 'billetes') {
+      // billetes por familias (Miguel): cada familia en orden de valor y de fecha, para ver cómo cambian con el tiempo; cada una con su visor 3D
+      const fechaB = p => { const f = fechaDe(p); if (f < 99999999) return f; const a = reg(p.id).anio; return a ? a * 1e4 : 99999999; };
+      const FAMS = [
+        ['Fórmulas y bancos privados', '1864–1921', 'Billetes de los bancos privados de antes, como el Anglo Costarricense o el Banco de Costa Rica. Las fórmulas son billetes que nunca se firmaron.'],
+        ['Caja de Conversión, Banco Internacional y Banco Nacional', '1922–1949', 'Desde 1922 ya no los hacían los bancos privados: primero la Caja de Conversión y el Banco Internacional, y luego el Banco Nacional de Costa Rica.'],
+        ['Billetes provisionales resellados', '1950–1967', 'Cuando nació el Banco Central (1950) no tenía billetes propios: tomó billetes viejos y les estampó encima un sello (resello) con su nombre.'],
+        ['Banco Central: series de la A a la Z', '1951–2009', 'Los billetes clásicos del Banco Central. Cada valor tuvo varias series (A, B, C…); aquí van de menor a mayor valor y, en cada valor, del más viejo al más nuevo.'],
+        ['Billetes conmemorativos', '1970–2000', 'Billetes especiales para celebrar algo: 150 años de la Independencia, el centenario del Banco de Costa Rica, los aniversarios del Banco Central.'],
+        ['Familia actual en papel', '2009–hoy', 'La familia de personajes y ecosistemas de Costa Rica, impresa en papel. La misma serie puede salir con distintas firmas.'],
+        ['Familia actual en polímero', '2018–hoy', 'Los mismos diseños de la familia actual, pero en polímero: un plástico más resistente, con ventana transparente.'],
+        ['Sin familia anotada', '', 'Billetes a los que todavía les falta la fecha.']];
+      const famDe = p => { const n = p.moneda || '', y = Math.floor(fechaB(p) / 1e4);
+        if (/resell|provisional/i.test(n)) return 2; if (/conmemorativ|aniversario|centenario/i.test(n)) return 4;
+        if (/pol[ií]mero/i.test(n)) return 6; if (/firmas/i.test(n)) return 5; if (/f[oó]rmula/i.test(n) || (y && y < 1922)) return 0;
+        if (y >= 1922 && y < 1950) return 1; if ((y >= 1950 && y < 9999) || /serie [A-Z]/i.test(n)) return 3; return 7; };
+      const den = p => { const x = denomDe(p); return x; };
+      for (let i = 0; i < FAMS.length; i++) {
+        const grupo = lista.filter(p => famDe(p) === i).sort((a, b) => den(a) - den(b) || fechaB(a) - fechaB(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true })); if (!grupo.length) continue;
+        const [tit, anios, desc] = FAMS[i], s = sumas(grupo), tt = el('div', 'nivel');
+        tt.append(el('b', '', tit + (anios ? ' · ' + anios : '')), el('span', '', grupo.length + (grupo.length === 1 ? ' tarjeta' : ' tarjetas') + ' · ' + s.n + (s.n === 1 ? ' billete' : ' billetes') + (s.val ? ' · ' + fmt(s.val) : '')));
+        const con3d = grupo.map(p => ({ p, info: window.infoPieza3d && window.infoPieza3d(p.id) })).filter(x => x.info);
+        if (con3d.length) { const b = el('button', 'fam3d', 'Ver la familia en 3D (' + con3d.length + ')'); b.type = 'button';
+          b.onclick = () => window.abrirFamilia3D && window.abrirFamilia3D(tit, con3d.map(({ p, info }) => { const f = fechaB(p); return { id: p.id, cara: info.caras[0], nombre: p.moneda, sub: (f < 99999999 ? String(Math.floor(f / 1e4)) : 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta') }; }));
+          tt.appendChild(b); }
+        tt.appendChild(el('small', 'etapaDesc', desc)); g.appendChild(tt);
+        let dAnt = null; for (const p of grupo) { const d = den(p); if (grupo.length >= 8 && d !== dAnt) { g.appendChild(el('div', 'denomFila', d < 1e8 ? String(d).replace(/\B(?=(\d{3})+$)/g, ' ') + (d === 1 ? ' colón' : ' colones') : 'Otros')); dAnt = d; } g.appendChild(tarjeta(p)); }
       }
     } else if (sc.id === 'billetes' || sc.id === 'antano') {
       // billetes por etapas de la historia del dinero en Costa Rica; dentro de cada una, por denominación y fecha
