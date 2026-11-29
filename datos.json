@@ -13083,18 +13083,25 @@
    }
   },
   "O-x977278c81": {
-   "tengo": false,
-   "notas": "Sin número de serie en el Excel (no la tengo o falta anotarla).\nFuente: Excel billetes costa rica, hoja \"20 colones\".",
+   "tengo": true,
+   "notas": "Fuente: Excel billetes costa rica, hoja \"20 colones\".\nEl mío: número Z 0156365 (28 de junio de 1983).\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de un 20 colones serie C (mismo diseño).",
    "caras3d": {
-    "anverso": "privado:b3d-web-20z-frente.jpg",
-    "reverso": "privado:b3d-web-20z-reverso.jpg"
+    "anverso": "fotos-3d/b-O-x977278c81-a.webp",
+    "reverso": "fotos-3d/b-O-x977278c81-r.webp"
    },
    "medida3d": {
     "ancho": 155,
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista; caras de referencia sin número de serie"
-   }
+   },
+   "fotos": [
+    "O-x977278c81-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-x977278c81-billete-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-msacfccd037": {
    "tengo": true,
@@ -18726,6 +18733,216 @@
    "tengo": true,
    "cantidad": 1,
    "notas": "Banco Central de Costa Rica, 10 000 colones con Emma Gamboa, número A 58536838.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+  },
+  "O-b10d1417404": {
+   "fotos": [
+    "O-b10d1417404-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d1417404-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d1417404-a.webp",
+    "reverso": "fotos-3d/b-O-b10d1417404-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 06/09/1972, número D 1417404. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d33319956": {
+   "fotos": [
+    "O-b10d33319956-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d33319956-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d33319956-a.webp",
+    "reverso": "fotos-3d/b-O-b10d33319956-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 07/04/1983, número D 33319956. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d34535123": {
+   "fotos": [
+    "O-b10d34535123-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d34535123-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d34535123-a.webp",
+    "reverso": "fotos-3d/b-O-b10d34535123-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 21/08/1985, número D 34535123. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d35601128": {
+   "fotos": [
+    "O-b10d35601128-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d35601128-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d35601128-a.webp",
+    "reverso": "fotos-3d/b-O-b10d35601128-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 02/10/1985, número D 35601128. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d39174350": {
+   "fotos": [
+    "O-b10d39174350-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d39174350-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d39174350-a.webp",
+    "reverso": "fotos-3d/b-O-b10d39174350-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 02/10/1985, número D 39174350. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d41206039": {
+   "fotos": [
+    "O-b10d41206039-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d41206039-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d41206039-a.webp",
+    "reverso": "fotos-3d/b-O-b10d41206039-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 02/04/1986, número D 41206039. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d42376112": {
+   "fotos": [
+    "O-b10d42376112-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d42376112-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d42376112-a.webp",
+    "reverso": "fotos-3d/b-O-b10d42376112-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 02/04/1986, número D 42376112. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b10d44324179": {
+   "fotos": [
+    "O-b10d44324179-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b10d44324179-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b10d44324179-a.webp",
+    "reverso": "fotos-3d/b-O-b10d44324179-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 10 colones serie D (Rodrigo Facio), 18/02/1987, número D 44324179. Es otro billete de la misma fecha, aparte del de la «Colección completa».\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b20c23808134": {
+   "fotos": [
+    "O-b20c23808134-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b20c23808134-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b20c23808134-a.webp",
+    "reverso": "fotos-3d/b-O-b20c23808134-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 20 colones serie C (Cleto González Víquez), julio de 1982, número C 23808134.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+  },
+  "O-b20c29684209": {
+   "fotos": [
+    "O-b20c29684209-billete-1.jpg"
+   ],
+   "fotosCompra": [
+    "O-b20c29684209-billete-1.jpg"
+   ],
+   "tengo": true,
+   "cantidad": 1,
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-b20c29684209-a.webp",
+    "reverso": "fotos-3d/b-O-b20c29684209-r.webp"
+   },
+   "medida3d": {
+    "ancho": 155,
+    "alto": 68,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 20 colones serie C, 7 de abril de 1983, número C 29684209.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
   }
  },
  "sueltas": {},
@@ -21045,6 +21262,12 @@
    "ref": "referencias/billete-10-colones-serie-d.jpg"
   },
   {
+   "id": "O-b10d1417404",
+   "nombre": "10 colones serie D · 06/09/1972 · D 1417404 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-xff3a96c8c",
    "nombre": "10 colones serie D · 18/10/1973",
    "categoria": "10 colones serie D",
@@ -21164,6 +21387,12 @@
    "ref": "referencias/billete-10-colones-serie-d.jpg"
   },
   {
+   "id": "O-b10d33319956",
+   "nombre": "10 colones serie D · 07/04/1983 · D 33319956 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-xa7527d897",
    "nombre": "10 colones serie D · 28/08/1984",
    "categoria": "10 colones serie D",
@@ -21178,11 +21407,29 @@
    "ref": "referencias/billete-10-colones-serie-d.jpg"
   },
   {
+   "id": "O-b10d34535123",
+   "nombre": "10 colones serie D · 21/08/1985 · D 34535123 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-x548eec141",
    "nombre": "10 colones serie D · 02/10/1985",
    "categoria": "10 colones serie D",
    "seccion": "billetes",
    "ref": "referencias/billete-10-colones-serie-d.jpg"
+  },
+  {
+   "id": "O-b10d39174350",
+   "nombre": "10 colones serie D · 02/10/1985 · D 39174350 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b10d35601128",
+   "nombre": "10 colones serie D · 02/10/1985 · D 35601128 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
   },
   {
    "id": "O-x5a77b4af3",
@@ -21192,11 +21439,29 @@
    "ref": "referencias/billete-10-colones-serie-d.jpg"
   },
   {
+   "id": "O-b10d44324179",
+   "nombre": "10 colones serie D · 18/02/1987 · D 44324179 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-xc22547a02",
    "nombre": "10 colones serie D · 02/04/1986 · 2 variantes",
    "categoria": "10 colones serie D",
    "seccion": "billetes",
    "ref": "referencias/billete-10-colones-serie-d.jpg"
+  },
+  {
+   "id": "O-b10d42376112",
+   "nombre": "10 colones serie D · 02/04/1986 · D 42376112 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-b10d41206039",
+   "nombre": "10 colones serie D · 02/04/1986 · D 41206039 (otro billete)",
+   "categoria": "10 colones serie D",
+   "seccion": "billetes"
   },
   {
    "id": "O-x8bae38ff6",
@@ -21332,6 +21597,12 @@
    "ref": "referencias/billete-20-colones-serie-c.jpg"
   },
   {
+   "id": "O-b20c23808134",
+   "nombre": "20 colones serie C · julio de 1982 · C 23808134 (otro billete)",
+   "categoria": "20 colones serie C",
+   "seccion": "billetes"
+  },
+  {
    "id": "O-xd1ef0b5bb",
    "nombre": "20 colones serie C · 04 noviembre de 1982",
    "categoria": "20 colones serie C",
@@ -21344,6 +21615,12 @@
    "categoria": "20 colones serie C",
    "seccion": "billetes",
    "ref": "referencias/billete-20-colones-serie-c.jpg"
+  },
+  {
+   "id": "O-b20c29684209",
+   "nombre": "20 colones serie C · 07 de abril de 1983 · C 29684209 (otro billete)",
+   "categoria": "20 colones serie C",
+   "seccion": "billetes"
   },
   {
    "id": "O-x977278c81",
