@@ -16176,6 +16176,942 @@
     "montaje": "Esta moneda no tiene escudo: atrás va el lado del 2 grande con el año.",
     "fuenteEscudo": "Foto de Numista (N# 20992)"
    }
+  },
+  "O-c45047": {
+   "tengo": false,
+   "notas": "Material: Plata (0,999) · Peso: 4,3 g · Diámetro: 21 mm · Canto: Estriado\nUn lado: Edificio del Banco Central en San José y el valor. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 5.157 proof.\nFuente: Numista N# 45047.",
+   "valor": 25500,
+   "km": "KM# 190",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $50)",
+   "fotos": [
+    "privado:cat-c45047.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c45047.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 21,
+    "grosor": 1.18,
+    "canto": "Estriado",
+    "grosor3d": 1.18,
+    "metal": "plata (0,999)",
+    "fuente": "Numista N# 45047; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c45047-escudo.jpg",
+    "reverso": "privado:cara3d-O-c45047-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 45047)"
+   }
+  },
+  "O-c29971": {
+   "tengo": false,
+   "notas": "Material: Plata (0,999) · Peso: 10,78 g · Diámetro: 28,09 mm · Canto: Estriado\nUn lado: Retrato de Juan Vázquez de Coronado, fundador de Cartago. El otro lado: Escudo de Costa Rica.\nSe hicieron 5.157 proof.\nFuente: Numista N# 29971.",
+   "valor": 28500,
+   "km": "KM# 191",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $56)",
+   "fotos": [
+    "privado:cat-c29971.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c29971.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 28.09,
+    "grosor": 2.24,
+    "canto": "Estriado",
+    "grosor3d": 2.24,
+    "metal": "plata (0,999)",
+    "fuente": "Numista N# 29971; grosor3d = peso / (densidad × área). Grosor de Numista."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c29971-escudo.jpg",
+    "reverso": "privado:cara3d-O-c29971-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 29971)"
+   }
+  },
+  "O-c38850": {
+   "tengo": false,
+   "notas": "Material: Plata (0,999) · Peso: 21,7 g · Diámetro: 40 mm · Canto: Estriado\nUn lado: Árbol frente a cinco volcanes (los cinco países de Centroamérica). El otro lado: Escudo de Costa Rica.\nSe hicieron 5.157 proof.\nFuente: Numista N# 38850.",
+   "valor": 60500,
+   "km": "KM# 192",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $120)",
+   "fotos": [
+    "privado:cat-c38850.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c38850.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 40,
+    "grosor": 2.3,
+    "canto": "Estriado",
+    "grosor3d": 2.3,
+    "metal": "plata (0,999)",
+    "fuente": "Numista N# 38850; grosor3d = peso / (densidad × área). Grosor de Numista."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c38850-escudo.jpg",
+    "reverso": "privado:cara3d-O-c38850-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 38850)"
+   }
+  },
+  "O-c45048": {
+   "tengo": false,
+   "notas": "Material: Plata (0,999) · Peso: 43,7 g · Diámetro: 50,8 mm · Canto: Estriado\nUn lado: La Venus de Milo (arte universal). El otro lado: Escudo de Costa Rica.\nSe hicieron 7.500 proof.\nFuente: Numista N# 45048.",
+   "valor": 116000,
+   "km": "KM# 193",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $230)",
+   "fotos": [
+    "privado:cat-c45048.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c45048.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 50.8,
+    "grosor": 2.06,
+    "canto": "Estriado",
+    "grosor3d": 2.06,
+    "metal": "plata (0,999)",
+    "fuente": "Numista N# 45048; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c45048-escudo.jpg",
+    "reverso": "privado:cara3d-O-c45048-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 45048)"
+   }
+  },
+  "O-c27427": {
+   "tengo": false,
+   "notas": "Material: Plata (0,999) · Peso: 53,9 g · Diámetro: 60 mm · Canto: Estriado\nUn lado: Escultura «Maternidad» de Francisco Zúñiga y el valor. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 6.800 proof.\nFuente: Numista N# 27427.",
+   "valor": 141500,
+   "km": "KM# 194",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $280)",
+   "fotos": [
+    "privado:cat-c27427.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c27427.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 60,
+    "grosor": 1.82,
+    "canto": "Estriado",
+    "grosor3d": 1.82,
+    "metal": "plata (0,999)",
+    "fuente": "Numista N# 27427; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c27427-escudo.jpg",
+    "reverso": "privado:cara3d-O-c27427-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 27427)"
+   }
+  },
+  "O-c26380": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 7,45 g · Diámetro: 23 mm · Canto: Estriado\nUn lado: Hombre sobre un globo terráqueo (Convención Americana de Derechos Humanos). El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 3.507 proof.\nFuente: Numista N# 26380.",
+   "valor": 757500,
+   "km": "KM# 195",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1500)",
+   "fotos": [
+    "privado:cat-c26380.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c26380.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 23,
+    "grosor": 1.04,
+    "canto": "Estriado",
+    "grosor3d": 1.04,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 26380; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c26380-escudo.jpg",
+    "reverso": "privado:cara3d-O-c26380-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 26380)"
+   }
+  },
+  "O-c26381": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 14,9 g · Diámetro: 30 mm · Canto: Estriado\nUn lado: Colgante de oro indígena en forma de zopilote. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 3.507 proof.\nFuente: Numista N# 26381.",
+   "valor": 1212000,
+   "km": "KM# 196",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $2400)",
+   "fotos": [
+    "privado:cat-c26381.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c26381.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 30,
+    "grosor": 1.23,
+    "canto": "Estriado",
+    "grosor3d": 1.23,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 26381; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c26381-escudo.jpg",
+    "reverso": "privado:cara3d-O-c26381-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 26381)"
+   }
+  },
+  "O-c26382": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 29,8 g · Diámetro: 38 mm · Canto: Estriado\nUn lado: Juan Santamaría, héroe nacional de 1856, con la antorcha y el cañón. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 3.507 proof.\nFuente: Numista N# 26382.",
+   "valor": 2121000,
+   "km": "KM# 197",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $4200)",
+   "fotos": [
+    "privado:cat-c26382.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c26382.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 38,
+    "grosor": 1.53,
+    "canto": "Estriado",
+    "grosor3d": 1.53,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 26382; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c26382-escudo.jpg",
+    "reverso": "privado:cara3d-O-c26382-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 26382)"
+   }
+  },
+  "O-c26383": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 74,92 g · Diámetro: 55 mm · Canto: Estriado\nUn lado: Busto (centenario de la educación pública) y el valor. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 3.507 proof.\nFuente: Numista N# 26383.",
+   "valor": 4292500,
+   "km": "KM# 198",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $8500)",
+   "fotos": [
+    "privado:cat-c26383.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c26383.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 55,
+    "grosor": 1.84,
+    "canto": "Estriado",
+    "grosor3d": 1.84,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 26383; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c26383-escudo.jpg",
+    "reverso": "privado:cara3d-O-c26383-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 26383)"
+   }
+  },
+  "O-c26384": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 149,04 g · Diámetro: 60 mm · Canto: Estriado\nUn lado: Rostro en un sol radiante sobre montañas, mar y el mapa de Centroamérica (150 años de independencia). El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 3.000 proof.\nFuente: Numista N# 26384.",
+   "valor": 9595000,
+   "km": "KM# 199",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $19000)",
+   "fotos": [
+    "privado:cat-c26384.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c26384.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 60,
+    "grosor": 3.07,
+    "canto": "Estriado",
+    "grosor3d": 3.07,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 26384; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c26384-escudo.jpg",
+    "reverso": "privado:cara3d-O-c26384-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 26384)"
+   }
+  },
+  "O-c53595": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 10,97 g · Diámetro: 27 mm · Canto: Estriado\nUn lado: Estatua de Juan Santamaría con la antorcha y el fusil. El otro lado: Escudo de Costa Rica y el valor.\nSe hicieron 10.000 proof.\nFuente: Numista N# 53595.",
+   "valor": 15500,
+   "km": "KM# 207",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $31)",
+   "fotos": [
+    "privado:cat-c53595.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c53595.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.85,
+    "canto": "Estriado",
+    "grosor3d": 1.85,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 53595; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c53595-escudo.jpg",
+    "reverso": "privado:cara3d-O-c53595-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 53595)"
+   }
+  },
+  "O-c55674": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 10,97 g · Diámetro: 27 mm · Canto: Estriado\nUn lado: Busto de Gregorio José Ramírez. El otro lado: Escudo de Costa Rica, valor y año.\nSe hicieron 10.000 proof.\nFuente: Numista N# 55674.",
+   "valor": 24000,
+   "km": "KM# 223",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $48)",
+   "fotos": [
+    "privado:cat-c55674.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c55674.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.85,
+    "canto": "Estriado",
+    "grosor3d": 1.85,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 55674; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c55674-escudo.jpg",
+    "reverso": "privado:cara3d-O-c55674-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 55674)"
+   }
+  },
+  "O-c309651": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 15 g · Diámetro: 27 mm (aprox.) · Canto: Estriado\nUn lado: Juan Santamaría. El otro lado: Escudo de Costa Rica y el valor.\nSe hicieron 2.000 proof.\nFuente: Numista N# 309651.",
+   "valor": 959500,
+   "km": "KM# 208",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1900)",
+   "fotos": [
+    "privado:cat-c309651.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c309651.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.53,
+    "canto": "Estriado",
+    "grosor3d": 1.53,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 309651; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c309651-escudo.jpg",
+    "reverso": "privado:cara3d-O-c309651-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 309651)"
+   }
+  },
+  "O-c318929": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 15 g · Diámetro: 27 mm (aprox.) · Canto: Estriado\nUn lado: Busto de Gregorio José Ramírez. El otro lado: Escudo de Costa Rica, valor y año.\nSe hicieron 2.000 proof.\nFuente: Numista N# 318929.",
+   "valor": 959500,
+   "km": "KM# 232",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1900)",
+   "fotos": [
+    "privado:cat-c318929.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c318929.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.53,
+    "canto": "Estriado",
+    "grosor3d": 1.53,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 318929; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c318929-escudo.jpg",
+    "reverso": "privado:cara3d-O-c318929-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 318929)"
+   }
+  },
+  "O-c187418": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 30,33 g · Diámetro: 38,6 mm (aprox.) · Canto: Estriado\nUn lado: Cabeza de jaguar de frente. El otro lado: Escudo de Costa Rica con el nombre del país y el año.\nSe hicieron 1.109 proof.\nFuente: Numista N# 187418.",
+   "valor": 166500,
+   "km": "KM# 212",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $330)",
+   "fotos": [
+    "privado:cat-c187418.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c187418.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 38.6,
+    "grosor": 2.5,
+    "canto": "Estriado",
+    "grosor3d": 2.5,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 187418; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c187418-escudo.jpg",
+    "reverso": "privado:cara3d-O-c187418-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 187418)"
+   }
+  },
+  "O-c309650": {
+   "tengo": false,
+   "notas": "Material: Oro (0,500) · Peso: 6,98 g · Diámetro: 22 mm (aprox.) · Canto: Estriado\nUn lado: Bustos de Juan Vázquez de Coronado y Cristóbal Colón sobre una corona de laurel. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 724 proof.\nFuente: Numista N# 309650.",
+   "valor": 1767500,
+   "km": "KM# 213",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $3500)",
+   "fotos": [
+    "privado:cat-c309650.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c309650.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 22,
+    "grosor": 1.41,
+    "canto": "Estriado",
+    "grosor3d": 1.41,
+    "metal": "oro (0,500)",
+    "fuente": "Numista N# 309650; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c309650-escudo.jpg",
+    "reverso": "privado:cara3d-O-c309650-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 309650)"
+   }
+  },
+  "O-c188127": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 30,33 g · Diámetro: 38,6 mm (aprox.) · Canto: Estriado\nUn lado: Orquídea Guaria Morada, la flor nacional, y el valor. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 393 proof.\nFuente: Numista N# 188127.",
+   "valor": 808000,
+   "km": "KM# 217",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1600)",
+   "fotos": [
+    "privado:cat-c188127.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c188127.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 38.6,
+    "grosor": 2.5,
+    "canto": "Estriado",
+    "grosor3d": 2.5,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 188127; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c188127-escudo.jpg",
+    "reverso": "privado:cara3d-O-c188127-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 188127)"
+   }
+  },
+  "O-c318928": {
+   "tengo": false,
+   "notas": "Material: Oro (0,500) · Peso: 6,98 g · Diámetro: 22 mm (aprox.) · Canto: Estriado\nUn lado: Figura indígena precolombina sobre una corona de laurel. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 272 proof.\nFuente: Numista N# 318928.",
+   "valor": 3989500,
+   "km": "KM# 218",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $7900)",
+   "fotos": [
+    "privado:cat-c318928.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c318928.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 22,
+    "grosor": 1.41,
+    "canto": "Estriado",
+    "grosor3d": 1.41,
+    "metal": "oro (0,500)",
+    "fuente": "Numista N# 318928; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c318928-escudo.jpg",
+    "reverso": "privado:cara3d-O-c318928-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 318928)"
+   }
+  },
+  "O-c160127": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 10,97 g · Diámetro: 27 mm · Canto: Estriado\nUn lado: Busto de Óscar Arias Sánchez de perfil. El otro lado: Escudo de Costa Rica con la leyenda.\nSe hicieron 9.901 proof.\nFuente: Numista N# 160127.",
+   "valor": 19500,
+   "km": "KM# 225",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $39)",
+   "fotos": [
+    "privado:cat-c160127.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c160127.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 2,
+    "canto": "Estriado",
+    "grosor3d": 2,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 160127; grosor3d = peso / (densidad × área). Grosor de Numista."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c160127-escudo.jpg",
+    "reverso": "privado:cara3d-O-c160127-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 160127)"
+   }
+  },
+  "O-c143117": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 15 g · Diámetro: 27 mm · Canto: Estriado\nUn lado: Retrato de Óscar Arias Sánchez. El otro lado: Escudo de Costa Rica.\nSe hicieron 4.900 proof.\nFuente: Numista N# 143117.",
+   "valor": 959500,
+   "km": "KM# 226",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1900)",
+   "fotos": [
+    "privado:cat-c143117.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c143117.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.53,
+    "canto": "Estriado",
+    "grosor3d": 1.53,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 143117; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c143117-escudo.jpg",
+    "reverso": "privado:cara3d-O-c143117-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 143117)"
+   }
+  },
+  "O-c53292": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 25,36 g · Diámetro: 36 mm · Canto: Estriado\nUn lado: Edificio del Hospital San Juan de Dios entre las fechas 1845 y 1995. El otro lado: Escudo de Costa Rica, valor y año.\nSe hicieron 10.000 proof.\nFuente: Numista N# 53292.",
+   "valor": 30500,
+   "km": "KM# 234",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $60)",
+   "fotos": [
+    "privado:cat-c53292.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c53292.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 36,
+    "grosor": 2.4,
+    "canto": "Estriado",
+    "grosor3d": 2.4,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 53292; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c53292-escudo.jpg",
+    "reverso": "privado:cara3d-O-c53292-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 53292)"
+   }
+  },
+  "O-c56160": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 25,175 g · Diámetro: 35 mm · Canto: Estriado\nUn lado: Busto de Cristóbal Colón y el valor. El otro lado: Escudo de Costa Rica, valor y año.\nSe hicieron 10.000 proof.\nFuente: Numista N# 56160.",
+   "valor": 38000,
+   "km": "KM# 235",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $75)",
+   "fotos": [
+    "privado:cat-c56160.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c56160.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 35,
+    "grosor": 2.53,
+    "canto": "Estriado",
+    "grosor3d": 2.53,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 56160; grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c56160-escudo.jpg",
+    "reverso": "privado:cara3d-O-c56160-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 56160)"
+   }
+  },
+  "O-c64444": {
+   "tengo": false,
+   "notas": "Material: Plata (0,925) · Peso: 31,1 g · Diámetro: 38 mm · Canto: Estriado\nUn lado: Un hombre acuñando monedas con una prensa de tornillo (volante) y el valor a la derecha. El otro lado: Escudo de Costa Rica en el centro.\nSe hicieron 7.500 proof.\nFuente: Numista N# 64444.",
+   "valor": 40500,
+   "km": "KM# 237",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $80)",
+   "fotos": [
+    "privado:cat-c64444.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c64444.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 38,
+    "grosor": 4,
+    "canto": "Estriado",
+    "grosor3d": 4,
+    "metal": "plata (0,925)",
+    "fuente": "Numista N# 64444; grosor3d = peso / (densidad × área). Grosor de Numista."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c64444-escudo.jpg",
+    "reverso": "privado:cara3d-O-c64444-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 64444)"
+   }
+  },
+  "O-c306887": {
+   "tengo": false,
+   "notas": "Material: Oro (0,900) · Peso: 15,55 g · Diámetro: 27 mm (aprox.) · Canto: Estriado\nUn lado: Tres ciudadanos de pie y el valor a la derecha. El otro lado: Escudo de Costa Rica y el año.\nSe hicieron 2.500 proof.\nFuente: Numista N# 306887.",
+   "valor": 959500,
+   "km": "KM# 238",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (mejor grado, unos $1900)",
+   "fotos": [
+    "privado:cat-c306887.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza de colección (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-c306887.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 27,
+    "grosor": 1.58,
+    "canto": "Estriado",
+    "grosor3d": 1.58,
+    "metal": "oro (0,900)",
+    "fuente": "Numista N# 306887; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-c306887-escudo.jpg",
+    "reverso": "privado:cara3d-O-c306887-reverso.jpg",
+    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
+    "nombres": [
+     "Diseño",
+     "Escudo"
+    ],
+    "fuenteEscudo": "Foto de Numista (N# 306887)"
+   }
   }
  },
  "sueltas": {},
@@ -16308,44 +17244,226 @@
    "seccion": "museo-bccr"
   },
   {
+   "id": "O-c45047",
+   "nombre": "2 colones (20 Aniversario del Banco Central) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c45047.jpg"
+  },
+  {
+   "id": "O-c29971",
+   "nombre": "5 colones (Fundación de Cartago) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c29971.jpg"
+  },
+  {
+   "id": "O-c38850",
+   "nombre": "10 colones (Intento de unión centroamericana) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c38850.jpg"
+  },
+  {
+   "id": "O-c45048",
+   "nombre": "20 colones (Venus de Milo) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c45048.jpg"
+  },
+  {
+   "id": "O-c27427",
+   "nombre": "25 colones (Legislación social) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c27427.jpg"
+  },
+  {
+   "id": "O-c26380",
+   "nombre": "50 colones de oro (Derechos Humanos) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c26380.jpg"
+  },
+  {
+   "id": "O-c26381",
+   "nombre": "100 colones de oro (Orfebrería precolombina) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c26381.jpg"
+  },
+  {
+   "id": "O-c26382",
+   "nombre": "200 colones de oro (Juan Santamaría) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c26382.jpg"
+  },
+  {
+   "id": "O-c26383",
+   "nombre": "500 colones de oro (Centenario de la educación pública) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c26383.jpg"
+  },
+  {
+   "id": "O-c26384",
+   "nombre": "1.000 colones de oro (Independencia de Centroamérica) 1970",
+   "categoria": "Emisión 1970",
+   "seccion": "plata",
+   "ref": "privado:cat-c26384.jpg"
+  },
+  {
    "id": "O-x003714af8",
    "nombre": "50 colones (Conservación de la Tortuga) 1974 · versión PROOF",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1974",
    "seccion": "plata",
    "ref": "privado:tortuga1974-proof-reverso.jpg"
   },
   {
    "id": "O-x003714af8m",
    "nombre": "50 colones (Conservación de la Tortuga) 1974 · versión mate",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1974",
    "seccion": "plata",
    "ref": "privado:tortuga1974-mate-reverso.jpg"
   },
   {
    "id": "O-x6907c6691",
    "nombre": "100 colones (Conservación del Manatí) 1974 · versión PROOF",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1974",
    "seccion": "plata",
    "ref": "privado:manati1974-proof-reverso.jpg"
   },
   {
    "id": "O-x6907c6691m",
    "nombre": "100 colones (Conservación del Manatí) 1974 · versión mate",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1974",
    "seccion": "plata",
    "ref": "privado:manati1974-mate-reverso.jpg"
   },
   {
+   "id": "O-x2678c4f97",
+   "nombre": "1.500 colones de oro (Conservación del Oso Hormiguero) 1974",
+   "categoria": "Emisión 1974",
+   "seccion": "plata",
+   "ref": "privado:cat-98.jpg"
+  },
+  {
    "id": "O-x322208290",
    "nombre": "100 colones (Año Internacional del Niño) 1979 · versión PROOF",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1979",
    "seccion": "plata"
   },
   {
    "id": "O-x322208290m",
    "nombre": "100 colones (Año Internacional del Niño) 1979 · versión normal",
-   "categoria": "Conmemorativas de plata",
+   "categoria": "Emisión 1979",
    "seccion": "plata"
+  },
+  {
+   "id": "O-c53595",
+   "nombre": "300 colones (Juan Santamaría, 125 años) 1981",
+   "categoria": "Emisión 1981",
+   "seccion": "plata",
+   "ref": "privado:cat-c53595.jpg"
+  },
+  {
+   "id": "O-c55674",
+   "nombre": "300 colones (200 años de Alajuela) 1981",
+   "categoria": "Emisión 1981",
+   "seccion": "plata",
+   "ref": "privado:cat-c55674.jpg"
+  },
+  {
+   "id": "O-c309651",
+   "nombre": "5.000 colones de oro (Juan Santamaría, 125 años) 1981",
+   "categoria": "Emisión 1981",
+   "seccion": "plata",
+   "ref": "privado:cat-c309651.jpg"
+  },
+  {
+   "id": "O-c318929",
+   "nombre": "5.000 colones de oro (200 años de Alajuela) 1981",
+   "categoria": "Emisión 1981",
+   "seccion": "plata",
+   "ref": "privado:cat-c318929.jpg"
+  },
+  {
+   "id": "O-c187418",
+   "nombre": "250 colones (Jaguar) 1982",
+   "categoria": "Emisión 1982",
+   "seccion": "plata",
+   "ref": "privado:cat-c187418.jpg"
+  },
+  {
+   "id": "O-c309650",
+   "nombre": "1.500 colones de oro (Coronado y Colón) 1982",
+   "categoria": "Emisión 1982",
+   "seccion": "plata",
+   "ref": "privado:cat-c309650.jpg"
+  },
+  {
+   "id": "O-c188127",
+   "nombre": "250 colones (Guaria Morada) 1983",
+   "categoria": "Emisión 1983",
+   "seccion": "plata",
+   "ref": "privado:cat-c188127.jpg"
+  },
+  {
+   "id": "O-c318928",
+   "nombre": "1.500 colones de oro (Figura precolombina) 1983",
+   "categoria": "Emisión 1983",
+   "seccion": "plata",
+   "ref": "privado:cat-c318928.jpg"
+  },
+  {
+   "id": "O-x41fa83d24",
+   "nombre": "100 colones (Óscar Arias, Premio Nobel de la Paz) 1987 · la grande de níquel",
+   "categoria": "Emisión 1987",
+   "seccion": "plata",
+   "ref": "privado:cat-93.jpg"
+  },
+  {
+   "id": "O-c160127",
+   "nombre": "1.000 colones (Óscar Arias, Premio Nobel de la Paz) 1987 · la pequeña de plata",
+   "categoria": "Emisión 1987",
+   "seccion": "plata",
+   "ref": "privado:cat-c160127.jpg"
+  },
+  {
+   "id": "O-c143117",
+   "nombre": "25.000 colones de oro (Óscar Arias, Premio Nobel de la Paz) 1987",
+   "categoria": "Emisión 1987",
+   "seccion": "plata",
+   "ref": "privado:cat-c143117.jpg"
+  },
+  {
+   "id": "O-c53292",
+   "nombre": "3.000 colones (150 años del Hospital San Juan de Dios) 1994",
+   "categoria": "Emisión 1994",
+   "seccion": "plata",
+   "ref": "privado:cat-c53292.jpg"
+  },
+  {
+   "id": "O-c56160",
+   "nombre": "5.000 colones (Centenario del Colón) 1997",
+   "categoria": "Emisión 1997",
+   "seccion": "plata",
+   "ref": "privado:cat-c56160.jpg"
+  },
+  {
+   "id": "O-c64444",
+   "nombre": "5.000 colones (50 años del Banco Central, el acuñador con el troquel) 2000",
+   "categoria": "Emisión 2000",
+   "seccion": "plata",
+   "ref": "privado:cat-c64444.jpg"
+  },
+  {
+   "id": "O-c306887",
+   "nombre": "100.000 colones de oro (50 años del Banco Central) 2000",
+   "categoria": "Emisión 2000",
+   "seccion": "plata",
+   "ref": "privado:cat-c306887.jpg"
   },
   {
    "id": "O-c1202898",
@@ -17667,13 +18785,6 @@
    "seccion": "cono-1995-2021"
   },
   {
-   "id": "O-x41fa83d24",
-   "nombre": "nobel de la paz 1987",
-   "categoria": "100 colones",
-   "seccion": "antano",
-   "ref": "privado:cat-93.jpg"
-  },
-  {
    "id": "O-xc0213beb3",
    "nombre": "100 colones 1995",
    "categoria": "100 colones",
@@ -17774,13 +18885,6 @@
    "nombre": "500 colones 2015",
    "categoria": "500 colones",
    "seccion": "cono-1995-2021"
-  },
-  {
-   "id": "O-x2678c4f97",
-   "nombre": "1.500 colones (Conservación del Oso Hormiguero) 1974",
-   "categoria": "1500 colones",
-   "seccion": "antano",
-   "ref": "privado:cat-98.jpg"
   },
   {
    "id": "O-x903a1aa01",
