@@ -16141,6 +16141,41 @@
     "grosor": 0.1,
     "fuente": "Numista; caras de referencia sin número de serie"
    }
+  },
+  "O-x2c1903": {
+   "tengo": false,
+   "notas": "Material: Cuproníquel (75% cobre, 25% níquel) · Peso: 1,00 g · Diámetro: 15,00 mm\nEs la única moneda de antaño sin escudo: de un lado lleva un 2 grande con «REPÚBLICA DE COSTA RICA» y el año, y del otro «AMÉRICA CENTRAL 2 CÉNTIMOS» con ramas. Se hizo un solo año, en la Casa de Moneda de Filadelfia (Estados Unidos), 630.000 piezas.\nFuente: Numista N# 20992.",
+   "valor": 8500,
+   "km": "KM# 144",
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Numista (XF unos $17)",
+   "fotos": [
+    "privado:cat-2c-1903.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Normal",
+     "explicacion": "Pieza normal (foto de referencia de Numista).",
+     "fotos": [
+      "privado:cat-2c-1903.jpg"
+     ],
+     "notas": ""
+    }
+   ],
+   "medida3d": {
+    "diametro": 15,
+    "grosor": 0.64,
+    "canto": "Liso",
+    "grosor3d": 0.64,
+    "metal": "cuproníquel",
+    "fuente": "Diámetro y peso de Numista; grosor3d = peso / (densidad del metal × área)."
+   },
+   "caras3d": {
+    "escudo": "privado:cara3d-O-x2c1903-escudo.jpg",
+    "reverso": "privado:cara3d-O-x2c1903-reverso.jpg",
+    "montaje": "Esta moneda no tiene escudo: atrás va el lado del 2 grande con el año.",
+    "fuenteEscudo": "Foto de Numista (N# 20992)"
+   }
   }
  },
  "sueltas": {},
@@ -16360,6 +16395,13 @@
    "nombre": "Provincia Cartago. Series 2036 y 4493/7000",
    "categoria": "Sin categoria",
    "seccion": "conmemorativas"
+  },
+  {
+   "id": "O-x2c1903",
+   "nombre": "2 céntimos 1903",
+   "categoria": "2 céntimos",
+   "seccion": "antano",
+   "ref": "privado:cat-2c-1903.jpg"
   },
   {
    "id": "O-xf0a1ca1eb",
