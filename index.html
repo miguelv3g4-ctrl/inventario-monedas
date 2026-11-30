@@ -198,9 +198,14 @@
   .g3Bil.fijo { outline: 2px solid var(--oro); outline-offset: 5px; }
   #g3Zoom { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(0, 0, 0, .9); }
   #g3Zoom[hidden] { display: none; }
-  .g3ZoomCaja { width: min(92vw, calc(78vh * var(--asp, 2.3))); display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .g3ZoomCaja { width: min(84vw, calc(74vh * var(--asp, 2.3))); display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
   .g3ZoomCaja .g3Bil { width: 100%; } .g3ZoomCaja b { color: var(--oro); font-size: 16px; } .g3ZoomCaja small { color: var(--gris); font-size: 13px; }
   #g3ZoomCerrar { position: absolute; top: 12px; right: 16px; }
+  .g3Flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--oro); background: rgba(0, 0, 0, .55); color: var(--oro); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .g3Flecha:hover { background: rgba(212, 175, 55, .2); } .g3Flecha[hidden] { display: none; }
+  #g3Ant { left: max(10px, env(safe-area-inset-left)); } #g3Sig { right: max(10px, env(safe-area-inset-right)); }
+  #g3Cuenta { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); color: var(--gris); font-size: 13px; }
+  @media (max-width: 700px) { .g3Flecha { top: auto; bottom: 18px; transform: none; width: 46px; height: 46px; } }
   #sGrid .tarjetaColeccion3d .ic3d { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--oro); color: var(--oro); font-weight: 700; font-size: 20px; }
   #sGrid .tarjetaColeccion3d b { color: var(--oro); font-size: 15px; line-height: 1.3; } #sGrid .tarjetaColeccion3d small { color: var(--gris); font-size: 12px; }
   #sGrid .denomFila { grid-column: 1 / -1; color: var(--oro); font-size: 14px; padding: 4px 2px 0; border-bottom: 1px dashed rgba(212, 175, 55, .35); }
@@ -838,7 +843,7 @@
 <div id="galeria3d" hidden>
   <div class="g3Cab"><div><b id="g3Tit"></b><span>Pasa el cursor sobre un billete para ver el reverso · un clic lo deja fijo y otro lo suelta · doble clic para verlo en grande</span></div><button id="g3Cerrar" type="button">Cerrar</button></div>
   <div id="g3Grid"></div>
-  <div id="g3Zoom" hidden><div class="g3ZoomCaja"></div><button type="button" id="g3ZoomCerrar">Cerrar</button></div>
+  <div id="g3Zoom" hidden><button type="button" id="g3Ant" class="g3Flecha" aria-label="Billete anterior">◀</button><div class="g3ZoomCaja"></div><button type="button" id="g3Sig" class="g3Flecha" aria-label="Billete siguiente">▶</button><span id="g3Cuenta"></span><button type="button" id="g3ZoomCerrar">Cerrar</button></div>
 </div>
 <div id="visor3d" hidden>
   <div class="v3dCab"><div class="v3dTit"><b id="v3dNombre"></b><span id="v3dDatos"></span></div><button id="v3dCerrar" type="button">Cerrar</button></div>
@@ -2873,21 +2878,30 @@
     if (!grande) b.addEventListener('dblclick', () => zoomGaleria(x));
     return b;
   }
+  let g3Items = [], g3Idx = 0; // la colección abierta y el billete que está en grande, para las flechas
+  const g3Mover = paso => { if (g3Items.length < 2 || $('g3Zoom').hidden) return; zoomGaleria(g3Items[(g3Idx + paso + g3Items.length) % g3Items.length]); };
   function zoomGaleria(x) {
-    const z = $('g3Zoom'), c = z.querySelector('.g3ZoomCaja'); c.textContent = '';
+    g3Idx = Math.max(0, g3Items.indexOf(x)); const z = $('g3Zoom'), c = z.querySelector('.g3ZoomCaja'); c.textContent = '';
+    $('g3Ant').hidden = $('g3Sig').hidden = g3Items.length < 2; $('g3Cuenta').textContent = g3Items.length > 1 ? (g3Idx + 1) + ' de ' + g3Items.length : '';
     c.style.setProperty('--asp', String((x.M && x.M.ancho || 155) / (x.M && x.M.alto || 67)));
     const ver = el('button', '', 'Verlo en 3D (girar y acercar)'); ver.type = 'button'; ver.onclick = () => window.abrirMoneda3D && window.abrirMoneda3D(x.id);
     c.append(billeteVolteable(x, true), el('b', '', x.nombre), el('small', '', x.sub + ' · pasa el cursor para ver el reverso; un clic lo deja fijo'), ver); z.hidden = false;
   }
   function abrirGaleria3D(titulo, items) {
-    $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = '';
+    g3Items = items; $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = '';
     for (const x of items) { const it = el('div', 'g3Item'); it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); gr.appendChild(it); }
     $('g3Zoom').hidden = true; $('galeria3d').hidden = false;
   }
   $('g3Cerrar').onclick = () => { $('galeria3d').hidden = true; };
   $('g3ZoomCerrar').onclick = () => { $('g3Zoom').hidden = true; };
   $('g3Zoom').addEventListener('click', e => { if (e.target === $('g3Zoom')) $('g3Zoom').hidden = true; });
-  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || window.VISOR3D_ABIERTO || $('galeria3d').hidden) return; if (!$('g3Zoom').hidden) $('g3Zoom').hidden = true; else $('galeria3d').hidden = true; });
+  $('g3Ant').onclick = () => g3Mover(-1); $('g3Sig').onclick = () => g3Mover(1);
+  document.addEventListener('keydown', e => { if (window.VISOR3D_ABIERTO || $('galeria3d').hidden) return;
+    if (e.key === 'ArrowLeft') return g3Mover(-1); if (e.key === 'ArrowRight') return g3Mover(1); if (e.key !== 'Escape') return;
+    if (!$('g3Zoom').hidden) $('g3Zoom').hidden = true; else $('galeria3d').hidden = true; });
+  { let x0 = null; const zz = $('g3Zoom'); // en el celular: deslizar el dedo de lado para pasar al siguiente
+    zz.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    zz.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) g3Mover(dx < 0 ? 1 : -1); }); }
   $('sCat').addEventListener('change', pintarSeccion);
   $('sEstado').addEventListener('change', pintarSeccion);
   $('sNueva').onclick = () => nuevaPieza(seccionActual, $('sCat').value);
