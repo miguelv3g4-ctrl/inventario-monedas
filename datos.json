@@ -5150,7 +5150,7 @@
    }
   },
   "O-xeb403d2e8": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 7,29 g · Diámetro: 26,00 mm · Canto: Liso con inscripción liso con letras\nVariante: 7 estrellas - B.C.C.R. - alineación medalla\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
@@ -5180,6 +5180,8 @@
     }
    ],
    "fotos": [
+    "O-xeb403d2e8-propia-3.jpg",
+    "O-xeb403d2e8-propia-4.jpg",
     "O-xeb403d2e8-especial-1.jpg",
     "O-xeb403d2e8-especial-2.jpg"
    ],
@@ -5192,14 +5194,16 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xeb403d2e8-escudo.jpg",
-    "reverso": "privado:cara3d-O-xeb403d2e8-reverso-e.jpg",
-    "montaje": "Alineación medalla: las dos caras quedan al derecho al girarla de lado. Las de 50 céntimos de 1965 son las únicas de Costa Rica que salieron todas así.",
-    "alineacion": "medalla"
-   }
+    "escudo": "fotos-3d/m-O-xeb403d2e8-escudo.webp",
+    "reverso": "fotos-3d/m-O-xeb403d2e8-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "alineacion": "medalla",
+    "montaje": "Alineación medalla: las dos caras quedan al derecho al girarla de lado. Las de 50 céntimos de 1965 son las únicas de Costa Rica que salieron todas así."
+   },
+   "cantidad": 1
   },
   "O-xa5ccc1c22": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 7,29 g · Diámetro: 26,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nPrecio revendedor",
    "costo": 3500,
    "valor": 500,
@@ -5219,14 +5223,18 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xa5ccc1c22-escudo-r2-e.jpg",
-    "reverso": "privado:cara3d-O-xa5ccc1c22-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1968"
-   }
+    "escudo": "fotos-3d/m-O-xa5ccc1c22-escudo.webp",
+    "reverso": "fotos-3d/m-O-xa5ccc1c22-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-xa5ccc1c22-propia-1.jpg",
+    "O-xa5ccc1c22-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x37b2aafbf": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 7,29 g · Diámetro: 26,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
@@ -5245,14 +5253,18 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x37b2aafbf-escudo-r2-e.jpg",
-    "reverso": "privado:cara3d-O-x37b2aafbf-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1970"
-   }
+    "escudo": "fotos-3d/m-O-x37b2aafbf-escudo.webp",
+    "reverso": "fotos-3d/m-O-x37b2aafbf-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x37b2aafbf-propia-1.jpg",
+    "O-x37b2aafbf-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x201edf229": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 7,01 g · Diámetro: 26,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
@@ -5271,13 +5283,18 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x201edf229-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x201edf229-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-x201edf229-escudo.webp",
+    "reverso": "fotos-3d/m-O-x201edf229-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x201edf229-propia-1.jpg",
+    "O-x201edf229-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xdea505670": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 7,01 g · Diámetro: 26,00 mm · Canto: Liso con inscripción liso con letras\nVariante: Fecha pequeña\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
@@ -5319,11 +5336,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xdea505670-escudo-r2-e.jpg",
-    "reverso": "privado:cara3d-O-xdea505670-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1975"
-   }
+    "escudo": "fotos-3d/m-O-xdea505670-escudo.webp",
+    "reverso": "fotos-3d/m-O-xdea505670-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-xdea505670-propia-1.jpg",
+    "O-xdea505670-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x72b788c96": {
    "tengo": true,
@@ -5369,11 +5390,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x72b788c96-escudo-r-e.jpg",
-    "reverso": "privado:cara3d-O-x72b788c96-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+    "escudo": "fotos-3d/m-O-x72b788c96-escudo.webp",
+    "reverso": "fotos-3d/m-O-x72b788c96-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x72b788c96-propia-1.jpg",
+    "O-x72b788c96-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x1184f6c99": {
    "tengo": true,
@@ -5397,11 +5422,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1184f6c99-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x1184f6c99-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+    "escudo": "fotos-3d/m-O-x1184f6c99-escudo.webp",
+    "reverso": "fotos-3d/m-O-x1184f6c99-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x1184f6c99-propia-1.jpg",
+    "O-x1184f6c99-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x19ce19ac9": {
    "tengo": true,
@@ -5425,10 +5454,14 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x19ce19ac9-escudo.jpg",
-    "reverso": "privado:cara3d-O-x19ce19ac9-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-x19ce19ac9-escudo.webp",
+    "reverso": "fotos-3d/m-O-x19ce19ac9-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x19ce19ac9-propia-1.jpg",
+    "O-x19ce19ac9-propia-2.jpg"
+   ]
   },
   "O-x65ebe4a8c": {
    "tengo": true,
@@ -5451,11 +5484,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x65ebe4a8c-escudo-r-e.jpg",
-    "reverso": "privado:cara3d-O-x65ebe4a8c-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (50 Centimos 1982)"
-   }
+    "escudo": "fotos-3d/m-O-x65ebe4a8c-escudo.webp",
+    "reverso": "fotos-3d/m-O-x65ebe4a8c-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x65ebe4a8c-propia-1.jpg",
+    "O-x65ebe4a8c-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xef3acce12": {
    "tengo": true,
@@ -5498,6 +5535,8 @@
    ],
    "origen": "reventa",
    "fotos": [
+    "O-x915a849cd-propia-3.jpg",
+    "O-x915a849cd-propia-4.jpg",
     "O-x915a849cd-video-escudo.jpg",
     "O-x915a849cd-video-valor.jpg"
    ],
@@ -5510,10 +5549,28 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x915a849cd-escudo.jpg",
-    "reverso": "privado:cara3d-O-x915a849cd-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-x915a849cd-escudo.webp",
+    "reverso": "fotos-3d/m-O-x915a849cd-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "variantes": [
+    {
+     "nombre": "1984 · otro escudo (por confirmar)",
+     "explicacion": "Segunda moneda de 1984 del mismo cartón. Su escudo se parece al de 1982 (posible KM# 209.1). Falta confirmar si es otra variante.",
+     "fotos": [
+      "O-x915a849cd-propia-3.jpg",
+      "O-x915a849cd-propia-4.jpg"
+     ],
+     "notas": "Segunda moneda de 1984 del mismo cartón. Su escudo se parece al de 1982 (posible KM# 209.1). Falta confirmar si es otra variante.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-x915a849cd-1-escudo.webp",
+      "reverso": "fotos-3d/m-O-x915a849cd-1-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ],
+   "cantidad": 2
   },
   "O-xfbc18a8dd": {
    "tengo": true,
@@ -5536,15 +5593,19 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xfbc18a8dd-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-xfbc18a8dd-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (50 Centimos 1990)"
-   }
+    "escudo": "fotos-3d/m-O-xfbc18a8dd-escudo.webp",
+    "reverso": "fotos-3d/m-O-xfbc18a8dd-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-xfbc18a8dd-propia-1.jpg",
+    "O-xfbc18a8dd-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xaf16fb498": {
-   "tengo": false,
-   "notas": "Material: Plata · Peso: 12,50 g · Diámetro: 32,00 mm · Canto: Estriado\nVariante: Resellada en moneda de 50 céntimos 1880 / Resellada en moneda de 50 céntimos 1885 / Resellada en moneda de 50 céntimos 1886 / Resellada en moneda de 50 céntimos 1887 / Resellada en moneda de 50 céntimos 1890\nFuente: Excel monedas costa rica, hoja \"colon\".",
+   "tengo": true,
+   "notas": "Material: Plata · Peso: 12,50 g · Diámetro: 32,00 mm · Canto: Estriado\nVariante: Resellada en moneda de 50 céntimos 1880 / Resellada en moneda de 50 céntimos 1885 / Resellada en moneda de 50 céntimos 1886 / Resellada en moneda de 50 céntimos 1887 / Resellada en moneda de 50 céntimos 1890\nFuente: Excel monedas costa rica, hoja \"colon\".\nMiguel tiene 8 monedas reselladas de 1923 (29/11/2026): 5 sobre 50 centavos (1880-1890) y 3 sobre 50 céntimos (1902, 1903 y 1914). Cada una está en su pestaña. Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
    "km": "KM# 163",
    "fo": "FO# 13646",
    "fotosCompra": [
@@ -5559,10 +5620,137 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xaf16fb498-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-xaf16fb498-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-xaf16fb498-2-escudo.webp",
+    "reverso": "fotos-3d/m-O-xaf16fb498-2-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "variantes": [
+    {
+     "nombre": "Resello sobre 50 centavos 188? (parece 1885)",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-1.jpg",
+      "O-xaf16fb498-propia-2.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-1-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-1-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 centavos 1886",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-1.jpg",
+      "O-xaf16fb498-propia-2.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-2-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-2-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 centavos 1890",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-3-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-3-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 centavos 1880 (cartón dice 1890)",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-4-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-4-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 centavos 1880 · segunda",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-5-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-5-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 céntimos 1902",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-6-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-6-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 céntimos 1903",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-7-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-7-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Resello sobre 50 céntimos 1914",
+     "explicacion": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "fotos": [
+      "O-xaf16fb498-propia-3.jpg",
+      "O-xaf16fb498-propia-4.jpg"
+     ],
+     "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xaf16fb498-8-escudo.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-8-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ],
+   "cantidad": 8,
+   "fotos": [
+    "O-xaf16fb498-propia-1.jpg",
+    "O-xaf16fb498-propia-2.jpg"
+   ]
   },
   "O-x84d6461b9": {
    "tengo": true,
@@ -20605,7 +20793,7 @@
   },
   {
    "id": "O-xaf16fb498",
-   "nombre": "1 colón 1923",
+   "nombre": "1 colón 1923 · resellos «UN COLON» sobre monedas de plata",
    "categoria": "1 colón",
    "seccion": "antano",
    "ref": "privado:cat-48.jpg"
