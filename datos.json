@@ -458,6 +458,8 @@
   "O-9b939ff5": {
    "tengo": true,
    "fotos": [
+    "O-9b939ff5-album.jpg",
+    "O-9b939ff5-lista-fechas.jpg",
     "coleccion-completa-10-colones-serie-d-con-variante.jpg",
     "coleccion-completa-10-colones-serie-d-con-variante-2.jpg",
     "coleccion-completa-10-colones-serie-d-con-variante-3.jpg",
@@ -475,18 +477,22 @@
    "fechaCompra": "2020-02-21",
    "origen": "reventa",
    "fechaVenta": "2026-11-21",
-   "notas": "Código: Colección completa fechas y variantes 10 colones serie D\nBillete de 10 colones. Serie D con variantes. Producto: Colección completa 10 colones serie D con variantes. Categoría: Billetes. Código: Colección completa fechas y variantes 10 colones serie D. Precio de venta: ₡200 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 25 a AU 55 (lote). Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Lote mixto en álbum: la mayoría con circulación leve, algunos nítidos; no calificable uno por uno.\nReverso: imagen de internet (no es foto propia), porque solo hay foto del frente.",
+   "notas": "Código: Colección completa fechas y variantes 10 colones serie D\nBillete de 10 colones. Serie D con variantes. Producto: Colección completa 10 colones serie D con variantes. Categoría: Billetes. Código: Colección completa fechas y variantes 10 colones serie D. Precio de venta: ₡200 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 25 a AU 55 (lote). Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Lote mixto en álbum: la mayoría con circulación leve, algunos nítidos; no calificable uno por uno.\nReverso: imagen de internet (no es foto propia), porque solo hay foto del frente.\n3D de la colección (29/11/2026): al frente, una página del álbum con los billetes; atrás, la lista de las 29 fechas de la serie D (fecha pequeña, grande, gringa, corrida, consecutivos, repetidor y error de impresión).",
    "anio": 1972,
    "reversoWeb": "privado:web-billete-10-colones-serie-d-reverso.jpg",
    "caras3d": {
-    "anverso": "fotos-3d/b-O-x885f202b7-billete-1.webp",
-    "reverso": "privado:web-billete-10-colones-serie-d-reverso.jpg"
+    "anverso": "fotos-3d/b-O-9b939ff5-album.webp",
+    "reverso": "fotos-3d/b-O-9b939ff5-lista.webp",
+    "nombres": [
+     "Álbum",
+     "Lista de fechas"
+    ]
    },
    "medida3d": {
-    "ancho": 155,
-    "alto": 67,
+    "ancho": 240,
+    "alto": 304,
     "grosor": 0.1,
-    "fuente": "Numista"
+    "fuente": "aproximado (página del álbum)"
    }
   },
   "O-bfeb6e5b": {
