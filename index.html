@@ -2255,6 +2255,7 @@
       if (r.precioVenta && r.costo) est.append('\n' + (r.precioVenta >= r.costo ? 'Ganancia: ' : 'Pérdida: ') + fmt(Math.abs(r.precioVenta - r.costo)));
     } else est.appendChild(tengo(id) ? el('span', 'inv', 'En la colección') : el('span', 'no', 'No la tengo'));
     if (cant(id) > 1 && (r.valor || r.costo)) est.append(conTabs ? '\n' + cant(id) + ' unidades en total' : '\nPrecios por unidad · ' + cant(id) + ' unidades');
+    if (r.destacado) { const dd = el('span', 'destacado', '★ ' + r.destacado); dd.style.cssText = 'display:block;margin-top:8px;color:#f5c542;font-weight:700;font-size:15px'; est.appendChild(dd); }
     if (r.producto) est.append('\n\nProducto: ' + r.producto);
     if (vars.length && vars[varSel].notas) est.appendChild(notasOrdenadas(vars[varSel].notas));
     if (r.notas) est.appendChild(notasOrdenadas(r.notas));
@@ -2617,6 +2618,7 @@
       const tx = el('div', 'tx');
       tx.append(el('span', '', p.moneda), el('small', '', p.coleccion + (reg(p.id).km ? ' · ' + reg(p.id).km : '') + (cant(p.id) > 1 ? ' · ' + cant(p.id) + ' unidades' : '')));
       { const c = textoCombo(p); if (c) tx.appendChild(el('small', 'combo', c)); }
+      { const dd = reg(p.id).destacado; if (dd) tx.appendChild(el('small', 'combo', '★ ' + dd)); } // pieza única o muy rara (Miguel): en dorado
       if (tengo(p.id)) tx.appendChild(el('small', 'fechaCons', 'Conseguida: ' + (fecha(r.fechaCompra) || 'sin fecha')));
       { const g = /Grado estimado( del lote)?[^:]*: ([^.]*?)(?: \(lote\))?\. Nivel: (.*?)\. Detalle/.exec(r.notas || ''); if (g) tx.appendChild(el('small', 'fechaCons', 'Grado' + (g[1] ? ' del lote' : '') + ': ' + g[2] + ' · ' + g[3].replace(/ \([^)]*\)/g, ''))); }
       if (p.seccion === 'ms-sueltas') {

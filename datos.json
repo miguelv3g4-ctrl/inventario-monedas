@@ -19343,6 +19343,39 @@
     "O-u1l18960803-billete-1.jpg",
     "O-u1l18960803-billete-2.jpg"
    ]
+  },
+  "O-xensayo1948": {
+   "tengo": true,
+   "cantidad": 1,
+   "valor": 800000,
+   "fechaValor": "2026-11-29",
+   "fuenteValor": "Miguel (29/11/2026)",
+   "destacado": "Moneda extremadamente rara: es un ensayo de moneda",
+   "km": "Ensayo (prueba) del KM# 182",
+   "notas": "¿Por qué es especial? Es un ensayo: una moneda de prueba que se hizo antes de fabricar las de verdad, para probar el diseño o el metal. Esta salió en latón dorado, mientras que las 50 céntimos de 1948 que circularon son plateadas (cobre-níquel). Es única y extremadamente rara.\nValor: 800 000 colones (Miguel, 29/11/2026).\nFotos propias (29/11/2026): junto a la de 1948 plateada, para comparar.",
+   "fotos": [
+    "O-xensayo1948-3.jpg",
+    "O-xensayo1948-4.jpg",
+    "O-xensayo1948-1.jpg",
+    "O-xensayo1948-2.jpg"
+   ],
+   "fotosCompra": [
+    "O-xensayo1948-1.jpg",
+    "O-xensayo1948-2.jpg"
+   ],
+   "medida3d": {
+    "diametro": 26,
+    "grosor": 1.48,
+    "canto": "Liso",
+    "grosor3d": 1.48,
+    "metal": "latón",
+    "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
+   },
+   "caras3d": {
+    "escudo": "fotos-3d/m-O-xensayo1948-escudo.webp",
+    "reverso": "fotos-3d/m-O-xensayo1948-valor.webp",
+    "fuenteEscudo": "Foto propia (29/11/2026)"
+   }
   }
  },
  "sueltas": {},
@@ -20479,6 +20512,12 @@
    "categoria": "50 céntimos",
    "seccion": "antano",
    "ref": "privado:cat-42.jpg"
+  },
+  {
+   "id": "O-xensayo1948",
+   "nombre": "50 céntimos 1948 · Ensayo dorado (latón)",
+   "categoria": "50 céntimos",
+   "seccion": "antano"
   },
   {
    "id": "O-xeb403d2e8",
