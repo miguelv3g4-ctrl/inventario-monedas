@@ -19441,8 +19441,7 @@
   },
   "O-morgan": {
    "tengo": true,
-   "cantidad": 1,
-   "notas": "Dólar Morgan de plata de Estados Unidos (1878-1921). En la foto solo se ve el lado del águila; falta ver el año del otro lado.\nFoto propia de la carpeta (29/11/2026), pequeña.",
+   "notas": "Moneda Fantasia de Estados Unidos (1878-1921). En la foto solo se ve el lado del águila; falta ver el año del otro lado.\nFoto propia de la carpeta (29/11/2026), pequeña.",
    "fotos": [
     "O-morgan-1.jpg"
    ],
@@ -22602,7 +22601,7 @@
   },
   {
    "id": "O-morgan",
-   "nombre": "1 dólar Morgan de plata (Estados Unidos) · año por confirmar",
+   "nombre": "1 dólar fantasia (Estados Unidos) · año por confirmar",
    "categoria": "Estados Unidos",
    "seccion": "coleccion-extranjera"
   },
