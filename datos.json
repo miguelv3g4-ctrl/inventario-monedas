@@ -19568,6 +19568,11 @@
     "reverso": "fotos-3d/m-O-xensayo1948-valor.webp",
     "fuenteEscudo": "Foto propia (29/11/2026)"
    }
+  },
+  "O-mx5irqiu": {
+   "tengo": true,
+   "valor": 45000,
+   "fechaValor": "2026-12-01"
   }
  },
  "sueltas": {},
@@ -23164,6 +23169,12 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "privado:ref-billete-O-41ae872b-1.jpg"
+  },
+  {
+   "id": "O-mx5irqiu",
+   "nombre": "10 centimos 1919",
+   "categoria": "10 céntimos",
+   "seccion": "antano"
   }
  ],
  "giros": {
