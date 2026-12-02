@@ -18718,7 +18718,6 @@
     "O-b20b4805026-billete-2.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-b20b4805026-a.webp",
     "reverso": "fotos-3d/b-O-b20b4805026-r.webp"
@@ -18730,7 +18729,9 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 20 colones serie B (1964-1970), número B 4805026.\nFotos propias del álbum (29/11/2026).",
-   "anio": 1970
+   "anio": 1970,
+   "valor": 20000,
+   "fechaValor": "2026-12-01"
   },
   "O-b50b2860989": {
    "fotos": [
