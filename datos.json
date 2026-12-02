@@ -13127,7 +13127,9 @@
    "fotosCompra": [
     "O-x4be3c8c6a-billete-1.jpg"
    ],
-   "cantidad": 1
+   "valor": 14000,
+   "fechaValor": "2026-12-01",
+   "fuenteValor": "Precio revendedor"
   },
   "O-xee3b77f00": {
    "tengo": false,
