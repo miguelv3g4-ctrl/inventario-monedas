@@ -19360,7 +19360,6 @@
     "O-b20c29684209-billete-1.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-b20c29684209-a.webp",
     "reverso": "fotos-3d/b-O-b20c29684209-r.webp"
@@ -19371,7 +19370,9 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 20 colones serie C, 7 de abril de 1983, número C 29684209.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+   "notas": "Banco Central de Costa Rica, 20 colones serie C, 7 de abril de 1983, número C 29684209.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual.",
+   "valor": 20000,
+   "fechaValor": "2026-12-01"
   },
   "O-u1e22067679": {
    "tengo": true,
