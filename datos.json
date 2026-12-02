@@ -13491,7 +13491,8 @@
    "fotosCompra": [
     "O-x977278c81-billete-1.jpg"
    ],
-   "cantidad": 1
+   "valor": 20000,
+   "fechaValor": "2026-12-02"
   },
   "O-msacfccd037": {
    "tengo": true,
