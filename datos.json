@@ -16379,7 +16379,9 @@
     "O-f422598c-billete-1.jpg",
     "O-f422598c-billete-2.jpg"
    ],
-   "cantidad": 1
+   "valor": 20000,
+   "fechaValor": "2026-12-01",
+   "fuenteValor": "Precio revendedor"
   },
   "O-fa249201": {
    "tengo": true,
