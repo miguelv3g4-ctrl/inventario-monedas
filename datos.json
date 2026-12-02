@@ -11834,7 +11834,7 @@
    }
   },
   "O-x1eac818a3": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
    "costo": 30000,
    "valor": 42000,
@@ -11857,7 +11857,7 @@
    }
   },
   "O-x32b16035a": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
    "costo": 30000,
    "valor": 42000,
