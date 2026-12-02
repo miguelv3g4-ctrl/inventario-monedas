@@ -19339,7 +19339,6 @@
     "O-b20c23808134-billete-1.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-b20c23808134-a.webp",
     "reverso": "fotos-3d/b-O-b20c23808134-r.webp"
@@ -19350,7 +19349,8 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 20 colones serie C (Cleto González Víquez), julio de 1982, número C 23808134.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+   "notas": "Banco Central de Costa Rica, 20 colones serie C (Cleto González Víquez), julio de 1982, número C 23808134.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual.",
+   "valor": 20000
   },
   "O-b20c29684209": {
    "fotos": [
