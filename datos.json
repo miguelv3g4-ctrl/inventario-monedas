@@ -10215,7 +10215,8 @@
    },
    "fotos": [
     "O-x2a2b56013-album-1.jpg"
-   ]
+   ],
+   "fechaValor": "2026-12-01"
   },
   "O-x9c1f9f746": {
    "tengo": false,
@@ -21477,7 +21478,7 @@
   },
   {
    "id": "O-x2a2b56013",
-   "nombre": "1 centavo 1866",
+   "nombre": "1 centavo 1886",
    "categoria": "1 centavo",
    "seccion": "antano"
   },
