@@ -11621,7 +11621,7 @@
    }
   },
   "O-x630ee3d25": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: 9Ds-GW microletra CB debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
    "costo": 30000,
    "valor": 42000,
