@@ -2135,7 +2135,7 @@
    }
   },
   "O-xbfc96e95d": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: Latón · Peso: 1,00 g · Diámetro: 15,00 mm · Canto: Liso\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 4900,
