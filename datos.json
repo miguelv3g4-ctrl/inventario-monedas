@@ -11710,7 +11710,9 @@
     "escudo": "privado:cara3d-O-x363d6a360-escudo.jpg",
     "reverso": "privado:cara3d-O-x363d6a360-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "cantidad": 2,
+   "fechaValor": "2026-12-01"
   },
   "O-xe42753b8d": {
    "tengo": false,
