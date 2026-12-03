@@ -4464,7 +4464,7 @@
    "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
-   "valor": 4900,
+   "valor": 3000,
    "valorEstimado": true,
    "km": "KM# 188.1",
    "fo": "FO# 7111",
@@ -4485,7 +4485,8 @@
     "reverso": "privado:cara3d-O-x873813965-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fechaValor": "2026-12-03"
   },
   "O-x87cb49299": {
    "tengo": true,
