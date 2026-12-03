@@ -4607,7 +4607,7 @@
    "tengo": true,
    "notas": "Material: Acero bañado en níquel · Peso: 3,19 g · Diámetro: 23,00 mm · Canto: Liso con inscripción liso con letras\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
-   "valor": 4900,
+   "valor": 3000,
    "valorEstimado": true,
    "km": "KM# 188.1a",
    "fo": "FO# 11426",
@@ -4631,7 +4631,8 @@
     "escudo": "privado:cara3d-O-x483025dee-escudo.jpg",
     "reverso": "privado:cara3d-O-x483025dee-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fechaValor": "2026-12-03"
   },
   "O-x7f3059237": {
    "tengo": true,
