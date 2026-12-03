@@ -4578,14 +4578,14 @@
    "cantidad": 2,
    "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor",
    "costo": 3500,
-   "valor": 500,
+   "valor": 3500,
    "km": "KM# 188.1",
    "fo": "FO# 7111",
    "fotosCompra": [
     "privado:anio-O-xae37c1a00-0.jpg",
     "privado:anio-O-xae37c1a00-1.jpg"
    ],
-   "fechaValor": "2026-11-20",
+   "fechaValor": "2026-12-03",
    "fuenteValor": "Precio revendedor",
    "origen": "reventa",
    "medida3d": {
