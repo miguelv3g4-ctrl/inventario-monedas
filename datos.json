@@ -4549,7 +4549,7 @@
    "tengo": true,
    "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
-   "valor": 4900,
+   "valor": 3000,
    "valorEstimado": true,
    "km": "KM# 188.1",
    "fo": "FO# 7111",
@@ -4570,7 +4570,8 @@
     "reverso": "privado:cara3d-O-x17a69bd37-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto de 25 céntimos 1969 con la fecha corregida a 1976 por Miguel (edición de imagen)"
-   }
+   },
+   "fechaValor": "2026-12-03"
   },
   "O-xae37c1a00": {
    "tengo": true,
