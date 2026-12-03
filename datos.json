@@ -4667,7 +4667,7 @@
    "cantidad": 4,
    "notas": "Material: Aluminio · Peso: 1,05 g · Diámetro: 17,00 mm · Canto: Estriado\nRepetidas: 3\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
-   "valor": 4900,
+   "valor": 3500,
    "valorEstimado": true,
    "km": "KM# 188.3",
    "fo": "FO# 5205",
@@ -4692,7 +4692,8 @@
     "reverso": "privado:cara3d-O-x8d45ec313-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fechaValor": "2026-12-03"
   },
   "O-x8211325fe": {
    "tengo": true,
