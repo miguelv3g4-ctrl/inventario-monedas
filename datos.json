@@ -19114,7 +19114,6 @@
     "O-bm5000c08735250-billete-2.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-bm5000c08735250-a.webp",
     "reverso": "fotos-3d/b-O-bm5000c08735250-r.webp"
@@ -19126,7 +19125,8 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número C 08735250.\nFotos propias del álbum (29/11/2026).",
-   "anio": 1999
+   "anio": 1999,
+   "valor": 12000
   },
   "O-bm5000c13750051": {
    "fotos": [
