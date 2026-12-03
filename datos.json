@@ -4256,14 +4256,14 @@
    "tengo": true,
    "notas": "Material: Latón · Peso: 3,50 g · Diámetro: 23,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor",
    "costo": 3500,
-   "valor": 5000,
+   "valor": 3000,
    "km": "KM# 181",
    "fo": "FO# 12989",
    "fotosCompra": [
     "privado:anio-O-x71768fc80-0.jpg",
     "privado:anio-O-x71768fc80-1.jpg"
    ],
-   "fechaValor": "2026-11-20",
+   "fechaValor": "2026-12-03",
    "fuenteValor": "Precio revendedor",
    "variantes": [
     {
