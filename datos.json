@@ -4358,7 +4358,7 @@
    "tengo": true,
    "notas": "Material: Latón · Peso: 3,50 g · Diámetro: 23,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
-   "valor": 4900,
+   "valor": 3000,
    "valorEstimado": true,
    "km": "KM# 181",
    "fo": "FO# 12989",
@@ -4401,7 +4401,8 @@
     "reverso": "privado:cara3d-O-xc9db761fe-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1946"
-   }
+   },
+   "fechaValor": "2026-12-03"
   },
   "O-x3b37ebb6e": {
    "tengo": true,
