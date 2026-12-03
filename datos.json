@@ -19090,7 +19090,6 @@
     "O-bm5000b15235388-billete-2.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "caras3d": {
     "anverso": "fotos-3d/b-O-bm5000b15235388-a.webp",
     "reverso": "fotos-3d/b-O-bm5000b15235388-r.webp"
@@ -19102,7 +19101,8 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 5 000 colones con la figura precolombina, número B 15235388.\nFotos propias del álbum (29/11/2026).",
-   "anio": 1996
+   "anio": 1996,
+   "valor": 10000
   },
   "O-bm5000c08735250": {
    "fotos": [
