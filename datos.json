@@ -19160,9 +19160,9 @@
     "O-bm10kemma58536838-billete-1.jpg"
    ],
    "tengo": true,
-   "cantidad": 1,
    "notas": "Banco Central de Costa Rica, 10 000 colones con Emma Gamboa, número A 58536838.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
-   "anio": 2005
+   "anio": 2005,
+   "valor": 15000
   },
   "O-b10d1417404": {
    "fotos": [
