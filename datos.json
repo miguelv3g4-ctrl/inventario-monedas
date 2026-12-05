@@ -19805,6 +19805,75 @@
    "tengo": true,
    "valor": 45000,
    "fechaValor": "2026-12-01"
+  },
+  "O-xreal1846": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Moneda de plata de 1 real de 1846, muy gastada. En la cara del árbol se lee el año 1846; la leyenda se ve a medias y no parece «LIBRE CREZCA FECUNDO», así que falta confirmar de qué país o ceca es. La otra cara (los volcanes) está lisa de tanto uso.\n¿Por qué es especial? Antes del colón y del peso, en Costa Rica se usaban reales de plata: 8 reales hacían 1 peso.\nFotos propias (29/11/2026).",
+   "fotos": [
+    "O-xreal1846-1.jpg",
+    "O-xreal1846-2.jpg"
+   ],
+   "medida3d": {
+    "diametro": 20,
+    "grosor": 1.05,
+    "grosor3d": 1.05,
+    "canto": "Liso",
+    "metal": "plata",
+    "fuente": "aproximado (1 real de plata, unos 3,4 g)"
+   },
+   "caras3d": {
+    "escudo": "fotos-3d/m-O-xreal1846-escudo.webp",
+    "reverso": "fotos-3d/m-O-xreal1846-valor.webp",
+    "fuenteEscudo": "Foto propia (29/11/2026)"
+   },
+   "anio": 1846
+  },
+  "O-xmreal1847": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Medio real de plata de 1847, de la ceca de Costa Rica (C.R., ensayador J.B.). En una cara los volcanes con el sol («REPUB. DEL CENT. DE AMER.»), en la otra el árbol de ceiba («LIBRE CREZCA FECUNDO»).\n¿Por qué es especial? Tiene un resello: un sellito redondo que se le estampó después para que siguiera valiendo. Las monedas con resello son más buscadas.\nFotos propias (29/11/2026).",
+   "fotos": [
+    "O-xmreal1847-1.jpg",
+    "O-xmreal1847-2.jpg"
+   ],
+   "medida3d": {
+    "diametro": 15,
+    "grosor": 0.95,
+    "grosor3d": 0.95,
+    "canto": "Liso",
+    "metal": "plata",
+    "fuente": "aproximado (½ real de plata, unos 1,7 g)"
+   },
+   "caras3d": {
+    "escudo": "fotos-3d/m-O-xmreal1847-escudo.webp",
+    "reverso": "fotos-3d/m-O-xmreal1847-valor.webp",
+    "fuenteEscudo": "Foto propia (29/11/2026)"
+   },
+   "anio": 1847
+  },
+  "O-xmreal1848": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Medio real de plata de 1848, de la ceca de Costa Rica (C.R., ensayador J.B.), con un resello redondo en la cara del árbol y un hueco perforado junto a la fecha.\n¿Por qué es especial? El resello hizo que siguiera valiendo; el hueco es de cuando la gente usaba algunas monedas como colgante.\nFotos propias (29/11/2026).",
+   "fotos": [
+    "O-xmreal1848-1.jpg",
+    "O-xmreal1848-2.jpg"
+   ],
+   "medida3d": {
+    "diametro": 15,
+    "grosor": 0.95,
+    "grosor3d": 0.95,
+    "canto": "Liso",
+    "metal": "plata",
+    "fuente": "aproximado (½ real de plata, unos 1,7 g)"
+   },
+   "caras3d": {
+    "escudo": "fotos-3d/m-O-xmreal1848-escudo.webp",
+    "reverso": "fotos-3d/m-O-xmreal1848-valor.webp",
+    "fuenteEscudo": "Foto propia (29/11/2026)"
+   },
+   "anio": 1848
   }
  },
  "sueltas": {},
@@ -20314,6 +20383,24 @@
    "nombre": "Medalla 500 años del Descubrimiento de Costa Rica (1502-2002) · por confirmar",
    "categoria": "Medallas",
    "seccion": "conmemorativas"
+  },
+  {
+   "id": "O-xreal1846",
+   "nombre": "1 real 1846 · país por confirmar",
+   "categoria": "Reales (antes de 1864)",
+   "seccion": "antano"
+  },
+  {
+   "id": "O-xmreal1847",
+   "nombre": "½ real 1847 · C.R. J.B. con resello",
+   "categoria": "Reales (antes de 1864)",
+   "seccion": "antano"
+  },
+  {
+   "id": "O-xmreal1848",
+   "nombre": "½ real 1848 · C.R. J.B. con resello y hueco",
+   "categoria": "Reales (antes de 1864)",
+   "seccion": "antano"
   },
   {
    "id": "O-x2c1903",
