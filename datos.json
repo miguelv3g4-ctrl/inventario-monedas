@@ -2177,9 +2177,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xbfc96e95d-escudo.webp",
-    "reverso": "fotos-3d/m-O-xbfc96e95d-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xbfc96e95d-e2.webp",
+    "reverso": "fotos-3d/m-O-xbfc96e95d-v2.webp"
    },
    "cantidad": 1
   },
@@ -3483,9 +3483,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xb402c067e-escudo.webp",
-    "reverso": "fotos-3d/m-O-xb402c067e-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xb402c067e-e2.webp",
+    "reverso": "fotos-3d/m-O-xb402c067e-v2.webp"
    },
    "cantidad": 1
   },
@@ -4545,9 +4545,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xccdcad173-escudo.webp",
-    "reverso": "fotos-3d/m-O-xccdcad173-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xccdcad173-e2.webp",
+    "reverso": "fotos-3d/m-O-xccdcad173-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "fotos": [
@@ -4565,9 +4565,9 @@
      ],
      "notas": "Miguel tiene dos de este año en el mismo cartón.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xccdcad173-2-escudo.webp",
-      "reverso": "fotos-3d/m-O-xccdcad173-2-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xccdcad173-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-xccdcad173-p1-v2.webp"
      },
      "propia": true
     }
@@ -4625,14 +4625,28 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xae37c1a00-escudo.webp",
-    "reverso": "fotos-3d/m-O-xae37c1a00-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xae37c1a00-e2.webp",
+    "reverso": "fotos-3d/m-O-xae37c1a00-v2.webp"
    },
    "fotos": [
     "O-xae37c1a00-propia-2.jpg",
     "O-xae37c1a00-propia-3.jpg",
     "O-xae37c1a00-propia-1.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Segunda moneda del mismo año",
+     "explicacion": "Miguel tiene dos de 1978.",
+     "fotos": [],
+     "notas": "Miguel tiene dos de 1978.",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xae37c1a00-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-xae37c1a00-p1-v2.webp"
+     },
+     "propia": true
+    }
    ]
   },
   "O-x483025dee": {
@@ -4662,9 +4676,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x483025dee-escudo.webp",
-    "reverso": "fotos-3d/m-O-x483025dee-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x483025dee-e2.webp",
+    "reverso": "fotos-3d/m-O-x483025dee-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "variantes": [
@@ -4677,9 +4691,9 @@
      ],
      "notas": "Versión proof (de colección, con acabado de espejo): el cartón de Miguel dice «PROOF». Se hizo con más cuidado que la de circulación, por eso brilla más.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-x483025dee-1-escudo.webp",
-      "reverso": "fotos-3d/m-O-x483025dee-1-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x483025dee-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x483025dee-p1-v2.webp"
      },
      "propia": true
     }
@@ -4708,9 +4722,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x7f3059237-escudo.webp",
-    "reverso": "fotos-3d/m-O-x7f3059237-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x7f3059237-e2.webp",
+    "reverso": "fotos-3d/m-O-x7f3059237-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "fotos": [
@@ -4727,9 +4741,9 @@
      ],
      "notas": "Miguel tiene dos de este año en el mismo cartón.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-x7f3059237-2-escudo.webp",
-      "reverso": "fotos-3d/m-O-x7f3059237-2-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x7f3059237-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x7f3059237-p1-v2.webp"
      },
      "propia": true
     }
@@ -4763,9 +4777,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x8d45ec313-escudo.webp",
-    "reverso": "fotos-3d/m-O-x8d45ec313-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x8d45ec313-e2.webp",
+    "reverso": "fotos-3d/m-O-x8d45ec313-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "variantes": [
@@ -4778,9 +4792,9 @@
      ],
      "notas": "Miguel tiene dos de este año en el mismo cartón.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-x8d45ec313-2-escudo.webp",
-      "reverso": "fotos-3d/m-O-x8d45ec313-2-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x8d45ec313-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x8d45ec313-p1-v2.webp"
      },
      "propia": true
     }
@@ -4807,9 +4821,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x8211325fe-escudo.webp",
-    "reverso": "fotos-3d/m-O-x8211325fe-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x8211325fe-e2.webp",
+    "reverso": "fotos-3d/m-O-x8211325fe-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "fotos": [
@@ -4846,9 +4860,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x66c01a2b8-escudo.webp",
-    "reverso": "fotos-3d/m-O-x66c01a2b8-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x66c01a2b8-e2.webp",
+    "reverso": "fotos-3d/m-O-x66c01a2b8-v2.webp"
    },
    "fechaValor": "2026-12-03"
   },
@@ -4978,6 +4992,42 @@
      ],
      "notas": "",
      "mismoAnio": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1886 GW9D",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xb580f96cc-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-xb580f96cc-p1-v2.webp"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1887",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xb580f96cc-p2-e2.webp",
+      "reverso": "fotos-3d/m-O-xb580f96cc-p2-v2.webp"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1887 · segunda",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xb580f96cc-p3-e2.webp",
+      "reverso": "fotos-3d/m-O-xb580f96cc-p3-v2.webp"
+     },
+     "propia": true
     }
    ],
    "medida3d": {
@@ -4989,9 +5039,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb580f96cc-escudo.jpg",
-    "reverso": "privado:cara3d-O-xb580f96cc-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xb580f96cc-e2.webp",
+    "reverso": "fotos-3d/m-O-xb580f96cc-v2.webp"
    },
    "fotos": [
     "O-xb580f96cc-propia-1.jpg",
@@ -5042,6 +5092,54 @@
      ],
      "notas": "",
      "mismoAnio": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1889",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x507cade4f-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x507cade4f-p1-v2.webp"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1890",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x507cade4f-p2-e2.webp",
+      "reverso": "fotos-3d/m-O-x507cade4f-p2-v2.webp"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1892",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x507cade4f-p3-e2.webp",
+      "reverso": "fotos-3d/m-O-x507cade4f-p3-v2.webp"
+     },
+     "propia": true
+    },
+    {
+     "nombre": "Mi moneda: sobre 25 centavos 1893",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x507cade4f-p4-e2.webp",
+      "reverso": "fotos-3d/m-O-x507cade4f-p4-v2.webp"
+     },
+     "propia": true
     }
    ],
    "medida3d": {
@@ -5053,9 +5151,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x507cade4f-escudo.webp",
-    "reverso": "fotos-3d/m-O-x507cade4f-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x507cade4f-e2.webp",
+    "reverso": "fotos-3d/m-O-x507cade4f-v2.webp"
    },
    "fotos": [
     "O-x507cade4f-propia-4.jpg",
@@ -5322,11 +5420,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xeb403d2e8-escudo.webp",
-    "reverso": "fotos-3d/m-O-xeb403d2e8-valor.webp",
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "alineacion": "medalla",
-    "montaje": "Alineación medalla: las dos caras quedan al derecho al girarla de lado. Las de 50 céntimos de 1965 son las únicas de Costa Rica que salieron todas así."
+    "montaje": "Alineación medalla: las dos caras quedan al derecho al girarla de lado. Las de 50 céntimos de 1965 son las únicas de Costa Rica que salieron todas así.",
+    "escudo": "fotos-3d/m-O-xeb403d2e8-e2.webp",
+    "reverso": "fotos-3d/m-O-xeb403d2e8-v2.webp"
    },
    "cantidad": 1
   },
@@ -5351,9 +5449,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xa5ccc1c22-escudo.webp",
-    "reverso": "fotos-3d/m-O-xa5ccc1c22-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xa5ccc1c22-e2.webp",
+    "reverso": "fotos-3d/m-O-xa5ccc1c22-v2.webp"
    },
    "fotos": [
     "O-xa5ccc1c22-propia-1.jpg",
@@ -5381,9 +5479,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x37b2aafbf-escudo.webp",
-    "reverso": "fotos-3d/m-O-x37b2aafbf-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x37b2aafbf-e2.webp",
+    "reverso": "fotos-3d/m-O-x37b2aafbf-v2.webp"
    },
    "fotos": [
     "O-x37b2aafbf-propia-1.jpg",
@@ -5411,9 +5509,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x201edf229-escudo.webp",
-    "reverso": "fotos-3d/m-O-x201edf229-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x201edf229-e2.webp",
+    "reverso": "fotos-3d/m-O-x201edf229-v2.webp"
    },
    "fotos": [
     "O-x201edf229-propia-1.jpg",
@@ -5464,9 +5562,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xdea505670-escudo.webp",
-    "reverso": "fotos-3d/m-O-xdea505670-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xdea505670-e2.webp",
+    "reverso": "fotos-3d/m-O-xdea505670-v2.webp"
    },
    "fotos": [
     "O-xdea505670-propia-1.jpg",
@@ -5518,9 +5616,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x72b788c96-escudo.webp",
-    "reverso": "fotos-3d/m-O-x72b788c96-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x72b788c96-e2.webp",
+    "reverso": "fotos-3d/m-O-x72b788c96-v2.webp"
    },
    "fotos": [
     "O-x72b788c96-propia-1.jpg",
@@ -5550,9 +5648,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x1184f6c99-escudo.webp",
-    "reverso": "fotos-3d/m-O-x1184f6c99-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x1184f6c99-e2.webp",
+    "reverso": "fotos-3d/m-O-x1184f6c99-v2.webp"
    },
    "fotos": [
     "O-x1184f6c99-propia-1.jpg",
@@ -5582,9 +5680,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x19ce19ac9-escudo.webp",
-    "reverso": "fotos-3d/m-O-x19ce19ac9-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x19ce19ac9-e2.webp",
+    "reverso": "fotos-3d/m-O-x19ce19ac9-v2.webp"
    },
    "fotos": [
     "O-x19ce19ac9-propia-1.jpg",
@@ -5612,9 +5710,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x65ebe4a8c-escudo.webp",
-    "reverso": "fotos-3d/m-O-x65ebe4a8c-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x65ebe4a8c-e2.webp",
+    "reverso": "fotos-3d/m-O-x65ebe4a8c-v2.webp"
    },
    "fotos": [
     "O-x65ebe4a8c-propia-1.jpg",
@@ -5644,9 +5742,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xef3acce12-escudo.webp",
-    "reverso": "fotos-3d/m-O-xef3acce12-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xef3acce12-e2.webp",
+    "reverso": "fotos-3d/m-O-xef3acce12-v2.webp"
    },
    "fotos": [
     "O-xef3acce12-propia-1.jpg",
@@ -5681,9 +5779,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x915a849cd-escudo.webp",
-    "reverso": "fotos-3d/m-O-x915a849cd-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x915a849cd-e2.webp",
+    "reverso": "fotos-3d/m-O-x915a849cd-v2.webp"
    },
    "variantes": [
     {
@@ -5695,9 +5793,9 @@
      ],
      "notas": "Segunda moneda de 1984 del mismo cartón. Su escudo se parece al de 1982 (posible KM# 209.1). Falta confirmar si es otra variante.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-x915a849cd-1-escudo.webp",
-      "reverso": "fotos-3d/m-O-x915a849cd-1-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x915a849cd-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x915a849cd-p1-v2.webp"
      },
      "propia": true
     }
@@ -5725,9 +5823,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xfbc18a8dd-escudo.webp",
-    "reverso": "fotos-3d/m-O-xfbc18a8dd-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xfbc18a8dd-e2.webp",
+    "reverso": "fotos-3d/m-O-xfbc18a8dd-v2.webp"
    },
    "fotos": [
     "O-xfbc18a8dd-propia-1.jpg",
@@ -5752,9 +5850,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xaf16fb498-2-escudo.webp",
-    "reverso": "fotos-3d/m-O-xaf16fb498-2-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xaf16fb498-e2.webp",
+    "reverso": "fotos-3d/m-O-xaf16fb498-v2.webp"
    },
    "variantes": [
     {
@@ -5766,9 +5864,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-1-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-1-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p1-v2.webp"
      },
      "propia": true
     },
@@ -5781,9 +5879,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-2-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-2-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p2-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p2-v2.webp"
      },
      "propia": true
     },
@@ -5796,9 +5894,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-3-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-3-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p3-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p3-v2.webp"
      },
      "propia": true
     },
@@ -5811,9 +5909,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-4-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-4-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p4-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p4-v2.webp"
      },
      "propia": true
     },
@@ -5826,9 +5924,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-5-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-5-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p5-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p5-v2.webp"
      },
      "propia": true
     },
@@ -5841,9 +5939,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-6-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-6-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p6-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p6-v2.webp"
      },
      "propia": true
     },
@@ -5856,9 +5954,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-7-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-7-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p7-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p7-v2.webp"
      },
      "propia": true
     },
@@ -5871,9 +5969,9 @@
      ],
      "notas": "Resello: en 1923 el gobierno le estampó a monedas de plata viejas un sello «UN COLON» por un lado y «1923» por el otro, y así pasaron a valer 1 colón. Debajo del sello se ve la moneda original.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xaf16fb498-8-escudo.webp",
-      "reverso": "fotos-3d/m-O-xaf16fb498-8-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xaf16fb498-p8-e2.webp",
+      "reverso": "fotos-3d/m-O-xaf16fb498-p8-v2.webp"
      },
      "propia": true
     }
@@ -7174,9 +7272,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x69f348fad-escudo.webp",
-    "reverso": "fotos-3d/m-O-x69f348fad-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x69f348fad-e2.webp",
+    "reverso": "fotos-3d/m-O-x69f348fad-v2.webp"
    },
    "fotos": [
     "O-x69f348fad-propia-1.jpg",
@@ -9400,9 +9498,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x41fa83d24-escudo.webp",
-    "reverso": "fotos-3d/m-O-x41fa83d24-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x41fa83d24-e2.webp",
+    "reverso": "fotos-3d/m-O-x41fa83d24-v2.webp"
    },
    "fotos": [
     "O-x41fa83d24-propia-1.jpg",
@@ -10520,9 +10618,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xd10a5095e-escudo.webp",
-    "reverso": "fotos-3d/m-O-xd10a5095e-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xd10a5095e-e2.webp",
+    "reverso": "fotos-3d/m-O-xd10a5095e-v2.webp"
    },
    "fotos": [
     "O-xd10a5095e-propia-1.jpg",
@@ -10712,9 +10810,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x579d6fb16-escudo.webp",
-    "reverso": "fotos-3d/m-O-x579d6fb16-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x579d6fb16-e2.webp",
+    "reverso": "fotos-3d/m-O-x579d6fb16-v2.webp"
    },
    "fotos": [
     "O-x579d6fb16-propia-1.jpg",
@@ -10767,10 +10865,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x00a26e295-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x00a26e295-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x00a26e295-e2.webp",
+    "reverso": "fotos-3d/m-O-x00a26e295-v2.webp"
    },
    "fotos": [
     "O-x00a26e295-propia-1.jpg"
@@ -10815,9 +10912,9 @@
      ],
      "notas": "Miguel tiene dos de 1889 en la misma bolsa del álbum.",
      "caras3d": {
-      "escudo": "fotos-3d/m-O-xfbcf86b5f-2-escudo.webp",
-      "reverso": "fotos-3d/m-O-xfbcf86b5f-2-valor.webp",
-      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-xfbcf86b5f-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-xfbcf86b5f-p1-v2.webp"
      },
      "propia": true
     }
@@ -10831,9 +10928,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: coinvarieties (KM 128: reeded)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xfbcf86b5f-escudo.webp",
-    "reverso": "fotos-3d/m-O-xfbcf86b5f-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xfbcf86b5f-e2.webp",
+    "reverso": "fotos-3d/m-O-xfbcf86b5f-v2.webp"
    },
    "fotos": [
     "O-xfbcf86b5f-propia-1.jpg",
@@ -10908,10 +11005,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x9a3268c79-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x9a3268c79-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x9a3268c79-e2.webp",
+    "reverso": "fotos-3d/m-O-x9a3268c79-v2.webp"
    },
    "fotos": [
     "O-x9a3268c79-propia-1.jpg"
@@ -10941,10 +11037,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xfde480533-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-xfde480533-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xfde480533-e2.webp",
+    "reverso": "fotos-3d/m-O-xfde480533-v2.webp"
    },
    "fotos": [
     "O-xfde480533-propia-1.jpg"
@@ -11065,9 +11160,9 @@
     "fuente": "Numista (KM 111): 19 mm y 2,536 g; grosor3d = peso / (densidad × área). Canto: catálogo Krause citado en coinvarieties (KM 111: reeded edge)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x6e6c3cea2-escudo.webp",
-    "reverso": "fotos-3d/m-O-x6e6c3cea2-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x6e6c3cea2-e2.webp",
+    "reverso": "fotos-3d/m-O-x6e6c3cea2-v2.webp"
    },
    "fotos": [
     "O-x6e6c3cea2-propia-1.jpg",
@@ -11267,9 +11362,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xdfb74d609-escudo.webp",
-    "reverso": "fotos-3d/m-O-xdfb74d609-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xdfb74d609-e2.webp",
+    "reverso": "fotos-3d/m-O-xdfb74d609-v2.webp"
    },
    "fotos": [
     "O-xdfb74d609-propia-1.jpg",
@@ -11278,7 +11373,7 @@
    "cantidad": 1
   },
   "O-x1338f502a": {
-   "tengo": false,
+   "tengo": true,
    "notas": "Material: 0.750 Plata · Peso: 2.5 · Diámetro: 18mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
    "costo": 30000,
    "valor": 42000,
@@ -11318,11 +11413,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1338f502a-escudo-r2-e.jpg",
-    "reverso": "privado:cara3d-O-x1338f502a-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1889"
-   }
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x1338f502a-e2.webp",
+    "reverso": "fotos-3d/m-O-x1338f502a-v2.webp"
+   },
+   "cantidad": 1
   },
   "O-x57e5bfbfa": {
    "tengo": true,
@@ -11391,10 +11486,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x70cf42be8-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-x70cf42be8-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1890"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x70cf42be8-e2.webp",
+    "reverso": "fotos-3d/m-O-x70cf42be8-v2.webp"
    },
    "fotos": [
     "O-x70cf42be8-propia-1.jpg"
@@ -11421,9 +11515,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xc9d18facf-escudo.webp",
-    "reverso": "fotos-3d/m-O-xc9d18facf-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xc9d18facf-e2.webp",
+    "reverso": "fotos-3d/m-O-xc9d18facf-v2.webp"
    },
    "fotos": [
     "O-xc9d18facf-propia-1.jpg",
@@ -11525,9 +11619,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: allnumis (KM 106: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1a6760e2e-escudo.jpg",
-    "reverso": "privado:cara3d-O-x1a6760e2e-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x1a6760e2e-e2.webp",
+    "reverso": "fotos-3d/m-O-x1a6760e2e-v2.webp"
    },
    "fotos": [
     "O-x1a6760e2e-propia-1.jpg"
@@ -11919,9 +12013,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: Numista (KM 130: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x363d6a360-escudo.jpg",
-    "reverso": "privado:cara3d-O-x363d6a360-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x363d6a360-e2.webp",
+    "reverso": "fotos-3d/m-O-x363d6a360-v2.webp"
    },
    "cantidad": 2,
    "fechaValor": "2026-12-01",
@@ -12044,10 +12138,9 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x85fa3bc88-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x85fa3bc88-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x85fa3bc88-e2.webp",
+    "reverso": "fotos-3d/m-O-x85fa3bc88-v2.webp"
    },
    "fotos": [
     "O-x85fa3bc88-propia-1.jpg"
@@ -12071,10 +12164,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: Numista (KM 130: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1eac818a3-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-x1eac818a3-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1892"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x1eac818a3-e2.webp",
+    "reverso": "fotos-3d/m-O-x1eac818a3-v2.webp"
    },
    "fotos": [
     "O-x1eac818a3-propia-1.jpg"
@@ -12118,6 +12210,18 @@
      "fotos": [],
      "notas": "",
      "mismoAnio": true
+    },
+    {
+     "nombre": "Segunda moneda (con marca redonda en el escudo)",
+     "explicacion": "",
+     "fotos": [],
+     "notas": "",
+     "caras3d": {
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+      "escudo": "fotos-3d/m-O-x32b16035a-p1-e2.webp",
+      "reverso": "fotos-3d/m-O-x32b16035a-p1-v2.webp"
+     },
+     "propia": true
     }
    ],
    "medida3d": {
@@ -12129,10 +12233,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: Numista (KM 130: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x32b16035a-escudo-r2-e.jpg",
-    "reverso": "privado:cara3d-O-x32b16035a-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1893"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x32b16035a-e2.webp",
+    "reverso": "fotos-3d/m-O-x32b16035a-v2.webp"
    },
    "fotos": [
     "O-x32b16035a-propia-1.jpg",
@@ -12400,9 +12503,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: catálogos (KM 112: reeded edge)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xd374888f5-escudo.webp",
-    "reverso": "fotos-3d/m-O-xd374888f5-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xd374888f5-e2.webp",
+    "reverso": "fotos-3d/m-O-xd374888f5-v2.webp"
    },
    "fechaValor": "2026-12-01",
    "fotos": [
@@ -12472,10 +12575,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: cnumis (KM 124: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x282e75903-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-x282e75903-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1885"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x282e75903-e2.webp",
+    "reverso": "fotos-3d/m-O-x282e75903-v2.webp"
    },
    "fotos": [
     "O-x282e75903-propia-1.jpg"
@@ -12534,10 +12636,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: cnumis (KM 124: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x45a09aff2-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-x45a09aff2-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1887"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x45a09aff2-e2.webp",
+    "reverso": "fotos-3d/m-O-x45a09aff2-v2.webp"
    },
    "fotos": [
     "O-x45a09aff2-propia-1.jpg"
@@ -15159,9 +15260,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-x21bc2c58c-escudo.webp",
-    "reverso": "fotos-3d/m-O-x21bc2c58c-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-x21bc2c58c-e2.webp",
+    "reverso": "fotos-3d/m-O-x21bc2c58c-v2.webp"
    }
   },
   "O-xccf62f81e": {
@@ -17804,9 +17905,9 @@
     "fuente": "Numista N# 53595; grosor3d = peso / (densidad × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-c53595-escudo.webp",
-    "reverso": "fotos-3d/m-O-c53595-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-c53595-e2.webp",
+    "reverso": "fotos-3d/m-O-c53595-v2.webp"
    },
    "cantidad": 1
   },
@@ -17841,9 +17942,9 @@
     "fuente": "Numista N# 55674; grosor3d = peso / (densidad × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-c55674-escudo.webp",
-    "reverso": "fotos-3d/m-O-c55674-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-c55674-e2.webp",
+    "reverso": "fotos-3d/m-O-c55674-v2.webp"
    },
    "cantidad": 1
   },
@@ -18112,9 +18213,9 @@
     "fuente": "Numista N# 160127; grosor3d = peso / (densidad × área). Grosor de Numista."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-c160127-escudo.webp",
-    "reverso": "fotos-3d/m-O-c160127-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-c160127-e2.webp",
+    "reverso": "fotos-3d/m-O-c160127-v2.webp"
    },
    "cantidad": 1
   },
@@ -19826,9 +19927,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-mx5irqiu-escudo.webp",
-    "reverso": "fotos-3d/m-O-mx5irqiu-valor.webp",
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-mx5irqiu-e2.webp",
+    "reverso": "fotos-3d/m-O-mx5irqiu-v2.webp"
    },
    "fotos": [
     "O-mx5irqiu-propia-1.jpg",
@@ -19853,9 +19954,9 @@
     "fuente": "aproximado (1 real de plata, unos 3,4 g)"
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xreal1846-escudo.webp",
-    "reverso": "fotos-3d/m-O-xreal1846-valor.webp",
-    "fuenteEscudo": "Foto propia (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xreal1846-e2.webp",
+    "reverso": "fotos-3d/m-O-xreal1846-v2.webp"
    },
    "anio": 1846
   },
@@ -19876,9 +19977,9 @@
     "fuente": "aproximado (½ real de plata, unos 1,7 g)"
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xmreal1847-escudo.webp",
-    "reverso": "fotos-3d/m-O-xmreal1847-valor.webp",
-    "fuenteEscudo": "Foto propia (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xmreal1847-e2.webp",
+    "reverso": "fotos-3d/m-O-xmreal1847-v2.webp"
    },
    "anio": 1847
   },
@@ -19899,9 +20000,9 @@
     "fuente": "aproximado (½ real de plata, unos 1,7 g)"
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xmreal1848-escudo.webp",
-    "reverso": "fotos-3d/m-O-xmreal1848-valor.webp",
-    "fuenteEscudo": "Foto propia (29/11/2026)"
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
+    "escudo": "fotos-3d/m-O-xmreal1848-e2.webp",
+    "reverso": "fotos-3d/m-O-xmreal1848-v2.webp"
    },
    "anio": 1848
   },
