@@ -4539,11 +4539,33 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xccdcad173-escudo.jpg",
-    "reverso": "privado:cara3d-O-xccdcad173-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "fotos-3d/m-O-xccdcad173-escudo.webp",
+    "reverso": "fotos-3d/m-O-xccdcad173-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "fotos": [
+    "O-xccdcad173-propia-1.jpg",
+    "O-xccdcad173-propia-2.jpg"
+   ],
+   "cantidad": 2,
+   "variantes": [
+    {
+     "nombre": "Segunda moneda del mismo año",
+     "explicacion": "Miguel tiene dos de este año en el mismo cartón.",
+     "fotos": [
+      "O-xccdcad173-propia-3.jpg",
+      "O-xccdcad173-propia-4.jpg"
+     ],
+     "notas": "Miguel tiene dos de este año en el mismo cartón.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-xccdcad173-2-escudo.webp",
+      "reverso": "fotos-3d/m-O-xccdcad173-2-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ]
   },
   "O-x17a69bd37": {
    "tengo": true,
@@ -4576,7 +4598,7 @@
   "O-xae37c1a00": {
    "tengo": true,
    "cantidad": 2,
-   "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor",
+   "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 3500,
    "valor": 3500,
    "km": "KM# 188.1",
@@ -4601,7 +4623,10 @@
     "reverso": "privado:cara3d-O-xae37c1a00-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+   },
+   "fotos": [
+    "O-xae37c1a00-propia-1.jpg"
+   ]
   },
   "O-x483025dee": {
    "tengo": true,
@@ -4616,6 +4641,8 @@
    ],
    "origen": "reventa",
    "fotos": [
+    "O-x483025dee-propia-3.jpg",
+    "O-x483025dee-propia-4.jpg",
     "O-x483025dee-video-escudo.jpg",
     "O-x483025dee-video-valor.jpg"
    ],
@@ -4628,15 +4655,33 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x483025dee-escudo.jpg",
-    "reverso": "privado:cara3d-O-x483025dee-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "fotos-3d/m-O-x483025dee-escudo.webp",
+    "reverso": "fotos-3d/m-O-x483025dee-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "variantes": [
+    {
+     "nombre": "Proof",
+     "explicacion": "Versión proof (de colección, con acabado de espejo): el cartón de Miguel dice «PROOF». Se hizo con más cuidado que la de circulación, por eso brilla más.",
+     "fotos": [
+      "O-x483025dee-propia-3.jpg",
+      "O-x483025dee-propia-4.jpg"
+     ],
+     "notas": "Versión proof (de colección, con acabado de espejo): el cartón de Miguel dice «PROOF». Se hizo con más cuidado que la de circulación, por eso brilla más.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-x483025dee-1-escudo.webp",
+      "reverso": "fotos-3d/m-O-x483025dee-1-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ],
+   "cantidad": 2
   },
   "O-x7f3059237": {
    "tengo": true,
-   "cantidad": 2,
+   "cantidad": 3,
    "notas": "Material: Aluminio · Peso: 1,10 g · Diámetro: 23,00 mm · Canto: Liso\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 3500,
@@ -4656,15 +4701,36 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x7f3059237-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x7f3059237-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "fotos-3d/m-O-x7f3059237-escudo.webp",
+    "reverso": "fotos-3d/m-O-x7f3059237-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "fotos": [
+    "O-x7f3059237-propia-1.jpg",
+    "O-x7f3059237-propia-2.jpg"
+   ],
+   "variantes": [
+    {
+     "nombre": "Segunda moneda del mismo año",
+     "explicacion": "Miguel tiene dos de este año en el mismo cartón.",
+     "fotos": [
+      "O-x7f3059237-propia-3.jpg",
+      "O-x7f3059237-propia-4.jpg"
+     ],
+     "notas": "Miguel tiene dos de este año en el mismo cartón.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-x7f3059237-2-escudo.webp",
+      "reverso": "fotos-3d/m-O-x7f3059237-2-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ]
   },
   "O-x8d45ec313": {
    "tengo": true,
-   "cantidad": 4,
+   "cantidad": 5,
    "notas": "Material: Aluminio · Peso: 1,05 g · Diámetro: 17,00 mm · Canto: Estriado\nRepetidas: 3\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nValor actual provisional: costo + 40 %.",
    "costo": 3500,
    "valor": 3500,
@@ -4676,6 +4742,8 @@
    ],
    "origen": "reventa",
    "fotos": [
+    "O-x8d45ec313-propia-3.jpg",
+    "O-x8d45ec313-propia-4.jpg",
     "O-x8d45ec313-video-escudo.jpg",
     "O-x8d45ec313-video-valor.jpg"
    ],
@@ -4688,12 +4756,28 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x8d45ec313-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x8d45ec313-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "escudo": "fotos-3d/m-O-x8d45ec313-escudo.webp",
+    "reverso": "fotos-3d/m-O-x8d45ec313-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "variantes": [
+    {
+     "nombre": "Segunda moneda del mismo año",
+     "explicacion": "Miguel tiene dos de este año en el mismo cartón.",
+     "fotos": [
+      "O-x8d45ec313-propia-5.jpg",
+      "O-x8d45ec313-propia-6.jpg"
+     ],
+     "notas": "Miguel tiene dos de este año en el mismo cartón.",
+     "caras3d": {
+      "escudo": "fotos-3d/m-O-x8d45ec313-2-escudo.webp",
+      "reverso": "fotos-3d/m-O-x8d45ec313-2-valor.webp",
+      "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+     },
+     "propia": true
+    }
+   ]
   },
   "O-x8211325fe": {
    "tengo": true,
@@ -4716,11 +4800,16 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x8211325fe-escudo.jpg",
-    "reverso": "privado:cara3d-O-x8211325fe-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "fotos-3d/m-O-x8211325fe-escudo.webp",
+    "reverso": "fotos-3d/m-O-x8211325fe-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "fotos": [
+    "O-x8211325fe-propia-1.jpg",
+    "O-x8211325fe-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x66c01a2b8": {
    "tengo": true,
@@ -4736,6 +4825,8 @@
    ],
    "origen": "reventa",
    "fotos": [
+    "O-x66c01a2b8-propia-3.jpg",
+    "O-x66c01a2b8-propia-4.jpg",
     "O-x66c01a2b8-video-escudo.jpg",
     "O-x66c01a2b8-video-valor.jpg"
    ],
@@ -4748,10 +4839,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x66c01a2b8-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x66c01a2b8-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "escudo": "fotos-3d/m-O-x66c01a2b8-escudo.webp",
+    "reverso": "fotos-3d/m-O-x66c01a2b8-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
    "fechaValor": "2026-12-03"
   },
@@ -4840,8 +4930,8 @@
    }
   },
   "O-xb580f96cc": {
-   "tengo": false,
-   "notas": "Material: Plata · Peso: 6,25 g · Diámetro: 25,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
+   "tengo": true,
+   "notas": "Material: Plata · Peso: 6,25 g · Diámetro: 25,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.\nMiguel tiene 3 de estas (álbum, 29/11/2026): sobre 25 centavos 1886 GW9D y dos de 1887.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -4895,11 +4985,17 @@
     "escudo": "privado:cara3d-O-xb580f96cc-escudo.jpg",
     "reverso": "privado:cara3d-O-xb580f96cc-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-xb580f96cc-propia-1.jpg",
+    "O-xb580f96cc-propia-2.jpg",
+    "O-xb580f96cc-propia-3.jpg"
+   ],
+   "cantidad": 3
   },
   "O-x507cade4f": {
-   "tengo": false,
-   "notas": "Material: Plata · Peso: 6,30 g · Diámetro: 25,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
+   "tengo": true,
+   "notas": "Material: Plata · Peso: 6,30 g · Diámetro: 25,00 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.\nMiguel tiene 4 de estas (álbum, 29/11/2026): sobre 25 centavos 1889, 1890, 1892 y 1893.",
    "costo": 4500,
    "valor": 6300,
    "valorEstimado": true,
@@ -4950,10 +5046,19 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x507cade4f-escudo.jpg",
-    "reverso": "privado:cara3d-O-x507cade4f-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-x507cade4f-escudo.webp",
+    "reverso": "fotos-3d/m-O-x507cade4f-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x507cade4f-propia-4.jpg",
+    "O-x507cade4f-propia-5.jpg",
+    "O-x507cade4f-propia-1.jpg",
+    "O-x507cade4f-propia-2.jpg",
+    "O-x507cade4f-propia-3.jpg",
+    "O-x507cade4f-propia-6.jpg"
+   ],
+   "cantidad": 4
   },
   "O-xe084069b3": {
    "tengo": false,
@@ -9279,14 +9384,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x41fa83d24-escudo.jpg",
-    "reverso": "privado:cara3d-O-x41fa83d24-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "nombres": [
-     "Valor",
-     "Diseño"
-    ]
-   }
+    "escudo": "fotos-3d/m-O-x41fa83d24-escudo.webp",
+    "reverso": "fotos-3d/m-O-x41fa83d24-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x41fa83d24-propia-1.jpg",
+    "O-x41fa83d24-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xc0213beb3": {
    "tengo": true,
@@ -11332,7 +11438,7 @@
   },
   "O-x1a6760e2e": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: en el reverso la ley aparece Ds y D\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nDiseño de arbolito (encina), 1864-1875. Valor de mercado entre ₡35 000 y ₡50 000 según la denominación.",
+   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: en el reverso la ley aparece Ds y D\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nDiseño de arbolito (encina), 1864-1875. Valor de mercado entre ₡35 000 y ₡50 000 según la denominación.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 45000,
    "km": "KM# 106",
@@ -11349,7 +11455,11 @@
     "escudo": "privado:cara3d-O-x1a6760e2e-escudo.jpg",
     "reverso": "privado:cara3d-O-x1a6760e2e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x1a6760e2e-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x50c709336": {
    "tengo": false,
@@ -11547,7 +11657,7 @@
   },
   "O-xfc97ea550": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: GW-9Ds microletra CB debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: GW-9Ds microletra CB debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11589,11 +11699,15 @@
     "escudo": "privado:cara3d-O-xfc97ea550-escudo.jpg",
     "reverso": "privado:cara3d-O-xfc97ea550-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-xfc97ea550-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x3a5a52068": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: 9Ds-GW microletra C debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: 9Ds-GW microletra C debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11635,11 +11749,15 @@
     "escudo": "privado:cara3d-O-x3a5a52068-escudo.jpg",
     "reverso": "privado:cara3d-O-x3a5a52068-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x3a5a52068-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x630ee3d25": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: 9Ds-GW microletra CB debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.25 · Diámetro: 25 mm\nVariante: 9Ds-GW microletra CB debajo del escudo\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11681,11 +11799,15 @@
     "escudo": "privado:cara3d-O-x630ee3d25-escudo.jpg",
     "reverso": "privado:cara3d-O-x630ee3d25-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+   },
+   "fotos": [
+    "O-x630ee3d25-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x363d6a360": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11729,7 +11851,10 @@
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "cantidad": 2,
-   "fechaValor": "2026-12-01"
+   "fechaValor": "2026-12-01",
+   "fotos": [
+    "O-x363d6a360-propia-1.jpg"
+   ]
   },
   "O-xe42753b8d": {
    "tengo": false,
@@ -11825,7 +11950,7 @@
   },
   "O-x85fa3bc88": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11850,11 +11975,15 @@
     "reverso": "privado:cara3d-O-x85fa3bc88-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+   },
+   "fotos": [
+    "O-x85fa3bc88-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x1eac818a3": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11873,11 +12002,15 @@
     "reverso": "privado:cara3d-O-x1eac818a3-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1892"
-   }
+   },
+   "fotos": [
+    "O-x1eac818a3-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x32b16035a": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 6.3 · Diámetro: 25 mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.\nMiguel tiene 2: una de ellas con una marca redonda en el escudo.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -11927,7 +12060,12 @@
     "reverso": "privado:cara3d-O-x32b16035a-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1893"
-   }
+   },
+   "fotos": [
+    "O-x32b16035a-propia-1.jpg",
+    "O-x32b16035a-propia-2.jpg"
+   ],
+   "cantidad": 2
   },
   "O-xc68c47c19": {
    "tengo": false,
@@ -12189,12 +12327,16 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: catálogos (KM 112: reeded edge)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xd374888f5-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-xd374888f5-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1875"
+    "escudo": "fotos-3d/m-O-xd374888f5-escudo.webp",
+    "reverso": "fotos-3d/m-O-xd374888f5-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
-   "fechaValor": "2026-12-01"
+   "fechaValor": "2026-12-01",
+   "fotos": [
+    "O-xd374888f5-propia-1.jpg",
+    "O-xd374888f5-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xb997f5c30": {
    "tengo": false,
@@ -12238,7 +12380,7 @@
   },
   "O-x282e75903": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 12.5 · Diámetro: 31mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 12.5 · Diámetro: 31mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -12261,7 +12403,11 @@
     "reverso": "privado:cara3d-O-x282e75903-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1885"
-   }
+   },
+   "fotos": [
+    "O-x282e75903-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xc3f0b1ece": {
    "tengo": false,
@@ -12297,7 +12443,7 @@
   },
   "O-x45a09aff2": {
    "tengo": true,
-   "notas": "Material: 0.750 Plata · Peso: 12.5 · Diámetro: 31mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: 0.750 Plata · Peso: 12.5 · Diámetro: 31mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nValor actual provisional: costo + 40 %.\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
    "costo": 30000,
    "valor": 42000,
    "valorEstimado": true,
@@ -12319,7 +12465,11 @@
     "reverso": "privado:cara3d-O-x45a09aff2-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real de una moneda de 1887"
-   }
+   },
+   "fotos": [
+    "O-x45a09aff2-propia-1.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xa911d1b1d": {
    "tengo": false,
@@ -17556,6 +17706,8 @@
    "fechaValor": "2026-11-29",
    "fuenteValor": "Numista (mejor grado, unos $31)",
    "fotos": [
+    "O-c53595-propia-1.jpg",
+    "O-c53595-propia-2.jpg",
     "privado:cat-c53595.jpg"
    ],
    "variantes": [
@@ -17577,15 +17729,11 @@
     "fuente": "Numista N# 53595; grosor3d = peso / (densidad × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-c53595-escudo.jpg",
-    "reverso": "privado:cara3d-O-c53595-reverso.jpg",
-    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
-    "nombres": [
-     "Diseño",
-     "Escudo"
-    ],
-    "fuenteEscudo": "Foto de Numista (N# 53595)"
-   }
+    "escudo": "fotos-3d/m-O-c53595-escudo.webp",
+    "reverso": "fotos-3d/m-O-c53595-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "cantidad": 1
   },
   "O-c55674": {
    "tengo": true,
@@ -17595,6 +17743,8 @@
    "fechaValor": "2026-11-29",
    "fuenteValor": "Numista (mejor grado, unos $48)",
    "fotos": [
+    "O-c55674-propia-1.jpg",
+    "O-c55674-propia-2.jpg",
     "privado:cat-c55674.jpg"
    ],
    "variantes": [
@@ -17616,15 +17766,11 @@
     "fuente": "Numista N# 55674; grosor3d = peso / (densidad × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-c55674-escudo.jpg",
-    "reverso": "privado:cara3d-O-c55674-reverso.jpg",
-    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
-    "nombres": [
-     "Diseño",
-     "Escudo"
-    ],
-    "fuenteEscudo": "Foto de Numista (N# 55674)"
-   }
+    "escudo": "fotos-3d/m-O-c55674-escudo.webp",
+    "reverso": "fotos-3d/m-O-c55674-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "cantidad": 1
   },
   "O-c309651": {
    "tengo": false,
@@ -17868,6 +18014,8 @@
    "fechaValor": "2026-11-29",
    "fuenteValor": "Numista (mejor grado, unos $39)",
    "fotos": [
+    "O-c160127-propia-1.jpg",
+    "O-c160127-propia-2.jpg",
     "privado:cat-c160127.jpg"
    ],
    "variantes": [
@@ -17889,15 +18037,11 @@
     "fuente": "Numista N# 160127; grosor3d = peso / (densidad × área). Grosor de Numista."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-c160127-escudo.jpg",
-    "reverso": "privado:cara3d-O-c160127-reverso.jpg",
-    "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
-    "nombres": [
-     "Diseño",
-     "Escudo"
-    ],
-    "fuenteEscudo": "Foto de Numista (N# 160127)"
-   }
+    "escudo": "fotos-3d/m-O-c160127-escudo.webp",
+    "reverso": "fotos-3d/m-O-c160127-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "cantidad": 1
   },
   "O-c143117": {
    "tengo": false,
