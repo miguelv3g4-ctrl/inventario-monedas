@@ -3468,6 +3468,8 @@
     }
    ],
    "fotos": [
+    "O-xb402c067e-propia-3.jpg",
+    "O-xb402c067e-propia-4.jpg",
     "privado:carton-O-xb402c067e.jpg",
     "O-xb402c067e-especial-10.jpg",
     "O-xb402c067e-propia-2.jpg"
@@ -3481,9 +3483,9 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb402c067e-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-xb402c067e-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "fotos-3d/m-O-xb402c067e-escudo.webp",
+    "reverso": "fotos-3d/m-O-xb402c067e-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
    "cantidad": 1
   },
@@ -4602,7 +4604,7 @@
   "O-xae37c1a00": {
    "tengo": true,
    "cantidad": 2,
-   "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.",
+   "notas": "Material: Cobre-níquel · Peso: 3,46 g · Diámetro: 23,00 mm · Canto: Liso con inscripción BCCR-BCCR-BCCR-BCCR\nRepetidas: 1\nFuente: Excel monedas costa rica, hoja \"25 centimos\".\nPrecio revendedor\nFoto propia del álbum (29/11/2026); el 3D sigue con la imagen de catálogo porque en el video solo se ve una cara.\nMiguel tiene 2 de 1978 (álbum, 29/11/2026). En el video, la fecha de una se leyó al ampliar: 1978.",
    "costo": 3500,
    "valor": 3500,
    "km": "KM# 188.1",
@@ -4623,12 +4625,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xae37c1a00-escudo-r-e.jpg",
-    "reverso": "privado:cara3d-O-xae37c1a00-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "escudo": "fotos-3d/m-O-xae37c1a00-escudo.webp",
+    "reverso": "fotos-3d/m-O-xae37c1a00-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
    },
    "fotos": [
+    "O-xae37c1a00-propia-2.jpg",
+    "O-xae37c1a00-propia-3.jpg",
     "O-xae37c1a00-propia-1.jpg"
    ]
   },
@@ -7167,10 +7170,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x69f348fad-escudo.jpg",
-    "reverso": "privado:cara3d-O-x69f348fad-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
-   }
+    "escudo": "fotos-3d/m-O-x69f348fad-escudo.webp",
+    "reverso": "fotos-3d/m-O-x69f348fad-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-x69f348fad-propia-1.jpg",
+    "O-x69f348fad-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x150f54e4a": {
    "tengo": true,
@@ -19804,12 +19812,30 @@
   "O-mx5irqiu": {
    "tengo": true,
    "valor": 45000,
-   "fechaValor": "2026-12-01"
+   "fechaValor": "2026-12-01",
+   "medida3d": {
+    "diametro": 18,
+    "grosor": 0.92,
+    "canto": "Liso",
+    "grosor3d": 0.92,
+    "metal": "latón",
+    "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
+   },
+   "caras3d": {
+    "escudo": "fotos-3d/m-O-mx5irqiu-escudo.webp",
+    "reverso": "fotos-3d/m-O-mx5irqiu-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-mx5irqiu-propia-1.jpg",
+    "O-mx5irqiu-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-xreal1846": {
    "tengo": true,
    "cantidad": 1,
-   "notas": "Moneda de plata de 1 real de 1846, muy gastada. En la cara del árbol se lee el año 1846; la leyenda se ve a medias y no parece «LIBRE CREZCA FECUNDO», así que falta confirmar de qué país o ceca es. La otra cara (los volcanes) está lisa de tanto uso.\n¿Por qué es especial? Antes del colón y del peso, en Costa Rica se usaban reales de plata: 8 reales hacían 1 peso.\nFotos propias (29/11/2026).",
+   "notas": "Moneda de plata de 1 real de 1846, de Costa Rica, con la cara del árbol (la ceiba) y el año 1846. Ya está resellada con el león pasante. Según Miguel, es la primera conmemorativa de Costa Rica.\n¿Por qué es especial? Antes del colón y del peso se usaban reales de plata: 8 reales hacían 1 peso. El resello del león pasante es un sellito con un león caminando que se le estampó después para que siguiera valiendo.\nLa otra cara está lisa de tanto uso.\nFotos propias (29/11/2026).",
    "fotos": [
     "O-xreal1846-1.jpg",
     "O-xreal1846-2.jpg"
@@ -19874,6 +19900,20 @@
     "fuenteEscudo": "Foto propia (29/11/2026)"
    },
    "anio": 1848
+  },
+  "O-xbarra1g": {
+   "tengo": true,
+   "cantidad": 1,
+   "notas": "Barrita de plata pura (.999) de 1 gramo, con una figura grabada al frente; el reverso es liso. Fue un regalo para Miguel.\nNo es una moneda: es un lingote pequeñito, una forma de guardar plata.\nFotos propias (29/11/2026).",
+   "fotos": [
+    "O-xbarra1g-1.jpg",
+    "O-xbarra1g-2.jpg",
+    "O-xbarra1g-3.jpg"
+   ],
+   "fotosCompra": [
+    "O-xbarra1g-1.jpg"
+   ],
+   "origen": "regalo"
   }
  },
  "sueltas": {},
@@ -20386,7 +20426,7 @@
   },
   {
    "id": "O-xreal1846",
-   "nombre": "1 real 1846 · país por confirmar",
+   "nombre": "1 real 1846 · Costa Rica, resellado con león pasante",
    "categoria": "Reales (antes de 1864)",
    "seccion": "antano"
   },
@@ -22801,6 +22841,12 @@
    "categoria": "Estados Unidos",
    "seccion": "coleccion-extranjera",
    "ref": "fotos/bullion-collection-abierta.jpg"
+  },
+  {
+   "id": "O-xbarra1g",
+   "nombre": "Barrita de plata de 1 gramo (.999 fine silver)",
+   "categoria": "Lingotes de plata",
+   "seccion": "coleccion-extranjera"
   },
   {
    "id": "O-x21bc2c58c",
