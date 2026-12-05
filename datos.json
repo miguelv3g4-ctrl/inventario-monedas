@@ -5624,7 +5624,7 @@
   },
   "O-xef3acce12": {
    "tengo": true,
-   "notas": "Material: Acero inoxidable · Peso: 2,18 g · Diámetro: 19,11 mm · Canto: Liso\nVariante: Barco grande - Letras de la cinta incusas\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.",
+   "notas": "Material: Acero inoxidable · Peso: 2,18 g · Diámetro: 19,11 mm · Canto: Liso\nVariante: Barco grande - Letras de la cinta incusas\nFuente: Excel monedas costa rica, hoja \"50 centimos\".\nValor actual provisional: costo + 40 %.\nFotos propias (29/11/2026): la moneda estaba aparte, en una bolsita; Miguel confirmó que es la de 1983.",
    "costo": 3500,
    "valor": 4900,
    "valorEstimado": true,
@@ -5644,11 +5644,15 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xef3acce12-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-xef3acce12-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
-   }
+    "escudo": "fotos-3d/m-O-xef3acce12-escudo.webp",
+    "reverso": "fotos-3d/m-O-xef3acce12-valor.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)"
+   },
+   "fotos": [
+    "O-xef3acce12-propia-1.jpg",
+    "O-xef3acce12-propia-2.jpg"
+   ],
+   "cantidad": 1
   },
   "O-x915a849cd": {
    "tengo": true,
