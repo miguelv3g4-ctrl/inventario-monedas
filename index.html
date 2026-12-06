@@ -1876,18 +1876,19 @@
     vitrina.querySelector('.vtOpciones').textContent = '';
     const acr = [], est = [];
     { const ver = versionesAcrilico(nombre), NOMBRE = { color: 'Proof color', espejo: 'Proof sin color (BU)', mate: 'MS mate' };
-      for (const v of ['color', 'espejo', 'mate']) if (ver[v] && (v === 'color' || sinColor)) acr.push({ modo: 'acrilico', acabado: v, pieza: null, txt: NOMBRE[v] + (ver[v].length > 1 ? ' · ' + ver[v].length + ' piezas' : '') });
-      if (!acr.length) acr.push({ modo: 'acrilico', acabado: 'color', pieza: null, txt: 'Proof color' }); }
-    for (const x of H.piezas.filter(x => x.moneda === nombre && x.tipo === 'Estuche')) est.push({ modo: 'estuche', acabado: 'color', pieza: x.id, txt: 'Estuche ' + (serieDe(x.id) ? 'serie ' + serieDe(x.id) : 'sin serie') + (tengo(x.id) ? '' : ' · me falta') });
-    if (!est.length) est.push({ modo: 'estuche', acabado: 'color', pieza: null, txt: 'Estuche' });
+      for (const v of ['color', 'espejo', 'mate']) { const mias = (ver[v] || []).filter(id => tengo(id) && !reg(id).vendida); // Miguel: solo las que tiene marcadas
+        if (mias.length && (v === 'color' || sinColor)) for (const id of mias) acr.push({ modo: 'acrilico', acabado: v, pieza: id, txt: NOMBRE[v] + (mias.length > 1 ? ' · ' + (mias.indexOf(id) + 1) + ' de ' + mias.length : '') }); }
+    }
+    for (const x of H.piezas.filter(x => x.moneda === nombre && x.tipo === 'Estuche' && tengo(x.id) && !reg(x.id).vendida)) est.push({ modo: 'estuche', acabado: 'color', pieza: x.id, txt: 'Estuche ' + (serieDe(x.id) ? 'serie ' + serieDe(x.id) : 'sin serie') + (tengo(x.id) ? '' : ' · me falta') });
     const grupo = vitrina.querySelector('.vtGrupo'); grupo.textContent = '';
-    const filas = enAcrilico ? [['En acrílico', acr, 300]] : [['En estuche', est, 420]], total = filas[0][1].length; while (vitrina._Vs.length < total) vitrina._Vs.push(nuevaEscena());
+    const filas = enAcrilico ? [['En acrílico', acr, 300]] : [['En estuche', est, 420]], total = Math.max(1, filas[0][1].length); while (vitrina._Vs.length < total) vitrina._Vs.push(nuevaEscena());
     const anchoVent = Math.min(window.innerWidth - 30, total * (enAcrilico ? 300 : 420) + 40);
     vitrina.querySelector('.vtVentana').style.width = anchoVent + 'px';
     const alto = Math.max(200, window.innerHeight - 260);
     let k = 0;
     for (const [tit, lista, ancho] of filas) {
       const fila = el('div', 'vtFila'); fila.appendChild(el('div', 'vtFilaTit', tit + ' · ' + lista.length)); const cont = el('div', 'vtFilaItems'); fila.appendChild(cont); grupo.appendChild(fila);
+      if (!lista.length) cont.appendChild(el('p', 'vtNotaGrupo', enAcrilico ? 'Todavía no tiene ningún acrílico de esta moneda marcado como «La tengo».' : 'Todavía no tiene ningún estuche de esta moneda marcado como «La tengo».'));
       const anchoUno = Math.max(140, Math.min(ancho, (anchoVent - 40) / lista.length - 12));
       for (const it of lista) { const V = vitrina._Vs[k++], caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', it.txt), V); cont.appendChild(caja);
         llenarEscena(V, nombre, archivo, den, it.modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, alto, it.modo === 'acrilico'); V.style.width = anchoUno + 'px'; } // sin ancho la escena se encogía a cero y no se veía nada
