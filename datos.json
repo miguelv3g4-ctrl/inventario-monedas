@@ -4717,9 +4717,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x483025dee-e2.webp",
-    "reverso": "fotos-3d/m-O-x483025dee-v2.webp"
+    "fuenteEscudo": "Foto nítida de Numista del 25 céntimos 1980 (mismo año y tipo)",
+    "escudo": "privado:cara3d-O-x483025dee-escudo-n.jpg",
+    "reverso": "privado:cara3d-O-x483025dee-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x483025dee-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x483025dee-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "variantes": [
@@ -4819,10 +4821,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 2 colones 1983 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "escudo": "privado:cara3d-O-xd472064ed-escudo.jpg",
-    "reverso": "fotos-3d/m-O-x8d45ec313-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-x8d45ec313-e2.webp"
+    "fuenteEscudo": "Foto nítida de Numista del 25 céntimos 1983 (mismo año y tipo)",
+    "escudo": "privado:cara3d-O-x8d45ec313-escudo-n.jpg",
+    "reverso": "privado:cara3d-O-x8d45ec313-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x8d45ec313-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x8d45ec313-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "variantes": [
@@ -4864,9 +4867,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x8211325fe-e2.webp",
-    "reverso": "fotos-3d/m-O-x8211325fe-v2.webp"
+    "fuenteEscudo": "Foto nítida del 25 céntimos 1983 (Numista) con solo el último número cambiado a 1986; el resto es la foto real",
+    "escudo": "privado:cara3d-O-x8211325fe-escudo-g.jpg",
+    "reverso": "privado:cara3d-O-x8d45ec313-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x8211325fe-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x8211325fe-v2.webp"
    },
    "fechaValor": "2026-12-03",
    "fotos": [
@@ -4905,8 +4910,9 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1989 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-xc3cc41333-escudo-r.jpg",
-    "reverso": "fotos-3d/m-O-x66c01a2b8-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-x66c01a2b8-e2.webp"
+    "reverso": "privado:cara3d-O-x8d45ec313-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x66c01a2b8-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x66c01a2b8-v2.webp"
    },
    "fechaValor": "2026-12-03"
   },
@@ -5760,7 +5766,7 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1982 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-x1ad793dad-escudo-h3.jpg",
-    "reverso": "fotos-3d/m-O-x915a849cd-v2.webp",
+    "reverso": "privado:cara3d-O-x65ebe4a8c-reverso-n.jpg",
     "escudoAnterior": "fotos-3d/m-O-x65ebe4a8c-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-x65ebe4a8c-v2.webp"
    },
@@ -5794,7 +5800,7 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 2 colones 1983 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-xd472064ed-escudo.jpg",
-    "reverso": "fotos-3d/m-O-x915a849cd-v2.webp",
+    "reverso": "privado:cara3d-O-x65ebe4a8c-reverso-n.jpg",
     "escudoAnterior": "fotos-3d/m-O-xef3acce12-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-xef3acce12-v2.webp"
    },
@@ -5877,7 +5883,8 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-xfbc18a8dd-e2.webp",
-    "reverso": "fotos-3d/m-O-xfbc18a8dd-v2.webp"
+    "reverso": "privado:cara3d-O-x65ebe4a8c-reverso-n.jpg",
+    "reversoAnterior": "fotos-3d/m-O-xfbc18a8dd-v2.webp"
    },
    "fotos": [
     "O-xfbc18a8dd-propia-1.jpg",
@@ -7344,8 +7351,9 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1993 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-xdab5e83ad-escudo-r-e.jpg",
-    "reverso": "fotos-3d/m-O-x69f348fad-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-x69f348fad-e2.webp"
+    "reverso": "privado:cara3d-O-xce08bf122-reverso.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x69f348fad-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x69f348fad-v2.webp"
    },
    "fotos": [
     "O-x69f348fad-propia-1.jpg",
@@ -10884,11 +10892,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x579d6fb16-e2.webp",
+    "fuenteEscudo": "Foto nítida del 50 centavos 1886 (catálogo) con solo el último número de la fecha cambiado a 1885; el resto es la foto real (regla de Miguel 06/12/2026), ajustado al diámetro del 5 centavos",
+    "escudo": "privado:cara3d-O-x282e75903-escudo-g.jpg",
     "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
     "reversoAnterior": "fotos-3d/m-O-x579d6fb16-v2.webp",
-    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas).",
+    "escudoAnterior": "fotos-3d/m-O-x579d6fb16-e2.webp"
    },
    "fotos": [
     "O-x579d6fb16-propia-1.jpg",
@@ -12685,11 +12694,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: cnumis (KM 124: reeded)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x282e75903-e2.webp",
+    "fuenteEscudo": "Foto nítida del 50 centavos 1886 (catálogo) con solo el último número de la fecha cambiado a 1885; el resto es la foto real (regla de Miguel 06/12/2026)",
+    "escudo": "privado:cara3d-O-x282e75903-escudo-g.jpg",
     "reverso": "privado:cara3d-O-xc3f0b1ece-reverso-e.jpg",
     "reversoAnterior": "fotos-3d/m-O-x282e75903-v2.webp",
-    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas).",
+    "escudoAnterior": "fotos-3d/m-O-x282e75903-e2.webp"
    },
    "fotos": [
     "O-x282e75903-propia-1.jpg"
