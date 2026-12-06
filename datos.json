@@ -6406,7 +6406,7 @@
    "origen": "reventa",
    "costo": 500,
    "fotos": [
-    "privado:foto-O-x1ad793dad-nitida-1.jpg",
+    "privado:foto-O-x1ad793dad-nitida-2.jpg",
     "O-x1ad793dad-video-valor.jpg"
    ],
    "medida3d": {
@@ -6418,9 +6418,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1ad793dad-escudo.jpg",
+    "escudo": "privado:cara3d-O-x1ad793dad-escudo-h.jpg",
     "reverso": "privado:cara3d-O-x1ad793dad-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "escudoAnterior": "privado:cara3d-O-x1ad793dad-escudo.jpg",
+    "fuenteEscudo": "Escudo nítido de moneda huésped del mismo año; la fecha se dejó nítida con IA (regla de Miguel, 06/12/2026)."
    },
    "fotosAnteriores": [
     "O-x1ad793dad-video-escudo.jpg",
