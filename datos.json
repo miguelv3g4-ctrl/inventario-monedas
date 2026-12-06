@@ -7665,11 +7665,11 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x11bee65fb-escudo-e.webp",
+    "escudo": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
     "reverso": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x7567e6ed2-escudo.webp",
-    "fuenteEscudo": "Escudo del mismo año tomado de 10 colones 2005 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
+    "fuenteEscudo": "Escudo del mismo año (2005) tomado del 500 colones 2005 (foto nítida de Numista), pasado a tono plateado y ajustado al diámetro (regla de Miguel 06/12/2026)",
     "reversoAnterior": "fotos-3d/O-x7567e6ed2-reverso-e.webp"
    }
   },
@@ -8238,10 +8238,12 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x11bee65fb-escudo-e.webp",
+    "escudo": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
     "reverso": "privado:cara3d-O-xfd1398080-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "fotos-3d/O-x11bee65fb-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x11bee65fb-reverso.webp",
+    "escudoAnterior": "fotos-3d/O-x11bee65fb-escudo-e.webp",
+    "fuenteEscudo": "Escudo del mismo año (2005) tomado del 500 colones 2005 (foto nítida de Numista), pasado a tono plateado y ajustado al diámetro (regla de Miguel 06/12/2026)"
    }
   },
   "O-x2bfc2e585": {
