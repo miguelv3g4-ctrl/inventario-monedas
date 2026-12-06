@@ -1872,7 +1872,7 @@
     for (const V of vitrina._Vs) V.vaciar();
     // Miguel: todas las presentaciones al mismo tiempo, sin botones: arriba las de acrilico (proof color, BU, MS), abajo todos los estuches
     const sinColor = caraSinColor(nombre);
-    vitrina.querySelector('.vtTitulo b').textContent = nombre + ' · todas sus presentaciones';
+    const enAcrilico = modo === 'acrilico'; vitrina.querySelector('.vtTitulo b').textContent = nombre + (enAcrilico ? ' · todas en acrílico' : ' · todos sus estuches');
     vitrina.querySelector('.vtOpciones').textContent = '';
     const acr = [], est = [];
     { const ver = versionesAcrilico(nombre), NOMBRE = { color: 'Proof color', espejo: 'Proof sin color (BU)', mate: 'MS mate' };
@@ -1881,18 +1881,19 @@
     for (const x of H.piezas.filter(x => x.moneda === nombre && x.tipo === 'Estuche')) est.push({ modo: 'estuche', acabado: 'color', pieza: x.id, txt: 'Estuche ' + (serieDe(x.id) ? 'serie ' + serieDe(x.id) : 'sin serie') + (tengo(x.id) ? '' : ' · me falta') });
     if (!est.length) est.push({ modo: 'estuche', acabado: 'color', pieza: null, txt: 'Estuche' });
     const grupo = vitrina.querySelector('.vtGrupo'); grupo.textContent = '';
-    const total = acr.length + est.length; while (vitrina._Vs.length < total) vitrina._Vs.push(nuevaEscena());
-    const anchoVent = Math.min(window.innerWidth - 30, Math.max(acr.length * 300, est.length * 420) + 40);
+    const filas = enAcrilico ? [['En acrílico', acr, 300]] : [['En estuche', est, 420]], total = filas[0][1].length; while (vitrina._Vs.length < total) vitrina._Vs.push(nuevaEscena());
+    const anchoVent = Math.min(window.innerWidth - 30, total * (enAcrilico ? 300 : 420) + 40);
     vitrina.querySelector('.vtVentana').style.width = anchoVent + 'px';
-    const alto = Math.max(160, (window.innerHeight - 260) / 2);
+    const alto = Math.max(200, window.innerHeight - 260);
     let k = 0;
-    for (const [tit, lista, ancho] of [['En acrílico', acr, 300], ['En estuche', est, 420]]) {
+    for (const [tit, lista, ancho] of filas) {
       const fila = el('div', 'vtFila'); fila.appendChild(el('div', 'vtFilaTit', tit + ' · ' + lista.length)); const cont = el('div', 'vtFilaItems'); fila.appendChild(cont); grupo.appendChild(fila);
       const anchoUno = Math.max(140, Math.min(ancho, (anchoVent - 40) / lista.length - 12));
       for (const it of lista) { const V = vitrina._Vs[k++], caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', it.txt), V); cont.appendChild(caja);
         llenarEscena(V, nombre, archivo, den, it.modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, alto, it.modo === 'acrilico'); V.style.width = anchoUno + 'px'; } // sin ancho la escena se encogía a cero y no se veía nada
     }
-    vitrina.querySelector('.vtNotaGrupo').textContent = 'Todas a la misma escala · proof y BU: el valor facial con brillo de espejo · MS: mate · clic en un estuche: sacarlo, abrirlo y ver el certificado · arrastre para girar';
+    vitrina.querySelector('.vtNotaGrupo').textContent = enAcrilico ? 'Todas a la misma escala · proof: espejo brillante · BU: espejo negro · MS: mate · arrastre para girar' : 'Todos a la misma escala · clic en un estuche: sacarlo de la funda, abrirlo y ver el certificado · arrastre para girar';
+    { const op = vitrina.querySelector('.vtOpciones'), b = (txt, m) => { const x = el('button', 'vtBoton' + (m === modo ? ' activo' : ''), txt); x.type = 'button'; x.onclick = () => abrirVitrina(nombre, archivo, den, m); op.appendChild(x); }; b('Acrílicos', 'acrilico'); b('Estuches', 'estuche'); }
     vitrina.classList.add('abierta');
   }
   // 3D de una casilla de la hoja (Estuche o Acrilico) para su ficha: la version y el certificado salen de esa pieza
