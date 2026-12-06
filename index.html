@@ -1461,7 +1461,7 @@
     else { fr.style.backgroundImage = `url("${foto}")`;
       const web = caraSinColorWeb(nombre); if (web) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
-    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, acabado === 'espejo' && VALOR_CARA_BU[den] || acabado === 'color' && VALOR_CARA_ESPEJO[den] || VALOR_CARA[den]);
+    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, VALOR_CARA[den]); // proof y BU: se cambiarán por las fotos de referencia de Miguel
     va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.08) brightness(1.05)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
     m.append(fr, va, tirasCanto(M, D, G, PX_VIT));
     if (acabado === 'espejo') m.appendChild(disco('vtEspejo', D, `translateZ(${G / 2 + 0.3}px)`));
