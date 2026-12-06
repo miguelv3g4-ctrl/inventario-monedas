@@ -2166,7 +2166,7 @@
    "fotos": [
     "O-xbfc96e95d-propia-2.jpg",
     "O-xbfc96e95d-propia-3.jpg",
-    "privado:foto-O-xbfc96e95d-dola-9.jpg"
+    "privado:foto-O-xbfc96e95d-nitida-1.jpg"
    ],
    "medida3d": {
     "diametro": 15,
@@ -2177,11 +2177,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel, recortada redonda; solo la orilla que no salía en la foto se completó con IA (Dola).",
-    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-g.jpg",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-h.jpg",
     "reverso": "fotos-3d/m-O-xbfc96e95d-v3.webp",
     "reversoAnterior": "fotos-3d/m-O-xbfc96e95d-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-xbfc96e95d-e2.webp"
+    "escudoAnterior": "privado:cara3d-O-xbfc96e95d-escudo-g.jpg"
    },
    "cantidad": 1,
    "fotosAnteriores": [
@@ -2246,7 +2246,7 @@
    "fotos": [
     "privado:carton-O-xc48e91c0a.jpg",
     "privado:cartonkm-O-xc48e91c0a.jpg",
-    "O-xc48e91c0a-especial-8.jpg"
+    "privado:foto-O-xc48e91c0a-nitida-1.jpg"
    ],
    "medida3d": {
     "diametro": 15,
@@ -2263,11 +2263,17 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc48e91c0a-escudo-e-e.jpg",
+    "escudo": "privado:cara3d-O-xc48e91c0a-escudo-h.jpg",
     "reverso": "privado:cara3d-O-xc48e91c0a-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Fecha corregida con edición de imagen sobre una foto del mismo diseño"
-   }
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudoAnterior": "privado:cara3d-O-xc48e91c0a-escudo-e-e.jpg"
+   },
+   "fotosAnteriores": [
+    "privado:carton-O-xc48e91c0a.jpg",
+    "privado:cartonkm-O-xc48e91c0a.jpg",
+    "O-xc48e91c0a-especial-8.jpg"
+   ]
   },
   "O-x259014684": {
    "tengo": true,
@@ -2303,7 +2309,7 @@
    "fotos": [
     "privado:carton-O-x259014684.jpg",
     "privado:cartonkm-O-x259014684.jpg",
-    "O-x259014684-especial-7.jpg"
+    "privado:foto-O-x259014684-nitida-1.jpg"
    ],
    "medida3d": {
     "diametro": 15,
@@ -2314,11 +2320,17 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x259014684-escudo-r2.jpg",
+    "escudo": "privado:cara3d-O-x259014684-escudo-h.jpg",
     "reverso": "privado:cara3d-O-x259014684-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1921"
-   }
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudoAnterior": "privado:cara3d-O-x259014684-escudo-r2.jpg"
+   },
+   "fotosAnteriores": [
+    "privado:carton-O-x259014684.jpg",
+    "privado:cartonkm-O-x259014684.jpg",
+    "O-x259014684-especial-7.jpg"
+   ]
   },
   "O-x63c69a828": {
    "tengo": true,
@@ -4220,8 +4232,8 @@
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "fotos": [
-    "O-x672ef19a2-album-1-r.jpg",
-    "O-x672ef19a2-album-2-r.jpg"
+    "privado:foto-O-x672ef19a2-nitida-1.jpg",
+    "privado:foto-O-x672ef19a2-nitida-2.jpg"
    ],
    "fechaValor": "2026-12-03",
    "fotosAnteriores": [
@@ -4543,9 +4555,12 @@
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
    },
    "fotos": [
-    "O-x87cb49299-album-1.jpg"
+    "privado:foto-O-x87cb49299-nitida-1.jpg"
    ],
-   "fechaValor": "2026-12-03"
+   "fechaValor": "2026-12-03",
+   "fotosAnteriores": [
+    "O-x87cb49299-album-1.jpg"
+   ]
   },
   "O-xccdcad173": {
    "tengo": true,
@@ -6391,7 +6406,7 @@
    "origen": "reventa",
    "costo": 500,
    "fotos": [
-    "O-x1ad793dad-video-escudo-r.jpg",
+    "privado:foto-O-x1ad793dad-nitida-1.jpg",
     "O-x1ad793dad-video-valor.jpg"
    ],
    "medida3d": {
@@ -6452,8 +6467,8 @@
    "origen": "reventa",
    "costo": 500,
    "fotos": [
-    "O-x7276031e9-video-escudo-r.jpg",
-    "O-x7276031e9-video-valor-r.jpg"
+    "privado:foto-O-x7276031e9-nitida-1.jpg",
+    "privado:foto-O-x7276031e9-nitida-2.jpg"
    ],
    "variantes": [
     {
@@ -6490,10 +6505,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x7276031e9-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x7276031e9-escudo-h.jpg",
     "reverso": "privado:cara3d-O-x7276031e9-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de esta moneda (fotos de Miguel), con el año correcto"
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudoAnterior": "privado:cara3d-O-x7276031e9-escudo-r.jpg"
    },
    "fotosAnteriores": [
     "O-x7276031e9-video-escudo.jpg",
@@ -10968,11 +10984,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: coinvarieties (KM 128: reeded)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xfbcf86b5f-e2.webp",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudo": "privado:cara3d-O-xfbcf86b5f-escudo-h.jpg",
     "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
     "reversoAnterior": "fotos-3d/m-O-xfbcf86b5f-v2.webp",
-    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas).",
+    "escudoAnterior": "fotos-3d/m-O-xfbcf86b5f-e2.webp"
    },
    "fotos": [
     "O-xfbcf86b5f-propia-1.jpg",
@@ -11206,9 +11223,10 @@
     "fuente": "Numista (KM 111): 19 mm y 2,536 g; grosor3d = peso / (densidad × área). Canto: catálogo Krause citado en coinvarieties (KM 111: reeded edge)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x6e6c3cea2-e2.webp",
-    "reverso": "fotos-3d/m-O-x6e6c3cea2-v2.webp"
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudo": "privado:cara3d-O-x6e6c3cea2-escudo-h.jpg",
+    "reverso": "fotos-3d/m-O-x6e6c3cea2-v2.webp",
+    "escudoAnterior": "fotos-3d/m-O-x6e6c3cea2-e2.webp"
    },
    "fotos": [
     "O-x6e6c3cea2-propia-1.jpg",
@@ -15316,7 +15334,7 @@
    "fotos": [
     "O-x21bc2c58c-propia-4.jpg",
     "O-x21bc2c58c-propia-5.jpg",
-    "privado:foto-O-x21bc2c58c-dola-11.jpg",
+    "privado:foto-O-x21bc2c58c-nitida-1.jpg",
     "O-x21bc2c58c-especial-12.jpg",
     "O-x21bc2c58c-especial-13.jpg"
    ],
@@ -15331,11 +15349,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel, recortada redonda; solo la orilla que no salía en la foto se completó con IA (Dola).",
-    "escudo": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "escudo": "privado:cara3d-O-x21bc2c58c-escudo-h.jpg",
     "reverso": "fotos-3d/m-O-x21bc2c58c-v3.webp",
     "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-x21bc2c58c-e2.webp"
+    "escudoAnterior": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg"
    },
    "fotosAnteriores": [
     "O-x21bc2c58c-propia-4.jpg",
