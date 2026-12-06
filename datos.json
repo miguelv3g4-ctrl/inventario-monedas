@@ -5089,9 +5089,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xb580f96cc-e2.webp",
-    "reverso": "fotos-3d/m-O-xb580f96cc-v2.webp"
+    "fuenteEscudo": "Foto nítida de Numista del mismo resello «1923» (KM# 158); la moneda base era de 1887 y solo se cambió el último número a 1886, como la de Miguel",
+    "escudo": "privado:cara3d-O-xb580f96cc-escudo-n.jpg",
+    "reverso": "privado:cara3d-O-xb580f96cc-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-xb580f96cc-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-xb580f96cc-v2.webp"
    },
    "fotos": [
     "O-xb580f96cc-propia-1.jpg",
@@ -5203,7 +5205,7 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x507cade4f-e2.webp",
-    "reverso": "fotos-3d/m-O-x507cade4f-v3.webp",
+    "reverso": "privado:cara3d-O-x507cade4f-reverso-n.jpg",
     "reversoAnterior": "fotos-3d/m-O-x507cade4f-v2.webp"
    },
    "fotos": [
@@ -5909,9 +5911,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xaf16fb498-e2.webp",
-    "reverso": "fotos-3d/m-O-xaf16fb498-v2.webp"
+    "fuenteEscudo": "Foto nítida de Numista del mismo resello «UN COLON» (KM# 163); la moneda base era de 1890 y solo se cambiaron los dos últimos números a 1886, como la de Miguel",
+    "escudo": "privado:cara3d-O-xaf16fb498-escudo-n.jpg",
+    "reverso": "privado:cara3d-O-xaf16fb498-reverso-n.jpg",
+    "escudoAnterior": "fotos-3d/m-O-xaf16fb498-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-xaf16fb498-v2.webp"
    },
    "variantes": [
     {
