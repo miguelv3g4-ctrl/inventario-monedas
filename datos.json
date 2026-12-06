@@ -2177,10 +2177,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xbfc96e95d-e2.webp",
+    "fuenteEscudo": "Foto propia de Miguel, recortada redonda; solo la orilla que no salía en la foto se completó con IA (Dola).",
+    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-g.jpg",
     "reverso": "fotos-3d/m-O-xbfc96e95d-v3.webp",
-    "reversoAnterior": "fotos-3d/m-O-xbfc96e95d-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-xbfc96e95d-v2.webp",
+    "escudoAnterior": "fotos-3d/m-O-xbfc96e95d-e2.webp"
    },
    "cantidad": 1,
    "fotosAnteriores": [
@@ -15330,10 +15331,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x21bc2c58c-e2.webp",
+    "fuenteEscudo": "Foto propia de Miguel, recortada redonda; solo la orilla que no salía en la foto se completó con IA (Dola).",
+    "escudo": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg",
     "reverso": "fotos-3d/m-O-x21bc2c58c-v3.webp",
-    "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp",
+    "escudoAnterior": "fotos-3d/m-O-x21bc2c58c-e2.webp"
    },
    "fotosAnteriores": [
     "O-x21bc2c58c-propia-4.jpg",
