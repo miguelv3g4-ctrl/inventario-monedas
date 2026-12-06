@@ -195,6 +195,12 @@
   .g3Bil.volteado .g3In { transform: rotateY(180deg); }
   .g3Cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; background: #1b1710 center / 100% 100% no-repeat; box-shadow: 0 8px 18px rgba(0, 0, 0, .65); display: grid; place-items: center; color: var(--gris); font-size: 12px; text-align: center; }
   .g3Atras { transform: rotateY(180deg); }
+  /* monedas (Miguel): redondas y con alineación de moneda: se voltean de arriba hacia abajo (la medalla de 1965, de lado) */
+  .g3Moneda, .g3Moneda .g3Cara { border-radius: 50%; } .g3Moneda .g3Cara { background-size: cover; }
+  .g3Moneda.volteado .g3In { transform: rotateX(180deg); } .g3Moneda .g3Atras { transform: rotateX(180deg); }
+  .g3Moneda.g3Medalla.volteado .g3In { transform: rotateY(180deg); } .g3Moneda.g3Medalla .g3Atras { transform: rotateY(180deg); }
+  .g3Moneda.fijo { outline-offset: 3px; }
+  #g3Grid.g3Monedas { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .g3Bil.fijo { outline: 2px solid var(--oro); outline-offset: 5px; }
   #g3Zoom { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(0, 0, 0, .9); }
   #g3Zoom[hidden] { display: none; }
@@ -2818,6 +2824,12 @@
       const CLAVES = [/hito|independ|abolic|anexi|fundaci/i, /patrimonio|cultural|swing|boyero|calipso|cimarrona|tope|ceramica|cerámica/i, /fauna|mariposa|rana|tortuga|lagartija|cangrejo|conejo/i, /provincia|lugares|emblem/i];
       const nivelDe = p => { const i = NIVELES.findIndex(n => n[0] === p.coleccion); if (i >= 0) return i; const t = p.moneda + ' ' + p.coleccion; return CLAVES.findIndex(re => re.test(t)); };
       const otrasCols = lista.filter(p => nivelDe(p) < 0);
+      // Miguel: botones para ver las monedas 3D juntas, todas o por categoría (galería: se voltean al pasar el ratón, clic las deja fijas, doble clic las agranda)
+      const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info || info.billete) return null;
+        return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
+      const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
+      if (sc.id === 'ms-sueltas') { const orden = NIVELES.flatMap((n, i) => lista.filter(p => nivelDe(p) === i).sort((a, b) => columnaHoja(a) - columnaHoja(b) || ordenHoja(a) - ordenHoja(b))).concat(otrasCols);
+        const b = boton3d('Ver todas las monedas en 3D', orden, 'Monedas MS sueltas · todas'); if (b) { const t = el('div', 'nivel'); t.append(el('b', '', 'Todas las monedas'), el('span', '', 'juntas en 3D, de 500 a 25 colones'), b); g.appendChild(t); } }
       for (const [col, denom] of NIVELES.concat(otrasCols.length ? [['', '']] : [])) {
         const grupo = col ? lista.filter(p => nivelDe(p) === NIVELES.findIndex(n => n[0] === col)) : otrasCols;
         if (!grupo.length) continue;
@@ -2825,6 +2837,7 @@
         let resumen = (col || '') + ' · ' + grupo.length + (grupo.length === 1 ? uno : varios);
         if (sc.id === 'ms-sueltas') { const s = sumas(grupo); resumen += ' · ' + s.n + (s.n === 1 ? ' pieza' : ' piezas') + (s.val ? ' · ' + fmt(s.val) : ''); }
         const t = el('div', 'nivel'); t.append(el('b', '', col ? denom : 'Otras'), el('span', '', resumen)); g.appendChild(t);
+        if (sc.id === 'ms-sueltas') { const b = boton3d('Ver en 3D', grupo.slice().sort((a, b) => columnaHoja(a) - columnaHoja(b) || ordenHoja(a) - ordenHoja(b)), (col ? denom + ' · ' + col : 'Otras') + ' · en 3D'); if (b) t.appendChild(b); }
         for (const p of grupo.sort((a, b) => columnaHoja(a) - columnaHoja(b) || ordenHoja(a) - ordenHoja(b))) g.appendChild(tarjeta(p));
       }
     } else if (sc.id === 'billetes') {
@@ -2906,7 +2919,7 @@
   window.V3D = '20261205a'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
   function billeteVolteable(x, grande) {
-    const b = el('div', 'g3Bil'), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
+    const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
     inn.style.aspectRatio = (x.M && x.M.ancho || 155) + ' / ' + (x.M && x.M.alto || 67);
     const pon = (div, rf) => urlCara(rf).then(u => { if (u) div.style.backgroundImage = 'url("' + u + '")'; else div.textContent = 'Entra con la clave para ver esta cara'; });
     pon(fa, x.a); pon(fr, x.r); inn.append(fa, fr); b.appendChild(inn);
@@ -2927,7 +2940,7 @@
     c.append(billeteVolteable(x, true), el('b', '', x.nombre), el('small', '', x.sub + ' · pasa el cursor para ver el reverso; un clic lo deja fijo'), ver); z.hidden = false;
   }
   function abrirGaleria3D(titulo, items) {
-    g3Items = items; $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = '';
+    g3Items = items; $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = ''; gr.classList.toggle('g3Monedas', items.some(x => x.moneda));
     for (const x of items) { const it = el('div', 'g3Item'); it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); gr.appendChild(it); }
     $('g3Zoom').hidden = true; $('galeria3d').hidden = false;
   }
