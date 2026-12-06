@@ -13856,14 +13856,16 @@
    "fo": "FO# 20094",
    "caras3d": {
     "escudo": "privado:ms-web-independencia-n.jpg",
-    "reverso": "fotos-3d/O-msacfccd037-escudo-e.webp",
+    "reverso": "privado:cara3d-valor-500-ms-n2.jpg",
     "nombres": [
      "Valor",
      "Diseño"
     ],
     "disenoWeb": "privado:ms-web-independencia-n.jpg",
     "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-msacfccd037-reverso.webp"
+    "escudoAnterior": "fotos-3d/O-msacfccd037-reverso.webp",
+    "reversoAnterior": "fotos-3d/O-msacfccd037-escudo-e.webp",
+    "fuenteReverso": "Lado del valor compartido, bien recortado (Miguel 06/12/2026: el anterior estaba mal recortado)"
    },
    "medida3d": {
     "diametro": 28,
@@ -13918,14 +13920,16 @@
    ],
    "caras3d": {
     "escudo": "privado:ms-web-fundacion-n.jpg",
-    "reverso": "privado:cara3d-O-msda0cba6d9-escudo.jpg",
+    "reverso": "privado:cara3d-valor-500-ms-n2.jpg",
     "nombres": [
      "Valor",
      "Diseño"
     ],
     "disenoWeb": "privado:ms-web-fundacion-n.jpg",
     "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-msda0cba6d9-reverso.webp"
+    "escudoAnterior": "fotos-3d/O-msda0cba6d9-reverso.webp",
+    "reversoAnterior": "privado:cara3d-O-msda0cba6d9-escudo.jpg",
+    "fuenteReverso": "Lado del valor compartido, bien recortado (Miguel 06/12/2026: el anterior estaba mal recortado)"
    },
    "medida3d": {
     "diametro": 28,
@@ -13957,14 +13961,16 @@
    "fo": "FO# 21442",
    "caras3d": {
     "escudo": "privado:ms-web-abolicion-2.jpg",
-    "reverso": "fotos-3d/O-ms88823228f-escudo-e.webp",
+    "reverso": "privado:cara3d-valor-500-ms-n2.jpg",
     "nombres": [
      "Valor",
      "Diseño"
     ],
     "disenoWeb": "privado:ms-web-abolicion-2.jpg",
     "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista, 2400 px); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-ms88823228f-reverso.webp"
+    "escudoAnterior": "fotos-3d/O-ms88823228f-reverso.webp",
+    "reversoAnterior": "fotos-3d/O-ms88823228f-escudo-e.webp",
+    "fuenteReverso": "Lado del valor compartido, bien recortado (Miguel 06/12/2026: el anterior estaba mal recortado)"
    },
    "medida3d": {
     "diametro": 28,
@@ -14139,14 +14145,16 @@
    "fo": "FO# 29516",
    "caras3d": {
     "escudo": "privado:ms-web-lagartija-n.jpg",
-    "reverso": "fotos-3d/O-ms1a3921216-escudo.webp",
+    "reverso": "privado:cara3d-valor-50-ms-n.jpg",
     "nombres": [
      "Valor",
      "Diseño"
     ],
     "disenoWeb": "privado:ms-web-lagartija-n.jpg",
     "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-ms1a3921216-reverso.webp"
+    "escudoAnterior": "fotos-3d/O-ms1a3921216-reverso.webp",
+    "reversoAnterior": "fotos-3d/O-ms1a3921216-escudo.webp",
+    "fuenteReverso": "Lado del valor compartido, bien recortado (Miguel 06/12/2026: el anterior estaba mal recortado)"
    },
    "medida3d": {
     "diametro": 24.5,
