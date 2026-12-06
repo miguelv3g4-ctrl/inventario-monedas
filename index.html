@@ -1462,10 +1462,10 @@
     else { fr.style.backgroundImage = `url("${foto}")`;
       const web = caraSinColorWeb(nombre); if (web && !CARAS_VITRINA[archivo]) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
-    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, acabado === 'espejo' && VALOR_CARA_BU[den] || acabado === 'color' && VALOR_CARA_ESPEJO[den] || VALOR_CARA[den]); // proof: espejo brillante · BU: espejo negro · MS: mate (fotos de Numista)
+    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, CARAS_VITRINA[archivo] && CARAS_VITRINA[archivo][1] || acabado === 'espejo' && VALOR_CARA_BU[den] || acabado === 'color' && VALOR_CARA_ESPEJO[den] || VALOR_CARA[den]); // proof: espejo brillante · BU: espejo negro · MS: mate (fotos de Numista)
     va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.08) brightness(1.05)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
     const propia = CARAS_VITRINA[archivo]; // Miguel eligió estas dos fotos para esta moneda: se usan tal cual en acrílico y estuche
-    if (propia) { fr.style.backgroundImage = ''; fr.style.backgroundBlendMode = ''; fr.style.filter = ''; const im = new Image(); im.onload = () => { fr.style.backgroundImage = 'url("' + im.src + '")'; }; ponerRef(im, propia[0]); ponerRef(va, propia[1]); va.style.filter = ''; }
+    if (propia) { fr.style.backgroundImage = ''; fr.style.backgroundBlendMode = ''; fr.style.filter = ''; const im = new Image(); im.onload = () => { fr.style.backgroundImage = 'url("' + im.src + '")'; }; ponerRef(im, propia[0]); va.style.filter = ''; }
     m.append(fr, va, tirasCanto(M, D, G, PX_VIT));
     if (acabado === 'espejo' && !propia) m.appendChild(disco('vtEspejo', D, `translateZ(${G / 2 + 0.3}px)`));
     return m;
