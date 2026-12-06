@@ -1452,7 +1452,7 @@
   }
   const disco = (cls, D, tr) => { const s = el('div', 'vtCara ' + cls); s.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px` + (tr ? `;transform:${tr}` : ''); return s; };
   // moneda solida (las dos caras y el canto) a la escala de la vitrina; acabado: color, espejo (proof sin color) o mate (MS)
-  const CARAS_VITRINA = { '200-anos-de-independencia': ['privado:cara3d-indep200-frente2.jpg', 'privado:cara3d-indep200-valor.jpg'], '175-anos-de-fundacion-de-la-republica': ['privado:cara3d-fund175-frente.jpg', null] }; // [frente, valor]: null = el valor de siempre
+  const CARAS_VITRINA = { '200-anos-de-independencia': ['privado:cara3d-indep200-frente2.jpg', 'privado:cara3d-indep200-valor.jpg'], '175-anos-de-fundacion-de-la-republica': ['privado:cara3d-fund175-frente2.jpg', null] }; // [frente, valor]: null = el valor de siempre
   function monedaSolida(nombre, archivo, den, acabado, hd) {
     const M = MEDIDAS_MONEDA[den], D = M.d * PX_VIT, G = M.g * PX_VIT, m = el('div', 'vtCubo');
     const fr = disco('vtMonedaCara', D, `translateZ(${G / 2}px)`), foto = acabado === 'color' ? 'img/monedas3d/' + (hd ? 'hd/' : '') + archivo + '.webp' : caraSinColor(nombre);
