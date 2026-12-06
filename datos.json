@@ -14259,7 +14259,7 @@
    "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 25 colones. Año de emisión: 2025.\nPrecio revendedor",
    "fo": "FO# 29291",
    "caras3d": {
-    "escudo": "privado:ms-web-limon-n.jpg",
+    "escudo": "privado:ms-web-limon-m.jpg",
     "reverso": "privado:cara3d-O-ms9537cf5bb-escudo-e.jpg",
     "nombres": [
      "Valor",
@@ -14267,9 +14267,10 @@
     ],
     "reversoAnterior": "privado:cara3d-O-msea88dec85-escudo.jpg",
     "fuenteReverso": "Cara del valor dorada (la de Puntarenas, mismo diseño): la anterior era de una moneda plateada y la de 25 colones 2023 es dorada (BCCR).",
-    "disenoWeb": "privado:ms-web-limon-n.jpg",
+    "disenoWeb": "privado:ms-web-limon-m.jpg",
     "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-msea88dec85-reverso.webp"
+    "escudoAnterior": "fotos-3d/O-msea88dec85-reverso.webp",
+    "disenoAnterior": "privado:ms-web-limon-n.jpg"
    },
    "medida3d": {
     "diametro": 22.5,
@@ -16298,8 +16299,11 @@
    "fechaValor": "2026-11-23",
    "fuenteValor": "Precio de reventa",
    "caras3d": {
-    "escudo": "fotos-3d/O-7c90e7c8-escudo-v2-e.webp",
-    "reverso": "fotos-3d/O-7c90e7c8-reverso-v2.webp"
+    "escudo": "privado:ms-10-2023-escudo-b.jpg",
+    "reverso": "privado:ms-10-2023-valor-b.jpg",
+    "escudoAnterior": "fotos-3d/O-7c90e7c8-escudo-v2-e.webp",
+    "reversoAnterior": "fotos-3d/O-7c90e7c8-reverso-v2.webp",
+    "fuenteEscudo": "Foto oficial de alta calidad del BCCR (mismo diseño que la de Miguel)."
    },
    "medida3d": {
     "diametro": 20,
