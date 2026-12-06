@@ -20061,9 +20061,11 @@
     "fuente": "aproximado (1 real de plata, unos 3,4 g)"
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xreal1846-e2.webp",
-    "reverso": "fotos-3d/m-O-xreal1846-v2.webp"
+    "fuenteEscudo": "Imágenes nítidas de la misma moneda que mandó Miguel (06/12/2026): al frente la cara de la mujer (CONSTITUCIÓN), atrás el árbol con 1846, girada 180° como moneda.",
+    "escudo": "privado:cara3d-O-xreal1846-escudo-h.jpg",
+    "reverso": "privado:cara3d-O-xreal1846-reverso-h.jpg",
+    "escudoAnterior": "fotos-3d/m-O-xreal1846-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-xreal1846-v2.webp"
    },
    "anio": 1846
   },
