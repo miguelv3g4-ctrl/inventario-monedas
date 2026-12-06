@@ -5203,10 +5203,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x507cade4f-e2.webp",
+    "fuenteEscudo": "Foto nítida de Numista del mismo resello «1923» (KM# 159); la moneda base era de 1889 y solo se cambiaron los dos últimos números a 1892, como la de Miguel",
+    "escudo": "privado:cara3d-O-x507cade4f-escudo-n.jpg",
     "reverso": "privado:cara3d-O-x507cade4f-reverso-n.jpg",
-    "reversoAnterior": "fotos-3d/m-O-x507cade4f-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-x507cade4f-v2.webp",
+    "escudoAnterior": "fotos-3d/m-O-x507cade4f-e2.webp"
    },
    "fotos": [
     "O-x507cade4f-propia-4.jpg",
