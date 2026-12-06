@@ -1282,6 +1282,7 @@
   const VALOR_CARA = { 500: 'privado:cara3d-valor-500-ms-n2.jpg' /* la del 500 mas limpia (la de Nicoya); la de Abolicion era una foto gastada */, 50: 'privado:cara3d-valor-50-ms-n.jpg', 25: 'privado:cara3d-valor-25-ms-n.jpg' /* dorada como la moneda real (la de Limon era de una moneda plateada) */, 100: 'privado:cara3d-valor-100.jpg' };
   const DENOM_COLECCION = { 'Hitos de la Historia': 500, 'Patrimonio Cultural Inmaterial': 100, 'Fauna de los Ecosistemas': 50, 'Lugares Emblematicos de las Provincias de Costa Rica': 25 };
   // imagen de la hoja -> [moneda, archivo de su cara en img/monedas3d/]
+  const CARAS_VITRINA = { '200-anos-de-independencia': ['privado:cara3d-indep200-frente2.jpg', 'privado:cara3d-indep200-valor.jpg'], '175-anos-de-fundacion-de-la-republica': ['privado:cara3d-fund175-frente4.jpg', null], 'provincia-de-alajuela': ['privado:cara3d-proof-provincia-de-alajuela-n.jpg', null], 'provincia-de-cartago': ['privado:cara3d-proof-provincia-de-cartago-n.jpg', null], 'provincia-de-guanacaste': ['privado:cara3d-proof-provincia-de-guanacaste-n.jpg', null], 'provincia-de-heredia': ['privado:cara3d-proof-provincia-de-heredia-n.jpg', null], 'provincia-de-limon': ['privado:cara3d-proof-provincia-de-limon-n.jpg', null], 'provincia-de-san-jose': ['privado:cara3d-proof-provincia-de-san-jose-n.jpg', null], 'provincia-de-puntarenas': ['privado:cara3d-proof-provincia-de-puntarenas-n.jpg', null] }; // fotos reales de la proof color (de Miguel o Numista), en lugar de la imagen chica de la hoja · [frente, valor]: null = el valor de siempre
   const MONEDA_IMG = {
     'image2.png': ['200 años de Independencia', '200-anos-de-independencia'], 'image3.png': ['175 años de Fundacion de la Republica', '175-anos-de-fundacion-de-la-republica'],
     'image4.png': ['75 años de Abolicion del Ejercito', '75-anos-de-abolicion-del-ejercito'], 'image5.png': ['200 años de Anexion del Partido de Nicoya', '200-anos-de-anexion-del-partido-de-nicoya'],
@@ -1336,7 +1337,8 @@
     // relieve en capas APARTE encima de la foto intacta: sombra (mezcla multiply) y luz (mezcla screen), sacadas de las
     // formas grandes del dibujo; en letras y detalles finos casi no actuan. Si falta el mapa, se ve solo la foto.
     const rel = 'img/monedas3d/relieve/' + archivo;
-    frente.style.cssText = `background:url("${rel}-luz.webp") center/100% 100% no-repeat,url("${rel}-sombra.webp") center/100% 100% no-repeat,url("${foto}") center/100% 100% no-repeat;background-blend-mode:screen,multiply,normal`;
+    frente.style.cssText = `background:url("${foto}") center/100% 100% no-repeat`; // Miguel: sin capas de relieve (deformaban los detalles)
+    if (CARAS_VITRINA[archivo]) { const im = new Image(); im.onload = () => { frente.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, CARAS_VITRINA[archivo][0]); } // la foto nítida, cuando carga
     giro.appendChild(frente); m.appendChild(giro);
     let activa = false, armada = false, tipo = 'mouse';
     // el canto y la cara del valor se arman solo mientras gira (asi la hoja queda liviana)
@@ -1452,13 +1454,12 @@
   }
   const disco = (cls, D, tr) => { const s = el('div', 'vtCara ' + cls); s.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px` + (tr ? `;transform:${tr}` : ''); return s; };
   // moneda solida (las dos caras y el canto) a la escala de la vitrina; acabado: color, espejo (proof sin color) o mate (MS)
-  const CARAS_VITRINA = { '200-anos-de-independencia': ['privado:cara3d-indep200-frente2.jpg', 'privado:cara3d-indep200-valor.jpg'], '175-anos-de-fundacion-de-la-republica': ['privado:cara3d-fund175-frente4.jpg', null] }; // [frente, valor]: null = el valor de siempre
   function monedaSolida(nombre, archivo, den, acabado, hd) {
     const M = MEDIDAS_MONEDA[den], D = M.d * PX_VIT, G = M.g * PX_VIT, m = el('div', 'vtCubo');
-    const fr = disco('vtMonedaCara', D, `translateZ(${G / 2}px)`), foto = acabado === 'color' ? 'img/monedas3d/' + (hd ? 'hd/' : '') + archivo + '.webp' : caraSinColor(nombre);
+    const fr = disco('vtMonedaCara', D, `translateZ(${G / 2}px)`), foto = acabado === 'color' ? 'img/monedas3d/hd/' + archivo + '.webp' : caraSinColor(nombre);
     const rel = 'img/monedas3d/relieve/' + archivo;
     fr.style.backgroundColor = `rgb(${M.metal})`;
-    if (acabado === 'color') { fr.style.backgroundImage = `url("${rel}-luz.webp"),url("${rel}-sombra.webp"),url("${foto}")`; fr.style.backgroundBlendMode = 'screen,multiply,normal'; }
+    if (acabado === 'color') { fr.style.backgroundImage = `url("${foto}")`; } // Miguel: sin capas de luz y sombra encima (deformaban los detalles); solo la foto nítida
     else { fr.style.backgroundImage = `url("${foto}")`;
       const web = caraSinColorWeb(nombre); if (web) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
