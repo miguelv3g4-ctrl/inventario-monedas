@@ -1330,13 +1330,10 @@
     const giro = el('div', 'm3giro'), frente = el('div', 'm3cara m3frente');
     // regla: solo va en 3D la moneda que tiene su cara real recortada en img/monedas3d/ (las que aun no salen al publico
     // solo tienen una foto); si no existe, vuelve la imagen plana de la hoja, sin giro. Al agregar la cara, el 3D sale solo.
-    const foto = 'img/monedas3d/' + archivo + '.webp', prueba = new Image();
+    const foto = 'img/monedas3d/hd/' + archivo + '.webp' /* Miguel: la misma nitidez que en los acrílicos */, prueba = new Image();
     prueba.onerror = () => { if (m.isConnected) m.replaceWith(imagenPlana(p)); if (m._barra) m._barra.remove(); };
     prueba.onload = () => CON3D.add(nombre);
     prueba.src = foto;
-    // relieve en capas APARTE encima de la foto intacta: sombra (mezcla multiply) y luz (mezcla screen), sacadas de las
-    // formas grandes del dibujo; en letras y detalles finos casi no actuan. Si falta el mapa, se ve solo la foto.
-    const rel = 'img/monedas3d/relieve/' + archivo;
     frente.style.cssText = `background:url("${foto}") center/100% 100% no-repeat`; // Miguel: sin capas de relieve (deformaban los detalles)
     if (CARAS_VITRINA[archivo]) { const im = new Image(); im.onload = () => { frente.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, CARAS_VITRINA[archivo][0]); } // la foto nítida, cuando carga
     giro.appendChild(frente); m.appendChild(giro);
