@@ -1606,27 +1606,36 @@
   }
   // el mismo 3D en pantalla completa, con imagenes de mejor resolucion; doble clic, Esc o la X lo cierran
   let pantalla = null;
-  function pantallaCompleta(params, origen) {
+  function pantallaCompleta(params, origen, grupo) {
     if (!pantalla) {
       pantalla = el('div', 'velo vtVelo vtPantalla'); pantalla.id = 'vitrinaGrande';
       const x = el('button', 'vtCerrar vtCerrarGrande', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
       pantalla.appendChild(x); document.body.appendChild(pantalla);
-      pantalla.cerrar = () => { pantalla.classList.remove('abierta'); if (pantalla._V) { pantalla._V.vaciar(); pantalla._V.remove(); pantalla._V = null; } if (pantalla._origen) { pantalla._origen.classList.remove('pausa'); pantalla._origen = null; } }; // el 3D de abajo vuelve a girar
+      pantalla.cerrar = () => { pantalla.classList.remove('abierta'); for (const W of pantalla._Vs || []) { W.vaciar(); W.remove(); } pantalla._Vs = []; pantalla._V = null; for (const o of pantalla._origenes || []) o.classList.remove('pausa'); pantalla._origenes = []; }; // el 3D de abajo vuelve a girar
       // pausa / reanudar el giro (boton y barra espaciadora); pausada se sigue pudiendo arrastrar y acercar
       const pa = el('button', 'vtCerrar vtPausa', '⏸'); pa.type = 'button'; pa.title = 'Pausar o reanudar el giro (barra espaciadora)'; pantalla.appendChild(pa);
-      pantalla.pausar = () => { if (!pantalla._V) return; const p = pantalla._V.classList.toggle('pausa'); pa.textContent = p ? '▶' : '⏸'; pa.title = (p ? 'Reanudar' : 'Pausar') + ' el giro (barra espaciadora)'; };
+      pantalla.pausar = () => { if (!pantalla._V) return; const p = pantalla._V.classList.toggle('pausa'); for (const W of pantalla._Vs) W.classList.toggle('pausa', p); pa.textContent = p ? '▶' : '⏸'; pa.title = (p ? 'Reanudar' : 'Pausar') + ' el giro (barra espaciadora)'; };
       pa.onclick = e => { e.stopPropagation(); pantalla.pausar(); };
       document.addEventListener('keydown', e => { if ((e.key === ' ' || e.code === 'Space') && pantalla.classList.contains('abierta')) { e.preventDefault(); e.stopImmediatePropagation(); pantalla.pausar(); } }, true);
       x.onclick = pantalla.cerrar;
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && pantalla.classList.contains('abierta')) { e.stopImmediatePropagation(); pantalla.cerrar(); } }, true);
     }
     if (pantalla._V) pantalla.cerrar();
-    const V = nuevaEscena(true); V.alDoble = pantalla.cerrar; pantalla._V = V; pantalla.appendChild(V); pantalla.querySelector('.vtPausa').textContent = '⏸';
-    if (origen) { origen.classList.add('pausa'); pantalla._origen = origen; } // el 3D de la ficha o de la ventana se queda quieto mientras tanto
-    llenarEscena(V, ...params);
-    V.querySelector('.vtNota').textContent += ' · rueda o pellizco: acercar y alejar · ⏸ o barra espaciadora: pausar · doble clic o Esc: cerrar';
+    // grupo (Miguel): con varios estuches, el doble clic los agranda TODOS juntos, lado a lado, y un clic los mueve a todos
+    const lista = grupo && grupo.length > 1 ? grupo : [{ params, origen }], n = lista.length;
+    pantalla._Vs = []; pantalla._origenes = []; pantalla.querySelector('.vtPausa').textContent = '⏸';
+    for (const [i, it] of lista.entries()) {
+      const V = nuevaEscena(true); V.alDoble = pantalla.cerrar; pantalla._Vs.push(V); pantalla.appendChild(V);
+      if (n > 1) { V.style.width = (100 / n) + '%'; if (i) V.querySelector('.vtEnderezar').style.display = 'none'; }
+      if (it.origen) { it.origen.classList.add('pausa'); pantalla._origenes.push(it.origen); } // el 3D de la ficha o de la ventana se queda quieto mientras tanto
+      llenarEscena(V, ...it.params);
+      V.querySelector('.vtNota').textContent += n > 1 ? ' · doble clic o Esc: cerrar' : ' · rueda o pellizco: acercar y alejar · ⏸ o barra espaciadora: pausar · doble clic o Esc: cerrar';
+      ajustarEscena(V, (window.innerWidth - 40) / n, window.innerHeight - 60, it.params[3] === 'acrilico', 1.9);
+    }
+    pantalla._V = pantalla._Vs[0];
+    if (n > 1) { const us = pantalla._Vs; for (const V of us) V._propio = V._abrirCerrar; for (const V of us) V._abrirCerrar = () => { for (const x of us) if (x._propio) x._propio(); };
+      const end = us[0].querySelector('.vtEnderezar'); end.onclick = e => { e.stopPropagation(); for (const x of us) { x._rx = x._rx0; x._ry = x._ry0; x.giro(); } }; }
     pantalla.classList.add('abierta');
-    ajustarEscena(V, window.innerWidth - 40, window.innerHeight - 60, params[3] === 'acrilico', 1.9);
   }
   // arma en la escena V el acrilico (modo 'acrilico', con acabado color / espejo / mate) o el estuche (con el certificado de la pieza)
   // coleccionadores que vendio el Museo del BCCR: caja con tapa (fotos de Miguel enderezadas: portada, tapa por dentro y base
@@ -1894,6 +1903,11 @@
       const anchoUno = Math.max(140, Math.min(ancho, (anchoVent - 40) / lista.length - 12));
       for (const it of lista) { const V = vitrina._Vs[k++], caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', it.txt), V); cont.appendChild(caja);
         llenarEscena(V, nombre, archivo, den, it.modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, alto, it.modo === 'acrilico'); V.style.width = anchoUno + 'px'; } // sin ancho la escena se encogía a cero y no se veía nada
+    }
+    if (!enAcrilico && k > 1) { // Miguel: con un clic en cualquier estuche se mueven todos juntos (sacar, abrir, certificado...)
+      const usados = vitrina._Vs.slice(0, k); for (const V of usados) V._propio = V._abrirCerrar;
+      for (const V of usados) V._abrirCerrar = () => { for (const x of usados) if (x._propio) x._propio(); };
+      const g = usados.filter(V => V._params).map(V => ({ params: V._params, origen: V })); for (const V of usados) V.alDoble = () => pantallaCompleta(V._params, V, g); // doble clic: todos en grande a la vez
     }
     vitrina.querySelector('.vtNotaGrupo').textContent = enAcrilico ? 'Todas a la misma escala · proof: espejo brillante · BU: espejo negro · MS: mate · arrastre para girar' : 'Todos a la misma escala · clic en un estuche: sacarlo de la funda, abrirlo y ver el certificado · arrastre para girar';
     { const op = vitrina.querySelector('.vtOpciones'), b = (txt, m) => { const x = el('button', 'vtBoton' + (m === modo ? ' activo' : ''), txt); x.type = 'button'; x.onclick = () => abrirVitrina(nombre, archivo, den, m); op.appendChild(x); }; b('Acrílicos', 'acrilico'); b('Estuches', 'estuche'); }
