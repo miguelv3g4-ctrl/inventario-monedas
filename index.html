@@ -1275,7 +1275,9 @@
   };
   const PX_MM = 4.3, PASO_ESTRIA = 0.6; // escala de la hoja (28 mm = 120 px) y separacion aproximada de las estrias (mm)
   // cara del valor (la misma en todas las de una denominacion): 500 = foto propia; 50 y 25 = las mismas de las MS sueltas (privadas); 100 = Banco Central (privada)
-  const VALOR_CARA = { 500: 'fotos-3d/O-ms88823228f-escudo-e.webp', 50: 'privado:cara3d-O-ms6183d92ac-escudo-e.jpg', 25: 'privado:cara3d-O-ms9537cf5bb-escudo-e.jpg' /* dorada como la moneda real (la de Limon era de una moneda plateada) */, 100: 'privado:cara3d-valor-100.jpg' };
+  // proof y BU (Miguel): el valor facial con el campo pulido espejo, brillante y con el color de su metal (scratchpad/tools/valorproof.js)
+  const VALOR_CARA_ESPEJO = { 500: 'privado:cara3d-valor-espejo-500.jpg', 50: 'privado:cara3d-valor-espejo-50.jpg', 25: 'privado:cara3d-valor-espejo-25.jpg', 100: 'privado:cara3d-valor-espejo-100.jpg' };
+  const VALOR_CARA = { 500: 'privado:cara3d-O-msf0ffcd327-escudo.jpg' /* la del 500 mas limpia (la de Nicoya); la de Abolicion era una foto gastada */, 50: 'privado:cara3d-O-ms6183d92ac-escudo-e.jpg', 25: 'privado:cara3d-O-ms9537cf5bb-escudo-e.jpg' /* dorada como la moneda real (la de Limon era de una moneda plateada) */, 100: 'privado:cara3d-valor-100.jpg' };
   const DENOM_COLECCION = { 'Hitos de la Historia': 500, 'Patrimonio Cultural Inmaterial': 100, 'Fauna de los Ecosistemas': 50, 'Lugares Emblematicos de las Provincias de Costa Rica': 25 };
   // imagen de la hoja -> [moneda, archivo de su cara en img/monedas3d/]
   const MONEDA_IMG = {
@@ -1457,8 +1459,8 @@
     else { fr.style.backgroundImage = `url("${foto}")`;
       const web = caraSinColorWeb(nombre); if (web) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
-    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, VALOR_CARA[den]);
-    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.75) brightness(1.22) saturate(.85)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
+    const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, acabado !== 'mate' && VALOR_CARA_ESPEJO[den] || VALOR_CARA[den]);
+    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.08) brightness(1.05)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
     m.append(fr, va, tirasCanto(M, D, G, PX_VIT));
     if (acabado === 'espejo') m.appendChild(disco('vtEspejo', D, `translateZ(${G / 2 + 0.3}px)`));
     if (acabado !== 'mate') m.appendChild(disco('vtEspejo vtEspejoValor', D, `rotateX(180deg) translateZ(${G / 2 + 0.3}px)`)); // brillo de espejo que corre por el valor facial (proof y BU)
