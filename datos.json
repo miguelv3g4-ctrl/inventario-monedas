@@ -14107,15 +14107,16 @@
    "notas": "Moneda conmemorativa suelta, versión MS (mint state). Denominación: 50 colones. Año de emisión: 2024.\nPrecio revendedor",
    "fo": "FO# 29429",
    "caras3d": {
-    "escudo": "privado:ms-web-tortuga-n.jpg",
+    "escudo": "privado:ms-web-tortuga-m.jpg",
     "reverso": "privado:cara3d-O-ms08faf0114-escudo-e.jpg",
     "nombres": [
      "Valor",
      "Diseño"
     ],
-    "disenoWeb": "privado:ms-web-tortuga-n.jpg",
-    "fuenteDisenoWeb": "Foto grande de una moneda MS real (Numista); se usa en el acrílico 3D.",
-    "escudoAnterior": "fotos-3d/O-ms08faf0114-reverso.webp"
+    "disenoWeb": "privado:ms-web-tortuga-m.jpg",
+    "fuenteDisenoWeb": "Foto que mandó Miguel (06/12/2026), recortada al borde",
+    "escudoAnterior": "fotos-3d/O-ms08faf0114-reverso.webp",
+    "disenoAnterior": "privado:ms-web-tortuga-n.jpg"
    },
    "medida3d": {
     "diametro": 24.5,
