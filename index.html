@@ -264,6 +264,8 @@
   .vtTitulo b { font-size: 16px; }
   .vtCerrar { font-size: 18px; background: none; border: 0; color: var(--oro); cursor: pointer; }
   .vtOpciones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .vtGrupo { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .vtItem { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .vtItemTit { color: var(--oro); font-size: 13px; text-align: center; } .vtGrupo .vtNota { display: none; } .vtNotaGrupo { color: var(--gris); font-size: 12px; text-align: center; }
   .vtSep { color: var(--gris); }
   .vtEscena { --k: 1; position: relative; height: calc(470px * var(--k)); perspective: 1400px; cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
   .vtEscena.arrastra { cursor: grabbing; }
@@ -279,6 +281,7 @@
   .vtCara { position: absolute; left: 0; top: 0; box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   .vtMonedaCara { border-radius: 50%; display: block; background-size: 100% 100%; background-repeat: no-repeat; background-position: center; }
   .vtEspejo { border-radius: 50%; pointer-events: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .45) 46%, rgba(255, 255, 255, 0) 60%) 0 0 / 100% 300% no-repeat; animation: vtBrillo 3.5s ease-in-out infinite alternate; }
+  .vtEspejoValor { mix-blend-mode: screen; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 62%), linear-gradient(160deg, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, .7) 46%, rgba(255, 255, 255, 0) 62%) 0 0 / 100% 300% no-repeat; animation-duration: 2.8s; }
   @keyframes vtBrillo { from { background-position: 0 100%; } to { background-position: 0 0; } }
   .vtAro { border-radius: 50%; border: 3px solid rgba(235, 245, 255, .55); box-shadow: 0 0 6px rgba(255, 255, 255, .25), inset 0 0 6px rgba(255, 255, 255, .2); -webkit-backface-visibility: visible; backface-visibility: visible; }
   .vtAroIn { border-width: 2px; border-color: rgba(235, 245, 255, .4); }
@@ -1455,9 +1458,10 @@
       const web = caraSinColorWeb(nombre); if (web) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
     const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, VALOR_CARA[den]);
-    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.9) saturate(.8)' : '');
+    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.42) brightness(1.1) saturate(.9)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
     m.append(fr, va, tirasCanto(M, D, G, PX_VIT));
     if (acabado === 'espejo') m.appendChild(disco('vtEspejo', D, `translateZ(${G / 2 + 0.3}px)`));
+    if (acabado !== 'mate') m.appendChild(disco('vtEspejo vtEspejoValor', D, `rotateX(180deg) translateZ(${G / 2 + 0.3}px)`)); // brillo de espejo que corre por el valor facial (proof y BU)
     return m;
   }
   // certificados que salen de una foto de Miguel (img/estuches/cert-<archivo>.webp): la serie que trae esa foto.
@@ -1849,36 +1853,46 @@
     V.kBase = k; V.aplicarK();
   }
   let vitrina = null;
-  function abrirVitrina(nombre, archivo, den, modo, acabado) {
+  // vitrina (Miguel): el boton Acrilico muestra JUNTAS todas las presentaciones en acrilico que tiene la moneda (proof color, BU, MS)
+  // y el boton Estuche, todos sus estuches (cada uno con su certificado y su serie)
+  function abrirVitrina(nombre, archivo, den, modo) {
     if (!vitrina) {
       vitrina = el('div', 'velo vtVelo'); vitrina.id = 'vitrina';
-      vitrina.innerHTML = '<div class="vtVentana"><div class="vtTitulo"><b></b><button type="button" class="vtCerrar" aria-label="Cerrar">✕</button></div><div class="vtOpciones"></div></div>';
-      vitrina._V = nuevaEscena(); vitrina.querySelector('.vtVentana').appendChild(vitrina._V);
-      document.body.appendChild(vitrina);
-      const cerrar = () => { vitrina.classList.remove('abierta'); vitrina._V.vaciar(); };
+      vitrina.innerHTML = '<div class="vtVentana"><div class="vtTitulo"><b></b><button type="button" class="vtCerrar" aria-label="Cerrar">✕</button></div><div class="vtOpciones"></div><div class="vtGrupo"></div><small class="vtNotaGrupo"></small></div>';
+      document.body.appendChild(vitrina); vitrina._Vs = [];
+      const cerrar = () => { vitrina.classList.remove('abierta'); for (const V of vitrina._Vs) V.vaciar(); };
       vitrina.querySelector('.vtCerrar').onclick = cerrar;
       vitrina.addEventListener('mousedown', e => { if (e.target === vitrina) cerrar(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && vitrina.classList.contains('abierta')) cerrar(); });
     }
-    const sinColor = caraSinColor(nombre);
-    acabado = acabado || 'color';
-    if (acabado !== 'color' && !sinColor) acabado = 'color';
-    const enAcrilico = modo === 'acrilico';
-    vitrina.querySelector('.vtTitulo b').textContent = nombre + (enAcrilico ? ' · en su acrílico' : ' · en su estuche');
+    for (const V of vitrina._Vs) V.vaciar();
+    const sinColor = caraSinColor(nombre), enAcrilico = modo === 'acrilico';
+    vitrina.querySelector('.vtTitulo b').textContent = nombre + (enAcrilico ? ' · en acrílico' : ' · en estuche');
     const op = vitrina.querySelector('.vtOpciones'); op.textContent = '';
     const boton = (txt, activo, fn, tit) => { const b = el('button', 'vtBoton' + (activo ? ' activo' : ''), txt); b.type = 'button'; if (tit) b.title = tit; b.onclick = fn; op.appendChild(b); };
-    boton('Acrílico', enAcrilico, () => abrirVitrina(nombre, archivo, den, 'acrilico', acabado));
-    boton('Estuche', !enAcrilico, () => abrirVitrina(nombre, archivo, den, 'estuche', acabado), 'Un clic sobre el estuche lo abre o lo cierra');
-    op.appendChild(el('span', 'vtSep', '|'));
-    // un boton por version que de verdad tiene la moneda en la hoja, con sus casillas
-    const ver = versionesAcrilico(nombre), NOMBRE_VER = { color: 'Proof color', espejo: 'Proof sin color (BU)', mate: 'MS mate' },
-      AYUDA = { color: 'Proof con color', espejo: 'Proof sin color = BU: brillante, campo espejo, sin color', mate: 'MS: acabado mate' };
-    for (const v of ['color', 'espejo', 'mate']) {
-      if (!ver[v] || (v !== 'color' && !sinColor)) continue;
-      boton(NOMBRE_VER[v] + ' · ' + ver[v].join(', '), acabado === v, () => abrirVitrina(nombre, archivo, den, modo, v), AYUDA[v] + ' (casillas ' + ver[v].join(', ') + ' de la hoja)');
+    boton('Acrílico', enAcrilico, () => abrirVitrina(nombre, archivo, den, 'acrilico'), 'Todas las presentaciones en acrílico');
+    boton('Estuche', !enAcrilico, () => abrirVitrina(nombre, archivo, den, 'estuche'), 'Todos los estuches · un clic sobre un estuche lo abre o lo cierra');
+    // las presentaciones que de verdad tiene la moneda en la hoja
+    const items = [];
+    if (enAcrilico) {
+      const ver = versionesAcrilico(nombre), NOMBRE = { color: 'Proof color', espejo: 'Proof sin color (BU)', mate: 'MS mate' };
+      for (const v of ['color', 'espejo', 'mate']) if (ver[v] && (v === 'color' || sinColor)) items.push({ acabado: v, pieza: null, txt: NOMBRE[v] + (ver[v].length > 1 ? ' · ' + ver[v].length + ' piezas' : ''), casillas: ver[v].join(', ') });
+      if (!items.length) items.push({ acabado: 'color', pieza: null, txt: 'Proof color' });
+    } else {
+      const est = H.piezas.filter(x => x.moneda === nombre && x.tipo === 'Estuche');
+      for (const x of est) items.push({ acabado: 'color', pieza: x.id, txt: 'Estuche ' + (serieDe(x.id) ? 'serie ' + serieDe(x.id) : 'sin serie') + (tengo(x.id) ? '' : ' · me falta'), casillas: x.id });
+      if (!items.length) items.push({ acabado: 'color', pieza: null, txt: 'Estuche' });
     }
-    llenarEscena(vitrina._V, nombre, archivo, den, modo, acabado, null);
-    ajustarEscena(vitrina._V, Math.min(530, window.innerWidth - 60), window.innerHeight - 200, enAcrilico);
+    const grupo = vitrina.querySelector('.vtGrupo'); grupo.textContent = '';
+    while (vitrina._Vs.length < items.length) vitrina._Vs.push(nuevaEscena());
+    const n = items.length, anchoTotal = Math.min(window.innerWidth - 40, (enAcrilico ? 330 : 560) * n + 30);
+    vitrina.querySelector('.vtVentana').style.width = anchoTotal + 'px';
+    const anchoUno = Math.max(150, (anchoTotal - 30) / n - 12), altoUno = window.innerHeight - 230;
+    items.forEach((it, k) => {
+      const V = vitrina._Vs[k], caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', it.txt), V); grupo.appendChild(caja);
+      llenarEscena(V, nombre, archivo, den, modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, altoUno, enAcrilico);
+    });
+    vitrina.querySelector('.vtNotaGrupo').textContent = (n > 1 ? n + (enAcrilico ? ' presentaciones en acrílico' : ' estuches') + ', todas a la misma escala · ' : '') + (enAcrilico ? 'Proof y BU: el valor facial con brillo de espejo en las partes planas · MS: acabado mate · arrastre para girar' : 'Clic en un estuche: sacarlo de la funda, abrirlo y ver el certificado · arrastre para girar');
     vitrina.classList.add('abierta');
   }
   // 3D de una casilla de la hoja (Estuche o Acrilico) para su ficha: la version y el certificado salen de esa pieza
