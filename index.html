@@ -1341,7 +1341,7 @@
     // el canto y la cara del valor se arman solo mientras gira (asi la hoja queda liviana)
     const armar = () => {
       if (armada) return; armada = true;
-      const valor = el('img', 'm3cara m3valor'); valor.style.background = `rgb(${M.metal})`; ponerRef(valor, VALOR_CARA[den]); valor.alt = ''; valor.draggable = false;
+      const valor = el('img', 'm3cara m3valor'); valor.style.background = `rgb(${M.metal})`; ponerRef(valor, CARAS_VITRINA[archivo] && CARAS_VITRINA[archivo][1] || VALOR_CARA_ESPEJO[den] || VALOR_CARA[den]); /* Miguel: el mismo valor de la proof que en el acrílico */ valor.alt = ''; valor.draggable = false;
       const f = tirasCanto(M, D, G, PX_MM);
       // brillo metalico que barre cada cara mientras gira (sigue el mismo tiempo del giro: el relieve "se mueve" con la luz)
       const b1 = el('div', 'm3brillo'), b2 = el('div', 'm3brillo m3brilloV');
