@@ -20087,8 +20087,8 @@
    },
    "caras3d": {
     "fuenteEscudo": "Moneda huésped de ½ real 1848 con la fecha cambiada a 1847 y el resello de león pasante agregado (como en la moneda de Miguel), 06/12/2026",
-    "escudo": "privado:cara3d-O-xmreal1847-escudo-h.jpg",
-    "reverso": "privado:cara3d-O-xmreal1847-reverso-h.jpg",
+    "escudo": "privado:cara3d-O-xmreal1847-escudo-h2.jpg",
+    "reverso": "privado:cara3d-O-xmreal1847-reverso-h2.jpg",
     "escudoAnterior": "fotos-3d/m-O-xmreal1847-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-xmreal1847-v2.webp"
    },
@@ -20111,9 +20111,11 @@
     "fuente": "aproximado (½ real de plata, unos 1,7 g)"
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xmreal1848-e2.webp",
-    "reverso": "fotos-3d/m-O-xmreal1848-v2.webp"
+    "fuenteEscudo": "Moneda huésped de ½ real 1848 (foto nítida que mandó Miguel) con el resello de león y el hueco como en su moneda, 06/12/2026",
+    "escudo": "privado:cara3d-O-xmreal1848-escudo-h.jpg",
+    "reverso": "privado:cara3d-O-xmreal1848-reverso-h.jpg",
+    "escudoAnterior": "fotos-3d/m-O-xmreal1848-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-xmreal1848-v2.webp"
    },
    "anio": 1848
   },
