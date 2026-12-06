@@ -281,7 +281,7 @@
   .vtCara { position: absolute; left: 0; top: 0; box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   .vtMonedaCara { border-radius: 50%; display: block; background-size: 100% 100%; background-repeat: no-repeat; background-position: center; }
   .vtEspejo { border-radius: 50%; pointer-events: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .45) 46%, rgba(255, 255, 255, 0) 60%) 0 0 / 100% 300% no-repeat; animation: vtBrillo 3.5s ease-in-out infinite alternate; }
-  .vtEspejoValor { mix-blend-mode: screen; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 62%), linear-gradient(160deg, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, .7) 46%, rgba(255, 255, 255, 0) 62%) 0 0 / 100% 300% no-repeat; animation-duration: 2.8s; }
+  .vtEspejoValor { mix-blend-mode: screen; background: linear-gradient(160deg, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, .95) 40%, rgba(255, 255, 255, .35) 47%, rgba(255, 255, 255, .95) 54%, rgba(255, 255, 255, 0) 72%) 0 0 / 100% 260% no-repeat, radial-gradient(circle at 38% 32%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 45%, rgba(255, 255, 255, .08) 70%); animation-duration: 1.9s; } /* espejo fuerte del valor facial en proof y BU (Miguel: estaba muy tenue) */
   @keyframes vtBrillo { from { background-position: 0 100%; } to { background-position: 0 0; } }
   .vtAro { border-radius: 50%; border: 3px solid rgba(235, 245, 255, .55); box-shadow: 0 0 6px rgba(255, 255, 255, .25), inset 0 0 6px rgba(255, 255, 255, .2); -webkit-backface-visibility: visible; backface-visibility: visible; }
   .vtAroIn { border-width: 2px; border-color: rgba(235, 245, 255, .4); }
@@ -1458,7 +1458,7 @@
       const web = caraSinColorWeb(nombre); if (web) { const im = new Image(); im.onload = () => { fr.style.backgroundImage = `url("${im.src}")`; }; ponerRef(im, web); }
       fr.style.filter = acabado === 'espejo' ? 'contrast(1.38) brightness(1.06) saturate(.85)' : 'contrast(.9) brightness(1.04) saturate(.8)'; }
     const va = el('img', 'vtCara vtMonedaCara'); va.alt = ''; va.draggable = false; ponerRef(va, VALOR_CARA[den]);
-    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.42) brightness(1.1) saturate(.9)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
+    va.style.cssText = `width:${D}px;height:${D}px;margin:${-D / 2}px 0 0 ${-D / 2}px;transform:rotateX(180deg) translateZ(${G / 2}px);background:rgb(${M.metal})` + (acabado === 'mate' ? ';filter:contrast(.82) brightness(1.06) saturate(.7) blur(.25px)' : ';filter:contrast(1.75) brightness(1.22) saturate(.85)'); // Miguel: proof y BU tienen el campo pulido espejo (brilla en lo plano); MS es mate
     m.append(fr, va, tirasCanto(M, D, G, PX_VIT));
     if (acabado === 'espejo') m.appendChild(disco('vtEspejo', D, `translateZ(${G / 2 + 0.3}px)`));
     if (acabado !== 'mate') m.appendChild(disco('vtEspejo vtEspejoValor', D, `rotateX(180deg) translateZ(${G / 2 + 0.3}px)`)); // brillo de espejo que corre por el valor facial (proof y BU)
