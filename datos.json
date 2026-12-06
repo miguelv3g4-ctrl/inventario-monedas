@@ -2179,7 +2179,8 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-xbfc96e95d-e2.webp",
-    "reverso": "fotos-3d/m-O-xbfc96e95d-v2.webp"
+    "reverso": "fotos-3d/m-O-xbfc96e95d-v3.webp",
+    "reversoAnterior": "fotos-3d/m-O-xbfc96e95d-v2.webp"
    },
    "cantidad": 1
   },
@@ -2984,10 +2985,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x58dfa2f51-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-x58dfa2f51-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x58dfa2f51-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x58dfa2f51-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-x58dfa2f51.jpg",
@@ -3172,10 +3174,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1e8fa5618-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-x1e8fa5618-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x1e8fa5618-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x1e8fa5618-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-x1e8fa5618.jpg",
@@ -3783,10 +3786,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x423988bbf-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x423988bbf-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x423988bbf-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x423988bbf-escudo-r.jpg"
    },
    "fotos": [
     "privado:carton-O-x423988bbf.jpg"
@@ -3931,10 +3935,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x22cea2e08-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-x22cea2e08-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x22cea2e08-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x22cea2e08-escudo-r-e.jpg"
    }
   },
   "O-x929b5dfa3": {
@@ -3960,10 +3965,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x929b5dfa3-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x929b5dfa3-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x929b5dfa3-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x929b5dfa3-escudo-r.jpg"
    },
    "fotos": [
     "privado:carton-O-x929b5dfa3.jpg"
@@ -5153,7 +5159,8 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x507cade4f-e2.webp",
-    "reverso": "fotos-3d/m-O-x507cade4f-v2.webp"
+    "reverso": "fotos-3d/m-O-x507cade4f-v3.webp",
+    "reversoAnterior": "fotos-3d/m-O-x507cade4f-v2.webp"
    },
    "fotos": [
     "O-x507cade4f-propia-4.jpg",
@@ -7076,10 +7083,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x397d78ae6-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x397d78ae6-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x397d78ae6-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x397d78ae6-escudo-r.jpg"
    }
   },
   "O-xd472064ed": {
@@ -7189,10 +7197,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x778ff88f8-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x778ff88f8-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x778ff88f8-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x778ff88f8-escudo-r.jpg"
    }
   },
   "O-x33a303652": {
@@ -7809,10 +7818,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xe6bbd7df4-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-xe6bbd7df4-escudo-f.jpg",
     "reverso": "privado:cara3d-O-xe6bbd7df4-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-xe6bbd7df4-escudo-r.jpg"
    }
   },
   "O-x68b5fe4d2": {
@@ -10812,7 +10822,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x579d6fb16-e2.webp",
-    "reverso": "fotos-3d/m-O-x579d6fb16-v2.webp"
+    "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x579d6fb16-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x579d6fb16-propia-1.jpg",
@@ -10866,8 +10878,11 @@
    },
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-x00a26e295-e2.webp",
-    "reverso": "fotos-3d/m-O-x00a26e295-v2.webp"
+    "escudo": "fotos-3d/m-O-x00a26e295-e3.webp",
+    "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
+    "escudoAnterior": "fotos-3d/m-O-x00a26e295-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x00a26e295-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x00a26e295-propia-1.jpg"
@@ -10930,7 +10945,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-xfbcf86b5f-e2.webp",
-    "reverso": "fotos-3d/m-O-xfbcf86b5f-v2.webp"
+    "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-xfbcf86b5f-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-xfbcf86b5f-propia-1.jpg",
@@ -11007,7 +11024,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x9a3268c79-e2.webp",
-    "reverso": "fotos-3d/m-O-x9a3268c79-v2.webp"
+    "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x9a3268c79-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x9a3268c79-propia-1.jpg"
@@ -11039,7 +11058,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-xfde480533-e2.webp",
-    "reverso": "fotos-3d/m-O-xfde480533-v2.webp"
+    "reverso": "privado:cara3d-O-x7656eee09-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-xfde480533-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-xfde480533-propia-1.jpg"
@@ -11364,7 +11385,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-xdfb74d609-e2.webp",
-    "reverso": "fotos-3d/m-O-xdfb74d609-v2.webp"
+    "reverso": "privado:cara3d-O-x6d548f835-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-xdfb74d609-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-xdfb74d609-propia-1.jpg",
@@ -11415,7 +11438,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x1338f502a-e2.webp",
-    "reverso": "fotos-3d/m-O-x1338f502a-v2.webp"
+    "reverso": "privado:cara3d-O-x6d548f835-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x1338f502a-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "cantidad": 1
   },
@@ -11488,7 +11513,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x70cf42be8-e2.webp",
-    "reverso": "fotos-3d/m-O-x70cf42be8-v2.webp"
+    "reverso": "privado:cara3d-O-x6d548f835-reverso.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x70cf42be8-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x70cf42be8-propia-1.jpg"
@@ -12577,7 +12604,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x282e75903-e2.webp",
-    "reverso": "fotos-3d/m-O-x282e75903-v2.webp"
+    "reverso": "privado:cara3d-O-xc3f0b1ece-reverso-e.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x282e75903-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x282e75903-propia-1.jpg"
@@ -12638,7 +12667,9 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x45a09aff2-e2.webp",
-    "reverso": "fotos-3d/m-O-x45a09aff2-v2.webp"
+    "reverso": "privado:cara3d-O-xc3f0b1ece-reverso-e.jpg",
+    "reversoAnterior": "fotos-3d/m-O-x45a09aff2-v2.webp",
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
    },
    "fotos": [
     "O-x45a09aff2-propia-1.jpg"
@@ -15277,7 +15308,8 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-x21bc2c58c-e2.webp",
-    "reverso": "fotos-3d/m-O-x21bc2c58c-v2.webp"
+    "reverso": "fotos-3d/m-O-x21bc2c58c-v3.webp",
+    "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp"
    }
   },
   "O-xccf62f81e": {
@@ -17496,10 +17528,12 @@
     "fuente": "Diámetro y peso de Numista; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x2c1903-escudo.jpg",
-    "reverso": "privado:cara3d-O-x2c1903-reverso.jpg",
+    "escudo": "privado:cara3d-O-x2c1903-escudo-f.jpg",
+    "reverso": "privado:cara3d-O-x2c1903-reverso-f.jpg",
     "montaje": "Esta moneda no tiene escudo: atrás va el lado del 2 grande con el año.",
-    "fuenteEscudo": "Foto de Numista (N# 20992)"
+    "fuenteEscudo": "Foto de Numista (N# 20992)",
+    "escudoAnterior": "privado:cara3d-O-x2c1903-escudo.jpg",
+    "reversoAnterior": "privado:cara3d-O-x2c1903-reverso.jpg"
    }
   },
   "O-c45047": {
@@ -19859,10 +19893,11 @@
     "privado:carton-O-xvar1947micro.jpg"
    ],
    "caras3d": {
-    "escudo": "privado:cara3d-O-x423988bbf-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x423988bbf-escudo-f.jpg",
     "reverso": "privado:cara3d-O-x423988bbf-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "escudoAnterior": "privado:cara3d-O-x423988bbf-escudo-r.jpg"
    },
    "medida3d": {
     "diametro": 18,
@@ -19947,7 +19982,8 @@
    "caras3d": {
     "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
     "escudo": "fotos-3d/m-O-mx5irqiu-e2.webp",
-    "reverso": "fotos-3d/m-O-mx5irqiu-v2.webp"
+    "reverso": "fotos-3d/m-O-mx5irqiu-v3.webp",
+    "reversoAnterior": "fotos-3d/m-O-mx5irqiu-v2.webp"
    },
    "fotos": [
     "O-mx5irqiu-propia-1.jpg",
