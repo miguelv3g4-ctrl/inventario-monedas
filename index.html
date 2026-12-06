@@ -1890,7 +1890,7 @@
       const fila = el('div', 'vtFila'); fila.appendChild(el('div', 'vtFilaTit', tit + ' · ' + lista.length)); const cont = el('div', 'vtFilaItems'); fila.appendChild(cont); grupo.appendChild(fila);
       const anchoUno = Math.max(140, Math.min(ancho, (anchoVent - 40) / lista.length - 12));
       for (const it of lista) { const V = vitrina._Vs[k++], caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', it.txt), V); cont.appendChild(caja);
-        llenarEscena(V, nombre, archivo, den, it.modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, alto, it.modo === 'acrilico'); }
+        llenarEscena(V, nombre, archivo, den, it.modo, it.acabado, it.pieza); ajustarEscena(V, anchoUno, alto, it.modo === 'acrilico'); V.style.width = anchoUno + 'px'; } // sin ancho la escena se encogía a cero y no se veía nada
     }
     vitrina.querySelector('.vtNotaGrupo').textContent = 'Todas a la misma escala · proof y BU: el valor facial con brillo de espejo · MS: mate · clic en un estuche: sacarlo, abrirlo y ver el certificado · arrastre para girar';
     vitrina.classList.add('abierta');
