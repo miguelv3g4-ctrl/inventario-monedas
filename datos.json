@@ -6551,11 +6551,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x7276031e9-escudo-h.jpg",
-    "reverso": "privado:cara3d-O-x7276031e9-reverso.jpg",
+    "escudo": "privado:cara3d-O-x7276031e9-escudo-h-w.jpg",
+    "reverso": "privado:cara3d-O-x7276031e9-reverso-w.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
-    "escudoAnterior": "privado:cara3d-O-x7276031e9-escudo-r.jpg"
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; sin el borde blanco de más (07/12/2026)",
+    "escudoAnterior": "privado:cara3d-O-x7276031e9-escudo-r.jpg",
+    "reversoAnterior": "privado:cara3d-O-x7276031e9-reverso.jpg",
+    "fuenteReverso": "sin el borde blanco de más (07/12/2026)"
    },
    "fotosAnteriores": [
     "O-x7276031e9-video-escudo.jpg",
@@ -7959,9 +7961,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x68b5fe4d2-escudo-e.jpg",
+    "escudo": "privado:cara3d-O-x68b5fe4d2-escudo-e-w.jpg",
     "reverso": "privado:cara3d-O-x68b5fe4d2-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "escudoAnterior": "privado:cara3d-O-x68b5fe4d2-escudo-e.jpg",
+    "fuenteEscudo": "sin el borde blanco de más (07/12/2026)"
    }
   },
   "O-xfff679a1f": {
@@ -8675,9 +8679,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc70db8054-escudo.jpg",
-    "reverso": "privado:cara3d-O-xc70db8054-reverso-e.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "privado:cara3d-O-xc70db8054-escudo-w.jpg",
+    "reverso": "privado:cara3d-O-xc70db8054-reverso-e-w.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "escudoAnterior": "privado:cara3d-O-xc70db8054-escudo.jpg",
+    "fuenteEscudo": "sin el borde blanco de más (07/12/2026)",
+    "reversoAnterior": "privado:cara3d-O-xc70db8054-reverso-e.jpg",
+    "fuenteReverso": "sin el borde blanco de más (07/12/2026)"
    }
   },
   "O-x98f975ad2": {
