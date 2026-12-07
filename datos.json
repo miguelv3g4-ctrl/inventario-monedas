@@ -5509,8 +5509,8 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1968 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "escudo": "privado:cara3d-O-x87a884449-escudo-r.jpg",
+    "fuenteEscudo": "Foto del mismo año de internet (eBay, 50 céntimos 1968)",
+    "escudo": "privado:cara3d-O-xa5ccc1c22-escudo-b.jpg",
     "reverso": "fotos-3d/m-O-xa5ccc1c22-v2.webp",
     "escudoAnterior": "fotos-3d/m-O-xa5ccc1c22-e2.webp"
    },
@@ -6310,10 +6310,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0ee8c9203-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x0ee8c9203-escudo-c.jpg",
     "reverso": "privado:cara3d-O-x0ee8c9203-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto nítida del mismo año de internet (eBay, 1 colón 1974)",
+    "escudoAnterior": "privado:cara3d-O-x0ee8c9203-escudo-r.jpg"
    }
   },
   "O-x86ea4d9ba": {
@@ -7105,10 +7106,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1df2927ed-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x1df2927ed-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x1df2927ed-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: coinvarieties.com (1972 2 colones)"
+    "fuenteEscudo": "Foto real del mismo año de internet (coinvarieties.com), recortada justo al borde",
+    "escudoAnterior": "privado:cara3d-O-x1df2927ed-escudo-r.jpg"
    }
   },
   "O-x1b53c3b9e": {
@@ -10946,10 +10948,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: allnumis (KM 110: reeded)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x54d0eadcb-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x54d0eadcb-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x54d0eadcb-reverso-e.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (5 Centavos 1875 GW, foto de Heritage Auctions)"
+    "fuenteEscudo": "Foto del mismo año de internet (cdncoin, 5 centavos 1875)",
+    "escudoAnterior": "privado:cara3d-O-x54d0eadcb-escudo-r.jpg"
    }
   },
   "O-x579d6fb16": {
@@ -11265,9 +11268,11 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x02fb29662-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x02fb29662-reverso.jpg",
+    "reverso": "privado:cara3d-O-x6e6c3cea2-reverso-b.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Imagen editada con IA por Miguel a partir del 10 centavos 1872; el diseño es aproximado, no foto de la moneda real de 1868"
+    "fuenteEscudo": "Imagen editada con IA por Miguel a partir del 10 centavos 1872; el diseño es aproximado, no foto de la moneda real de 1868",
+    "reversoAnterior": "privado:cara3d-O-x02fb29662-reverso.jpg",
+    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872)"
    }
   },
   "O-x5c359e4db": {
@@ -11338,9 +11343,10 @@
    "caras3d": {
     "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
     "escudo": "privado:cara3d-O-x6e6c3cea2-escudo-h.jpg",
-    "reverso": "privado:cara3d-O-x02fb29662-reverso.jpg",
+    "reverso": "privado:cara3d-O-x6e6c3cea2-reverso-b.jpg",
     "escudoAnterior": "fotos-3d/m-O-x6e6c3cea2-e2.webp",
-    "reversoAnterior": "fotos-3d/m-O-x6e6c3cea2-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-x6e6c3cea2-v2.webp",
+    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872)"
    },
    "fotos": [
     "O-x6e6c3cea2-propia-1.jpg",
@@ -12697,11 +12703,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: catálogos (KM 112: reeded edge)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1875 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "escudo": "privado:cara3d-O-x50c709336-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-xb997f5c30-reverso.jpg",
+    "fuenteEscudo": "Foto nítida del mismo año de internet (Numista / NGC, 50 centavos 1875)",
+    "escudo": "privado:cara3d-O-xd374888f5-escudo-b.jpg",
+    "reverso": "privado:cara3d-O-xd374888f5-reverso-b.jpg",
     "escudoAnterior": "fotos-3d/m-O-xd374888f5-e2.webp",
-    "reversoAnterior": "fotos-3d/m-O-xd374888f5-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-xd374888f5-v2.webp",
+    "fuenteReverso": "Foto de internet (PCGS, 50 centavos 1875)"
    },
    "fechaValor": "2026-12-01",
    "fotos": [
@@ -12744,9 +12751,11 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-xb997f5c30-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-xb997f5c30-reverso.jpg",
+    "reverso": "privado:cara3d-O-xd374888f5-reverso-b.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1875"
+    "fuenteEscudo": "Foto real de una moneda de 1875",
+    "reversoAnterior": "privado:cara3d-O-xb997f5c30-reverso.jpg",
+    "fuenteReverso": "Foto de internet (PCGS, 50 centavos 1875)"
    },
    "fechaValor": "2026-12-01"
   },
