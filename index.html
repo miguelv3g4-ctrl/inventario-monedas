@@ -201,7 +201,8 @@
   .g3Moneda.volteado .g3In { transform: rotateX(180deg); } .g3Moneda .g3Atras { transform: rotateX(180deg); }
   .g3Moneda.g3Medalla.volteado .g3In { transform: rotateY(180deg); } .g3Moneda.g3Medalla .g3Atras { transform: rotateY(180deg); }
   .g3Moneda.fijo { outline-offset: 3px; }
-  #g3Grid.g3Monedas { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  #g3Grid.g3Monedas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; } /* cada moneda con su ancho a escala (abrirGaleria3D) */
+  #g3Grid.g3Monedas .g3Item { width: 190px; flex: none; }
   .g3Bil.fijo { outline: 2px solid var(--oro); outline-offset: 5px; }
   #g3Zoom { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(0, 0, 0, .9); }
   #g3Zoom[hidden] { display: none; }
@@ -2820,7 +2821,7 @@
     const g = $('sGrid'); g.textContent = '';
     // galería de monedas 3D (Miguel): se voltean al pasar el ratón, clic las deja fijas, doble clic las agranda
     const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info || info.billete) return null;
-      return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
+      return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, d: +info.M.diametro || 0, medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
     const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
     // Miguel: en plata, antaño y cono 1995, un botón con los 3D que tengo y otro con todos (antaño y cono: por año y luego por valor)
     if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
@@ -2950,7 +2951,10 @@
   }
   function abrirGaleria3D(titulo, items) {
     g3Items = items; $('g3Tit').textContent = titulo; const gr = $('g3Grid'); gr.textContent = ''; gr.classList.toggle('g3Monedas', items.some(x => x.moneda));
-    for (const x of items) { const it = el('div', 'g3Item'); it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); gr.appendChild(it); }
+    // Miguel: monedas a escala entre sí; la más pequeña del grupo queda del tamaño de siempre y las demás crecen según su diámetro real
+    // (en el celular la base se achica para que la más grande quepa y la proporción se mantenga)
+    const ds = items.filter(x => x.moneda && x.d > 0).map(x => x.d), dMin = ds.length ? Math.min(...ds) : 0, kMax = dMin ? Math.max(...ds) / dMin : 1;
+    for (const x of items) { const it = el('div', 'g3Item'); if (dMin && x.d > 0) it.style.width = 'calc(min(170px, ' + (92 / kMax).toFixed(2) + 'vw) * ' + (x.d / dMin).toFixed(3) + ')'; it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); gr.appendChild(it); }
     $('g3Zoom').hidden = true; $('galeria3d').hidden = false;
   }
   $('g3Cerrar').onclick = () => { $('galeria3d').hidden = true; };
