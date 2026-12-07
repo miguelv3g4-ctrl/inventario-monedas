@@ -4506,10 +4506,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc9db761fe-escudo-r2-e.jpg",
+    "escudo": "privado:cara3d-O-xc9db761fe-escudo-dola.jpg",
     "reverso": "privado:cara3d-O-xc9db761fe-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1946"
+    "fuenteEscudo": "Foto real de una moneda de 1946; Escudo nítido de Numista (25 céntimos 1944) con solo la fecha cambiada a 1946 por Dola; tono igualado a la moneda de Miguel",
+    "escudoAnterior": "privado:cara3d-O-xc9db761fe-escudo-r2-e.jpg"
    },
    "fechaValor": "2026-12-03"
   },
@@ -5608,8 +5609,8 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1970 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); Recorte con todo el borde, de una foto más grande del mismo 1 colón 1970 (eBay)",
-    "escudo": "privado:cara3d-O-x5f1dafc47-escudo-r-bb.jpg",
+    "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1970 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); Recorte con todo el borde, de una foto más grande del mismo 1 colón 1970 (eBay); Escudo nítido de Numista (1 colón 1978) con solo la fecha cambiada a 1970 por Dola",
+    "escudo": "privado:cara3d-O-x5f1dafc47-escudo-dola.jpg",
     "reverso": "fotos-3d/m-O-x37b2aafbf-v2.webp",
     "escudoAnterior": "fotos-3d/m-O-x37b2aafbf-e2.webp"
    },
@@ -6332,10 +6333,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x5f1dafc47-escudo-r-bb.jpg",
+    "escudo": "privado:cara3d-O-x5f1dafc47-escudo-dola.jpg",
     "reverso": "privado:cara3d-O-x5f1dafc47-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (1 Colon 1970); Recorte con todo el borde, de una foto más grande del mismo 1 colón 1970 (eBay)",
+    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (1 Colon 1970); Recorte con todo el borde, de una foto más grande del mismo 1 colón 1970 (eBay); Escudo nítido de Numista (1 colón 1978) con solo la fecha cambiada a 1970 por Dola",
     "escudoAnterior": "privado:cara3d-O-x5f1dafc47-escudo-r.jpg"
    }
   },
@@ -9158,12 +9159,12 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x19b5a2c7f-escudo-e-bb.webp",
+    "escudo": "privado:cara3d-O-x19b5a2c7f-escudo-nc.jpg",
     "reverso": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x19b5a2c7f-reverso.webp",
     "escudoAnterior": "fotos-3d/O-x19b5a2c7f-escudo-e.webp",
-    "fuenteEscudo": "Recortada sin el borde blanco que sobraba"
+    "fuenteEscudo": "Recortada sin el borde blanco que sobraba; Foto nítida de un 25 colones 2014 sin circular (Numiscorner)"
    }
   },
   "O-x6b8c69a51": {
@@ -10184,11 +10185,11 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x19b5a2c7f-escudo-e-bb.webp",
+    "escudo": "privado:cara3d-O-x19b5a2c7f-escudo-nc.jpg",
     "reverso": "privado:cara3d-O-x9074baa28-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x51beaee62-escudo-e.webp",
-    "fuenteEscudo": "Escudo del mismo año tomado de 25 colones 2014 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); Recortada sin el borde blanco que sobraba",
+    "fuenteEscudo": "Escudo del mismo año tomado de 25 colones 2014 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); Recortada sin el borde blanco que sobraba; Foto nítida de un 25 colones 2014 sin circular (Numiscorner)",
     "reversoAnterior": "fotos-3d/O-x51beaee62-reverso-e.webp"
    }
   },
