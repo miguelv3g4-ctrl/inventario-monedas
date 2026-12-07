@@ -11550,11 +11550,12 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xdfb74d609-e2.webp",
+    "fuenteEscudo": "eBay (venta de un 10 centavos 1887 con microletras CB), recorte propio 07/12/2026",
+    "escudo": "privado:cara3d-O-xdfb74d609-escudo-c.jpg",
     "reverso": "privado:cara3d-O-x6d548f835-reverso.jpg",
     "reversoAnterior": "fotos-3d/m-O-xdfb74d609-v2.webp",
-    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas)."
+    "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas).",
+    "escudoAnterior": "fotos-3d/m-O-xdfb74d609-e2.webp"
    },
    "fotos": [
     "O-xdfb74d609-propia-1.jpg",
