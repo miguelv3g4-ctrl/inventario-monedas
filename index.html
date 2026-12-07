@@ -2822,8 +2822,10 @@
     const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info || info.billete) return null;
       return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
     const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
-    if (sc.id === 'plata') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
-      const b1 = boton3d('Las que tengo', todasSec.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', todasSec, sc.nombre + ' · todas');
+    // Miguel: en plata, antaño y cono 1995, un botón con los 3D que tengo y otro con todos (antaño y cono: por año y luego por valor)
+    if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
+      const anio3d = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = sc.id === 'plata' ? todasSec : todasSec.slice().sort((a, b) => anio3d(a) - anio3d(b) || denomDe(a) - denomDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
+      const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, sc.nombre + ' · todas');
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
     if (sc.id === 'ms-sueltas' || sc.id === 'museo-bccr') {
       // por niveles: 500 (Hitos), 100 (Patrimonio), 50 (Fauna) y al final 25 (Provincias); dentro, en el orden de emision de la hoja
