@@ -4530,10 +4530,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x873813965-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x873813965-escudo-c.jpg",
     "reverso": "privado:cara3d-O-x873813965-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año); recortada de nuevo al borde completo (07/12/2026)",
+    "escudoAnterior": "privado:cara3d-O-x873813965-escudo-r.jpg"
    },
    "fechaValor": "2026-12-03"
   },
