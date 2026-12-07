@@ -200,6 +200,12 @@
   .g3Moneda, .g3Moneda .g3Cara { border-radius: 50%; } .g3Moneda .g3Cara { background-size: cover; }
   .g3Moneda.volteado .g3In { transform: rotateX(180deg); } .g3Moneda .g3Atras { transform: rotateX(180deg); }
   .g3Moneda.g3Medalla.volteado .g3In { transform: rotateY(180deg); } .g3Moneda.g3Medalla .g3Atras { transform: rotateY(180deg); }
+  /* Miguel: las monedas de la galería tienen grosor y canto de verdad (estriado o liso, color del metal), no son planas */
+  .g3Moneda { container-type: inline-size; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .6)); }
+  .g3Moneda .g3Cara { box-shadow: none; transform: translateZ(calc(var(--g, 0) * 50cqw)); }
+  .g3Moneda .g3Atras { transform: rotateX(180deg) translateZ(calc(var(--g, 0) * 50cqw)); }
+  .g3Moneda.g3Medalla .g3Atras { transform: rotateY(180deg) translateZ(calc(var(--g, 0) * 50cqw)); }
+  .g3Canto { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .g3Moneda.fijo { outline-offset: 3px; }
   #g3Grid.g3Monedas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; } /* cada moneda con su ancho a escala (abrirGaleria3D) */
   #g3Grid.g3Monedas .g3Item { width: 190px; flex: none; }
@@ -2821,7 +2827,7 @@
     const g = $('sGrid'); g.textContent = '';
     // galería de monedas 3D (Miguel): se voltean al pasar el ratón, clic las deja fijas, doble clic las agranda
     const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info || info.billete) return null;
-      return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, d: +info.M.diametro || 0, medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
+      return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, d: +info.M.diametro || 0, g: (+(info.M.grosor3d || info.M.grosor) || 0) / (+info.M.diametro || 1), canto: info.M.canto || '', metal: info.M.metal || '', medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
     const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
     // Miguel: en plata, antaño y cono 1995, un botón con los 3D que tengo y otro con todos (antaño y cono: por año y luego por valor)
     if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
@@ -2934,11 +2940,32 @@
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
     inn.style.aspectRatio = (x.M && x.M.ancho || 155) + ' / ' + (x.M && x.M.alto || 67);
     const pon = (div, rf) => urlCara(rf).then(u => { if (u) div.style.backgroundImage = 'url("' + u + '")'; else div.textContent = 'Entra con la clave para ver esta cara'; });
-    pon(fa, x.a); pon(fr, x.r); inn.append(fa, fr); b.appendChild(inn);
+    pon(fa, x.a); pon(fr, x.r); let armarCanto = () => {};
+    if (x.moneda && x.g > 0) { // Miguel: las monedas de la galería tienen grosor y canto de verdad (estriado o liso, color del metal), no son planas
+      inn.style.setProperty('--g', Math.max(x.g, .045).toFixed(4));
+      const N = grande ? 64 : 36, H = (Math.tan(Math.PI / N) * 1.06 * 100).toFixed(3) + 'cqw';
+      const tabla = [[/oro/i, [212, 175, 55]], [/lat[oó]n/i, [196, 160, 80]], [/bronce/i, [170, 120, 70]], [/bimet[aá]l/i, [196, 160, 80]], [/alum/i, [205, 208, 212]], [/acero/i, [185, 188, 192]], [/cobre.?n[ií]quel|cupron[ií]quel/i, [190, 190, 186]], [/plata/i, [200, 200, 204]], [/n[ií]quel|alpaca/i, [185, 188, 192]]];
+      const m = tabla.find(t => t[0].test(x.metal || '')), base = m ? m[1] : [190, 170, 120];
+      const estr = /estriado/i.test(x.canto || ''), segm = /segmentado/i.test(x.canto || '');
+      const rgb = (c, f) => 'rgb(' + c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',') + ')';
+      let hecho = false; armarCanto = () => { if (hecho) return; hecho = true; const tiras = [];
+      for (let i = 0; i < N; i++) {
+        const th = i * 360 / N, k = .55 + .45 * Math.max(0, Math.cos((th - 300) * Math.PI / 180)), c = base.map(v => v * k), t = el('div', 'g3Canto');
+        const conEstria = estr && (!segm || Math.floor(i / (N / 16)) % 2 === 0);
+        t.style.cssText = 'left:calc(50% - var(--g) * 50cqw);top:calc(50% - ' + H + ' / 2);width:calc(var(--g) * 100cqw);height:' + H + ';transform:rotateZ(' + th.toFixed(2) + 'deg) translateX(50cqw) rotateY(90deg);background:' +
+          (conEstria ? 'repeating-linear-gradient(180deg,' + rgb(c, 1.1) + ' 0 1px,' + rgb(c, .6) + ' 1px 2.2px)' : 'linear-gradient(90deg,' + rgb(c, .7) + ',' + rgb(c, 1) + ',' + rgb(c, .7) + ')');
+        tiras.push(t);
+      }
+      inn.prepend(...tiras); };
+      if (grande) armarCanto(); // en la galería el canto se arma al primer paso del cursor o toque: así no se cargan miles de tiras de golpe
+    }
+    inn.append(fa, fr);
+    b.appendChild(inn);
     let fijo = false; const tactil = window.matchMedia && matchMedia('(hover: none)').matches;
-    b.addEventListener('mouseenter', () => { if (!fijo && !tactil) b.classList.add('volteado'); });
+    b.addEventListener('mouseenter', () => { armarCanto(); if (!fijo && !tactil) b.classList.add('volteado'); });
+    b.addEventListener('touchstart', () => armarCanto(), { passive: true });
     b.addEventListener('mouseleave', () => { if (!fijo) b.classList.remove('volteado'); });
-    b.addEventListener('click', () => { if (tactil) { b.classList.toggle('volteado'); return; } fijo = !fijo; b.classList.toggle('fijo', fijo); });
+    b.addEventListener('click', () => { armarCanto(); if (tactil) { b.classList.toggle('volteado'); return; } fijo = !fijo; b.classList.toggle('fijo', fijo); });
     if (!grande) b.addEventListener('dblclick', () => zoomGaleria(x));
     return b;
   }
