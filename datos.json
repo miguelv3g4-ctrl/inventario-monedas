@@ -8561,10 +8561,12 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x8ce0a9cbe-escudo-e.webp",
+    "escudo": "privado:cara3d-O-x8ce0a9cbe-escudo-w.jpg",
     "reverso": "privado:cara3d-O-xfd1398080-reverso.jpg",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "fotos-3d/O-x8ce0a9cbe-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x8ce0a9cbe-reverso.webp",
+    "escudoAnterior": "fotos-3d/O-x8ce0a9cbe-escudo-e.webp",
+    "fuenteEscudo": "Foto nítida de internet (venta en eBay) de un 10 colones 2018, mismo año y tipo"
    }
   },
   "O-x39370c2df": {
