@@ -3504,11 +3504,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 5 céntimos 1917 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "escudo": "privado:cara3d-O-xe851380f9-escudo-e-e.jpg",
-    "reverso": "fotos-3d/m-O-x21bc2c58c-v3.webp",
+    "fuenteEscudo": "Escudo de 10 centavos de plata 1917 de catálogo (Numista), mismo año y tipo",
+    "escudo": "privado:cara3d-O-xb402c067e-escudo-nu.jpg",
+    "reverso": "privado:cara3d-O-xb402c067e-reverso-nu.jpg",
     "escudoAnterior": "fotos-3d/m-O-xb402c067e-e2.webp",
-    "reversoAnterior": "fotos-3d/m-O-xb402c067e-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-xb402c067e-v2.webp",
+    "fuenteReverso": "Valor de plata 1917 (500 M) de catálogo (Numista)"
    },
    "cantidad": 1,
    "fotosAnteriores": [
@@ -15477,9 +15478,10 @@
    "caras3d": {
     "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
     "escudo": "privado:cara3d-O-x21bc2c58c-escudo-h.jpg",
-    "reverso": "fotos-3d/m-O-x21bc2c58c-v3.webp",
+    "reverso": "privado:cara3d-O-x21bc2c58c-reverso-nu.jpg",
     "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp",
-    "escudoAnterior": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg"
+    "escudoAnterior": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg",
+    "fuenteReverso": "Valor nítido de catálogo (Numista), mismo tipo de latón 1917-1919"
    },
    "fotosAnteriores": [
     "O-x21bc2c58c-propia-4.jpg",
@@ -20159,9 +20161,10 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 5 céntimos 1919 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-x9bcc64a7b-escudo.jpg",
-    "reverso": "fotos-3d/m-O-mx5irqiu-v3.webp",
+    "reverso": "privado:cara3d-O-x21bc2c58c-reverso-nu.jpg",
     "reversoAnterior": "fotos-3d/m-O-mx5irqiu-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-mx5irqiu-e2.webp"
+    "escudoAnterior": "fotos-3d/m-O-mx5irqiu-e2.webp",
+    "fuenteReverso": "Valor nítido de catálogo (Numista), mismo tipo de latón 1917-1919"
    },
    "fotos": [
     "O-mx5irqiu-propia-1.jpg",
