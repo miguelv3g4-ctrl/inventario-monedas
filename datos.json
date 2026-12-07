@@ -3003,10 +3003,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x58dfa2f51-escudo-f.jpg",
+    "escudo": "privado:cara3d-O-x58dfa2f51-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x58dfa2f51-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
     "escudoAnterior": "privado:cara3d-O-x58dfa2f51-escudo-r-e.jpg"
    },
    "fotos": [
@@ -3126,10 +3126,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x5a5f0dfd0-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-x5a5f0dfd0-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x5a5f0dfd0-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto nítida del mismo año de internet (Amazon, 5 céntimos 1967)",
+    "escudoAnterior": "privado:cara3d-O-x5a5f0dfd0-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-x5a5f0dfd0.jpg",
@@ -3159,10 +3160,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x15e385cd4-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x15e385cd4-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x15e385cd4-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (5 Centimos 1969, KM 184.2)"
+    "fuenteEscudo": "Foto nítida del mismo año de internet (eBay, 5 céntimos 1969)",
+    "escudoAnterior": "privado:cara3d-O-x15e385cd4-escudo-r.jpg"
    },
    "fotos": [
     "privado:carton-O-x15e385cd4.jpg",
@@ -3192,10 +3194,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1e8fa5618-escudo-f.jpg",
+    "escudo": "privado:cara3d-O-x1e8fa5618-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x1e8fa5618-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
     "escudoAnterior": "privado:cara3d-O-x1e8fa5618-escudo-r-e.jpg"
    },
    "fotos": [
@@ -3258,10 +3260,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc51d3a03e-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-xc51d3a03e-escudo-b.jpg",
     "reverso": "privado:cara3d-O-xc51d3a03e-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
+    "escudoAnterior": "privado:cara3d-O-xc51d3a03e-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-xc51d3a03e.jpg",
@@ -3291,10 +3294,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc8e07e657-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-xc8e07e657-escudo-b.jpg",
     "reverso": "privado:cara3d-O-xc8e07e657-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto del mismo año de internet (eBay, 5 céntimos 1978), tono corregido",
+    "escudoAnterior": "privado:cara3d-O-xc8e07e657-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-xc8e07e657.jpg",
@@ -3963,10 +3967,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x22cea2e08-escudo-f.jpg",
+    "escudo": "privado:cara3d-O-x22cea2e08-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x22cea2e08-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "fuenteEscudo": "Foto nítida del mismo año de internet (Etsy, 10 céntimos 1967)",
     "escudoAnterior": "privado:cara3d-O-x22cea2e08-escudo-r-e.jpg"
    }
   },
@@ -3993,10 +3997,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x929b5dfa3-escudo-f.jpg",
+    "escudo": "privado:cara3d-O-x929b5dfa3-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x929b5dfa3-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
     "escudoAnterior": "privado:cara3d-O-x929b5dfa3-escudo-r.jpg"
    },
    "fotos": [
@@ -4026,10 +4030,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1606e6042-escudo-r-e.jpg",
+    "escudo": "privado:cara3d-O-x1606e6042-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x1606e6042-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
+    "escudoAnterior": "privado:cara3d-O-x1606e6042-escudo-r-e.jpg"
    },
    "fotos": [
     "privado:carton-O-x1606e6042.jpg"
@@ -6197,10 +6202,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x5f892cf31-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x5f892cf31-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x5f892cf31-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: coinvarieties.com (1965 colon)"
+    "fuenteEscudo": "Foto real del mismo año de internet (coinvarieties.com), recortada de nuevo justo al borde",
+    "escudoAnterior": "privado:cara3d-O-x5f892cf31-escudo-r.jpg"
    }
   },
   "O-x87a884449": {
@@ -6333,10 +6339,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x86ea4d9ba-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x86ea4d9ba-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x86ea4d9ba-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
+    "escudoAnterior": "privado:cara3d-O-x86ea4d9ba-escudo-r.jpg"
    }
   },
   "O-x0965286c9": {
@@ -6361,10 +6368,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0965286c9-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x0965286c9-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x0965286c9-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (1 Colon 1976)"
+    "fuenteEscudo": "Foto real del mismo año de internet (allnumis.com), recortada de nuevo justo al borde",
+    "escudoAnterior": "privado:cara3d-O-x0965286c9-escudo-r.jpg"
    }
   },
   "O-x43d5cd4fa": {
@@ -7038,10 +7046,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x87a884449-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-x31944087c-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x31944087c-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1968 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
+    "fuenteEscudo": "Foto propia del mismo año (2 colones 1968), recortada justo al borde",
     "escudoAnterior": "privado:cara3d-O-x31944087c-escudo-r.jpg"
    }
   },
@@ -7068,10 +7076,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x5f1dafc47-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-xe773b84d3-escudo-b.jpg",
     "reverso": "privado:cara3d-O-xe773b84d3-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo del mismo año tomado de 1 colón 1970 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
+    "fuenteEscudo": "Foto propia del mismo año (2 colones 1970), recortada justo al borde y pasada a tono de cuproníquel",
     "escudoAnterior": "privado:cara3d-O-xe773b84d3-escudo-r-e.jpg"
    }
   },
@@ -7157,10 +7165,10 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x397d78ae6-escudo-f.jpg",
+    "escudo": "privado:cara3d-O-x397d78ae6-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x397d78ae6-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)",
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
     "escudoAnterior": "privado:cara3d-O-x397d78ae6-escudo-r.jpg"
    }
   },
