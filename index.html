@@ -1169,7 +1169,7 @@
     const r = reg(id), v = (r.variantes || [])[vi], c = (v && v.caras3d) || r.caras3d; if (!c || !r.medida3d) return null;
     const billete = !!r.medida3d.ancho, propia = !!(v && v.caras3d);
     // Miguel: en las conmemorativas de antaño lo interesante es el diseño: va al frente y el escudo queda atrás (sigue a 180°, alineación de moneda)
-    const disenoAlFrente = !billete && ((datos.otras.find(o => o.id === id) || {}).seccion === 'plata'), nom = c.nombres || (billete ? ['Frente', 'Reverso'] : ['Número', 'Escudo']);
+    const disenoAlFrente = !billete && (['plata', 'replicas'].includes((datos.otras.find(o => o.id === id) || {}).seccion)), nom = c.nombres || (billete ? ['Frente', 'Reverso'] : ['Número', 'Escudo']);
     return { r, M: r.medida3d, billete, medalla: !billete && c.alineacion === 'medalla', caras: billete ? [c.anverso, c.reverso] : disenoAlFrente ? [c.reverso, c.escudo] : [c.escudo, c.reverso], clave: id + (propia ? '#' + vi : ''), nombres: disenoAlFrente ? [nom[1], nom[0]] : nom,
       nombre: ((datos.otras.find(o => o.id === id) || {}).nombre || id) + (propia ? ' · ' + v.nombre.replace(/ · \d+$/, '') : '') }; };
   const buscarEnInternet = p => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent('Costa Rica ' + p.moneda + (p.tipo === 'Estuche' || p.tipo === 'Acrílico' ? ' ' + p.tipo : ''));
@@ -2828,6 +2828,8 @@
       const anio3d = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = sc.id === 'plata' ? todasSec : todasSec.slice().sort((a, b) => anio3d(a) - anio3d(b) || denomDe(a) - denomDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
       const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, sc.nombre + ' · todas');
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
+    // Miguel: botón para ver juntas en 3D todas las réplicas (mismo tamaño y canto que las originales, a escala)
+    if (sc.id === 'replicas') { const b = boton3d('Ver todas en 3D', todasSec, 'Réplicas · todas en 3D'); if (b) { const t = el('div', 'nivel'); t.append(el('b', '', 'Réplicas en 3D'), el('span', '', 'juntas, a escala, del tamaño de las originales'), b); g.appendChild(t); } }
     if (sc.id === 'ms-sueltas' || sc.id === 'museo-bccr') {
       // por niveles: 500 (Hitos), 100 (Patrimonio), 50 (Fauna) y al final 25 (Provincias); dentro, en el orden de emision de la hoja
       const NIVELES = [['Hitos de la Historia', '500 colones'], ['Patrimonio Cultural Inmaterial', '100 colones'], ['Fauna de los Ecosistemas', '50 colones'], ['Lugares Emblematicos de las Provincias de Costa Rica', '25 colones']];

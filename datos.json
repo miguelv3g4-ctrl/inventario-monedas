@@ -1729,7 +1729,22 @@
     "guaria-replica-2.jpg"
    ],
    "notas": "Código: Réplicas baño oro y plata\nRéplica. Producto: Guaria Replica. Categoría: Replicas. Código: Réplicas baño oro y plata. Precio de venta: ₡30 000. Disponibles: 1.",
-   "origen": "reventa"
+   "origen": "reventa",
+   "caras3d": {
+    "escudo": "fotos-3d/O-64f6659a-escudo.webp",
+    "reverso": "fotos-3d/O-64f6659a-reverso.webp",
+    "montaje": "El escudo va girado 180° respecto al diseño (alineación de moneda).",
+    "fuenteEscudo": "Foto propia de la réplica (recorte redondo)",
+    "fuenteReverso": "Foto propia de la réplica (recorte redondo)"
+   },
+   "medida3d": {
+    "diametro": 38.6,
+    "grosor": 2.5,
+    "canto": "Estriado",
+    "grosor3d": 2.5,
+    "metal": "plata (0,925)",
+    "fuente": "Réplica: mismo tamaño y canto que la original, 250 colones 1983 (Guaria Morada) (O-c188127). Miguel 06/12/2026."
+   }
   },
   "O-c8392cc9": {
    "tengo": true,
@@ -1745,7 +1760,22 @@
     "jaguar-replica-2.jpg"
    ],
    "notas": "Código: Réplicas con baño de plata y oro\nRéplica. Producto: Jaguar replica. Categoría: Replicas. Código: Réplicas con baño de plata y oro. Precio de venta: ₡30 000. Disponibles: 1.",
-   "origen": "reventa"
+   "origen": "reventa",
+   "caras3d": {
+    "escudo": "fotos-3d/O-c8392cc9-escudo.webp",
+    "reverso": "fotos-3d/O-c8392cc9-reverso.webp",
+    "montaje": "El escudo va girado 180° respecto al diseño (alineación de moneda).",
+    "fuenteEscudo": "Foto propia de la réplica (recorte redondo)",
+    "fuenteReverso": "Foto propia de la réplica (recorte redondo)"
+   },
+   "medida3d": {
+    "diametro": 38.6,
+    "grosor": 2.5,
+    "canto": "Estriado",
+    "grosor3d": 2.5,
+    "metal": "plata (0,925)",
+    "fuente": "Réplica: mismo tamaño y canto que la original, 250 colones 1982 (Jaguar) (O-c187418). Miguel 06/12/2026."
+   }
   },
   "O-8b94fe57": {
    "tengo": true,
@@ -1761,7 +1791,22 @@
     "oso-hormiguero-replica-2.jpg"
    ],
    "notas": "Código: Réplicas baño oro y plata.\nRéplica. Producto: Oso hormiguero replica. Categoría: Replicas. Código: Réplicas baño oro y plata.. Precio de venta: ₡30 000. Disponibles: 1.",
-   "origen": "reventa"
+   "origen": "reventa",
+   "caras3d": {
+    "escudo": "fotos-3d/O-8b94fe57-escudo.webp",
+    "reverso": "fotos-3d/O-8b94fe57-reverso.webp",
+    "montaje": "El escudo va girado 180° respecto al diseño (alineación de moneda).",
+    "fuenteEscudo": "Foto propia de la réplica (recorte redondo)",
+    "fuenteReverso": "Foto propia de la réplica (recorte redondo)"
+   },
+   "medida3d": {
+    "diametro": 33.5,
+    "grosor": 2.21,
+    "canto": "Estriado",
+    "grosor3d": 2.21,
+    "metal": "oro (0,900)",
+    "fuente": "Réplica: mismo tamaño y canto que la original, 1.500 colones oro 1974 (Oso Hormiguero) (O-x2678c4f97). Miguel 06/12/2026."
+   }
   },
   "O-8b56f948": {
    "tengo": true,
@@ -2412,10 +2457,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xd8457527a-escudo-r2.jpg",
-    "reverso": "privado:cara3d-O-xd8457527a-reverso.jpg",
+    "escudo": "privado:cara3d-O-xd8457527a-escudo-nc.jpg",
+    "reverso": "privado:cara3d-O-xd8457527a-reverso-bb.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1936"
+    "fuenteEscudo": "Foto real de una moneda de 1936; Foto completa y nítida de un 5 céntimos 1936 (Numiscorner); la anterior estaba cortada abajo",
+    "escudoAnterior": "privado:cara3d-O-xd8457527a-escudo-r2.jpg",
+    "reversoAnterior": "privado:cara3d-O-xd8457527a-reverso.jpg",
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
    },
    "fotos": [
     "privado:carton-O-xd8457527a.jpg",
@@ -4157,9 +4205,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xbe0d3afec-escudo.jpg",
-    "reverso": "privado:cara3d-O-xbe0d3afec-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "privado:cara3d-O-xbe0d3afec-escudo-bb.jpg",
+    "reverso": "privado:cara3d-O-xbe0d3afec-reverso-bb.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "escudoAnterior": "privado:cara3d-O-xbe0d3afec-escudo.jpg",
+    "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
+    "reversoAnterior": "privado:cara3d-O-xbe0d3afec-reverso.jpg",
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
    },
    "fotos": [
     "privado:carton-O-xbe0d3afec.jpg"
@@ -4269,9 +4321,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x09ee32428-escudo.jpg",
-    "reverso": "privado:cara3d-O-x09ee32428-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "escudo": "privado:cara3d-O-x09ee32428-escudo-bb.jpg",
+    "reverso": "privado:cara3d-O-x09ee32428-reverso-bb.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "escudoAnterior": "privado:cara3d-O-x09ee32428-escudo.jpg",
+    "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
+    "reversoAnterior": "privado:cara3d-O-x09ee32428-reverso.jpg",
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
    },
    "fechaValor": "2026-12-03"
   },
@@ -5380,10 +5436,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x6ecf97344-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x6ecf97344-reverso.jpg",
+    "escudo": "privado:cara3d-O-x6ecf97344-escudo-r-bb.jpg",
+    "reverso": "privado:cara3d-O-x6ecf97344-reverso-bb.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año); Recortada sin el borde blanco que sobraba",
+    "escudoAnterior": "privado:cara3d-O-x6ecf97344-escudo-r.jpg",
+    "reversoAnterior": "privado:cara3d-O-x6ecf97344-reverso.jpg",
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
    }
   },
   "O-x298f9978e": {
@@ -5432,8 +5491,10 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x298f9978e-escudo.jpg",
-    "reverso": "privado:cara3d-O-x298f9978e-reverso.jpg",
-    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda)."
+    "reverso": "privado:cara3d-O-x298f9978e-reverso-bb.jpg",
+    "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
+    "reversoAnterior": "privado:cara3d-O-x298f9978e-reverso.jpg",
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
    }
   },
   "O-xeb403d2e8": {
@@ -12258,8 +12319,10 @@
    "caras3d": {
     "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1889 · Proof (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
     "escudo": "privado:cara3d-O-xe42753b8d-escudo.jpg",
-    "reverso": "fotos-3d/m-O-x363d6a360-v2.webp",
-    "escudoAnterior": "fotos-3d/m-O-x363d6a360-e2.webp"
+    "reverso": "fotos-3d/m-O-x363d6a360-v3.webp",
+    "escudoAnterior": "fotos-3d/m-O-x363d6a360-e2.webp",
+    "reversoAnterior": "fotos-3d/m-O-x363d6a360-v2.webp",
+    "fuenteReverso": "enderezada 11°"
    },
    "cantidad": 2,
    "fechaValor": "2026-12-01",
@@ -20206,12 +20269,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "fotos-3d/m-O-xensayo1948-escudo-b.webp",
-    "reverso": "fotos-3d/m-O-xensayo1948-valor-b.webp",
-    "fuenteEscudo": "Foto propia (07/12/2026), recortada y enderezada",
+    "escudo": "fotos-3d/m-O-xensayo1948-escudo-c.webp",
+    "reverso": "fotos-3d/m-O-xensayo1948-valor-c.webp",
+    "fuenteEscudo": "Foto propia (07/12/2026), recortada y enderezada; enderezada otra vez (fecha abajo al centro)",
     "escudoAnterior": "fotos-3d/m-O-xensayo1948-escudo.webp",
     "reversoAnterior": "fotos-3d/m-O-xensayo1948-valor.webp",
-    "fuenteReverso": "Foto propia (07/12/2026), recortada y enderezada"
+    "fuenteReverso": "Foto propia (07/12/2026), recortada y enderezada; enderezada otra vez (50 y B.N.C.R. al centro)"
    }
   },
   "O-mx5irqiu": {
