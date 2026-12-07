@@ -20143,7 +20143,7 @@
    "fuenteValor": "Miguel (29/11/2026)",
    "destacado": "Moneda extremadamente rara: es un ensayo de moneda",
    "km": "Ensayo (prueba) del KM# 182",
-   "notas": "¿Por qué es especial? Es un ensayo: una moneda de prueba que se hizo antes de fabricar las de verdad, para probar el diseño o el metal. Esta salió en latón dorado, mientras que las 50 céntimos de 1948 que circularon son plateadas (cobre-níquel). Es única y extremadamente rara.\nValor: 800 000 colones (Miguel, 29/11/2026).\nFotos propias (29/11/2026): junto a la de 1948 plateada, para comparar.\nPeso (07/12/2026), cada una en su cartón: ensayo 8,99 g (cartón con 4 grapas) y la 1948 plateada 9,00 g (cartón con 1 grapa). Con el cartón no se puede saber el peso exacto de la moneda: hay que pesarla fuera.\nRevisión de color (07/12/2026): el centro del escudo, las letras y el canto están gastados y se ven dorados parejos; un rayón en el canto también es dorado por dentro. No asoma plateado en ningún lado: apunta a latón macizo y no a una moneda bañada. Falta confirmarlo con NGC o PCGS.",
+   "notas": "¿Por qué es especial? Es un ensayo: una moneda de prueba que se hizo antes de fabricar las de verdad, para probar el diseño o el metal. Esta salió en latón dorado, mientras que las 50 céntimos de 1948 que circularon son plateadas (cobre-níquel). Es única y extremadamente rara.\nValor: 800 000 colones (Miguel, 29/11/2026).\nFotos propias (29/11/2026): junto a la de 1948 plateada, para comparar.\nPeso (07/12/2026), cada una en su cartón: ensayo 8,99 g (cartón con 4 grapas) y la 1948 plateada 9,00 g (cartón con 1 grapa). Con el cartón no se puede saber el peso exacto de la moneda: hay que pesarla fuera.\nRevisión de color (07/12/2026): el centro del escudo, las letras y el canto están gastados y se ven dorados parejos; un rayón en el canto también es dorado por dentro. No asoma plateado en ningún lado: apunta a latón macizo y no a una moneda bañada. Falta confirmarlo con NGC o PCGS.\nCanto (video de Miguel, 06/12/2026): liso con las letras B N C R hundidas, igual que la 50 céntimos 1948 oficial. El canto y el fondo de las letras son dorados; no se ve nada plateado. Señal de que el disco de latón pasó por la Casa de Moneda.",
    "fotos": [
     "O-xensayo1948-3.jpg",
     "O-xensayo1948-4.jpg",
@@ -20157,7 +20157,7 @@
    "medida3d": {
     "diametro": 26,
     "grosor": 1.48,
-    "canto": "Liso",
+    "canto": "Liso con letras",
     "grosor3d": 1.48,
     "metal": "latón",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
