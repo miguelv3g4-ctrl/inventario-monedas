@@ -5890,10 +5890,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026)",
-    "escudo": "fotos-3d/m-O-xfbc18a8dd-e2.webp",
+    "fuenteEscudo": "Foto nítida del mismo año de internet (Numiscorner, 50 céntimos 1990)",
+    "escudo": "privado:cara3d-O-xfbc18a8dd-escudo-b.jpg",
     "reverso": "privado:cara3d-O-x65ebe4a8c-reverso-n.jpg",
-    "reversoAnterior": "fotos-3d/m-O-xfbc18a8dd-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-xfbc18a8dd-v2.webp",
+    "escudoAnterior": "fotos-3d/m-O-xfbc18a8dd-e2.webp"
    },
    "fotos": [
     "O-xfbc18a8dd-propia-1.jpg",
@@ -6148,11 +6149,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x36fbef0bd-escudo.jpg",
-    "reverso": "privado:cara3d-O-x96359cf4e-reverso-e.jpg",
+    "escudo": "privado:cara3d-O-x96359cf4e-escudo-b.jpg",
+    "reverso": "privado:cara3d-O-x96359cf4e-reverso-b.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x96359cf4e-escudo.jpg",
-    "fuenteEscudo": "Escudo del mismo año tomado de 2 colones 1954 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)"
+    "fuenteEscudo": "Foto nítida del mismo año y tipo de catálogo (Numista, 1 colón 1954)",
+    "reversoAnterior": "privado:cara3d-O-x96359cf4e-reverso-e.jpg",
+    "fuenteReverso": "Valor nítido de catálogo (Numista, 1 colón 1954)"
    }
   },
   "O-xd89a99eed": {
@@ -7340,10 +7343,11 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xce08bf122-escudo-r.jpg",
+    "escudo": "privado:cara3d-O-xce08bf122-escudo-b.jpg",
     "reverso": "privado:cara3d-O-xce08bf122-reverso.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda del mismo año (la que mandó Miguel como foto del año)"
+    "fuenteEscudo": "Foto nítida del mismo año de internet (Numiscorner, 5 colones 1989)",
+    "escudoAnterior": "privado:cara3d-O-xce08bf122-escudo-r.jpg"
    }
   },
   "O-x69f348fad": {
@@ -17725,11 +17729,12 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x2c1903-escudo-f.jpg",
-    "reverso": "privado:cara3d-O-x2c1903-reverso-f.jpg",
+    "reverso": "privado:cara3d-O-x2c1903-reverso-b.jpg",
     "montaje": "Esta moneda no tiene escudo: atrás va el lado del 2 grande con el año.",
     "fuenteEscudo": "Foto de Numista (N# 20992)",
     "escudoAnterior": "privado:cara3d-O-x2c1903-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x2c1903-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x2c1903-reverso.jpg",
+    "fuenteReverso": "Valor entero de internet (eBay, 2 céntimos 1903)"
    }
   },
   "O-c45047": {
