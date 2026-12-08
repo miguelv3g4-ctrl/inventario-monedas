@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precios sugeridos</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
+<meta name="theme-color" content="#141312">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#14110a;--card:#1f1a10;--ln:#3a3220;--tx:#f1e9d2;--mu:#a89c7c;--or:#ffd966;--ok:#5fb36b;--mal:#e0705a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif}
+main,header{max-width:900px;margin:auto;padding:12px 14px}
+h1{font-size:19px;margin:4px 0;color:var(--or)}h2{font-size:15px;color:var(--or);margin:22px 0 6px}
+a{color:var(--or)}p{margin:6px 0}.mu{color:var(--mu);font-size:13px}.mal{color:var(--mal)}.ok{color:var(--ok)}
+button,input{font:inherit;border-radius:6px;padding:8px 12px}
+button{background:var(--or);color:#2a2000;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.sec{background:#2c2515;color:var(--tx);border:1px solid var(--ln)}button.sec.on{border-color:var(--or);color:var(--or)}
+input{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);width:140px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:11px 13px;margin:8px 0}
+.card.si{border-color:var(--ok)}
+.precio{font-size:19px;font-weight:700;color:var(--or)}
+details{font-size:13px;color:var(--mu)}summary{cursor:pointer}li{margin:3px 0}
+footer{position:sticky;bottom:0;background:#0d0b06;border-top:1px solid var(--ln);padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+</style></head><body>
+<header>
+ <h1>Precios sugeridos</h1>
+ <p class="mu">Nada se guarda en tus piezas hasta que aprietes «Aceptar precio» y después «Publicar». Los precios salen de lo que <b>piden</b> en los grupos de WhatsApp, no de ventas cerradas.</p>
+ <p id="info" class="mu">Cargando…</p>
+ <form id="entrar" class="fila" hidden>
+  <input id="usuario" placeholder="Usuario" autocomplete="username"><input id="clave" type="password" placeholder="Clave" autocomplete="current-password"><button>Entrar para publicar</button>
+ </form>
+ <div class="fila" id="filtros">
+  <button class="sec on" data-f="">Todas</button><button class="sec" data-f="b">Billetes</button><button class="sec" data-f="m">Monedas y otras</button>
+  <a href="index.html" style="margin-left:auto">Volver al inventario</a>
+ </div>
+</header>
+<main id="main"></main>
+<footer><span id="cuenta"></span><button id="publicar" disabled>Publicar</button><span id="estado"></span></footer>
+<script src="hoja.js"></script>
+<script src="herramientas/sinprecio.js"></script>
+<script>
+(function () {
+'use strict';
+const API = 'https://inventario-monedas-api.immd-academy.workers.dev';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const fmt = n => '₡' + Math.round(n).toLocaleString('es-CR');
+const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } };
+const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+// el dashboard manda las sugerencias después del "#" (no viaja a internet); se guardan en este navegador
+const llega = /^#d=([\w-]+)$/.exec(location.hash);
+if (llega) {
+  try {
+    const bytes = Uint8Array.from(atob(llega[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const nuevo = JSON.parse(new TextDecoder().decode(bytes));
+    if (nuevo.s && (!leer('preciosSugeridos', null) || nuevo.gen >= leer('preciosSugeridos', {}).gen)) poner('preciosSugeridos', nuevo);
+  } catch (e) {}
+  history.replaceState(null, '', location.pathname);
+}
+const sug = leer('preciosSugeridos', null);
+let aceptados = leer('preciosAceptados', {}), piezas = [], filtro = '', ocupado = false;
+
+const sesion = () => { const s = leer('sesionInventario', {}); return s.sesion && s.vence > Date.now() ? s.sesion : ''; };
+const api = (metodo, ruta, cuerpo) => fetch(API + ruta, { method: metodo, cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + sesion() }, cuerpo ? { 'Content-Type': 'application/json' } : {}), body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+
+async function cargar() {
+  $('entrar').hidden = !!sesion();
+  let datos = null;
+  try { if (sesion()) { const r = await api('GET', '/datos'); if (r.ok) datos = (await r.json()).datos; else if (r.status === 401) { localStorage.removeItem('sesionInventario'); $('entrar').hidden = false; } } } catch (e) {}
+  try { if (!datos) { const r = await fetch('datos.json?t=' + Date.now(), { cache: 'no-store' }); datos = await r.json(); } } catch (e) { $('info').textContent = 'No se pudo leer el inventario. Revisa el internet y recarga.'; return; }
+  piezas = SinPrecio.sinPrecio(datos, window.HOJA);
+  // lo que ya tiene precio (o ya no está) se quita de los aceptados pendientes
+  const vivos = new Set(piezas.map(p => p.id));
+  for (const id of Object.keys(aceptados)) if (!vivos.has(id)) delete aceptados[id];
+  poner('preciosAceptados', aceptados);
+  pintar();
+}
+
+function tarjeta(p) {
+  const x = (sug && sug.s[p.id]) || null, a = aceptados[p.id];
+  const d = el('div', 'card' + (a ? ' si' : ''));
+  d.append(el('b', '', p.nombre), el('div', 'mu', (p.billete ? 'Billete' : p.coleccion || 'Moneda') + (p.cantidad > 1 ? ' · ' + p.cantidad + ' unidades (el precio es por cada una)' : '')));
+  if (x && x.p) {
+    const l = el('p'); l.append(el('span', 'precio', fmt(x.p)), el('span', 'mu', '  sugerido · confianza ' + x.conf)); d.append(l);
+  } else d.append(el('p', 'mu', 'Sin datos para sugerir. ' + (x ? x.motivo : sug ? 'Es nueva: actualiza las sugerencias desde el dashboard.' : '')));
+  if (x && x.n) {
+    d.append(el('p', 'mu', x.n + (x.n === 1 ? ' oferta' : ' ofertas') + ' · de ' + fmt(x.min) + ' a ' + fmt(x.max) + ' · ' + (x.desde === x.hasta ? x.desde : x.desde + ' a ' + x.hasta) + ' · coincide: ' + x.base));
+    if (x.aviso) d.append(el('p', 'mal', x.aviso));
+    const det = el('details'), ul = el('ul'); det.append(el('summary', '', 'Ver las ofertas emparejadas'));
+    for (const [fecha, desc, precio, veces] of x.ev) ul.append(el('li', '', fecha + ' · ' + fmt(precio) + (veces > 1 ? ' (publicada ' + veces + ' veces)' : '') + ' · ' + desc));
+    det.append(ul); d.append(det);
+  }
+  const f = el('div', 'fila');
+  if (a) {
+    const q = el('button', 'sec', 'Quitar'); q.onclick = () => { delete aceptados[p.id]; poner('preciosAceptados', aceptados); pintar(); };
+    f.append(el('span', 'ok', 'Aceptado: ' + fmt(a.v) + ' (falta publicar)'), q);
+  } else {
+    const i = el('input'); i.inputMode = 'numeric'; i.placeholder = 'Precio en ₡'; i.setAttribute('aria-label', 'Precio de ' + p.nombre); if (x && x.p) i.value = String(x.p);
+    const b = el('button', '', 'Aceptar precio');
+    b.onclick = () => {
+      const v = Number(i.value.replace(/[₡\s.,]/g, ''));
+      if (!Number.isInteger(v) || v <= 0) { i.focus(); i.style.borderColor = 'var(--mal)'; return; }
+      aceptados[p.id] = { v, s: x && x.p || 0, n: x && x.n || 0 }; poner('preciosAceptados', aceptados); pintar();
+    };
+    f.append(i, b);
+  }
+  d.append(f);
+  return d;
+}
+
+function pintar() {
+  const m = $('main'); m.textContent = '';
+  const ver = piezas.filter(p => !filtro || (filtro === 'b') === p.billete);
+  const con = p => !!(aceptados[p.id] || (sug && sug.s[p.id] && sug.s[p.id].p));
+  for (const [titulo, grupo] of [['Con precio sugerido', ver.filter(con)], ['Sin datos suficientes (puedes escribir el precio tú)', ver.filter(p => !con(p))]]) {
+    if (!grupo.length) continue;
+    m.append(el('h2', '', titulo + ' · ' + grupo.length)); grupo.forEach(p => m.append(tarjeta(p)));
+  }
+  if (!ver.length) m.append(el('p', 'ok', 'No hay piezas sin precio aquí.'));
+  const info = $('info'); info.textContent = piezas.length + ' piezas sin precio (' + piezas.filter(p => p.billete).length + ' billetes, ' + piezas.filter(p => !p.billete).length + ' monedas y otras). ';
+  info.append(sug ? 'Sugerencias calculadas el ' + sug.gen + '. Para actualizarlas, abre «Precios Numismatica CR» y aprieta «Poner precios a mi colección».' : 'Todavía no hay sugerencias en este navegador: abre «Precios Numismatica CR» y aprieta «Poner precios a mi colección».');
+  const n = Object.keys(aceptados).length;
+  $('cuenta').textContent = n + (n === 1 ? ' precio aceptado' : ' precios aceptados');
+  $('publicar').disabled = !n || ocupado;
+}
+
+async function publicar() {
+  if (!sesion()) { $('entrar').hidden = false; $('estado').textContent = 'Primero entra con tu usuario y clave (arriba).'; scrollTo(0, 0); return; }
+  const n = Object.keys(aceptados).length;
+  if (!confirm('¿Publicar ' + n + (n === 1 ? ' precio' : ' precios') + ' en tu inventario?')) return;
+  ocupado = true; $('publicar').disabled = true; $('estado').textContent = 'Publicando…';
+  try {
+    const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    for (let intento = 0; ; intento++) {
+      const r = await api('GET', '/datos'); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'respuesta ' + r.status);
+      const { datos, sha, soloVer } = await r.json();
+      if (soloVer || !datos.piezas) throw new Error('el servidor no deja guardar en este momento');
+      const libres = new Set(SinPrecio.sinPrecio(datos, window.HOJA).map(p => p.id)); // nunca se pisa un precio que ya exista
+      const ids = Object.keys(aceptados).filter(id => libres.has(id));
+      if (!ids.length) { $('estado').textContent = 'Esas piezas ya tenían precio; no se cambió nada.'; break; }
+      for (const id of ids) {
+        const a = aceptados[id], reg = datos.piezas[id] || (datos.piezas[id] = {});
+        reg.valor = a.v; reg.fechaValor = hoy;
+        reg.fuenteValor = !a.s ? 'Precio puesto por Miguel' : a.v === a.s ? 'Precio pedido en grupos de numismática (' + a.n + (a.n === 1 ? ' oferta' : ' ofertas') + '), aceptado por Miguel' : 'Precio corregido por Miguel, con ofertas de grupos de numismática como referencia';
+      }
+      const g = await api('PUT', '/datos', { contenido: JSON.stringify(datos, null, 1), sha, mensaje: 'Precios aceptados por Miguel: ' + ids.length + (ids.length === 1 ? ' pieza' : ' piezas') });
+      if (g.ok) { aceptados = {}; poner('preciosAceptados', aceptados); piezas = piezas.filter(p => !ids.includes(p.id)); $('estado').textContent = 'Publicado: ' + ids.length + '. En el inventario se ve al recargar.'; break; }
+      if (g.status !== 409 || intento >= 2) throw new Error((await g.json().catch(() => ({}))).error || 'respuesta ' + g.status);
+    }
+  } catch (e) { $('estado').textContent = 'No se publicó (' + e.message + '). Tus precios aceptados siguen aquí.'; }
+  ocupado = false; pintar();
+}
+
+$('publicar').onclick = publicar;
+$('filtros').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; for (const o of $('filtros').querySelectorAll('button')) o.classList.toggle('on', o === b); pintar(); });
+$('entrar').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await fetch(API + '/entrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: $('usuario').value, clave: $('clave').value }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    poner('sesionInventario', j); $('clave').value = ''; $('estado').textContent = ''; cargar();
+  } catch (er) { $('estado').textContent = er.message || 'No se pudo entrar.'; }
+};
+window.addEventListener('hashchange', () => location.reload());
+cargar();
+})();
+</script></body></html>
