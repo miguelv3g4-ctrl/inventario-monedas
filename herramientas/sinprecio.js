@@ -8,7 +8,7 @@
   function lista(datos, hoja) {
     const base = {};
     for (const p of hoja.piezas) base[p.id] = Object.assign({ seccion: 'conmemorativas' }, p);
-    for (const o of datos.otras || []) base[o.id] = { id: o.id, otra: true, seccion: o.seccion || 'conmemorativas', moneda: o.nombre || '(sin nombre)', coleccion: o.categoria || '' };
+    for (const o of datos.otras || []) base[o.id] = { id: o.id, otra: true, seccion: o.seccion || 'conmemorativas', ref: o.ref, moneda: o.nombre || '(sin nombre)', coleccion: o.categoria || '' };
     return Object.values(base).map(p => ({ p, r: (datos.piezas || {})[p.id] || {} }));
   }
   function laTengo(p, r) {
@@ -24,11 +24,21 @@
   function esBillete(p, r) {
     return p.seccion === 'billetes' || !!(r.medida3d && r.medida3d.ancho) || /billete|f[oó]rmula|d[oó]lar(es)? de/i.test(p.moneda);
   }
-  function sinPrecio(datos, hoja) {
+  // imágenes de una pieza: las propias; si no tiene, la de referencia que usa la app (nunca la de otra pieza)
+  const DE_CATALOGO = /^privado:(ref|cat|km|b3d|anio|cara3d|foto)-|-especial-/;
+  function imagenes(p, r, creditos) {
+    const todas = (r.fotos || []).concat(r.fotosCompra || [], ...(r.variantes || []).map(v => v.fotos || []));
+    const propias = [...new Set(todas.filter(n => !DE_CATALOGO.test(n)))].map(n => /^privado:/.test(n) ? n : 'fotos/' + n);
+    if (propias.length) return { propias: true, lista: propias };
+    const rf = p.otra ? p.ref : ((creditos || {}).hoja || {})[p.moneda];
+    const cat = [...new Set((rf ? [rf] : []).concat((r.fotosCompra || []).filter(n => /^privado:ref-/.test(n))))];
+    return { propias: false, lista: cat };
+  }
+  function sinPrecio(datos, hoja, creditos) {
     return lista(datos, hoja)
       .filter(({ p, r }) => p.seccion !== 'documentos' && laTengo(p, r) && !r.vendida && !tienePrecio(p, r))
       .map(({ p, r }) => ({
-        id: p.id, seccion: p.seccion, coleccion: p.coleccion || '', billete: esBillete(p, r), cantidad: r.cantidad || 1,
+        id: p.id, seccion: p.seccion, coleccion: p.coleccion || '', billete: esBillete(p, r), cantidad: r.cantidad || 1, imagenes: imagenes(p, r, creditos),
         nombre: p.otra ? p.moneda : p.moneda + ' · ' + p.tipo + (p.calidad ? ' ' + p.calidad : '') + (p.anio ? ' ' + p.anio : ''),
         hoja: p.otra ? null : { moneda: p.moneda, tipo: p.tipo, calidad: p.calidad || '' }, notas: String(r.notas || '')
       }));

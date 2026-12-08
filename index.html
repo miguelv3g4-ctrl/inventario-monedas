@@ -3231,6 +3231,8 @@
   $('pCerrar').onclick = () => { $('vPdf').classList.remove('abierta'); $('pMarco').src = 'about:blank'; };
   $('tImprimir').onclick = () => { pintarDoc(); window.print(); };
   function irA() {
+    const f = /^#p\/([\w-]+)$/.exec(location.hash); // enlace directo a la ficha de una pieza (desde Precios sugeridos)
+    if (f) { const p = base[f[1]]; history.replaceState(null, '', !p ? '#menu' : p.seccion === 'conmemorativas' ? '#conmemorativas' : '#s/' + p.seccion); irA(); if (p) abrirFicha(f[1]); return; }
     const h = location.hash;
     let m = /^#s\/([\w-]+)$/.exec(h);
     const sc = m && SECCIONES.find(x => x.id === m[1]);

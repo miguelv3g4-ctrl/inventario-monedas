@@ -19,6 +19,10 @@ input{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);width:140px}
 .card.si{border-color:var(--ok)}
 .precio{font-size:19px;font-weight:700;color:var(--or)}
 details{font-size:13px;color:var(--mu)}summary{cursor:pointer}li{margin:3px 0}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fotos img{height:130px;max-width:100%;object-fit:contain;background:#0d0b06;border:1px solid var(--ln);border-radius:6px;cursor:zoom-in}
+#grande{position:fixed;inset:0;z-index:9;background:#000e;display:flex;align-items:center;justify-content:center;padding:10px;cursor:zoom-out}
+#grande[hidden]{display:none}#grande img{max-width:100%;max-height:100%}
 footer{position:sticky;bottom:0;background:#0d0b06;border-top:1px solid var(--ln);padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
 </style></head><body>
 <header>
@@ -35,6 +39,7 @@ footer{position:sticky;bottom:0;background:#0d0b06;border-top:1px solid var(--ln
 </header>
 <main id="main"></main>
 <footer><span id="cuenta"></span><button id="publicar" disabled>Publicar</button><span id="estado"></span></footer>
+<div id="grande" hidden><img alt="Foto en grande"></div>
 <script src="hoja.js"></script>
 <script src="herramientas/sinprecio.js"></script>
 <script>
@@ -58,7 +63,7 @@ if (llega) {
   history.replaceState(null, '', location.pathname);
 }
 const sug = leer('preciosSugeridos', null);
-let aceptados = leer('preciosAceptados', {}), piezas = [], filtro = '', ocupado = false;
+let aceptados = leer('preciosAceptados', {}), piezas = [], filtro = '', ocupado = false, creditos = {};
 
 const sesion = () => { const s = leer('sesionInventario', {}); return s.sesion && s.vence > Date.now() ? s.sesion : ''; };
 const api = (metodo, ruta, cuerpo) => fetch(API + ruta, { method: metodo, cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + sesion() }, cuerpo ? { 'Content-Type': 'application/json' } : {}), body: cuerpo ? JSON.stringify(cuerpo) : undefined });
@@ -68,7 +73,8 @@ async function cargar() {
   let datos = null;
   try { if (sesion()) { const r = await api('GET', '/datos'); if (r.ok) datos = (await r.json()).datos; else if (r.status === 401) { localStorage.removeItem('sesionInventario'); $('entrar').hidden = false; } } } catch (e) {}
   try { if (!datos) { const r = await fetch('datos.json?t=' + Date.now(), { cache: 'no-store' }); datos = await r.json(); } } catch (e) { $('info').textContent = 'No se pudo leer el inventario. Revisa el internet y recarga.'; return; }
-  piezas = SinPrecio.sinPrecio(datos, window.HOJA);
+  try { creditos = await (await fetch('referencias/creditos.json', { cache: 'no-cache' })).json(); } catch (e) {}
+  piezas = SinPrecio.sinPrecio(datos, window.HOJA, creditos);
   // lo que ya tiene precio (o ya no está) se quita de los aceptados pendientes
   const vivos = new Set(piezas.map(p => p.id));
   for (const id of Object.keys(aceptados)) if (!vivos.has(id)) delete aceptados[id];
@@ -76,10 +82,36 @@ async function cargar() {
   pintar();
 }
 
+// igual que la app: las privadas ("privado:...") y las recién subidas se piden al servidor con tu clave
+const bajadas = {};
+const delServidor = ruta => bajadas[ruta] || (bajadas[ruta] = api('GET', ruta).then(r => r.ok ? r.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null)
+  .then(u => { if (!u) delete bajadas[ruta]; return u; }));
+function ponerImagen(img, nombre) {
+  const fallo = () => { img.replaceWith(el('span', 'mu', sesion() ? 'No se pudo cargar la imagen.' : 'Imagen privada: entra con tu clave (arriba) para verla.')); };
+  const pedir = ruta => { if (!sesion()) return fallo(); delServidor(ruta).then(u => { if (u) img.src = u; else fallo(); }); };
+  if (nombre.startsWith('privado:')) return pedir('/privado/' + nombre.slice(8));
+  img.onerror = () => { img.onerror = null; if (nombre.startsWith('fotos/')) pedir('/' + nombre); else fallo(); };
+  img.src = nombre;
+}
+function fotos(p) {
+  const { propias, lista } = p.imagenes, caja = el('div');
+  if (!lista.length) { caja.append(el('p', 'mal', 'Sin foto: esta pieza no tiene imagen guardada.')); return caja; }
+  const fila = el('div', 'fotos');
+  for (const nombre of lista.slice(0, 4)) {
+    const img = el('img'); img.alt = (propias ? 'Foto de ' : 'Referencia de ') + p.nombre; img.loading = 'lazy';
+    img.onclick = () => { $('grande').querySelector('img').src = img.src; $('grande').hidden = false; };
+    fila.append(img); ponerImagen(img, nombre);
+  }
+  caja.append(fila, el('div', propias ? 'mu' : 'mal', (propias ? 'Tu foto' : 'Imagen de referencia del catálogo, no es tu pieza') + ' · toca para ampliar' + (lista.length > 4 ? ' · hay ' + (lista.length - 4) + ' más en la ficha' : '')));
+  return caja;
+}
+
 function tarjeta(p) {
   const x = (sug && sug.s[p.id]) || null, a = aceptados[p.id];
   const d = el('div', 'card' + (a ? ' si' : ''));
   d.append(el('b', '', p.nombre), el('div', 'mu', (p.billete ? 'Billete' : p.coleccion || 'Moneda') + (p.cantidad > 1 ? ' · ' + p.cantidad + ' unidades (el precio es por cada una)' : '')));
+  const ficha = el('a', 'mu', 'Abrir la ficha en el inventario'); ficha.href = 'index.html#p/' + p.id; ficha.target = '_blank';
+  d.append(fotos(p), ficha);
   if (x && x.p) {
     const l = el('p'); l.append(el('span', 'precio', fmt(x.p)), el('span', 'mu', '  sugerido · confianza ' + x.conf)); d.append(l);
   } else d.append(el('p', 'mu', 'Sin datos para sugerir. ' + (x ? x.motivo : sug ? 'Es nueva: actualiza las sugerencias desde el dashboard.' : '')));
@@ -152,6 +184,8 @@ async function publicar() {
 }
 
 $('publicar').onclick = publicar;
+$('grande').onclick = () => { $('grande').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('grande').hidden = true; });
 $('filtros').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; for (const o of $('filtros').querySelectorAll('button')) o.classList.toggle('on', o === b); pintar(); });
 $('entrar').onsubmit = async e => {
   e.preventDefault();
