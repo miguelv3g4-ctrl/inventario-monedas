@@ -1424,17 +1424,14 @@
   const ITALICA = /^(Morpho|Agalychnis|Eretmochelys|Norops|Goniopsis|Sylvilagus) /;
   // cara del dibujo SIN color (para proof sin color y MS): la foto real de la moneda MS suelta, si la hay
   // version de cada acrilico de la moneda segun la propia pieza: solo la proof de color lleva color; toda pieza brillante
-  // sin color es proof sin color (= BU); MS es mate. La primera PROOF de la hoja es la de color; otra PROOF es sin color,
-  // salvo que su foto en la app sea la misma foto a color de la primera. Devuelve { color: [casillas], espejo: [...], mate: [...] }
+  // sin color es BU; MS es mate. Miguel (07/12/2026): toda PROOF es con color y toda BU es sin color. Devuelve { color: [casillas], espejo: [...], mate: [...] }
   function versionesAcrilico(nombre) {
     const letras = n => { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; };
     const etiqueta = ref => { const m = /^([A-Z]+)(\d+)$/.exec(ref), c = m && celdas[letras(colNum(m[1]) + 1) + m[2]]; return c ? String(c.c.v || '').trim().toUpperCase() : ''; };
     const filas = H.piezas.filter(x => x.moneda === nombre && x.tipo === 'Acrílico'), res = {};
-    let primera = null;
     for (const f of filas) {
-      const et = etiqueta(f.id), fotos = fotosDe(f.id, 'fotos');
+      const et = etiqueta(f.id);
       let v = et === 'MS' ? 'mate' : et === 'BU' ? 'espejo' : et === 'PROOF' ? 'color' : null;
-      if (et === 'PROOF') { if (!primera) primera = f.id; else v = fotos.length && fotos.some(x => fotosDe(primera, 'fotos').includes(x)) ? 'color' : 'espejo'; }
       if (v) (res[v] = res[v] || []).push(f.id);
     }
     return res;
@@ -1900,7 +1897,7 @@
     const enAcrilico = modo === 'acrilico'; vitrina.querySelector('.vtTitulo b').textContent = nombre + (enAcrilico ? ' · todas en acrílico' : ' · todos sus estuches');
     vitrina.querySelector('.vtOpciones').textContent = '';
     const acr = [], est = [];
-    { const ver = versionesAcrilico(nombre), NOMBRE = { color: 'Proof color', espejo: 'Proof sin color (BU)', mate: 'MS mate' };
+    { const ver = versionesAcrilico(nombre), NOMBRE = { color: 'Proof color', espejo: 'BU sin color', mate: 'MS mate' };
       for (const v of ['color', 'espejo', 'mate']) { const mias = (ver[v] || []).filter(id => tengo(id) && !reg(id).vendida); // Miguel: solo las que tiene marcadas
         if (mias.length && (v === 'color' || sinColor)) for (const id of mias) acr.push({ modo: 'acrilico', acabado: v, pieza: id, txt: NOMBRE[v] + (mias.length > 1 ? ' · ' + (mias.indexOf(id) + 1) + ' de ' + mias.length : '') }); }
     }
