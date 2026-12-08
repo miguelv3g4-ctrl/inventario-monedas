@@ -17781,7 +17781,10 @@
     "O-d520f6d6-billete-1.jpg",
     "O-d520f6d6-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-738fe285": {
    "tengo": true,
@@ -17878,7 +17881,10 @@
     "O-3b57f770-billete-1.jpg",
     "O-3b57f770-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 700,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-4467cbac": {
    "tengo": true,
@@ -19235,7 +19241,10 @@
     "O-bn219375-billete-1.jpg",
     "O-bn219375-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-bn220972": {
    "tengo": true,
@@ -19958,7 +19967,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie D (Centenario del Banco de Costa Rica), número D 09924557.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie D (Centenario del Banco de Costa Rica), número D 09924557.\nFotos propias del álbum (29/11/2026).",
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50d10326087": {
    "fotos": [
@@ -19981,7 +19993,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie D, número D 10326087.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie D, número D 10326087.\nFotos propias del álbum (29/11/2026).",
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50e48426412": {
    "fotos": [
@@ -20004,7 +20019,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie E, 7 de julio de 1993, número E 48426412.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie E, 7 de julio de 1993, número E 48426412.\nFotos propias del álbum (29/11/2026).",
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50e54060989": {
    "fotos": [
@@ -20027,7 +20045,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie E, 7 de julio de 1993, número E 54060989. Tiene manchas.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie E, 7 de julio de 1993, número E 54060989. Tiene manchas.\nFotos propias del álbum (29/11/2026).",
+   "valor": 300,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b100a0029782": {
    "fotos": [
@@ -20635,7 +20656,10 @@
    ],
    "fotosCompra": [
     "O-morgan-1.jpg"
-   ]
+   ],
+   "valor": 3000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-plata1921": {
    "tengo": true,
@@ -20646,7 +20670,10 @@
    ],
    "fotosCompra": [
     "O-plata1921-1.jpg"
-   ]
+   ],
+   "valor": 3000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xvar1946cospel": {
    "tengo": true,
@@ -20893,7 +20920,10 @@
    "fotosCompra": [
     "O-xbarra1g-1.jpg"
    ],
-   "origen": "regalo"
+   "origen": "regalo",
+   "valor": 3000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-cham1983": {
    "tengo": true,
