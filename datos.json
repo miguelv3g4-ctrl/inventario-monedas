@@ -18862,14 +18862,17 @@
     "fuente": "Numista N# 318928; diámetro aproximado (Numista no lo trae); grosor3d = peso / (densidad × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-c318928-escudo.jpg",
-    "reverso": "privado:cara3d-O-c318928-reverso.jpg",
+    "escudo": "fotos-3d/O-cham1983-escudo-n.webp",
+    "reverso": "fotos-3d/O-cham1983-reverso-n.webp",
     "montaje": "De frente va el diseño; al darle vuelta, el escudo derecho.",
     "nombres": [
      "Diseño",
      "Escudo"
     ],
-    "fuenteEscudo": "Foto de Numista (N# 318928)"
+    "fuenteEscudo": "Foto de Miguel de su réplica (mismo diseño y tamaño), fondo negro proof",
+    "escudoAnterior": "privado:cara3d-O-c318928-escudo.jpg",
+    "reversoAnterior": "privado:cara3d-O-c318928-reverso.jpg",
+    "fuenteReverso": "Foto de Miguel de su réplica (mismo diseño y tamaño), fondo negro proof"
    }
   },
   "O-c160127": {
@@ -20743,10 +20746,10 @@
    ],
    "notas": "Réplica de la moneda de 1.500 colones de oro 1983 (Figura precolombina, el chamán). Miguel compró 2, a ₡25 000 cada una (07/12/2026).",
    "caras3d": {
-    "escudo": "fotos-3d/O-cham1983-escudo.webp",
+    "escudo": "fotos-3d/O-cham1983-escudo-n.webp",
     "reverso": "fotos-3d/O-cham1983-reverso-n.webp",
     "montaje": "El escudo va girado 180° respecto al diseño (alineación de moneda).",
-    "fuenteEscudo": "Foto propia de la réplica (recorte redondo, enderezada)",
+    "fuenteEscudo": "Foto propia de la réplica donde el fondo se ve negro (acabado proof), recorte redondo y enderezada — Miguel la prefiere",
     "fuenteReverso": "Foto propia de la réplica donde el fondo se ve negro (acabado proof), recorte redondo y enderezada — Miguel la prefiere"
    },
    "medida3d": {
