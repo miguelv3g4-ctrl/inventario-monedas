@@ -17337,7 +17337,10 @@
     "O-575174e8-billete-1.jpg",
     "O-575174e8-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 80000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio corregido por Miguel, con ofertas de grupos de numismática como referencia"
   },
   "O-a06e774d": {
    "tengo": true,
@@ -17385,7 +17388,10 @@
     "O-778f88b4-billete-1.jpg",
     "O-778f88b4-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 80000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (3 ofertas), aceptado por Miguel"
   },
   "O-f422598c": {
    "tengo": true,
@@ -17483,7 +17489,10 @@
     "O-eeebee54-billete-1.jpg",
     "O-eeebee54-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 35000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-a4901d98": {
    "tengo": false,
@@ -18090,7 +18099,10 @@
     "O-5559cb3c-billete-1.jpg",
     "O-5559cb3c-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio corregido por Miguel, con ofertas de grupos de numismática como referencia"
   },
   "O-d60930f7": {
    "tengo": true,
@@ -18112,7 +18124,10 @@
    "fotos": [
     "O-d60930f7-billete-1.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 25000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio corregido por Miguel, con ofertas de grupos de numismática como referencia"
   },
   "O-41ae872b": {
    "tengo": false,
@@ -19128,7 +19143,10 @@
    "fotos": [
     "O-bn202475-billete-1.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 28000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-bn360920": {
    "tengo": true,
@@ -19268,7 +19286,10 @@
     "O-bf2000a09-billete-2.jpg",
     "O-bf2000a09-billete-3.jpg"
    ],
-   "cantidad": 3
+   "cantidad": 3,
+   "valor": 6500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-bf2000a13": {
    "tengo": true,
@@ -19348,7 +19369,10 @@
     "O-bf2000a13-billete-3.jpg",
     "O-bf2000a13-billete-4.jpg"
    ],
-   "cantidad": 4
+   "cantidad": 4,
+   "valor": 6500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-bf2000b22": {
    "tengo": false,
@@ -19535,7 +19559,10 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 1353869 (14 de diciembre de 1949).\nFotos propias del álbum (29/11/2026).",
-   "anio": 1949
+   "anio": 1949,
+   "valor": 48500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-b2f547714": {
    "fotos": [
@@ -19559,7 +19586,10 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Nacional de Costa Rica, 2 colones, serie F, número 547714.\nFotos propias del álbum (29/11/2026).\nFecha casi borrada («_3 de Abril de 194_»): según Numista, la única emisión de abril de la serie F es la del 23 de abril de 1947, con el título «Sub-Gerente» a la derecha, igual que este billete.",
-   "anio": 1947
+   "anio": 1947,
+   "valor": 48500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-b5c3214674": {
    "fotos": [
@@ -19582,7 +19612,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 3214674.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 3214674.\nFotos propias del álbum (29/11/2026).",
+   "valor": 40000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-b5c5377723": {
    "fotos": [
@@ -19951,7 +19984,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 100 colones serie A (1952-1960), con Juan Rafael Mora Porras. Número A 0029782.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 100 colones serie A (1952-1960), con Juan Rafael Mora Porras. Número A 0029782.\nFotos propias del álbum (29/11/2026).",
+   "valor": 75000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio corregido por Miguel, con ofertas de grupos de numismática como referencia"
   },
   "O-b100b0810788": {
    "fotos": [
@@ -19974,7 +20010,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 100 colones serie B (1961-1966), número B 0810788.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 100 colones serie B (1961-1966), número B 0810788.\nFotos propias del álbum (29/11/2026).",
+   "valor": 45500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (2 ofertas), aceptado por Miguel"
   },
   "O-b100d6170126": {
    "fotos": [
@@ -19997,7 +20036,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno. Número D 6170126.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno. Número D 6170126.\nFotos propias del álbum (29/11/2026).",
+   "valor": 12000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-b500b0986688": {
    "fotos": [
@@ -20044,7 +20086,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 3306138.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 3306138.\nFotos propias del álbum (29/11/2026).",
+   "valor": 50000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-b500b4056008": {
    "fotos": [
@@ -20086,7 +20131,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 500 colones serie C (1987-1989), número C 9271577.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de un 500 serie B (mismo reverso del Teatro Nacional)."
+   "notas": "Banco Central de Costa Rica, 500 colones serie C (1987-1989), número C 9271577.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de un 500 serie B (mismo reverso del Teatro Nacional).",
+   "valor": 7000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (3 ofertas), aceptado por Miguel"
   },
   "O-b500d09743226": {
    "fotos": [
