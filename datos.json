@@ -15577,7 +15577,10 @@
   "M16": {
    "km": "KM# 243",
    "fo": "FO# 21442",
-   "tengo": true
+   "tengo": true,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "R16": {
    "fo": "FO# 26714"
@@ -15941,7 +15944,10 @@
     "O-x21bc2c58c-especial-11.jpg",
     "O-x21bc2c58c-especial-12.jpg",
     "O-x21bc2c58c-especial-13.jpg"
-   ]
+   ],
+   "valor": 3500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xccf62f81e": {
    "tengo": true,
@@ -15965,7 +15971,10 @@
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xccf62f81e-escudo.webp",
     "reversoAnterior": "fotos-3d/O-xccf62f81e-reverso.webp"
-   }
+   },
+   "valor": 1500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-4054b4c8": {
    "tengo": true,
@@ -17267,7 +17276,10 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "Numista (5 colones 1950); caras de referencia sin número de serie"
-   }
+   },
+   "valor": 75000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-56373a2c": {
    "tengo": true,
@@ -17364,7 +17376,10 @@
     "O-a06e774d-billete-1.jpg",
     "O-a06e774d-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-778f88b4": {
    "tengo": true,
@@ -17441,7 +17456,10 @@
     "O-fa249201-billete-1.jpg",
     "O-fa249201-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 55000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-53b29994": {
    "tengo": true,
@@ -17465,7 +17483,10 @@
     "O-53b29994-billete-1.jpg",
     "O-53b29994-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-eeebee54": {
    "tengo": true,
@@ -17649,7 +17670,10 @@
     "O-f5e815f9-billete-1.jpg",
     "O-f5e815f9-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-d425fe52": {
    "tengo": false,
@@ -17730,7 +17754,10 @@
     "O-98b5aef2-billete-1.jpg",
     "O-98b5aef2-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-d520f6d6": {
    "tengo": true,
@@ -17778,7 +17805,10 @@
     "O-738fe285-billete-1.jpg",
     "O-738fe285-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-1cdfe314": {
    "tengo": true,
@@ -17802,7 +17832,10 @@
     "O-1cdfe314-billete-1.jpg",
     "O-1cdfe314-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 25000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-0b550b44": {
    "tengo": false,
@@ -17869,7 +17902,10 @@
     "O-4467cbac-billete-1.jpg",
     "O-4467cbac-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-3da65515": {
    "tengo": true,
@@ -17891,7 +17927,10 @@
    "fotos": [
     "O-3da65515-billete-1.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 10000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-81ab79ed": {
    "tengo": true,
@@ -19220,7 +19259,10 @@
     "O-bn220972-billete-1.jpg",
     "O-bn220972-billete-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "valor": 55000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-bf2000a09": {
    "tengo": true,
@@ -19443,7 +19485,10 @@
     "O-bf10ka09-billete-1.jpg",
     "O-bf10ka09-billete-2.jpg"
    ],
-   "cantidad": 2
+   "cantidad": 2,
+   "valor": 20000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-bf10kb22": {
    "tengo": false,
@@ -19510,7 +19555,10 @@
     "alto": 67,
     "grosor": 0.1,
     "fuente": "aproximado"
-   }
+   },
+   "valor": 25000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-fbcr5p": {
    "tengo": true,
@@ -19522,7 +19570,10 @@
    "fotosCompra": [
     "O-fbcr5p-billete-1.jpg"
    ],
-   "origen": "colección"
+   "origen": "colección",
+   "valor": 45000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-fanglo5": {
    "tengo": true,
@@ -19535,7 +19586,10 @@
     "O-fanglo5-billete-1.jpg"
    ],
    "origen": "colección",
-   "anio": 1903
+   "anio": 1903,
+   "valor": 25000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b2f1353869": {
    "fotos": [
@@ -19639,7 +19693,10 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 5 colones serie C (1963-1967), con Braulio Carrillo. Número C 5377723.\nFotos propias del álbum (29/11/2026).",
-   "anio": 1967
+   "anio": 1967,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b5d53411456": {
    "fotos": [
@@ -19823,7 +19880,10 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 50 colones serie B (1965-1970), número B 2860989.\nFotos propias del álbum (29/11/2026).",
-   "anio": 1971
+   "anio": 1971,
+   "valor": 55000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50c3256572": {
    "fotos": [
@@ -19846,7 +19906,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie C (Gaspar Ortuño), 9 de junio de 1975, número C 3256572.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie C (Gaspar Ortuño), 9 de junio de 1975, número C 3256572.\nFotos propias del álbum (29/11/2026).",
+   "valor": 55000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50c3750566": {
    "fotos": [
@@ -19869,7 +19932,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 50 colones serie C, 4 de mayo de 1976, número C 3750566.\nFotos propias del álbum (29/11/2026)."
+   "notas": "Banco Central de Costa Rica, 50 colones serie C, 4 de mayo de 1976, número C 3750566.\nFotos propias del álbum (29/11/2026).",
+   "valor": 55000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b50d09924557": {
    "fotos": [
@@ -20063,7 +20129,10 @@
     "fuente": "aproximado"
    },
    "notas": "Banco Central de Costa Rica, 500 colones serie B (1979-1985), con Manuel María Gutiérrez. Número B 0986688.\nFotos propias del álbum (29/11/2026).\nFecha casi borrada («1_ de marzo de 1981»): según Numista, la emisión de marzo de 1981 de la serie B es la del 12 de marzo de 1981.",
-   "anio": 1981
+   "anio": 1981,
+   "valor": 50000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b500b3306138": {
    "fotos": [
@@ -20110,7 +20179,10 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 4056008.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual."
+   "notas": "Banco Central de Costa Rica, 500 colones serie B, número B 4056008.\nFoto propia del álbum (29/11/2026); el 3D usa la foto de atrás de otro billete igual.",
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-b500c9271577": {
    "fotos": [
@@ -20145,7 +20217,10 @@
    ],
    "tengo": true,
    "cantidad": 1,
-   "notas": "Banco Central de Costa Rica, 500 colones serie D (1994), número D 09743226.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+   "notas": "Banco Central de Costa Rica, 500 colones serie D (1994), número D 09743226.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
+   "valor": 4500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio pedido en grupos de numismática (1 oferta), aceptado por Miguel"
   },
   "O-bm2000a23335851": {
    "fotos": [
@@ -20156,7 +20231,10 @@
    ],
    "tengo": true,
    "cantidad": 1,
-   "notas": "Banco Central de Costa Rica, 2 000 colones con Mauro Fernández (familia 1997-2005), número A 23335851.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D."
+   "notas": "Banco Central de Costa Rica, 2 000 colones con Mauro Fernández (familia 1997-2005), número A 23335851.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
+   "valor": 10000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-bm5000b15235388": {
    "fotos": [
@@ -20464,7 +20542,10 @@
    "fotosCompra": [
     "O-u1e22067679-billete-1.jpg",
     "O-u1e22067679-billete-2.jpg"
-   ]
+   ],
+   "valor": 1000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-u2a30263231": {
    "tengo": true,
@@ -20477,7 +20558,10 @@
    "fotosCompra": [
     "O-u2a30263231-billete-1.jpg",
     "O-u2a30263231-billete-2.jpg"
-   ]
+   ],
+   "valor": 15000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-u2b51545564": {
    "tengo": true,
@@ -20490,7 +20574,10 @@
    "fotosCompra": [
     "O-u2b51545564-billete-1.jpg",
     "O-u2b51545564-billete-2.jpg"
-   ]
+   ],
+   "valor": 7000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-u2h04417106": {
    "tengo": true,
@@ -20503,7 +20590,10 @@
    "fotosCompra": [
     "O-u2h04417106-billete-1.jpg",
     "O-u2h04417106-billete-2.jpg"
-   ]
+   ],
+   "valor": 7000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-g5dorado": {
    "tengo": true,
@@ -20516,7 +20606,10 @@
    "fotosCompra": [
     "O-g5dorado-billete-1.jpg",
     "O-g5dorado-billete-2.jpg"
-   ]
+   ],
+   "valor": 1000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-medalla500": {
    "tengo": true,
@@ -20529,7 +20622,10 @@
    "fotosCompra": [
     "O-medalla500-1.jpg",
     "O-medalla500-2.jpg"
-   ]
+   ],
+   "valor": 35000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-morgan": {
    "tengo": true,
@@ -20574,7 +20670,10 @@
     "grosor3d": 0.92,
     "metal": "latón",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
-   }
+   },
+   "valor": 5500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xvar1947micro": {
    "tengo": true,
@@ -20599,7 +20698,10 @@
     "grosor3d": 0.92,
     "metal": "latón",
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
-   }
+   },
+   "valor": 5500,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-u1k71992742": {
    "tengo": true,
@@ -20612,7 +20714,10 @@
    "fotosCompra": [
     "O-u1k71992742-billete-1.jpg",
     "O-u1k71992742-billete-2.jpg"
-   ]
+   ],
+   "valor": 7000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-u1l18960803": {
    "tengo": true,
@@ -20625,7 +20730,10 @@
    "fotosCompra": [
     "O-u1l18960803-billete-1.jpg",
     "O-u1l18960803-billete-2.jpg"
-   ]
+   ],
+   "valor": 700,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xensayo1948": {
    "tengo": true,
@@ -20712,7 +20820,10 @@
     "escudoAnterior": "fotos-3d/m-O-xreal1846-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-xreal1846-v2.webp"
    },
-   "anio": 1846
+   "anio": 1846,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xmreal1847": {
    "tengo": true,
@@ -20737,7 +20848,10 @@
     "escudoAnterior": "fotos-3d/m-O-xmreal1847-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-xmreal1847-v2.webp"
    },
-   "anio": 1847
+   "anio": 1847,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xmreal1848": {
    "tengo": true,
@@ -20762,7 +20876,10 @@
     "escudoAnterior": "fotos-3d/m-O-xmreal1848-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-xmreal1848-v2.webp"
    },
-   "anio": 1848
+   "anio": 1848,
+   "valor": 65000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-xbarra1g": {
    "tengo": true,
