@@ -6254,7 +6254,10 @@
    "fotos": [
     "O-xaf16fb498-propia-1.jpg",
     "O-xaf16fb498-propia-2.jpg"
-   ]
+   ],
+   "valor": 35000,
+   "fechaValor": "2026-12-07",
+   "fuenteValor": "Precio puesto por Miguel"
   },
   "O-x84d6461b9": {
    "tengo": true,
