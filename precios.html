@@ -23,7 +23,8 @@ details{font-size:13px;color:var(--mu)}summary{cursor:pointer}li{margin:3px 0}
 .fotos img{height:130px;max-width:100%;object-fit:contain;background:#0d0b06;border:1px solid var(--ln);border-radius:6px;cursor:zoom-in}
 #grande{position:fixed;inset:0;z-index:9;background:#000e;display:flex;align-items:center;justify-content:center;padding:10px;cursor:zoom-out}
 #grande[hidden]{display:none}#grande img{max-width:100%;max-height:100%}
-footer{position:sticky;bottom:0;background:#0d0b06;border-top:1px solid var(--ln);padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+body{padding-bottom:130px}.card.escrito{border-color:var(--or)}
+footer{position:fixed;left:0;right:0;z-index:5;bottom:0;background:#0d0b06;border-top:1px solid var(--ln);padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
 </style></head><body>
 <header>
  <h1>Precios sugeridos</h1>
@@ -33,7 +34,7 @@ footer{position:sticky;bottom:0;background:#0d0b06;border-top:1px solid var(--ln
   <input id="usuario" placeholder="Usuario" autocomplete="username"><input id="clave" type="password" placeholder="Clave" autocomplete="current-password"><button>Entrar para publicar</button>
  </form>
  <div class="fila" id="filtros">
-  <button class="sec on" data-f="">Todas</button><button class="sec" data-f="b">Billetes</button><button class="sec" data-f="m">Monedas y otras</button>
+  <button class="sec on" data-f="">Todas</button><button class="sec" data-f="b">Billetes</button><button class="sec" data-f="m">Monedas y otras</button><button class="sec" data-f="p">Lo que me falta publicar</button>
   <a href="index.html" style="margin-left:auto">Volver al inventario</a>
  </div>
 </header>
@@ -64,6 +65,8 @@ if (llega) {
 }
 const sug = leer('preciosSugeridos', null);
 let aceptados = leer('preciosAceptados', {}), piezas = [], filtro = '', ocupado = false, creditos = {};
+// lo escrito en las casillas y todavía no aceptado: se guarda aparte y nunca se publica
+let escritos = leer('preciosEscritos', {});
 
 const sesion = () => { const s = leer('sesionInventario', {}); return s.sesion && s.vence > Date.now() ? s.sesion : ''; };
 const api = (metodo, ruta, cuerpo) => fetch(API + ruta, { method: metodo, cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + sesion() }, cuerpo ? { 'Content-Type': 'application/json' } : {}), body: cuerpo ? JSON.stringify(cuerpo) : undefined });
@@ -78,7 +81,8 @@ async function cargar() {
   // lo que ya tiene precio (o ya no está) se quita de los aceptados pendientes
   const vivos = new Set(piezas.map(p => p.id));
   for (const id of Object.keys(aceptados)) if (!vivos.has(id)) delete aceptados[id];
-  poner('preciosAceptados', aceptados);
+  for (const id of Object.keys(escritos)) if (!vivos.has(id)) delete escritos[id];
+  poner('preciosAceptados', aceptados); poner('preciosEscritos', escritos);
   pintar();
 }
 
@@ -108,7 +112,9 @@ function fotos(p) {
 
 function tarjeta(p) {
   const x = (sug && sug.s[p.id]) || null, a = aceptados[p.id];
-  const d = el('div', 'card' + (a ? ' si' : ''));
+  const d = el('div', 'card' + (a ? ' si' : escritos[p.id] ? ' escrito' : ''));
+  // solo se redibuja esta tarjeta: así no se borra lo escrito en las demás ni se mueve la pantalla
+  const redibujar = () => { d.replaceWith(tarjeta(p)); contar(); };
   d.append(el('b', '', p.nombre), el('div', 'mu', (p.billete ? 'Billete' : p.coleccion || 'Moneda') + (p.cantidad > 1 ? ' · ' + p.cantidad + ' unidades (el precio es por cada una)' : '')));
   const ficha = el('a', 'mu', 'Abrir la ficha en el inventario'); ficha.href = 'index.html#p/' + p.id; ficha.target = '_blank';
   d.append(fotos(p), ficha);
@@ -124,17 +130,23 @@ function tarjeta(p) {
   }
   const f = el('div', 'fila');
   if (a) {
-    const q = el('button', 'sec', 'Quitar'); q.onclick = () => { delete aceptados[p.id]; poner('preciosAceptados', aceptados); pintar(); };
+    const q = el('button', 'sec', 'Quitar'); q.onclick = () => { escritos[p.id] = String(a.v); delete aceptados[p.id]; poner('preciosAceptados', aceptados); poner('preciosEscritos', escritos); redibujar(); };
     f.append(el('span', 'ok', 'Aceptado: ' + fmt(a.v) + ' (falta publicar)'), q);
   } else {
-    const i = el('input'); i.inputMode = 'numeric'; i.placeholder = 'Precio en ₡'; i.setAttribute('aria-label', 'Precio de ' + p.nombre); if (x && x.p) i.value = String(x.p);
+    const i = el('input'); i.inputMode = 'numeric'; i.placeholder = 'Precio en ₡'; i.setAttribute('aria-label', 'Precio de ' + p.nombre); i.value = escritos[p.id] || (x && x.p ? String(x.p) : '');
+    const nota = el('span', 'precio-nota mu', escritos[p.id] ? 'Escrito, falta «Aceptar precio»' : '');
+    i.oninput = () => {
+      const t = i.value.trim();
+      if (t && !(x && x.p && t === String(x.p))) escritos[p.id] = t; else delete escritos[p.id];
+      poner('preciosEscritos', escritos); d.className = 'card' + (escritos[p.id] ? ' escrito' : ''); nota.textContent = escritos[p.id] ? 'Escrito, falta «Aceptar precio»' : ''; contar();
+    };
     const b = el('button', '', 'Aceptar precio');
     b.onclick = () => {
       const v = Number(i.value.replace(/[₡\s.,]/g, ''));
       if (!Number.isInteger(v) || v <= 0) { i.focus(); i.style.borderColor = 'var(--mal)'; return; }
-      aceptados[p.id] = { v, s: x && x.p || 0, n: x && x.n || 0 }; poner('preciosAceptados', aceptados); pintar();
+      aceptados[p.id] = { v, s: x && x.p || 0, n: x && x.n || 0 }; delete escritos[p.id]; poner('preciosAceptados', aceptados); poner('preciosEscritos', escritos); redibujar();
     };
-    f.append(i, b);
+    f.append(i, b, nota);
   }
   d.append(f);
   return d;
@@ -142,29 +154,35 @@ function tarjeta(p) {
 
 function pintar() {
   const m = $('main'); m.textContent = '';
-  const ver = piezas.filter(p => !filtro || (filtro === 'b') === p.billete);
-  const con = p => !!(aceptados[p.id] || (sug && sug.s[p.id] && sug.s[p.id].p));
+  const ver = piezas.filter(p => !filtro || (filtro === 'p' ? aceptados[p.id] || escritos[p.id] : (filtro === 'b') === p.billete));
+  const con = p => !!(sug && sug.s[p.id] && sug.s[p.id].p); // la tarjeta no cambia de lugar al aceptar
   for (const [titulo, grupo] of [['Con precio sugerido', ver.filter(con)], ['Sin datos suficientes (puedes escribir el precio tú)', ver.filter(p => !con(p))]]) {
     if (!grupo.length) continue;
     m.append(el('h2', '', titulo + ' · ' + grupo.length)); grupo.forEach(p => m.append(tarjeta(p)));
   }
-  if (!ver.length) m.append(el('p', 'ok', 'No hay piezas sin precio aquí.'));
+  if (!ver.length) m.append(el('p', 'ok', filtro === 'p' ? 'No tienes nada pendiente de publicar.' : 'No hay piezas sin precio aquí.'));
   const info = $('info'); info.textContent = piezas.length + ' piezas sin precio (' + piezas.filter(p => p.billete).length + ' billetes, ' + piezas.filter(p => !p.billete).length + ' monedas y otras). ';
   info.append(sug ? 'Sugerencias calculadas el ' + sug.gen + '. Para actualizarlas, abre «Precios Numismatica CR» y aprieta «Poner precios a mi colección».' : 'Todavía no hay sugerencias en este navegador: abre «Precios Numismatica CR» y aprieta «Poner precios a mi colección».');
-  const n = Object.keys(aceptados).length;
-  $('cuenta').textContent = n + (n === 1 ? ' precio aceptado' : ' precios aceptados');
+  contar();
+}
+function contar() {
+  const n = Object.keys(aceptados).length, e = Object.keys(escritos).length;
+  $('cuenta').textContent = n + (n === 1 ? ' aceptado sin publicar' : ' aceptados sin publicar') + (e ? ' · ' + e + (e === 1 ? ' escrito sin aceptar' : ' escritos sin aceptar') : '');
+  $('publicar').textContent = n ? 'Publicar ' + n : 'Publicar';
   $('publicar').disabled = !n || ocupado;
 }
 
 async function publicar() {
   if (!sesion()) { $('entrar').hidden = false; $('estado').textContent = 'Primero entra con tu usuario y clave (arriba).'; scrollTo(0, 0); return; }
   const n = Object.keys(aceptados).length;
-  if (!confirm('¿Publicar ' + n + (n === 1 ? ' precio' : ' precios') + ' en tu inventario?')) return;
+  if (!confirm('¿Publicar ' + n + (n === 1 ? ' precio' : ' precios') + ' en tu inventario?' + (Object.keys(escritos).length ? '\n\nOjo: hay ' + Object.keys(escritos).length + ' sin «Aceptar precio»; esos NO se publican.' : ''))) return;
   ocupado = true; $('publicar').disabled = true; $('estado').textContent = 'Publicando…';
   try {
     const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     for (let intento = 0; ; intento++) {
-      const r = await api('GET', '/datos'); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'respuesta ' + r.status);
+      const r = await api('GET', '/datos');
+      if (r.status === 401) { localStorage.removeItem('sesionInventario'); $('entrar').hidden = false; throw new Error('la sesión venció: entra otra vez arriba'); }
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'respuesta ' + r.status);
       const { datos, sha, soloVer } = await r.json();
       if (soloVer || !datos.piezas) throw new Error('el servidor no deja guardar en este momento');
       const libres = new Set(SinPrecio.sinPrecio(datos, window.HOJA).map(p => p.id)); // nunca se pisa un precio que ya exista
@@ -176,7 +194,7 @@ async function publicar() {
         reg.fuenteValor = !a.s ? 'Precio puesto por Miguel' : a.v === a.s ? 'Precio pedido en grupos de numismática (' + a.n + (a.n === 1 ? ' oferta' : ' ofertas') + '), aceptado por Miguel' : 'Precio corregido por Miguel, con ofertas de grupos de numismática como referencia';
       }
       const g = await api('PUT', '/datos', { contenido: JSON.stringify(datos, null, 1), sha, mensaje: 'Precios aceptados por Miguel: ' + ids.length + (ids.length === 1 ? ' pieza' : ' piezas') });
-      if (g.ok) { aceptados = {}; poner('preciosAceptados', aceptados); piezas = piezas.filter(p => !ids.includes(p.id)); $('estado').textContent = 'Publicado: ' + ids.length + '. En el inventario se ve al recargar.'; break; }
+      if (g.ok) { for (const id of ids) delete aceptados[id]; poner('preciosAceptados', aceptados); piezas = piezas.filter(p => !ids.includes(p.id)); $('estado').textContent = 'Publicado: ' + ids.length + '. En el inventario se ve al recargar.'; break; }
       if (g.status !== 409 || intento >= 2) throw new Error((await g.json().catch(() => ({}))).error || 'respuesta ' + g.status);
     }
   } catch (e) { $('estado').textContent = 'No se publicó (' + e.message + '). Tus precios aceptados siguen aquí.'; }
@@ -196,6 +214,8 @@ $('entrar').onsubmit = async e => {
   } catch (er) { $('estado').textContent = er.message || 'No se pudo entrar.'; }
 };
 window.addEventListener('hashchange', () => location.reload());
+// si hay dos ventanas abiertas, ninguna pisa lo anotado en la otra
+window.addEventListener('storage', e => { if (e.key !== 'preciosAceptados' && e.key !== 'preciosEscritos') return; aceptados = leer('preciosAceptados', {}); escritos = leer('preciosEscritos', {}); pintar(); });
 cargar();
 })();
 </script></body></html>
