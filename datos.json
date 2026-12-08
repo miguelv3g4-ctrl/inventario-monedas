@@ -20726,6 +20726,37 @@
     "O-xbarra1g-1.jpg"
    ],
    "origen": "regalo"
+  },
+  "O-cham1983": {
+   "tengo": true,
+   "cantidad": 2,
+   "costo": 25000,
+   "fotos": [
+    "chaman-replica-1.jpg",
+    "chaman-replica-2.jpg",
+    "chaman-replica-3.jpg",
+    "chaman-replica-4.jpg"
+   ],
+   "fotosCompra": [
+    "chaman-replica-1.jpg",
+    "chaman-replica-2.jpg"
+   ],
+   "notas": "Réplica de la moneda de 1.500 colones de oro 1983 (Figura precolombina, el chamán). Miguel compró 2, a ₡25 000 cada una (07/12/2026).",
+   "caras3d": {
+    "escudo": "fotos-3d/O-cham1983-escudo.webp",
+    "reverso": "fotos-3d/O-cham1983-reverso-n.webp",
+    "montaje": "El escudo va girado 180° respecto al diseño (alineación de moneda).",
+    "fuenteEscudo": "Foto propia de la réplica (recorte redondo, enderezada)",
+    "fuenteReverso": "Foto propia de la réplica donde el fondo se ve negro (acabado proof), recorte redondo y enderezada — Miguel la prefiere"
+   },
+   "medida3d": {
+    "diametro": 22,
+    "grosor": 2.2,
+    "canto": "Estriado",
+    "grosor3d": 2.2,
+    "metal": "oro (0,500)",
+    "fuente": "Réplica: mismo tamaño y canto que la original, 1.500 colones oro 1983 (O-c318928). Grosor aproximado: Miguel dice que es gruesa como las conmemorativas reales. Miguel 07/12/2026."
+   }
   }
  },
  "sueltas": {},
@@ -21178,6 +21209,12 @@
   {
    "id": "O-c8392cc9",
    "nombre": "Jaguar replica",
+   "categoria": "Replicas",
+   "seccion": "replicas"
+  },
+  {
+   "id": "O-cham1983",
+   "nombre": "Chamán replica (1.500 colones oro 1983)",
    "categoria": "Replicas",
    "seccion": "replicas"
   },
