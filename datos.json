@@ -16109,7 +16109,17 @@
    "costo": 600,
    "valor": 840,
    "fechaValor": "2026-11-22",
-   "fuenteValor": "Costo + 40 % (reventa)"
+   "fuenteValor": "Costo + 40 % (reventa)",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-77e20f9a-a.webp",
+    "reverso": "fotos-3d/b-O-77e20f9a-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-a628e8e4": {
    "tengo": true,
@@ -16122,7 +16132,17 @@
    "costo": 1200,
    "valor": 1680,
    "fechaValor": "2026-11-22",
-   "fuenteValor": "Costo + 40 % (reventa)"
+   "fuenteValor": "Costo + 40 % (reventa)",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-a628e8e4-a.webp",
+    "reverso": "fotos-3d/b-O-a628e8e4-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-0e88d6af": {
    "tengo": true,
@@ -16135,7 +16155,17 @@
    "costo": 3000,
    "valor": 4200,
    "fechaValor": "2026-11-22",
-   "fuenteValor": "Costo + 40 % (reventa)"
+   "fuenteValor": "Costo + 40 % (reventa)",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-0e88d6af-a.webp",
+    "reverso": "fotos-3d/b-O-0e88d6af-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-74fecfbd": {
    "tengo": true,
@@ -16148,7 +16178,17 @@
    "costo": 6000,
    "valor": 8400,
    "fechaValor": "2026-11-22",
-   "fuenteValor": "Costo + 40 % (reventa)"
+   "fuenteValor": "Costo + 40 % (reventa)",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-74fecfbd-a.webp",
+    "reverso": "fotos-3d/b-O-74fecfbd-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-4c2b8499": {
    "tengo": true,
@@ -20573,7 +20613,17 @@
    ],
    "valor": 1000,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u1e22067679-a.webp",
+    "reverso": "fotos-3d/b-O-u1e22067679-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-u2a30263231": {
    "tengo": true,
@@ -20589,7 +20639,17 @@
    ],
    "valor": 15000,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u2a30263231-a.webp",
+    "reverso": "fotos-3d/b-O-u2a30263231-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-u2b51545564": {
    "tengo": true,
@@ -20605,7 +20665,17 @@
    ],
    "valor": 7000,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u2b51545564-a.webp",
+    "reverso": "fotos-3d/b-O-u2b51545564-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-u2h04417106": {
    "tengo": true,
@@ -20621,7 +20691,17 @@
    ],
    "valor": 7000,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u2h04417106-a.webp",
+    "reverso": "fotos-3d/b-O-u2h04417106-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-g5dorado": {
    "tengo": true,
@@ -20751,7 +20831,17 @@
    ],
    "valor": 7000,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u1k71992742-a.webp",
+    "reverso": "fotos-3d/b-O-u1k71992742-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-u1l18960803": {
    "tengo": true,
@@ -20767,7 +20857,17 @@
    ],
    "valor": 700,
    "fechaValor": "2026-12-07",
-   "fuenteValor": "Precio puesto por Miguel"
+   "fuenteValor": "Precio puesto por Miguel",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-u1l18960803-a.webp",
+    "reverso": "fotos-3d/b-O-u1l18960803-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   }
   },
   "O-xensayo1948": {
    "tengo": true,
