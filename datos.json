@@ -18155,21 +18155,25 @@
   "O-d60930f7": {
    "tengo": true,
    "anio": 2018,
-   "notas": "Billetes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W283.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2019. Números de serie de 000 000 001 a 069 164 800.\nLa serie B tiene dos firmas (2019 y 2022).\nEl mío. En la foto no se lee el número de serie, así que falta confirmar si es de las firmas de 2019 o de 2022.\nFoto propia del álbum (29/11/2026); falta la foto de atrás para el 3D.",
+   "notas": "Billetes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W283.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2019. Números de serie de 000 000 001 a 069 164 800.\nLa serie B tiene dos firmas (2019 y 2022).\nEl mío: número B 040010905, Acuerdo N° 5 del 20 de setiembre de 2019, con las firmas de Cubero y Prado (confirmado con la foto nueva).\nFotos propias del álbum (29/11/2026 y 10/12/2026). El 3D usa las fotos propias de frente y de atrás; lo que se ve por la ventana transparente es el billete de abajo en el álbum.",
    "fotosCompra": [
     "O-d60930f7-billete-1.jpg"
    ],
    "caras3d": {
-    "anverso": "fotos-3d/b-O-d60930f7-a.webp",
-    "reverso": "privado:b3d-web-10000pol-reverso.jpg"
+    "anverso": "fotos-3d/b-O-d60930f7-a2.webp",
+    "reverso": "fotos-3d/b-O-d60930f7-r.webp",
+    "anversoAnterior": "fotos-3d/b-O-d60930f7-a.webp",
+    "reversoAnterior": "privado:b3d-web-10000pol-reverso.jpg"
    },
    "medida3d": {
     "ancho": 146,
     "alto": 67,
     "grosor": 0.1,
-    "fuente": "Numista; caras de referencia sin número de serie"
+    "fuente": "Numista; caras de fotos propias"
    },
    "fotos": [
+    "O-d60930f7-billete-2.jpg",
+    "O-d60930f7-billete-3.jpg",
     "O-d60930f7-billete-1.jpg"
    ],
    "cantidad": 1,
@@ -18180,7 +18184,7 @@
   "O-41ae872b": {
    "tengo": false,
    "anio": 2018,
-   "notas": "Billete que todavía falta en la colección.\nBilletes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W284.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 046 421 826.\nDe esta serie solo hay una firma.",
+   "notas": "Billete que todavía falta en la colección.\nBilletes de polímero, un plástico más resistente que el papel.\nEmisión del Banco Central de Costa Rica, años 2018-2022.\nFuente: catálogo de billetes del Banco Central (banknote.ws).\nCatálogo: Pick P-W284.\nImágenes de referencia de internet (Banco Central de Costa Rica), solo para reconocer el billete.\nSerie B, firmas de Rodrigo Cubero y Eduardo Prado (presidente y gerente del Banco Central), emisión de 2018. Números de serie de 000 000 001 a 046 421 826.\nLa serie B tiene dos firmas (2018 y 2022).",
    "fotosCompra": [
     "privado:ref-billete-O-41ae872b-1.jpg"
    ],
@@ -20959,6 +20963,63 @@
     "fuente": "Réplica: mismo tamaño y canto que la original, 1.500 colones oro 1983 (O-c318928). Grosor aproximado: Miguel dice que es gruesa como las conmemorativas reales. Miguel 07/12/2026."
    },
    "valor": 30000
+  },
+  "O-xmxicyfcd": {
+   "tengo": true,
+   "anio": 2017,
+   "notas": "Billete de 10 dólares de la Reserva Federal de Estados Unidos, serie 2017 A, número PG 19724097 B.\nLo imprimió para el Banco de la Reserva Federal de Chicago (la letra G y el número 7).\nAl frente, Alexander Hamilton; atrás, el edificio del Tesoro de Estados Unidos. Firmas de Jovita Carranza y Steven Mnuchin.\nFotos propias (10/12/2026).",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxicyfcd-a.webp",
+    "reverso": "fotos-3d/b-O-xmxicyfcd-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   },
+   "fotos": [
+    "O-xmxicyfcd-1.jpg",
+    "O-xmxicyfcd-2.jpg"
+   ]
+  },
+  "O-xmxicyfce": {
+   "tengo": true,
+   "anio": 2009,
+   "notas": "Billete de 50 dólares de la Reserva Federal de Estados Unidos, serie 2009, número JG 28950746 A.\nLo imprimió para el Banco de la Reserva Federal de Chicago (la letra G y el número 7).\nAl frente, Ulysses S. Grant; atrás, el Capitolio de Estados Unidos. Firmas de Rosa Gumataotao Rios y Timothy F. Geithner.\nFotos propias (10/12/2026).",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxicyfce-a.webp",
+    "reverso": "fotos-3d/b-O-xmxicyfce-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 66.3,
+    "grosor": 0.1,
+    "fuente": "Medida oficial de los billetes de Estados Unidos; caras de fotos propias"
+   },
+   "fotos": [
+    "O-xmxicyfce-1.jpg",
+    "O-xmxicyfce-2.jpg"
+   ]
+  },
+  "O-xmxicyfcf": {
+   "tengo": true,
+   "anio": 2022,
+   "notas": "Billetes de polímero, un plástico más resistente que el papel.\nSerie B, firmas de Róger Madrigal y Hazel Valverde (presidente y gerente del Banco Central). Acuerdo N° 6 del 7 de setiembre de 2022.\nEl mío: número B 059066528. Al frente, la escritora Carmen Lyra; atrás, un colibrí del páramo.\n¿Por qué es especial? Es la segunda firma de la serie B del billete de 20 000 de polímero; la primera fue la de Rodrigo Cubero y Eduardo Prado (2018).\nFotos propias del álbum (10/12/2026). Lo que se ve por la ventana transparente es el billete de abajo en el álbum.",
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxicyfcf-a.webp",
+    "reverso": "fotos-3d/b-O-xmxicyfcf-r.webp"
+   },
+   "medida3d": {
+    "ancho": 153,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "Numista; caras de fotos propias"
+   },
+   "fotos": [
+    "O-xmxicyfcf-1.jpg",
+    "O-xmxicyfcf-2.jpg"
+   ]
   }
  },
  "sueltas": {},
@@ -24032,6 +24093,18 @@
    "seccion": "coleccion-extranjera"
   },
   {
+   "id": "O-xmxicyfcd",
+   "nombre": "10 dólares de Estados Unidos 2017 A. Serie PG 19724097 B",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
+   "id": "O-xmxicyfce",
+   "nombre": "50 dólares de Estados Unidos 2009. Serie JG 28950746 A",
+   "categoria": "Estados Unidos",
+   "seccion": "coleccion-extranjera"
+  },
+  {
    "id": "O-plata1921",
    "nombre": "Moneda de plata de 1921 con figura sentada · por identificar",
    "categoria": "Por identificar",
@@ -24585,6 +24658,12 @@
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "privado:ref-billete-O-41ae872b-1.jpg"
+  },
+  {
+   "id": "O-xmxicyfcf",
+   "nombre": "20 000 colones polímero serie B · firmas Madrigal y Valverde (2022)",
+   "categoria": "Billetes",
+   "seccion": "billetes"
   },
   {
    "id": "O-mx5irqiu",
