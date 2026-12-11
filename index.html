@@ -173,14 +173,14 @@
   .boton-seccion .num b { color: var(--oro); font-weight: normal; }
   #seccion .cuerpo { max-width: 1250px; margin: 0 auto; padding: 14px 16px 40px; }
   #seccion h2 { font: 22px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); margin: 0; }
-  #sGrid .nivel { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; padding: 6px 2px; border-bottom: 1px solid var(--oro2); }
-  #sGrid .nivel:first-child { margin-top: 0; }
-  #sGrid .nivel { flex-wrap: wrap; row-gap: 2px; }
-  #sGrid .nivel b { font: 18px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); font-weight: normal; white-space: nowrap; } /* el rango de años en una sola línea */
-  #sGrid .nivel .etapaDesc { flex-basis: 100%; color: var(--gris); font-size: 13px; line-height: 1.4; } /* la explicación de la etapa, debajo y a todo lo ancho */
-  #sGrid .nivel span { color: var(--gris); font-size: 14px; }
-  #sGrid .nivel .fam3d { margin-left: auto; }
-  #sGrid .nivel .fam3d + .fam3d { margin-left: 6px; }
+  :is(#sGrid, #oGrid) .nivel { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; padding: 6px 2px; border-bottom: 1px solid var(--oro2); }
+  :is(#sGrid, #oGrid) .nivel:first-child { margin-top: 0; }
+  :is(#sGrid, #oGrid) .nivel { flex-wrap: wrap; row-gap: 2px; }
+  :is(#sGrid, #oGrid) .nivel b { font: 18px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); font-weight: normal; white-space: nowrap; } /* el rango de años en una sola línea */
+  :is(#sGrid, #oGrid) .nivel .etapaDesc { flex-basis: 100%; color: var(--gris); font-size: 13px; line-height: 1.4; } /* la explicación de la etapa, debajo y a todo lo ancho */
+  :is(#sGrid, #oGrid) .nivel span { color: var(--gris); font-size: 14px; }
+  :is(#sGrid, #oGrid) .nivel .fam3d { margin-left: auto; }
+  :is(#sGrid, #oGrid) .nivel .fam3d + .fam3d { margin-left: 6px; }
   #sGrid .tarjetaColeccion3d { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; padding: 14px; text-align: center; cursor: pointer; border: 2px solid var(--oro); border-radius: 10px; background: radial-gradient(ellipse at 50% 35%, #3a2d12, #120e07 75%); color: #e9e1d2; font: inherit; }
   #sGrid .tarjetaColeccion3d:hover { box-shadow: 0 0 14px rgba(212, 175, 55, .45); }
   #sGrid .tarjetaColeccion3d.apagada { cursor: default; border-color: #4a4232; background: #15120c; filter: grayscale(.8); opacity: .7; box-shadow: none; }
@@ -2639,6 +2639,14 @@
   };
 
   // ---------- otras piezas
+  // galería de monedas 3D (Miguel): se voltean al pasar el ratón, clic las deja fijas, doble clic las agranda
+  const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info) return null;
+    if (info.billete) return { id: p.id, a: info.caras[0], r: info.caras[1], M: info.M, nombre: p.moneda, sub: (p.coleccion || '') + (tengo(p.id) ? ' · lo tengo' : ' · me falta') }; // billetes (Billetes y extranjeros)
+    return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, d: +info.M.diametro || 0, g: (+(info.M.grosor3d || info.M.grosor) || 0) / (+info.M.diametro || 1), canto: info.M.canto || '', metal: info.M.metal || '', medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
+  const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
+  // Miguel: galería «las que tengo» (dos caras 3D + medidas + la tengo y no vendida) en Museo y medallas; sin piezas con 3D, no sale. Documentos: sin galería
+  const lasQueTengo3d = (caja, titulo, ps, tit) => { const b = boton3d('Las que tengo', ps.filter(p => tengo(p.id) && !reg(p.id).vendida), tit); if (!b) return;
+    const t = el('div', 'nivel'); t.append(el('b', '', titulo), el('span', '', 'juntas, se voltean al pasar el cursor'), b); caja.appendChild(t); };
   function pintarOtras() {
     const sel = $('oCat'), elegida = sel.value, cats = [...new Set(todas().filter(p => p.otra && p.seccion === 'conmemorativas').map(p => p.coleccion))].sort();
     sel.textContent = ''; { const t0 = el('option', '', 'Todas'); t0.value = ''; sel.appendChild(t0); } // valor vacio = sin filtro
@@ -2647,6 +2655,7 @@
     if (sel.value === '') sel.selectedIndex = 0;
     const lista = todas().filter(p => p.otra && p.seccion === 'conmemorativas' && (!sel.value || p.coleccion === sel.value)).sort((a, b) => a.coleccion.localeCompare(b.coleccion) || a.moneda.localeCompare(b.moneda));
     const g = $('oGrid'); g.textContent = '';
+    lasQueTengo3d(g, 'Medallas en 3D', lista.filter(p => /medalla/i.test(p.coleccion + ' ' + p.moneda)), 'Medallas · las que tengo');
     for (const p of lista) g.appendChild(tarjeta(p));
     $('oCuenta').textContent = lista.length + ' piezas';
   }
@@ -2823,11 +2832,6 @@
       m = /\b(1[5-9]\d\d|20[0-4]\d)\b(?!\s*col)/.exec(s); return m ? +m[1] * 1e4 : 99999999; };
     const lista = deCat.filter(p => !est || (est === 'tengo') === tengo(p.id)).sort((a, b) => denomDe(a) - denomDe(b) || fechaDe(a) - fechaDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
     const g = $('sGrid'); g.textContent = '';
-    // galería de monedas 3D (Miguel): se voltean al pasar el ratón, clic las deja fijas, doble clic las agranda
-    const item3d = p => { const info = window.infoPieza3d && window.infoPieza3d(p.id); if (!info) return null;
-      if (info.billete) return { id: p.id, a: info.caras[0], r: info.caras[1], M: info.M, nombre: p.moneda, sub: (p.coleccion || '') + (tengo(p.id) ? ' · lo tengo' : ' · me falta') }; // billetes (Billetes y extranjeros)
-      return { id: p.id, a: info.caras[0], r: info.caras[1], M: { ancho: 1, alto: 1 }, moneda: true, d: +info.M.diametro || 0, g: (+(info.M.grosor3d || info.M.grosor) || 0) / (+info.M.diametro || 1), canto: info.M.canto || '', metal: info.M.metal || '', medalla: info.medalla, nombre: p.moneda.replace(/ · moneda MS suelta$/i, ''), sub: (p.coleccion || '') + (tengo(p.id) ? ' · la tengo' : ' · me falta') }; };
-    const boton3d = (txt, ps, tit) => { const its = ps.map(item3d).filter(Boolean); if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
     // Miguel: en plata, antaño y cono 1995, un botón con los 3D que tengo y otro con todos (antaño y cono: por año y luego por valor)
     if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
       const anio3d = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = sc.id === 'plata' ? todasSec : todasSec.slice().sort((a, b) => anio3d(a) - anio3d(b) || denomDe(a) - denomDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
@@ -2838,6 +2842,7 @@
       const anioX = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = todasSec.slice().sort(bil ? (a, b) => denomDe(a) - denomDe(b) || fechaDe(a) - fechaDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }) : (a, b) => (a.coleccion || '').localeCompare(b.coleccion || '', 'es') || anioX(a) - anioX(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
       const b1 = boton3d(bil ? 'Los que tengo' : 'Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · ' + (bil ? 'los que tengo' : 'las que tengo')), b2 = boton3d(bil ? 'Todos los 3D' : 'Todas las 3D', base, sc.nombre + ' · ' + (bil ? 'todos' : 'todas'));
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
+    if (sc.id === 'museo-bccr') lasQueTengo3d(g, 'Piezas en 3D', todasSec, sc.nombre + ' · las que tengo');
     // Miguel: botón para ver juntas en 3D todas las réplicas (mismo tamaño y canto que las originales, a escala)
     if (sc.id === 'replicas') { const b = boton3d('Ver todas en 3D', todasSec, 'Réplicas · todas en 3D'); if (b) { const t = el('div', 'nivel'); t.append(el('b', '', 'Réplicas en 3D'), el('span', '', 'juntas, a escala, del tamaño de las originales'), b); g.appendChild(t); } }
     if (sc.id === 'ms-sueltas' || sc.id === 'museo-bccr') {
