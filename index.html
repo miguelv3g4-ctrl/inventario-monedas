@@ -2890,13 +2890,21 @@
         if (/pol[ií]mero/i.test(n)) return 6; if (/firmas/i.test(n)) return 5; if (/f[oó]rmula/i.test(n) || (y && y < 1922)) return 0;
         if (y >= 1922 && y < 1950) return 1; if ((y >= 1950 && y < 9999) || /serie [A-Z]/i.test(n)) return 3; return 7; };
       const den = p => { const x = denomDe(p); return x; };
-      // Miguel: «Billetes en 3D» (los que tengo / todos) acomodados en columnas por familia, cada columna del menor al mayor valor
+      // Miguel: «Billetes en 3D» (los que tengo / todos) en columnas: cada columna es una serie con todas sus denominaciones
+      // (Serie A, Serie B…, los resellados, cada conmemorativo), en orden de familia; dentro, del menor al mayor valor
       { const nomV = d => d < 1e8 ? String(d).replace(/\B(?=(\d{3})+$)/g, ' ') + (d === 1 ? ' colón' : ' colones') : 'Otros';
-        const orden = ps => ps.slice().sort((a, b) => famDe(a) - famDe(b) || den(a) - den(b) || fechaB(a) - fechaB(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
-        const boton = (txt, ps, tit) => { const its = orden(ps).map(p => { const x = item3d(p); if (!x) return null; const f = FAMS[famDe(p)], fb = fechaB(p);
-            x.grupo = f[0]; x.grupoSub = f[1]; x.valor = nomV(den(p)); x.sub = (fb < 99999999 ? String(Math.floor(fb / 1e4)) : 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta'); return x; }).filter(Boolean);
-          if (!its.length) return null; const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
-        const t = el('div', 'nivel'); t.append(el('b', '', 'Billetes en 3D'), el('span', '', 'en columnas por familia, del menor al mayor valor'));
+        const CONM = [[/150 años de la Independencia/i, '150 años de la Independencia'], [/XX Aniversario/i, 'XX Aniversario del Banco Central'], [/Centenario del Banco de Costa Rica/i, 'Centenario del Banco de Costa Rica'], [/50 años del Banco Central/i, '50 años del Banco Central']];
+        const subDe = p => { const f = famDe(p), t = p.moneda + ' ' + (p.coleccion || '');
+          if (f === 4) { const i = CONM.findIndex(c => c[0].test(t)); return i < 0 ? [99, 'Otros conmemorativos'] : [i, CONM[i][1]]; }
+          if (f === 3 || f === 5 || f === 6) { const m = /\bserie ([A-Z])\b/i.exec(t); return m ? [m[1].toUpperCase().charCodeAt(0), 'Serie ' + m[1].toUpperCase()] : [999, 'Otras emisiones']; }
+          return [0, FAMS[f][0]]; };
+        const orden = ps => ps.map(p => ({ p, f: famDe(p), s: subDe(p) })).sort((a, b) => a.f - b.f || a.s[0] - b.s[0] || den(a.p) - den(b.p) || fechaB(a.p) - fechaB(b.p) || a.p.moneda.localeCompare(b.p.moneda, 'es', { numeric: true }));
+        const boton = (txt, ps, tit) => { const its = orden(ps).map(({ p, f, s }) => { const x = item3d(p); if (!x) return null; const fb = fechaB(p);
+            x.grupo = f + '|' + s[1]; x.grupoTit = s[1]; x.familia = FAMS[f][0]; x.anio = fb < 99999999 ? Math.floor(fb / 1e4) : 0; x.valor = nomV(den(p)); x.sub = (x.anio || 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta'); return x; }).filter(Boolean);
+          if (!its.length) return null;
+          const rango = {}; for (const x of its) if (x.anio) { const r = rango[x.grupo] || (rango[x.grupo] = [x.anio, x.anio]); r[0] = Math.min(r[0], x.anio); r[1] = Math.max(r[1], x.anio); }
+          for (const x of its) { const r = rango[x.grupo]; x.grupoSub = (x.grupoTit === x.familia ? '' : x.familia) + (r ? (x.grupoTit === x.familia ? '' : ' · ') + (r[0] === r[1] ? r[0] : r[0] + '–' + r[1]) : ''); } const b = el('button', 'fam3d', txt + ' (' + its.length + ')'); b.type = 'button'; b.onclick = () => abrirGaleria3D(tit, its); return b; };
+        const t = el('div', 'nivel'); t.append(el('b', '', 'Billetes en 3D'), el('span', '', 'en columnas por serie (todas sus denominaciones), del menor al mayor valor'));
         const b1 = boton('Los que tengo', todasSec.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · los que tengo'), b2 = boton('Todos los 3D', todasSec, sc.nombre + ' · todos');
         if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
       for (let i = 0; i < FAMS.length; i++) {
@@ -3008,7 +3016,7 @@
     // (en el celular la base se achica para que la más grande quepa y la proporción se mantenga)
     const ds = items.filter(x => x.moneda && x.d > 0).map(x => x.d), dMin = ds.length ? Math.min(...ds) : 0, kMax = dMin ? Math.max(...ds) / dMin : 1;
     const porFam = items.some(x => x.grupo); gr.classList.toggle('g3Familias', porFam); const cols = {}; let ultVal = {};
-    const destino = x => { if (!porFam) return gr; const k = x.grupo || 'Otros'; if (!cols[k]) { const c = el('div', 'g3Col'), cab = el('h4', '', k); if (x.grupoSub) cab.appendChild(el('small', '', x.grupoSub)); c.appendChild(cab); gr.appendChild(c); cols[k] = c; }
+    const destino = x => { if (!porFam) return gr; const k = x.grupo || 'Otros'; if (!cols[k]) { const c = el('div', 'g3Col'), cab = el('h4', '', x.grupoTit || k); if (x.grupoSub) cab.appendChild(el('small', '', x.grupoSub)); c.appendChild(cab); gr.appendChild(c); cols[k] = c; }
       const c = cols[k]; if (x.valor && ultVal[k] !== x.valor) { c.appendChild(el('div', 'g3Valor', x.valor)); ultVal[k] = x.valor; } return c; };
     for (const x of items) { const it = el('div', 'g3Item'); if (dMin && x.d > 0) it.style.width = 'calc(min(170px, ' + (92 / kMax).toFixed(2) + 'vw) * ' + (x.d / dMin).toFixed(3) + ')'; else if (!x.moneda && gr.classList.contains('g3Monedas')) it.style.width = 'min(330px, 90vw)'; /* billete entre monedas */ it.append(billeteVolteable(x), el('b', '', x.nombre), el('small', '', x.sub)); destino(x).appendChild(it); }
     $('g3Zoom').hidden = true; $('galeria3d').hidden = false;
