@@ -2902,7 +2902,8 @@
             const e = /Emisi[oó]n (\d{4})-(\d{4})/i.exec(t) || /Impreso por FCO \((\d{4})-(\d{4})\)/i.exec(t); if (e) return [1000 + +e[1], (/FCO/.test(e[0]) ? 'Impreso por FCO ' : 'Emisión ') + e[1] + '–' + e[2]];
             const y = Math.floor(fechaB(p) / 1e4); return y && y < 9999 ? [1000 + y, 'Emisión de ' + y] : [9999, 'Otras emisiones']; }
           return [0, FAMS[f][0]]; };
-        const orden = ps => ps.map(p => ({ p, f: famDe(p), s: subDe(p) })).sort((a, b) => a.f - b.f || a.s[0] - b.s[0] || den(a.p) - den(b.p) || fechaB(a.p) - fechaB(b.p) || a.p.moneda.localeCompare(b.p.moneda, 'es', { numeric: true }));
+        const COLUMNA = { 'O-f2e2bbd5': [6, [66, 'Serie B']], 'O-55fda5b4': [5, [65, 'Serie A']] }; // Miguel: el 1 000 de 2013 va con el polímero serie B y el 5 000 de 2012 con la serie A en papel
+        const orden = ps => ps.map(p => ({ p, f: COLUMNA[p.id] ? COLUMNA[p.id][0] : famDe(p), s: COLUMNA[p.id] ? COLUMNA[p.id][1] : subDe(p) })).sort((a, b) => a.f - b.f || a.s[0] - b.s[0] || den(a.p) - den(b.p) || fechaB(a.p) - fechaB(b.p) || a.p.moneda.localeCompare(b.p.moneda, 'es', { numeric: true }));
         const boton = (txt, ps, tit) => { const its = orden(ps).map(({ p, f, s }) => { const x = item3d(p); if (!x) return null; const fb = fechaB(p);
             x.grupo = f + '|' + s[1]; x.grupoTit = s[1]; x.familia = FAMS[f][0]; x.anio = fb < 99999999 ? Math.floor(fb / 1e4) : 0; x.valor = nomV(den(p)); x.sub = (x.anio || 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta'); return x; }).filter(Boolean);
           if (!its.length) return null;
