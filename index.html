@@ -2943,7 +2943,7 @@
   }
   // ---------- galería 3D de una colección (Miguel): todos los billetes juntos; al pasar el cursor se voltean y muestran el reverso,
   // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
-  window.V3D = '20261210b'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+  window.V3D = '20261210c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
   function billeteVolteable(x, grande) {
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
