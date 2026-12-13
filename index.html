@@ -2125,7 +2125,7 @@
     const y = +((/\b(19[5-9]\d|200\d)\b/.exec(n) || [])[1] || reg(p.id).anio || 0); if (y < 1950) return null;
     const d = /(?:^|\s)(\d[\d ]*?)\s+colones/i.exec(n), s = /\bserie ([A-Z])\b/i.exec(n); return d && s ? { den: d[1].replace(/ /g, ''), serie: s[1].toUpperCase(), fam: 'c' } : null; };
   const lo = id => tengo(id) && !reg(id).vendida;
-  const extrasBillete = p => { const k = serieFirmas(p); if (!lo(p.id) || (!k && !lotes(p))) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
+  const extrasBillete = p => { const k = serieFirmas(p); if (!lo(p.id) || reg(p.id).valorFinal /* Miguel: precio final puesto a mano, sin extras */ || (!k && !lotes(p))) return { firmas: false, series: false }; const otros = Object.values(base).filter(o => o.id !== p.id && o.seccion === 'billetes');
     const firmas = !!k && otros.some(o => { const j = serieFirmas(o); return lo(o.id) && j && j[0] === k[0] && j[1] !== k[1]; });
     const l = lotes(p); let series = false; if (l) { const todas = new Set([l.serie]), mias = new Set([l.serie]); for (const o of otros) { const j = lotes(o); if (!j || j.den !== l.den || j.fam !== l.fam) continue; todas.add(j.serie); if (lo(o.id)) mias.add(j.serie); } series = todas.size > 1 && [...todas].every(s => mias.has(s)) ? [...todas].sort() : false; }
     return { firmas, series }; };
@@ -2971,7 +2971,7 @@
   }
   // ---------- galería 3D de una colección (Miguel): todos los billetes juntos; al pasar el cursor se voltean y muestran el reverso,
   // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
-  window.V3D = '20261210c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+  window.V3D = '20261213a'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
   function billeteVolteable(x, grande) {
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
