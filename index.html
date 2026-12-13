@@ -289,6 +289,7 @@
   .vtSep { color: var(--gris); }
   .vtEscena { --k: 1; position: relative; height: calc(470px * var(--k)); perspective: 1400px; cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
   .vtEscena.arrastra { cursor: grabbing; }
+  .vtCargando { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: var(--oro); font-size: 14px; text-align: center; pointer-events: none; } .vtCargando[hidden] { display: none; }
   .vtGiro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; scale: var(--k); }
   .vtVaiven, .vtCubo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
   .vtVaiven { animation: vtVuelta 16s linear infinite; } /* la pieza da la vuelta completa sola */
@@ -1619,7 +1620,7 @@
     esc.addEventListener('dblclick', e => { e.stopPropagation(); clearTimeout(reloj); if (V.alDoble) V.alDoble(); });
     esc.addEventListener('wheel', e => { if (!completa) return; e.preventDefault(); V.zoom = Math.max(.5, Math.min(5, V.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); V.aplicarK(); }, { passive: false });
     V.alDoble = completa ? null : () => { if (V._params) pantallaCompleta(V._params, V); };
-    V.vaciar = () => { clearTimeout(reloj); V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
+    V.vaciar = () => { clearTimeout(reloj); V._espera = null; { const av = V.querySelector('.vtCargando'); if (av) av.hidden = true; } V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
     return V;
   }
   // el mismo 3D en pantalla completa, con imagenes de mejor resolucion; doble clic, Esc o la X lo cierran
@@ -1735,6 +1736,27 @@
     'O-788b93d2': { titulo: 'Set Hitos Históricos PROOF, BU y MS', den: 500, cols: 6, piezas: (([I, F, A, N]) => [[I, 'color'], [F, 'color'], [A, 'color'], [N, 'color'], [I, 'mate'], [F, 'mate'],
       [I, 'espejo'], [F, 'espejo'], [A, 'espejo'], [N, 'espejo'], [A, 'mate'], [A, 'color']])(['200 años de Independencia', '175 años de Fundacion de la Republica', '75 años de Abolicion del Ejercito', '200 años de Anexion del Partido de Nicoya']) }
   };
+  // Miguel: el set aparece de una sola vez, completo, cuando ya cargaron todas sus fotos (en la tablet salía a medias);
+  // mientras tanto se ve «Armando el set… x de n fotos». Si algo tarda más de 20 s se muestra igual.
+  function esperarFotos(V, g, txt) {
+    const esc = V.querySelector('.vtEscena'), tok = {}, cache = new Map(), t0 = Date.now(); let firma = '', quietos = 0;
+    let av = esc.querySelector('.vtCargando'); if (!av) { av = el('div', 'vtCargando'); esc.appendChild(av); }
+    V._espera = tok; g.style.visibility = 'hidden'; av.hidden = false; av.textContent = txt;
+    const listo = im => im.complete; // también cuenta la que falló, para no quedarse esperando para siempre
+    const revisar = () => { if (V._espera !== tok) return;
+      const urls = new Set(); let total = 0, hechas = 0, sinRuta = 0;
+      for (const e of g.querySelectorAll('*')) {
+        if (e.tagName === 'IMG') { total++; if (!e.getAttribute('src')) sinRuta++; else if (listo(e)) hechas++; else urls.add(e.src); continue; }
+        const b = e.style.backgroundImage; if (b && b.includes('url(')) for (const m of b.matchAll(/url\("?([^")]+)"?\)/g)) urls.add(m[1]);
+      }
+      for (const u of urls) { if (!cache.has(u)) { const im = new Image(); im.src = u; cache.set(u, im); } total++; if (listo(cache.get(u))) hechas++; }
+      const f = [...urls].sort().join('|') + '#' + sinRuta, ya = hechas >= total && !sinRuta;
+      quietos = ya && f === firma ? quietos + 1 : 0; firma = f;
+      av.textContent = txt + ' ' + Math.min(hechas, total) + ' de ' + total + ' fotos';
+      if (quietos >= 2 || Date.now() - t0 > 20000) { g.style.visibility = ''; av.hidden = true; V._espera = null; return; }
+      setTimeout(revisar, 250); };
+    setTimeout(revisar, 100);
+  }
   function llenarSet(V, id) {
     const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, A = ACRILICO, sep = 4, cols = S.cols || 2, filas = Math.ceil(S.piezas.length / cols);
     const W = cols * A.ancho + (cols - 1) * sep, Hh = filas * A.alto + (filas - 1) * sep, esc = 0.19 * 536 / Math.max(W, Hh); // 536 mm = alto del set de 2 x 6 parado: mismo tamano en pantalla
@@ -1748,7 +1770,7 @@
       const ac = acabado !== 'color' && !caraSinColor(n) ? 'color' : acabado, c = i % cols, f = Math.floor(i / cols);
       const a = acrilicoPieza(n, par[1], S.den, ac, V.hd); a.style.transform = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,0)`; g.appendChild(a);
     });
-    caja.appendChild(g);
+    caja.appendChild(g); esperarFotos(V, g, 'Armando el set…');
     V._rx0 = -10; V._ry0 = 0; V._abrirCerrar = null;
     V.querySelector('.vtNota').textContent = S.titulo + ' · 12 acrílicos de ' + A.ancho + ' × ' + A.alto + ' mm en su bandeja (a escala entre sí) · gira solo · arrástrelo para inclinarlo';
     if (V._modo !== 's') { V._modo = 's'; V._rx = V._rx0; V._ry = V._ry0; }
