@@ -1327,8 +1327,11 @@
     return piezas;
   }
   // canto de una moneda: tiras alrededor (estriado, liso o por tramos) con su sombreado; px = pixeles por mm
+  // Miguel: los sets de 12 acrílicos no cargaban completos en la tablet (unas 1 500 capas 3D): mientras se arma un set, cada acrílico va liviano
+  // (canto con menos tiras, imanes sin sus lados, un solo bloque de vidrio sin sombras); a ese tamaño se ve igual
+  let VIT_LIVIANO = false;
   function tirasCanto(M, D, G, px) {
-    const N = 40, R = D / 2, ancho = Math.PI * D / N + 0.8, f = document.createDocumentFragment();
+    const N = VIT_LIVIANO ? 14 : 40, R = D / 2, ancho = Math.PI * D / N + 0.8, f = document.createDocumentFragment();
     for (let i = 0; i < N; i++) {
       const ang = i * 360 / N, s = el('div', 'm3canto');
       const luz = 0.38 * (1 - Math.cos(ang * Math.PI / 180)) / 2; // sombreado suave alrededor del canto para que se vea metalico
@@ -1700,9 +1703,12 @@
     const canto = 'background:linear-gradient(90deg,rgba(190,225,240,.38),rgba(235,250,255,.2) 50%,rgba(190,225,240,.38));border:1px solid rgba(235,245,255,.55);-webkit-backface-visibility:visible;backface-visibility:visible';
     // dos acrilicos (frente y fondo) que encierran la capsula: se ven las dos mitades con su union al centro del grueso
     const junta = 0.5 * P, dm = (d - junta) / 2, interior = 'background:rgba(255,255,255,.04);border:1px solid rgba(235,245,255,.6);box-shadow:inset 0 0 6px rgba(255,255,255,.22);-webkit-backface-visibility:visible;backface-visibility:visible';
-    const mitadF = cubo(w, h, dm, { f: vidrio, b: interior, l: canto, r: canto, t: canto, u: canto }), mitadB = cubo(w, h, dm, { f: interior, b: vidrio, l: canto, r: canto, t: canto, u: canto });
+    const bloque = el('div', 'vtCubo');
+    if (VIT_LIVIANO) { const v2 = 'background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(200,225,255,.08));border:1px solid rgba(235,245,255,.5);-webkit-backface-visibility:visible;backface-visibility:visible';
+      bloque.appendChild(cubo(w, h, d, { f: v2, b: v2, l: canto, r: canto, t: canto, u: canto })); }
+    else { const mitadF = cubo(w, h, dm, { f: vidrio, b: interior, l: canto, r: canto, t: canto, u: canto }), mitadB = cubo(w, h, dm, { f: interior, b: vidrio, l: canto, r: canto, t: canto, u: canto });
     mitadF.style.transform = `translateZ(${(d + junta) / 4}px)`; mitadB.style.transform = `translateZ(${-(d + junta) / 4}px)`;
-    const bloque = el('div', 'vtCubo'); bloque.append(mitadF, mitadB);
+    bloque.append(mitadF, mitadB); }
     const cy = (A.centroY - A.alto / 2) * P;
     moneda.style.transform = `translateY(${cy}px)`;
     // capsula redonda con su aro (a media altura del bloque) y las dos tapas transparentes
@@ -1715,7 +1721,7 @@
     for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
       const x = sx * ox, y = sy * oy;
       for (const s of [1, -1]) tor.appendChild(disco('vtTornillo', TD, `translate3d(${x}px,${y}px,${s * (d / 2 + 0.3)}px)` + (s < 0 ? ' rotateY(180deg)' : '')));
-      const NI = 14, anchoI = Math.PI * TD / NI + 0.5;
+      const NI = VIT_LIVIANO ? 0 : 14, anchoI = Math.PI * TD / 14 + 0.5;
       for (let i = 0; i < NI; i++) { const a = i * 360 / NI, t = el('div', 'vtImanLado'); t.style.cssText = `width:${anchoI.toFixed(2)}px;height:${d}px;margin:${-d / 2}px 0 0 ${-anchoI / 2}px;background:linear-gradient(90deg,rgba(${150 + 70 * Math.cos(a * Math.PI / 180) | 0},${155 + 70 * Math.cos(a * Math.PI / 180) | 0},${162 + 65 * Math.cos(a * Math.PI / 180) | 0},.9),rgba(120,125,132,.9));transform:translate3d(${x}px,${y}px,0) rotateZ(${a}deg) translateY(${TD / 2}px) rotateX(90deg)`; tor.appendChild(t); }
     }
     // grabado: logo del BCCR (sacado de la tapa del estuche) y el texto; por detras se ve al reves, a traves del acrilico
@@ -1743,11 +1749,11 @@
     const bw = (W + 14) * P, bh = (Hh + 14) * P, bd = 6 * P, madera = 'background:linear-gradient(90deg,#6b4a2b,#8a6340 50%,#5e4126);border:1px solid rgba(0,0,0,.3)';
     const placa = cubo(bw, bh, bd, { f: 'background:rgba(255,255,255,.06);border:1px solid rgba(235,245,255,.4)', b: 'background:rgba(255,255,255,.06)', l: madera, r: madera, t: madera, u: madera });
     placa.style.transform = `translateZ(${-(A.grueso / 2 + 3.5) * P}px)`; g.appendChild(placa);
-    S.piezas.forEach(([n, acabado], i) => {
+    VIT_LIVIANO = true; try { S.piezas.forEach(([n, acabado], i) => {
       const par = Object.values(MONEDA_IMG).find(x => x[0] === n); if (!par) return;
       const ac = acabado !== 'color' && !caraSinColor(n) ? 'color' : acabado, c = i % cols, f = Math.floor(i / cols);
       const a = acrilicoPieza(n, par[1], S.den, ac, V.hd); a.style.transform = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,0)`; g.appendChild(a);
-    });
+    }); } finally { VIT_LIVIANO = false; }
     caja.appendChild(g);
     V._rx0 = -10; V._ry0 = 0; V._abrirCerrar = null;
     V.querySelector('.vtNota').textContent = S.titulo + ' · 12 acrílicos de ' + A.ancho + ' × ' + A.alto + ' mm en su bandeja (a escala entre sí) · gira solo · arrástrelo para inclinarlo';
