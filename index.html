@@ -289,6 +289,7 @@
   .vtSep { color: var(--gris); }
   .vtEscena { --k: 1; position: relative; height: calc(470px * var(--k)); perspective: 1400px; cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
   .vtEscena.arrastra { cursor: grabbing; }
+  .vtPausaFicha { position: absolute; top: 8px; right: 8px; z-index: 3; } .vtVelFicha { position: absolute; top: 36px; right: 8px; z-index: 3; }
   .vtSet .vtAro { border-width: 1.6px; } /* el set se arma más chico: el aro de la cápsula queda del mismo grosor que antes */
   .vtCargando { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: var(--oro); font-size: 14px; text-align: center; pointer-events: none; } .vtCargando[hidden] { display: none; }
   .vtGiro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; scale: var(--k); }
@@ -1933,6 +1934,12 @@
     }
   }
   // Miguel: botón «Los que tengo» de Coleccionadores acrílicos: los sets en 3D, uno a la vez (un set pesa mucho para la tablet), con ◀ ▶ y un botón por set
+  // Miguel: bajar la velocidad del giro (normal, lenta, muy lenta) sin que el set salte: cambia el ritmo de la animación que ya corre
+  const VELOCIDADES = [[1, 'normal'], [0.5, 'lenta'], [0.25, 'muy lenta']];
+  function ponerVelocidad(V) { for (const e of V.querySelectorAll('.vtVaiven')) for (const a of (e.getAnimations ? e.getAnimations() : [])) a.playbackRate = VELOCIDADES[V._vel || 0][0]; }
+  function botonVelocidad(V, clase) { const b = el('button', clase, ''); b.type = 'button'; b.title = 'Cambiar la velocidad del giro';
+    const txt = () => { b.textContent = '🐢 Velocidad: ' + VELOCIDADES[V._vel || 0][1]; }; txt();
+    b.onclick = e => { e.stopPropagation(); V._vel = ((V._vel || 0) + 1) % VELOCIDADES.length; ponerVelocidad(V); txt(); }; return b; }
   function abrirSets3D(ids, i) {
     crearVitrina(); for (const V of vitrina._Vs) V.vaciar(); if (!vitrina._Vs.length) vitrina._Vs.push(nuevaEscena());
     i = (i + ids.length) % ids.length; const id = ids[i], S = SET_ACRILICO[id], V = vitrina._Vs[0];
@@ -1940,11 +1947,13 @@
     const op = vitrina.querySelector('.vtOpciones'); op.textContent = '';
     const bt = (txt, j, act) => { const x = el('button', 'vtBoton' + (act ? ' activo' : ''), txt); x.type = 'button'; x.onclick = () => abrirSets3D(ids, j); op.appendChild(x); };
     if (ids.length > 1) bt('◀', i - 1); ids.forEach((x, j) => bt(SET_ACRILICO[x].titulo.replace(/^Set (Acrílico )?/, ''), j, j === i)); if (ids.length > 1) bt('▶', i + 1);
+    { const pa = el('button', 'vtBoton', V.classList.contains('pausa') ? '▶ Girar' : '⏸ Pausa'); pa.type = 'button'; pa.title = 'Pausar o reanudar el giro'; // Miguel: botón de pausa
+      pa.onclick = () => { const p = V.classList.toggle('pausa'); pa.textContent = p ? '▶ Girar' : '⏸ Pausa'; }; op.appendChild(pa); op.appendChild(botonVelocidad(V, 'vtBoton')); }
     const grupo = vitrina.querySelector('.vtGrupo'); grupo.textContent = '';
     const anchoVent = Math.min(window.innerWidth - 30, 1100), alto = Math.max(200, window.innerHeight - 220);
     vitrina.querySelector('.vtVentana').style.width = anchoVent + 'px';
     const caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', S.titulo), V); grupo.appendChild(caja);
-    llenarEscena(V, id, '', S.den, 'set', 'color', id); ajustarEscena(V, anchoVent - 40, alto, false); V.style.width = (anchoVent - 40) + 'px';
+    llenarEscena(V, id, '', S.den, 'set', 'color', id); requestAnimationFrame(() => ponerVelocidad(V)); ajustarEscena(V, anchoVent - 40, alto, false); V.style.width = (anchoVent - 40) + 'px';
     vitrina.querySelector('.vtNotaGrupo').textContent = 'Arrastre para girar · ◀ ▶ para pasar al otro set';
     vitrina.classList.add('abierta');
   }
@@ -2333,6 +2342,8 @@
     const p3 = pieza3dHoja(id);
     if (p3 && (p3.modo === 'coleccionador' || p3.modo === 'set' || p3.modo === 'album' || CON3D.has(p3.nombre))) {
       const v3 = el('div', 'vista3d vtFicha'), V = nuevaEscena(); v3.appendChild(V); caja.appendChild(v3); fichaEscena = V;
+      if (p3.modo === 'set') { const pa = el('button', 'vtBoton vtPausaFicha', '⏸ Pausa'); pa.type = 'button'; pa.title = 'Pausar o reanudar el giro'; // Miguel: botón de pausa en el set
+        pa.onclick = e => { e.stopPropagation(); const p = V.classList.toggle('pausa'); pa.textContent = p ? '▶ Girar' : '⏸ Pausa'; }; const bv = botonVelocidad(V, 'vtBoton vtVelFicha'); v3.append(pa, bv); }
       llenarEscena(V, p3.nombre, p3.archivo, p3.den, p3.modo, p3.acabado, p3.pieza);
       requestAnimationFrame(() => ajustarEscena(V, caja.clientWidth - 10, caja.clientHeight - 10, p3.modo === 'acrilico'));
       const total = fotos.length + 1, fotoMinis = [...minis.children], m3 = el('span', 'mini mini3d activa', '3D'), cu = el('span', 'cuenta');
