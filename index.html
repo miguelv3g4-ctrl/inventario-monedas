@@ -289,7 +289,7 @@
   .vtSep { color: var(--gris); }
   .vtEscena { --k: 1; position: relative; height: calc(470px * var(--k)); perspective: 1400px; cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
   .vtEscena.arrastra { cursor: grabbing; }
-  .vtPausaFicha { position: absolute; top: 8px; right: 8px; z-index: 3; } .vtVelFicha { position: absolute; top: 36px; right: 8px; z-index: 3; }
+  .vtPausaFicha { position: absolute; top: 34px; right: 4px; z-index: 3; } .vtVelFicha { position: absolute; top: 60px; right: 4px; z-index: 3; }
   .vtSet .vtAro { border-width: 1.6px; } /* el set se arma más chico: el aro de la cápsula queda del mismo grosor que antes */
   .vtCargando { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: var(--oro); font-size: 14px; text-align: center; pointer-events: none; } .vtCargando[hidden] { display: none; }
   .vtGiro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; scale: var(--k); }
@@ -336,6 +336,7 @@
   .vtPausa { position: fixed; top: 12px; right: 100px; z-index: 5; font-size: 20px; }
   .vtCont.pausa .vtVaiven, .vtCont.pausa .vtEspejo { animation-play-state: paused !important; } /* pausado: queda quieto en su angulo actual */
   .vtPantalla .vtEnderezar { position: fixed; top: 14px; right: 56px; width: 32px; height: 32px; }
+  .vtMover { right: 34px; font-size: 13px; } .vtMover.activo { background: var(--oro); color: #000; } .vtPantalla .vtMover { right: 144px; }
   /* certificado blanco: cada cosa en la misma posicion que en la foto real (medido en % del ancho y alto de la tarjeta;
      referencia: el de Swing Criollo, el mas de frente; los de Hitos 500 llevan la moneda grande al centro y no tienen holograma) */
   .vtCertHecho { position: relative; box-sizing: border-box; background: #fbfbf8; color: #1d2b53; container-type: size; overflow: hidden; font-family: Montserrat, "Segoe UI", Arial, sans-serif; line-height: 1.18; }
@@ -1597,19 +1598,27 @@
     V.querySelector('.vtCertGrande').onclick = e => { e.stopPropagation(); if (V._abrirCerrar) V._abrirCerrar(); };
     // boton chico para enderezar la pieza
     const end = el('button', 'vtEnderezar', '⟲'); end.type = 'button'; end.title = 'Enderezar la pieza';
-    end.onclick = e => { e.stopPropagation(); V._rx = V._rx0; V._ry = V._ry0; V.giro(); }; V.appendChild(end);
+    end.onclick = e => { e.stopPropagation(); V._rx = V._rx0; V._ry = V._ry0; V._px = V._py = 0; V.mover(); V.giro(); }; V.appendChild(end);
+    // Miguel: sostener y mover la imagen para ver otra parte (sobre todo con zoom): botón ✋ (luego arrastrar con un dedo o el ratón),
+    // dos dedos (mueven y acercan a la vez), o en la computadora clic derecho o Shift + arrastrar. ⟲ la vuelve a centrar.
+    V._px = V._py = 0; V.mover = () => { V.querySelector('.vtGiro').style.translate = V._px || V._py ? V._px.toFixed(0) + 'px ' + V._py.toFixed(0) + 'px' : ''; };
+    const mov = el('button', 'vtEnderezar vtMover', '✋'); mov.type = 'button'; mov.title = 'Mover la imagen (arrastrar para ver otra parte); otra vez: volver a girarla';
+    mov.onclick = e => { e.stopPropagation(); V._modoMover = !V._modoMover; mov.classList.toggle('activo', V._modoMover); }; V.appendChild(mov);
+    esc.addEventListener('contextmenu', e => e.preventDefault());
     // la pieza gira sola 360°; se arrastra para inclinarla o girarla. UN clic hace la accion del estuche (espera 260 ms por si es doble);
     // DOBLE clic la abre en pantalla completa (o la cierra, si ya esta en pantalla completa). Con la rueda o pellizcando se acerca y se aleja.
     let arr = null, reloj = null; const dedos = new Map(); let pinza = null;
     esc.addEventListener('pointerdown', e => {
       e.stopPropagation(); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); esc.setPointerCapture(e.pointerId);
-      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pinza = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: V.zoom }; if (arr) arr.mov = 99; return; }
-      arr = { x: e.clientX, y: e.clientY, rx: V._rx, ry: V._ry, mov: 0 }; esc.classList.add('arrastra');
+      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pinza = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: V.zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, px: V._px, py: V._py }; if (arr) arr.mov = 99; return; }
+      arr = { x: e.clientX, y: e.clientY, rx: V._rx, ry: V._ry, px: V._px, py: V._py, mov: 0, pan: !!V._modoMover || e.button === 2 || e.shiftKey }; esc.classList.add('arrastra');
     });
     esc.addEventListener('pointermove', e => {
       if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pinza && dedos.size === 2) { const [a, b] = [...dedos.values()]; V.zoom = Math.max(.5, Math.min(5, pinza.z * Math.hypot(a.x - b.x, a.y - b.y) / pinza.d)); V.aplicarK(); return; }
+      if (pinza && dedos.size === 2) { const [a, b] = [...dedos.values()]; V.zoom = Math.max(.5, Math.min(5, pinza.z * Math.hypot(a.x - b.x, a.y - b.y) / pinza.d)); V.aplicarK();
+        V._px = pinza.px + (a.x + b.x) / 2 - pinza.mx; V._py = pinza.py + (a.y + b.y) / 2 - pinza.my; V.mover(); return; }
       if (!arr) return; arr.mov = Math.max(arr.mov, Math.abs(e.clientX - arr.x) + Math.abs(e.clientY - arr.y));
+      if (arr.pan) { V._px = arr.px + e.clientX - arr.x; V._py = arr.py + e.clientY - arr.y; V.mover(); return; }
       V._ry = arr.ry + (e.clientX - arr.x) * 0.5; V._rx = Math.max(-80, Math.min(80, arr.rx - (e.clientY - arr.y) * 0.4)); V.giro();
     });
     const soltar = e => {
@@ -1622,7 +1631,7 @@
     esc.addEventListener('dblclick', e => { e.stopPropagation(); clearTimeout(reloj); if (V.alDoble) V.alDoble(); });
     esc.addEventListener('wheel', e => { if (!completa) return; e.preventDefault(); V.zoom = Math.max(.5, Math.min(5, V.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); V.aplicarK(); }, { passive: false });
     V.alDoble = completa ? null : () => { if (V._params) pantallaCompleta(V._params, V); };
-    V.vaciar = () => { clearTimeout(reloj); V._espera = null; { const av = V.querySelector('.vtCargando'); if (av) av.hidden = true; } V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
+    V.vaciar = () => { clearTimeout(reloj); V._px = V._py = 0; V.mover(); V._espera = null; { const av = V.querySelector('.vtCargando'); if (av) av.hidden = true; } V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
     return V;
   }
   // el mismo 3D en pantalla completa, con imagenes de mejor resolucion; doble clic, Esc o la X lo cierran
@@ -1647,7 +1656,7 @@
     pantalla._Vs = []; pantalla._origenes = []; pantalla.querySelector('.vtPausa').textContent = '⏸';
     for (const [i, it] of lista.entries()) {
       const V = nuevaEscena(true); V.alDoble = pantalla.cerrar; pantalla._Vs.push(V); pantalla.appendChild(V);
-      if (n > 1) { V.style.width = (100 / n) + '%'; if (i) V.querySelector('.vtEnderezar').style.display = 'none'; }
+      if (n > 1) { V.style.width = (100 / n) + '%'; if (i) for (const b of V.querySelectorAll('.vtEnderezar')) b.style.display = 'none'; }
       if (it.origen) { it.origen.classList.add('pausa'); pantalla._origenes.push(it.origen); } // el 3D de la ficha o de la ventana se queda quieto mientras tanto
       llenarEscena(V, ...it.params);
       V.querySelector('.vtNota').textContent += n > 1 ? ' · doble clic o Esc: cerrar' : ' · rueda o pellizco: acercar y alejar · ⏸ o barra espaciadora: pausar · doble clic o Esc: cerrar';
