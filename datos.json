@@ -21134,6 +21134,78 @@
    "fechaValor": "2026-12-13",
    "fuenteValor": "Precio final puesto por Miguel (billete UNC, de las dos únicas firmas de la serie B); no se le suman los extras por firmas ni por combo",
    "valorFinal": true
+  },
+  "O-xmxmlamxw": {
+   "tengo": true,
+   "fotos": [
+    "O-xmxmlamxw-billete-1.jpg",
+    "O-xmxmlamxw-billete-2.jpg"
+   ],
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxmlamxw-a.webp",
+    "reverso": "fotos-3d/b-O-xmxmlamxw-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno al frente y el edificio del Banco Central atrás. Fecha 3 de agosto de 1973, Acuerdo de la Junta Directiva N° 2, número D 3587760.\n¿Por qué es especial? Es otra fecha y otro acuerdo de la misma serie D: los coleccionistas buscan tener una de cada fecha.\nFotos propias (13/12/2026)."
+  },
+  "O-xmxmlamxx": {
+   "tengo": true,
+   "fotos": [
+    "O-xmxmlamxx-billete-1.jpg",
+    "O-xmxmlamxx-billete-2.jpg"
+   ],
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxmlamxx-a.webp",
+    "reverso": "fotos-3d/b-O-xmxmlamxx-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno al frente y el edificio del Banco Central atrás. Fecha 12 de junio de 1974, Acuerdo de la Junta Directiva N° 7, número D 5184524.\n¿Por qué es especial? Es otra fecha y otro acuerdo de la misma serie D: los coleccionistas buscan tener una de cada fecha.\nFotos propias (13/12/2026)."
+  },
+  "O-xmxmlamxy": {
+   "tengo": true,
+   "fotos": [
+    "O-xmxmlamxy-billete-1.jpg",
+    "O-xmxmlamxy-billete-2.jpg"
+   ],
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxmlamxy-a.webp",
+    "reverso": "fotos-3d/b-O-xmxmlamxy-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno al frente y el edificio del Banco Central atrás. Fecha 4 de mayo de 1976, Acuerdo de la Junta Directiva N° 8, número D 8125051.\n¿Por qué es especial? Es otra fecha y otro acuerdo de la misma serie D: los coleccionistas buscan tener una de cada fecha.\nFotos propias (13/12/2026)."
+  },
+  "O-xmxmlamxz": {
+   "tengo": true,
+   "fotos": [
+    "O-xmxmlamxz-billete-1.jpg",
+    "O-xmxmlamxz-billete-2.jpg"
+   ],
+   "caras3d": {
+    "anverso": "fotos-3d/b-O-xmxmlamxz-a.webp",
+    "reverso": "fotos-3d/b-O-xmxmlamxz-r.webp"
+   },
+   "medida3d": {
+    "ancho": 156,
+    "alto": 67,
+    "grosor": 0.1,
+    "fuente": "aproximado"
+   },
+   "notas": "Banco Central de Costa Rica, 100 colones serie D (1969-1977), con Ricardo Jiménez Oreamuno al frente y el edificio del Banco Central atrás. Fecha 26 de abril de 1977, Acuerdo de la Junta Directiva N° 7, número D 9368675.\n¿Por qué es especial? Es otra fecha y otro acuerdo de la misma serie D: los coleccionistas buscan tener una de cada fecha.\nFotos propias (13/12/2026)."
   }
  },
  "sueltas": {},
@@ -21210,6 +21282,30 @@
   {
    "id": "O-b100d6170126",
    "nombre": "100 colones 15 de junio de 1974. Serie D 6170126",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-xmxmlamxw",
+   "nombre": "100 colones 3 de agosto de 1973. Serie D 3587760",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-xmxmlamxx",
+   "nombre": "100 colones 12 de junio de 1974. Serie D 5184524",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-xmxmlamxy",
+   "nombre": "100 colones 4 de mayo de 1976. Serie D 8125051",
+   "categoria": "Billetes",
+   "seccion": "billetes"
+  },
+  {
+   "id": "O-xmxmlamxz",
+   "nombre": "100 colones 26 de abril de 1977. Serie D 9368675",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
