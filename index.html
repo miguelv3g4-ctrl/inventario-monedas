@@ -1768,7 +1768,12 @@
     S.piezas.forEach(([n, acabado], i) => {
       const par = Object.values(MONEDA_IMG).find(x => x[0] === n); if (!par) return;
       const ac = acabado !== 'color' && !caraSinColor(n) ? 'color' : acabado, c = i % cols, f = Math.floor(i / cols);
-      const a = acrilicoPieza(n, par[1], S.den, ac, V.hd); a.style.transform = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,0)`; g.appendChild(a);
+      const a = acrilicoPieza(n, par[1], S.den, ac, V.hd), pos = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,`;
+      // Miguel: al pasar el cursor por un acrílico, ese sobresale un poco del resto (se adelanta y crece un poquito)
+      a.style.transform = pos + '0)'; a.style.transition = 'transform .25s ease-out';
+      a.addEventListener('pointerenter', () => { a.style.transform = pos + (28 * P).toFixed(1) + 'px) scale(1.06)'; });
+      a.addEventListener('pointerleave', () => { a.style.transform = pos + '0)'; });
+      g.appendChild(a);
     });
     caja.appendChild(g); esperarFotos(V, g, 'Armando el set…');
     V._rx0 = -10; V._ry0 = 0; V._abrirCerrar = null;
