@@ -289,6 +289,7 @@
   .vtSep { color: var(--gris); }
   .vtEscena { --k: 1; position: relative; height: calc(470px * var(--k)); perspective: 1400px; cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
   .vtEscena.arrastra { cursor: grabbing; }
+  .vtSet .vtAro { border-width: 1.6px; } /* el set se arma más chico: el aro de la cápsula queda del mismo grosor que antes */
   .vtCargando { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: var(--oro); font-size: 14px; text-align: center; pointer-events: none; } .vtCargando[hidden] { display: none; }
   .vtGiro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; scale: var(--k); }
   .vtVaiven, .vtCubo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
@@ -1408,7 +1409,7 @@
   const ESTUCHE = { ancho: 83, largo: 106, alto: 46, tapa: 20, color: [16, 16, 18], terciopelo: [46, 47, 51] }; // fondo gris carbon, como en las fotos de Miguel
   // color de la funda de carton de cada tematica (tomado de las fotos de las fundas)
   const FUNDA_COLOR = { 'Hitos de la Historia': [30, 42, 78], 'Fauna de los Ecosistemas': [38, 52, 40], 'Lugares Emblematicos de las Provincias de Costa Rica': [196, 62, 52], 'Patrimonio Cultural Inmaterial': [72, 52, 150] };
-  const PX_VIT = 4.5;
+  let PX_VIT = 4.5; // llenarSet lo baja mientras arma un set (ver ahí)
   const CERT = { ancho: 64, alto: 62 }; // certificado de autenticidad, medido en la foto con regla (aproximado)
   // texto grabado en el acrilico debajo de «Moneda conmemorativa», leido de las fotos de los acrilicos de Miguel
   // (Conejo, Guanacaste, Heredia, Cartago y Alajuela: sin foto del acrilico; mismo formato, con lo escrito en la moneda y el nombre del BCCR)
@@ -1758,9 +1759,13 @@
     setTimeout(revisar, 100);
   }
   function llenarSet(V, id) {
-    const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), P = PX_VIT, A = ACRILICO, sep = 4, cols = S.cols || 2, filas = Math.ceil(S.piezas.length / cols);
+    const S = SET_ACRILICO[id], caja = V.querySelector('.vtVaiven'), A = ACRILICO, sep = 4, cols = S.cols || 2, filas = Math.ceil(S.piezas.length / cols);
     const W = cols * A.ancho + (cols - 1) * sep, Hh = filas * A.alto + (filas - 1) * sep, esc = 0.19 * 536 / Math.max(W, Hh); // 536 mm = alto del set de 2 x 6 parado: mismo tamano en pantalla
-    const g = el('div', 'vtCubo'); g.style.transform = `scale(${esc})`;
+    // Miguel: en la tablet el set salía a medias (se quedaba sin memoria gráfica). Antes se armaba 4 veces más grande y se encogía con scale();
+    // ahora se arma casi a su tamaño en pantalla (el doble, para que se vea nítido al agrandarlo): mismas piezas y fotos, unas 3,5 veces menos memoria
+    const DOBLE = 2, P0 = PX_VIT, P = P0 * esc * DOBLE; PX_VIT = P;
+    const g = el('div', 'vtCubo vtSet'); g.style.transform = `scale(${1 / DOBLE})`;
+    try {
     // bandeja: placa de atras transparente con orilla de madera
     const bw = (W + 14) * P, bh = (Hh + 14) * P, bd = 6 * P, madera = 'background:linear-gradient(90deg,#6b4a2b,#8a6340 50%,#5e4126);border:1px solid rgba(0,0,0,.3)';
     const placa = cubo(bw, bh, bd, { f: 'background:rgba(255,255,255,.06);border:1px solid rgba(235,245,255,.4)', b: 'background:rgba(255,255,255,.06)', l: madera, r: madera, t: madera, u: madera });
@@ -1775,6 +1780,7 @@
       a.addEventListener('pointerleave', () => { a.style.transform = pos + '0)'; });
       g.appendChild(a);
     });
+    } finally { PX_VIT = P0; }
     caja.appendChild(g); esperarFotos(V, g, 'Armando el set…');
     V._rx0 = -10; V._ry0 = 0; V._abrirCerrar = null;
     V.querySelector('.vtNota').textContent = S.titulo + ' · 12 acrílicos de ' + A.ancho + ' × ' + A.alto + ' mm en su bandeja (a escala entre sí) · gira solo · arrástrelo para inclinarlo';
