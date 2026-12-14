@@ -1910,7 +1910,7 @@
   let vitrina = null;
   // vitrina (Miguel): el boton Acrilico muestra JUNTAS todas las presentaciones en acrilico que tiene la moneda (proof color, BU, MS)
   // y el boton Estuche, todos sus estuches (cada uno con su certificado y su serie)
-  function abrirVitrina(nombre, archivo, den, modo) {
+  function crearVitrina() {
     if (!vitrina) {
       vitrina = el('div', 'velo vtVelo'); vitrina.id = 'vitrina';
       vitrina.innerHTML = '<div class="vtVentana"><div class="vtTitulo"><b></b><button type="button" class="vtCerrar" aria-label="Cerrar">✕</button></div><div class="vtOpciones"></div><div class="vtGrupo"></div><small class="vtNotaGrupo"></small></div>';
@@ -1920,6 +1920,26 @@
       vitrina.addEventListener('mousedown', e => { if (e.target === vitrina) cerrar(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && vitrina.classList.contains('abierta')) cerrar(); });
     }
+  }
+  // Miguel: botón «Los que tengo» de Coleccionadores acrílicos: los sets en 3D, uno a la vez (un set pesa mucho para la tablet), con ◀ ▶ y un botón por set
+  function abrirSets3D(ids, i) {
+    crearVitrina(); for (const V of vitrina._Vs) V.vaciar(); if (!vitrina._Vs.length) vitrina._Vs.push(nuevaEscena());
+    i = (i + ids.length) % ids.length; const id = ids[i], S = SET_ACRILICO[id], V = vitrina._Vs[0];
+    vitrina.querySelector('.vtTitulo b').textContent = 'Coleccionadores acrílicos · los que tengo · ' + (i + 1) + ' de ' + ids.length;
+    const op = vitrina.querySelector('.vtOpciones'); op.textContent = '';
+    const bt = (txt, j, act) => { const x = el('button', 'vtBoton' + (act ? ' activo' : ''), txt); x.type = 'button'; x.onclick = () => abrirSets3D(ids, j); op.appendChild(x); };
+    if (ids.length > 1) bt('◀', i - 1); ids.forEach((x, j) => bt(SET_ACRILICO[x].titulo.replace(/^Set (Acrílico )?/, ''), j, j === i)); if (ids.length > 1) bt('▶', i + 1);
+    const grupo = vitrina.querySelector('.vtGrupo'); grupo.textContent = '';
+    const anchoVent = Math.min(window.innerWidth - 30, 1100), alto = Math.max(200, window.innerHeight - 220);
+    vitrina.querySelector('.vtVentana').style.width = anchoVent + 'px';
+    const caja = el('div', 'vtItem'); caja.append(el('b', 'vtItemTit', S.titulo), V); grupo.appendChild(caja);
+    llenarEscena(V, id, '', S.den, 'set', 'color', id); ajustarEscena(V, anchoVent - 40, alto, false); V.style.width = (anchoVent - 40) + 'px';
+    vitrina.querySelector('.vtNotaGrupo').textContent = 'Arrastre para girar · ◀ ▶ para pasar al otro set';
+    vitrina.classList.add('abierta');
+  }
+  window.abrirSets3D = abrirSets3D;
+  function abrirVitrina(nombre, archivo, den, modo) {
+    crearVitrina();
     for (const V of vitrina._Vs) V.vaciar();
     // Miguel: todas las presentaciones al mismo tiempo, sin botones: arriba las de acrilico (proof color, BU, MS), abajo todos los estuches
     const sinColor = caraSinColor(nombre);
@@ -2870,6 +2890,10 @@
       const anioX = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = todasSec.slice().sort(bil ? (a, b) => denomDe(a) - denomDe(b) || fechaDe(a) - fechaDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }) : (a, b) => (a.coleccion || '').localeCompare(b.coleccion || '', 'es') || anioX(a) - anioX(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
       const b1 = boton3d(bil ? 'Los que tengo' : 'Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · ' + (bil ? 'los que tengo' : 'las que tengo')), b2 = boton3d(bil ? 'Todos los 3D' : 'Todas las 3D', base, sc.nombre + ' · ' + (bil ? 'todos' : 'todas'));
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
+    // Miguel: en Coleccionadores acrílicos, botón con los sets en 3D que tengo
+    if (sc.id === 'coleccionadores-acrilicos') { const ids = todasSec.filter(p => tengo(p.id) && !reg(p.id).vendida).map(p => p.id).filter(id => SET_ACRILICO[id]);
+      if (ids.length) { const t = el('div', 'nivel'), b = el('button', 'fam3d', 'Los que tengo (' + ids.length + ')'); b.type = 'button'; b.onclick = () => abrirSets3D(ids, 0);
+        t.append(el('b', '', 'Sets en 3D'), el('span', '', 'uno a la vez, con todos sus acrílicos; ◀ ▶ para pasar'), b); g.appendChild(t); } }
     if (sc.id === 'museo-bccr') lasQueTengo3d(g, 'Piezas en 3D', todasSec, sc.nombre + ' · las que tengo');
     // Miguel: botón para ver juntas en 3D todas las réplicas (mismo tamaño y canto que las originales, a escala)
     if (sc.id === 'replicas') { const b = boton3d('Ver todas en 3D', todasSec, 'Réplicas · todas en 3D'); if (b) { const t = el('div', 'nivel'); t.append(el('b', '', 'Réplicas en 3D'), el('span', '', 'juntas, a escala, del tamaño de las originales'), b); g.appendChild(t); } }
