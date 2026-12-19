@@ -426,6 +426,12 @@
   .alFila .alPre b { color: #7fe08a; }
   .alFila .alSub { color: var(--gris); font-size: 13px; margin-top: 2px; }
   #vAlertas .alPie { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+  .ofLista { margin-top: 6px; }
+  .ofLink { background: none; border: 0; padding: 2px 0; color: var(--oro2); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .ofItem { font-size: 12px; color: #b9b3a2; line-height: 1.35; padding: 3px 0; border-top: 1px solid var(--linea); }
+  .ofItem b { color: #fff; font-size: 13px; }
+  .ofMas { font-size: 12px; color: var(--gris); padding-top: 3px; }
+  details.ofDet { margin: 6px 0 10px; } details.ofDet summary { cursor: pointer; color: var(--oro2); font-size: 14px; }
   .avisoMerc { background: #3a2a0c; border: 1px solid var(--oro); border-left: 5px solid #e0a020; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; color: #ffe9b0; font-size: 15px; line-height: 1.45; }
   #mAlertas { font-weight: bold; background: #3a2a0c; border-color: var(--oro); }
   .ventana { background: var(--panel); border: 2px solid var(--oro); border-radius: 6px; width: min(820px, 100%); padding: 16px 20px 20px; box-shadow: 0 10px 40px #000; }
@@ -2403,7 +2409,7 @@
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
     if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) { renglon(det, 'Combo', 'Todas las series completas: ' + listaSeries(e.series)); renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); } }
     renglon(det, 'Catálogo', [r.km, r.fo].filter(Boolean).join(' · '));
-    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); }
+    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); const lo = listaOfertas(m.o); if (lo) { const dt = el('details', 'ofDet'); dt.append(el('summary', '', 'Ver las ofertas del mercado (' + m.o.length + ')'), lo); det.appendChild(dt); } }
     if (esValor) { renglon(det, 'Fecha del valor', r.valor ? fecha(hoy()) : fecha(r.fechaValor)); /* el valor actual siempre al dia de hoy */ renglon(det, 'Fuente', r.fuenteValor); if (!conTabs && r.valor && r.costo) renglon(det, 'Frente a lo que costó', conSigno(r.valor - r.costo)); }
     else { renglon(det, 'Fecha en que la conseguí', fecha(r.fechaCompra) || 'Sin fecha todavía (agrégala en «Cambiar datos y fotos»)'); renglon(det, 'Comprada a', r.origen); if (r.valor && r.costo) renglon(det, 'Valor actual', fmt(r.valor)); }
     const est = $('vEstado'); est.textContent = '';
@@ -2456,12 +2462,21 @@
   function actualizarPastillaMerc() {
     const n = alertasMerc().length; $('mAlertas').style.display = n ? '' : 'none'; $('mAlertasN').textContent = n;
   }
+  function listaOfertas(o, limite) { // ofertas del mercado: [fecha, grupo, descripcion, precio]; null si no vienen
+    if (!Array.isArray(o) || !o.length) return null;
+    const caja = el('div', 'ofLista');
+    o.slice(0, limite || o.length).forEach(x => { const d = el('div', 'ofItem'); d.append(fecha(String(x[0] || '').slice(0, 10)) + ' · ', el('b', '', fmt(x[3])), ' · ' + (x[2] || '') + (x[1] ? ' · ' + x[1] : '')); caja.appendChild(d); });
+    if (limite && o.length > limite) caja.appendChild(el('div', 'ofMas', '… y ' + (o.length - limite) + ' más'));
+    return caja;
+  }
   function pintarAlertas(lista) {
     const caja = $('alLista'); caja.textContent = ''; const vs = vistasMerc();
     lista.forEach(a => {
       const p = base[a.id], nom = p.otra ? p.moneda : p.moneda + ' · ' + nombrePieza(p), fila = el('div', 'alFila'), txt = el('div', 'alTxt'), b = el('b', '', '+' + a.pct + ' %');
       const pre = el('div', 'alPre'); pre.append('Tu valor ' + fmt(a.valor) + ' → mercado ' + fmt(a.p) + ' (', b, ')');
       txt.append(el('div', 'alNom', nom), pre, el('div', 'alSub', a.n + (a.n === 1 ? ' oferta' : ' ofertas') + (a.ult ? ', última ' + fecha(a.ult) : '')));
+      const ofs = mercadoPP[a.id] && listaOfertas(mercadoPP[a.id].o, 8);
+      if (ofs) { const ver = el('button', 'ofLink', 'Ver ofertas (' + mercadoPP[a.id].o.length + ')'); ver.type = 'button'; ofs.style.display = 'none'; ver.onclick = e => { e.stopPropagation(); const abre = ofs.style.display === 'none'; ofs.style.display = abre ? '' : 'none'; ver.textContent = (abre ? 'Ocultar ofertas (' : 'Ver ofertas (') + mercadoPP[a.id].o.length + ')'; }; ofs.onclick = e => e.stopPropagation(); txt.append(ver, ofs); }
       const btn = el('button', '', 'Ya lo revisé'); btn.type = 'button';
       const marcar = () => { btn.textContent = 'Revisada'; btn.disabled = true; fila.classList.add('vista'); };
       if (vs[a.id] !== undefined && a.p <= vs[a.id]) marcar();
