@@ -921,7 +921,7 @@
   "M14": {
    "tengo": true,
    "producto": "Abolición Ejército Acrílico PROOF",
-   "valor": 25000,
+   "valor": 30500,
    "costo": 10000,
    "fotos": [
     "abolicion-ejercito-acrilico-proof.jpg"
@@ -933,7 +933,9 @@
    "fechaCompra": "2026-10-23",
    "origen": "Museos del Banco Central (tienda)",
    "km": "KM# 243",
-   "fo": "FO# 21442"
+   "fo": "FO# 21442",
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "R14": {
    "tengo": true,
