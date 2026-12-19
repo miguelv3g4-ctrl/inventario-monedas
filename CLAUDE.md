@@ -1,0 +1,37 @@
+# Mapa: inventario de monedas y billetes (Familia Vega Godínez)
+
+App web estática en GitHub Pages (https://miguelv3g4-ctrl.github.io/inventario-monedas/), con un Worker de Cloudflare para entrar con clave, guardar y servir lo privado. Todo se escribe en español sencillo: la lee el hijo de Miguel.
+
+## Reglas que no se rompen
+- El repo es PÚBLICO. Imágenes de internet o catálogo, precios de WhatsApp, recibos y documentos van solo al KV privado (`privado:<clave>`); las fotos propias de Miguel son públicas en `fotos/`.
+- No inventar precios, KM# ni fechas: solo lo que da Miguel o el catálogo.
+- El 3D va primero en toda tarjeta que lo tenga.
+- Probar sin navegador (jsdom, `node --check`). Nada de Playwright sin el visto bueno de Miguel. Un solo wrangler a la vez.
+- `git pull --rebase` antes de publicar: la app también guarda sola en el repo.
+
+## Quién hace qué
+Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo de 1-2 líneas lo hace Opus directo. Skills: crear-tarjeta-cr, cargar-album-cr, monedas-3d-cr, billetes-3d-cr, fechas-billetes-cr, grado-numismatico-cr.
+
+## Archivos
+| Archivo | Qué hace |
+|---|---|
+| `index.html` | toda la app (~3500 líneas): portada con clave (~2650), menú (~892), secciones, fichas, visor 3D CSS, `api()` (~1219), privados `ponerRef` (~1170) |
+| `datos.json` | `otras` (tarjetas: id, nombre, categoria, seccion) y `piezas[id]` (tengo, fotos, notas, valor, costo, caras3d, medida3d…). Sangría de 1 espacio |
+| `hoja.js` | hoja de conmemorativas del nuevo cono (no se toca) |
+| `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |
+| `precios.html` | precios sugeridos para poner a la colección |
+| `mercado.html` | «Mercado numismático»: dashboard de precios de los grupos de WhatsApp; datos del Worker `GET /mercado` (KV `mercado.json`) |
+| `worker/index.js` | Worker `inventario-monedas-api`: `/entrar`, `/datos`, `/privado/<x>.jpg`, `/mercado`, testamento. Secretos: USUARIO, CLAVE, FIRMA, GITHUB_TOKEN |
+| `herramientas/` | `mapa.js` → `MAPA.txt` (ubicar piezas), `sugerir-precios.js`, `sinprecio.js` |
+
+## Datos del mercado
+`C:\Users\Miguel Vega\Documents\Numismatica-CR`: `precios_numismatica_cr.csv`/`.xlsx`, `estado.json` (última lectura por grupo), `generar_dashboard.ps1` (dashboard local + llama `subir_mercado.js`, que sube `mercado.json` al KV).
+
+## Probar y publicar
+- `node <scratchpad>/prueba-dom/probar.js <repo>` → «errores: ninguno».
+- Worker: `cd worker; npx wrangler deploy`. KV: `npx wrangler kv key put --remote --namespace-id 6b00a3c8734c451ba75bdc34a41fb64a <clave> --path <archivo>`.
+- Publicar: pull --rebase, commit en español con Co-Authored-By, push a `main`.
+
+## Pendientes
+- La lectura diaria de WhatsApp falla desde el 5-dic-2026: la corrida programada no puede aprobar el acceso a la app de WhatsApp.
+- Precios de los billetes de EE. UU.; combo de los ₡20 000 papel serie A.

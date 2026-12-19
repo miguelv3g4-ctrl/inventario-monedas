@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado numismático</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
+<meta name="theme-color" content="#141312">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#14110a;--card:#1f1a10;--ln:#3a3220;--tx:#f1e9d2;--mu:#a89c7c;--or:#ffd966;--ok:#5fb36b;--mal:#e0705a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:21px;margin:4px 0;color:var(--or)}
+a{color:var(--or)}
+.mu{color:var(--mu);font-size:13px}.mal{color:var(--mal)}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button,input{font:inherit;border-radius:6px;padding:8px 12px}
+button{background:var(--or);color:#2a2000;border:0;font-weight:600;cursor:pointer}
+input{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);width:140px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+#fecha{margin:10px 0 14px}
+#fecha .grande{font-size:19px;font-weight:700;color:var(--or)}
+#fecha.viejo{border-color:var(--mal)}
+#fecha.viejo .grande,#fecha.viejo .aviso{color:var(--mal)}
+#fecha .aviso{font-weight:600;margin-top:4px}
+#fecha .peq{color:var(--mu);font-size:12px;margin-top:6px}
+#fecha details{margin-top:6px;font-size:13px;color:var(--mu)}
+#fecha summary{cursor:pointer}
+#fecha ul{margin:6px 0 0;padding-left:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px}
+.kpi b{display:block;font-size:22px;color:var(--or)}
+.kpi span{color:var(--mu);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.card h2{font-size:14px;margin:0 0 8px;color:var(--mu);font-weight:600}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--ln);cursor:pointer;font-size:13px}
+.lista li:first-child{border-top:0}
+.lista .d{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up{color:var(--ok);font-weight:600}.down{color:var(--mal);font-weight:600}.flat{color:var(--mu)}
+.vacio{color:var(--mu);font-size:13px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+input[type=search],select{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:inherit}
+input[type=search]{flex:1;min-width:200px;width:auto}
+label.chk{font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}
+#detalle{margin-bottom:16px}
+#detalle h2{color:var(--or);font-size:16px}
+.actual{font-size:22px;font-weight:700;color:var(--or)}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin:4px 0 8px}
+.meta b{color:var(--tx)}
+svg text{fill:var(--mu);font-size:11px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--ln)}
+th,td{padding:8px 9px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:240px}
+th{cursor:pointer;color:var(--mu);font-weight:600;background:var(--card)}
+tr.fila{cursor:pointer}
+tr.fila:hover,tr.sel{background:#2c2515}
+.nota{color:var(--mu);font-size:12px;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><h1>Mercado numismático</h1><a href="index.html#menu">Volver al inventario</a></div>
+  <p id="estado" class="mu">Cargando…</p>
+  <form id="entrar" class="fila" hidden>
+    <input id="usuario" placeholder="Usuario" autocomplete="username"><input id="clave" type="password" placeholder="Clave" autocomplete="current-password"><button>Entrar</button>
+  </form>
+  <div id="contenido" hidden>
+    <div class="card" id="fecha"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2>Mayores subidas (primer → último precio)</h2><ul class="lista" id="subidas"></ul></div>
+      <div class="card"><h2>Mayores bajadas</h2><ul class="lista" id="bajadas"></ul></div>
+    </div>
+    <div class="card" id="detalle"><div class="vacio">Toca una pieza de la tabla para ver su evolución en el tiempo y el precio más alto que alcanzó.</div></div>
+    <div class="barra">
+      <input type="search" id="q" placeholder="Buscar pieza (ej. cangrejo, 500 colones, PMG)…">
+      <select id="tipo"><option value="">Todos los tipos</option></select>
+      <label class="chk"><input type="checkbox" id="rep" style="width:auto"> Solo piezas con 2+ ofertas</label>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="enc"></tr></thead>
+        <tbody id="cuerpo"></tbody>
+      </table>
+    </div>
+    <div class="nota">Son precios pedidos por los vendedores en los grupos de WhatsApp, no precios de venta cerrada. La tendencia se calcula entre el primer y el último precio de la misma descripción exacta; con menos de dos días de datos aparece "sin historial". El precio actual es el promedio de las ofertas de los últimos 30 días de datos; si no hay ofertas en esos días, se usa el último precio visto.</div>
+  </div>
+</div>
+<script>
+(function () {
+'use strict';
+const API = 'https://inventario-monedas-api.immd-academy.workers.dev';
+const $ = id => document.getElementById(id);
+const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } };
+const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const sesion = () => { const s = leer('sesionInventario', {}); return s.sesion && s.vence > Date.now() ? s.sesion : ''; };
+
+const fmt = n => '₡' + new Intl.NumberFormat('es-CR').format(Math.round(n));
+const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const partes = s => { const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(String(s || '')); return m ? { a: +m[1], m: +m[2], d: +m[3], h: m[4] === undefined ? null : +m[4], n: m[5] === undefined ? null : +m[5] } : null; };
+const corta = s => { const p = partes(s); return p ? String(p.d).padStart(2, '0') + '/' + String(p.m).padStart(2, '0') + '/' + p.a : String(s || ''); };
+function larga(s) {
+  const p = partes(s); if (!p) return String(s || '');
+  let t = p.d + ' de ' + MESES[p.m - 1] + ' de ' + p.a;
+  if (p.h !== null) { const h12 = p.h % 12 === 0 ? 12 : p.h % 12; t += ', ' + h12 + ':' + String(p.n).padStart(2, '0') + ' ' + (p.h >= 12 ? 'p. m.' : 'a. m.'); }
+  return t;
+}
+const diaNum = p => Math.floor(Date.UTC(p.a, p.m - 1, p.d) / 86400000);
+const diaTxt = n => new Date(n * 86400000).toISOString().slice(0, 10);
+
+const TIPOS = ['Moneda', 'Billete', 'Ficha', 'Medalla', 'Set', 'Lote'];
+let mapa = new Map(), piezas = [], orden = 'n', desc = true, sel = null, armado = false;
+const cols = [
+  ['d', 'Pieza', (a, b) => a.d.localeCompare(b.d, 'es')],
+  ['n', 'Ofertas', (a, b) => a.n - b.n],
+  ['act', 'Precio actual', (a, b) => a.actual - b.actual],
+  ['prom', 'Promedio', (a, b) => a.prom - b.prom],
+  ['min', 'Mínimo', (a, b) => a.min - b.min],
+  ['max', 'Más alto', (a, b) => a.max - b.max],
+  ['ult', 'Último', (a, b) => a.ultimo.p - b.ultimo.p],
+  ['var', 'Tendencia', (a, b) => (a.varp === null ? -1e9 : a.varp) - (b.varp === null ? -1e9 : b.varp)]
+];
+const flecha = o => o.tend === 'sube' ? '<span class="up">▲ ' + o.varp.toFixed(1) + '%</span>'
+  : o.tend === 'baja' ? '<span class="down">▼ ' + o.varp.toFixed(1) + '%</span>'
+  : o.tend === 'estable' ? '<span class="flat">● ' + o.varp.toFixed(1) + '%</span>'
+  : '<span class="flat">—</span>';
+
+function construir(DATA) {
+  const filas = (DATA.filas || []).filter(r => Array.isArray(r) && typeof r[3] === 'number' && isFinite(r[3]));
+  mapa = new Map();
+  for (const r of filas) {
+    const k = norm(r[2]);
+    if (!mapa.has(k)) mapa.set(k, { d: String(r[2]), pts: [] });
+    mapa.get(k).pts.push({ f: String(r[0]), g: String(r[1]), p: r[3] });
+  }
+  // fecha más nueva de todos los datos: de ahí se cuentan los 30 días
+  const fechas = filas.map(r => String(r[0])).sort();
+  const pMax = fechas.length ? partes(fechas[fechas.length - 1]) : null;
+  const corte = pMax ? diaTxt(diaNum(pMax) - 30) : '';
+  piezas = [...mapa.values()].map(o => {
+    o.pts.sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0);
+    const ps = o.pts.map(x => x.p);
+    o.n = ps.length;
+    o.prom = ps.reduce((a, b) => a + b, 0) / o.n;
+    o.min = Math.min(...ps); o.max = Math.max(...ps);
+    o.pmax = o.pts.filter(x => x.p === o.max).pop();
+    o.primero = o.pts[0]; o.ultimo = o.pts[o.n - 1];
+    o.dias = new Set(o.pts.map(x => x.f.slice(0, 10))).size;
+    o.varp = (o.dias >= 2 && o.primero.p > 0) ? (o.ultimo.p / o.primero.p - 1) * 100 : null;
+    o.tend = o.varp === null ? 'sin historial' : o.varp >= 3 ? 'sube' : o.varp <= -3 ? 'baja' : 'estable';
+    const rec = o.pts.filter(x => x.f.slice(0, 10) >= corte);
+    o.actual = rec.length ? rec.reduce((a, x) => a + x.p, 0) / rec.length : o.ultimo.p;
+    o.nRec = rec.length;
+    const w = o.d.split(/[\s-]+/)[0];
+    o.tipo = TIPOS.includes(w) ? w : 'Otro';
+    return o;
+  });
+
+  // Tarjeta de la fecha de actualización
+  const lect = DATA.ultimaLectura || DATA.gen || '';
+  const pl = partes(lect);
+  let hace = '', viejo = false;
+  if (pl) {
+    const h = new Date(), hoy = Math.floor(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / 86400000);
+    const dif = hoy - diaNum(pl);
+    hace = dif <= 0 ? 'hoy' : dif === 1 ? 'ayer' : 'hace ' + dif + ' días';
+    viejo = dif > 2;
+  }
+  const grupos = DATA.grupos && typeof DATA.grupos === 'object' ? Object.entries(DATA.grupos) : [];
+  const rango = fechas.length ? 'Precios del ' + corta(fechas[0]) + ' al ' + corta(fechas[fechas.length - 1]) + ' · ' : '';
+  const caja = $('fecha');
+  caja.className = 'card' + (viejo ? ' viejo' : '');
+  caja.innerHTML =
+    '<div class="grande">Última actualización de precios: ' + esc(larga(lect)) + (hace ? ' (' + esc(hace) + ')' : '') + '</div>' +
+    (viejo ? '<div class="aviso">Los precios pueden estar desactualizados: desde esa fecha no se han leído los grupos</div>' : '') +
+    '<div class="peq">' + esc(rango + filas.length + ' ofertas · subido a la app el ' + larga(DATA.gen)) + '</div>' +
+    (grupos.length ? '<details><summary>Última lectura de cada grupo</summary><ul>' +
+      grupos.map(g => '<li>' + esc(g[0]) + ': ' + esc(larga(g[1])) + '</li>').join('') + '</ul></details>' : '');
+
+  // KPIs
+  const rep = piezas.filter(o => o.n >= 2).length, conHist = piezas.filter(o => o.varp !== null).length;
+  const top = piezas.slice().sort((a, b) => b.max - a.max)[0];
+  $('kpis').innerHTML =
+    '<div class="kpi"><b>' + piezas.length + '</b><span>piezas distintas con precio</span></div>' +
+    '<div class="kpi"><b>' + filas.length + '</b><span>ofertas registradas</span></div>' +
+    '<div class="kpi"><b>' + rep + '</b><span>piezas con 2+ ofertas</span></div>' +
+    '<div class="kpi"><b>' + conHist + '</b><span>piezas con historial (2+ días)</span></div>' +
+    (top ? '<div class="kpi"><b>' + fmt(top.max) + '</b><span>precio más alto registrado<br>' + esc(top.d.length > 46 ? top.d.slice(0, 46) + '…' : top.d) + '</span></div>' : '');
+
+  // Subidas y bajadas
+  const lista = (id, arr, cls) => {
+    $(id).innerHTML = arr.length ? arr.map(o => '<li data-k="' + esc(norm(o.d)) + '"><span class="d">' + esc(o.d) + '</span><span class="' + cls + '">' + (o.varp > 0 ? '+' : '') + o.varp.toFixed(1) + '%</span></li>').join('')
+      : '<li class="vacio">Aún no hay piezas con historial de 2 o más días.</li>';
+  };
+  const hist = piezas.filter(o => o.varp !== null && o.varp !== 0);
+  lista('subidas', hist.filter(o => o.varp > 0).sort((a, b) => b.varp - a.varp).slice(0, 5), 'up');
+  lista('bajadas', hist.filter(o => o.varp < 0).sort((a, b) => a.varp - b.varp).slice(0, 5), 'down');
+
+  // Filtro por tipo
+  const tipoSel = $('tipo'), actual = tipoSel.value;
+  tipoSel.innerHTML = '<option value="">Todos los tipos</option>';
+  [...new Set(piezas.map(o => o.tipo))].sort().forEach(t => { const op = document.createElement('option'); op.value = t; op.textContent = t; tipoSel.appendChild(op); });
+  tipoSel.value = actual;
+
+  $('enc').innerHTML = cols.map(c => '<th data-c="' + c[0] + '">' + c[1] + '</th>').join('');
+  if (!armado) {
+    armado = true;
+    $('enc').addEventListener('click', e => {
+      const c = e.target.dataset.c; if (!c) return;
+      if (orden === c) desc = !desc; else { orden = c; desc = c !== 'd'; }
+      tabla();
+    });
+    ['q', 'tipo', 'rep'].forEach(id => $(id).addEventListener('input', tabla));
+    $('cuerpo').addEventListener('click', e => { const tr = e.target.closest('tr[data-k]'); if (tr) detalle(tr.dataset.k); });
+    ['subidas', 'bajadas'].forEach(id => $(id).addEventListener('click', e => { const li = e.target.closest('li[data-k]'); if (li) detalle(li.dataset.k); }));
+  }
+  sel = null;
+  $('detalle').innerHTML = '<div class="vacio">Toca una pieza de la tabla para ver su evolución en el tiempo y el precio más alto que alcanzó.</div>';
+  tabla();
+}
+
+function tabla() {
+  const q = norm($('q').value), t = $('tipo').value, soloRep = $('rep').checked;
+  const c = cols.find(x => x[0] === orden);
+  const arr = piezas.filter(o => (!q || norm(o.d).includes(q)) && (!t || o.tipo === t) && (!soloRep || o.n >= 2))
+    .sort((a, b) => (desc ? -1 : 1) * c[2](a, b) || a.d.localeCompare(b.d, 'es'));
+  $('cuerpo').innerHTML = arr.length ? arr.map(o =>
+    '<tr class="fila' + (sel === norm(o.d) ? ' sel' : '') + '" data-k="' + esc(norm(o.d)) + '"><td>' + esc(o.d) + '</td><td>' + o.n + '</td><td><b>' + fmt(o.actual) + '</b></td><td>' + fmt(o.prom) + '</td><td>' + fmt(o.min) + '</td><td>' + fmt(o.max) + '</td><td>' + fmt(o.ultimo.p) + '</td><td>' + flecha(o) + '</td></tr>'
+  ).join('') : '<tr><td colspan="8" class="vacio">Sin resultados.</td></tr>';
+}
+
+function detalle(k) {
+  sel = k; tabla();
+  const o = mapa.get(k); if (!o) return;
+  const W = 760, H = 260, L = 64, R = 18, T = 16, B = 34;
+  const ms = o.pts.map(x => Date.parse(x.f.replace(' ', 'T')));
+  const t0 = Math.min(...ms), t1 = Math.max(...ms);
+  let lo = o.min, hi = o.max; if (lo === hi) { lo = lo * 0.9; hi = hi * 1.1; } else { const m = (hi - lo) * 0.12; lo -= m; hi += m; }
+  const X = t => t1 === t0 ? (L + (W - L - R) / 2) : L + (t - t0) / (t1 - t0) * (W - L - R);
+  const Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Evolución del precio">';
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4, y = Y(v);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#3a3220"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(v) + '</text>';
+  }
+  const nt = t1 === t0 ? 1 : 4;
+  for (let i = 0; i <= nt; i++) {
+    const t = t1 === t0 ? t0 : t0 + (t1 - t0) * i / nt, x = X(t), d = new Date(t);
+    s += '<text x="' + x + '" y="' + (H - 12) + '" text-anchor="middle">' + d.getDate() + '/' + (d.getMonth() + 1) + '</text>';
+  }
+  s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(o.prom) + '" y2="' + Y(o.prom) + '" stroke="#a89c7c" stroke-dasharray="4 4"/>';
+  s += '<text x="' + (W - R) + '" y="' + (Y(o.prom) - 4) + '" text-anchor="end">promedio ' + fmt(o.prom) + '</text>';
+  if (o.pts.length > 1) s += '<polyline fill="none" stroke="#ffd966" stroke-width="2" points="' + o.pts.map((x, i) => X(ms[i]) + ',' + Y(x.p)).join(' ') + '"/>';
+  o.pts.forEach((x, i) => {
+    const esMax = x === o.pmax;
+    s += '<circle cx="' + X(ms[i]) + '" cy="' + Y(x.p) + '" r="' + (esMax ? 6 : 4) + '" fill="' + (esMax ? '#5fb36b' : '#ffd966') + '"><title>' + esc(x.f + ' · ' + fmt(x.p) + ' · ' + x.g) + '</title></circle>';
+  });
+  s += '</svg>';
+  const nGrupos = new Set(o.pts.map(x => x.g)).size;
+  $('detalle').innerHTML =
+    '<h2>' + esc(o.d) + '</h2>' +
+    '<div><span class="mu">Precio actual de mercado</span><div class="actual">' + fmt(o.actual) + '</div>' +
+    '<div class="mu">' + (o.nRec ? 'Promedio de ' + o.nRec + ' oferta(s) de los últimos 30 días' : 'Sin ofertas en los últimos 30 días: es el último precio visto') + ' · última oferta: ' + esc(corta(o.ultimo.f)) + '</div></div>' +
+    '<div class="meta"><span>Precio más alto: <b>' + fmt(o.max) + '</b> (' + esc(corta(o.pmax.f)) + ', ' + esc(o.pmax.g) + ')</span>' +
+    '<span>Mínimo: <b>' + fmt(o.min) + '</b></span><span>Promedio: <b>' + fmt(o.prom) + '</b></span>' +
+    '<span>Ofertas: <b>' + o.n + '</b> en ' + nGrupos + ' grupo(s) y ' + o.dias + ' día(s)</span>' +
+    '<span>Tendencia: ' + flecha(o) + '</span></div>' + s +
+    (o.dias < 2 ? '<div class="vacio">Todavía solo hay datos de un día: la línea aparecerá cuando la pieza se vuelva a ofrecer otro día.</div>' : '');
+  if ($('detalle').scrollIntoView) $('detalle').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function cargar() {
+  $('contenido').hidden = true;
+  if (!sesion()) { $('entrar').hidden = false; $('estado').textContent = 'Entra con tu usuario y tu clave para ver el mercado.'; return; }
+  $('entrar').hidden = true; $('estado').textContent = 'Cargando…';
+  try {
+    const r = await fetch(API + '/mercado', { cache: 'no-store', headers: { Authorization: 'Bearer ' + sesion() } });
+    if (r.status === 401) { localStorage.removeItem('sesionInventario'); $('entrar').hidden = false; $('estado').textContent = 'Tu sesión venció: entra otra vez.'; return; }
+    if (r.status === 404) { $('estado').textContent = 'Todavía no hay datos del mercado guardados.'; return; }
+    if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) {} $('estado').textContent = j.error || 'No se pudo cargar. Revisa el internet y recarga.'; return; }
+    const j = await r.json();
+    construir(j);
+    $('estado').textContent = '';
+    $('contenido').hidden = false;
+  } catch (e) { $('estado').textContent = 'No se pudo cargar. Revisa el internet y recarga.'; }
+}
+
+$('entrar').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await fetch(API + '/entrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: $('usuario').value, clave: $('clave').value }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    poner('sesionInventario', j); $('clave').value = ''; cargar();
+  } catch (er) { $('estado').textContent = er.message || 'No se pudo entrar.'; }
+};
+cargar();
+})();
+</script></body></html>

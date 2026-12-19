@@ -87,6 +87,14 @@ export default {
 
       if (!(await sesionValida(env, req))) return json({ error: 'Sesión vencida. Vuelve a entrar con la clave.' }, 401);
 
+      // precios del mercado (grupos de WhatsApp): los sube la tarea diaria al almacen privado; solo con sesion
+      if (ruta === '/mercado' && req.method === 'GET') {
+        if (!env.INVENTARIO_PRIVADO) return json({ error: 'Falta el almacén privado.' }, 503);
+        const m = await env.INVENTARIO_PRIVADO.get('mercado.json');
+        if (!m) return json({ error: 'Todavía no hay datos del mercado guardados.' }, 404);
+        return new Response(m, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+      }
+
       // imagenes privadas (capturas de catalogo): solo con sesion, nunca en el repositorio publico
       const mp = /^\/privado\/([A-Za-z0-9_-]{1,80}\.jpg)$/.exec(ruta);
       if (mp && req.method === 'GET') {
