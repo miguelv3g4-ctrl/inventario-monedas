@@ -15681,7 +15681,7 @@
     "privado:manati1974-mate-reverso.jpg",
     "privado:manati1974-mate-escudo.jpg"
    ],
-   "valor": 90000,
+   "valor": 100000,
    "costo": 90000,
    "caras3d": {
     "escudo": "privado:cara3d-O-x6907c6691m-escudo.jpg",
@@ -15695,7 +15695,9 @@
     "grosor3d": 2.36,
     "metal": "plata (0,500)",
     "fuente": "Numista N# 47634 (KM 201): 42 mm, 31,65 g, plata 0,500, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
-   }
+   },
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "O-x322208290m": {
    "tengo": true,
