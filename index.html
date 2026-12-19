@@ -426,6 +426,17 @@
   .alFila .alPre b { color: #7fe08a; }
   .alFila .alSub { color: var(--gris); font-size: 13px; margin-top: 2px; }
   #vAlertas .alPie { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+  .alBloque { margin-bottom: 8px; } .alBloque .alFila { margin-bottom: 0; }
+  .alAcc { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .btnVerde { background: #1f5a2c; border-color: #3fae5a; color: #eaffee; }
+  .motPanel { background: #15130c; border: 1px solid var(--linea); border-top: 0; border-radius: 0 0 6px 6px; padding: 8px 10px; margin: 0 0 8px; }
+  .motRap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+  .motPrinc { background: #7a5a12; border-color: var(--oro); color: #fff; font-weight: bold; }
+  .motEscribir textarea { width: 100%; box-sizing: border-box; margin: 6px 0; font: inherit; }
+  .motBot { display: flex; gap: 8px; }
+  .alMot, .alPrev { font-size: 13px; color: #d8cfae; margin-top: 3px; }
+  .revCaja .alAcc { flex-direction: row; flex-wrap: wrap; margin-bottom: 8px; }
+  #toastValor { display: none; position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; background: #1f3a26; color: #eaffee; border: 1px solid #3fae5a; border-radius: 8px; padding: 10px 14px; font-size: 15px; max-width: 90vw; }
   .ofLista { margin-top: 6px; }
   .ofLink { background: none; border: 0; padding: 2px 0; color: var(--oro2); font-size: 13px; text-decoration: underline; cursor: pointer; }
   .ofItem { font-size: 12px; color: #b9b3a2; line-height: 1.35; padding: 3px 0; border-top: 1px solid var(--linea); }
@@ -977,8 +988,9 @@
 <div class="velo" id="vAlertas">
   <div class="ventana" role="dialog" aria-modal="true">
     <div class="cab"><div><h2>📈 Revisa estas piezas: subieron de precio en el mercado</h2></div></div>
-    <div class="txt">El precio en los grupos de venta está por encima del valor que les pusiste. Si estás de acuerdo, cambia el valor a mano en cada pieza.</div>
+    <div class="txt">El precio en los grupos de venta está por encima del valor que les pusiste. Si estás de acuerdo, súbelo con un toque; si no, di por qué mantienes tu precio.</div>
     <div id="alLista"></div>
+    <div id="alTodasCaja"></div>
     <div class="alPie"><button id="alTodas">Marcar todas como revisadas</button><button id="alCerrar">Cerrar</button></div>
   </div>
 </div>
@@ -2404,7 +2416,7 @@
     $('vRotulo').textContent = esValor ? (conTabs ? 'Valor de todas mis monedas' : esMS ? 'Precio por pieza' : 'Valor actual de la moneda') : (conTabs ? 'Lo que costaron todas' : 'Precio al que la compré');
     $('vPrecio').textContent = monto ? fmt(monto) : r.textoPrecio ? r.textoPrecio : r.enColeccion ? 'Ver valor en colección completa' : 'Sin precio todavía'; $('vPrecio').classList.toggle('vacio', !monto);
     const det = $('vDetalle'); det.textContent = ''; actualizarPastillaMerc();
-    const alM = esValor ? alertaMerc(id) : null; if (alM) det.appendChild(el('div', 'avisoMerc', '📈 Subió en el mercado: tu valor ' + fmt(alM.valor) + ' → ' + fmt(alM.p) + ' en el mercado (+' + alM.pct + ' %). Cámbialo a mano si estás de acuerdo.'));
+    if (esValor) bloqueMerc(det, id);
     if (esValor && conTabs) for (const v of r.variantes) { if (!(typeof v.valor === 'number' || v.estadoMS)) continue; const q = v.cantidad ?? 1; renglon(det, v.nombre.replace(/ · \d+$/, ''), typeof v.valor === 'number' ? q + ' × ' + fmt(v.valor) + ' = ' + fmt(q * v.valor) : q + ' (precio por definir)'); }
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
     if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) { renglon(det, 'Combo', 'Todas las series completas: ' + listaSeries(e.series)); renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); } }
@@ -2449,16 +2461,87 @@
 
   // ---------- alertas de subida de precio en el mercado (el valor se cambia SIEMPRE a mano)
   let mercadoPP = {}, mercadoPedido = false;
-  const vistasMerc = () => { try { const v = JSON.parse(localStorage.getItem('alertasMercadoVistas') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
-  const guardarVistasMerc = v => { try { localStorage.setItem('alertasMercadoVistas', JSON.stringify(v)); } catch (e) {} };
-  const valorPieza = id => { const v = reg(id).valor; return typeof v === 'number' && v > 0 ? v : null; };
+  // revisiones: cuando Miguel decide mantener su valor ({id: {p, valor, motivo, fecha}}). Viven en el servidor (privado, /mercado-revisiones); el localStorage es respaldo
+  const MOTIVOS_RAPIDOS = [['Por la condición de mi pieza', 'Mi pieza está en peor condición que la de la oferta'], ['La oferta es otra versión', 'La oferta es de otra versión o presentación'], ['Pocas ofertas, no es confiable', 'Muy pocas ofertas; el precio no es confiable todavía']];
+  const leerRevisLocal = () => { try { const v = JSON.parse(localStorage.getItem('alertasMercadoRevisiones') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
+  let revis = leerRevisLocal();
+  const guardarRevisLocal = () => { try { localStorage.setItem('alertasMercadoRevisiones', JSON.stringify(revis)); } catch (e) {} };
+  function migrarVistasMerc() { // lo que tenia el formato viejo ({id: p}) pasa como revision sin motivo
+    try {
+      const viejo = JSON.parse(localStorage.getItem('alertasMercadoVistas') || 'null'); if (!viejo || typeof viejo !== 'object') return;
+      for (const id in viejo) if (!revis[id] && typeof viejo[id] === 'number') revis[id] = { p: viejo[id], valor: valorPieza(id) || 0, motivo: '', fecha: hoy() };
+      guardarRevisLocal(); localStorage.removeItem('alertasMercadoVistas');
+    } catch (e) {}
+  }
+  const revisVigente = (rev, p) => !!rev && p <= rev.p; // sigue valida mientras el mercado no suba por encima de lo que ya revise
+  async function guardarRevision(id, p, valor, motivo) { // true si quedo en el servidor; false si solo en este dispositivo
+    const rev = { p, valor, motivo: String(motivo || '').trim().slice(0, 500), fecha: hoy() };
+    revis[id] = rev; guardarRevisLocal();
+    if (!conectado()) return false;
+    try {
+      const r = await fetch(API + '/mercado-revisiones', { method: 'PUT', headers: { Authorization: 'Bearer ' + ses.sesion, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, p, valor, motivo: rev.motivo }) });
+      if (!r.ok) return false;
+      const j = await r.json(); if (j && typeof j === 'object') { revis = Object.assign({}, revis, j); guardarRevisLocal(); }
+      return true;
+    } catch (e) { return false; }
+  }
+  function notaPrevia(rev) { return 'La última vez (' + fecha(rev.fecha) + ') mantuviste ' + (rev.valor > 0 ? fmt(rev.valor) + ' con el mercado en ' : 'tu valor con el mercado en ') + fmt(rev.p) + (rev.motivo ? ': «' + rev.motivo + '»' : '.'); }
+  function panelMotivo(opc) { // 3 motivos de un toque + "Escribir otro motivo"; opc: {guardar: async motivo, cancelar, inicial, sinMotivo}
+    const caja = el('div', 'motPanel'); caja.onclick = e => e.stopPropagation();
+    const todos = []; const enviar = async m => { todos.forEach(b => { b.disabled = true; }); try { await opc.guardar(m); } finally { todos.forEach(b => { b.disabled = false; }); } };
+    const rap = el('div', 'motRap');
+    MOTIVOS_RAPIDOS.forEach(([t, m], i) => { const b = el('button', i === 0 ? 'motPrinc' : '', t); b.type = 'button'; b.onclick = e => { e.stopPropagation(); enviar(m); }; todos.push(b); rap.appendChild(b); });
+    if (opc.sinMotivo) { const b = el('button', '', 'Guardar sin motivo'); b.type = 'button'; b.onclick = e => { e.stopPropagation(); enviar(''); }; todos.push(b); rap.appendChild(b); }
+    const otro = el('button', 'ofLink', 'Escribir otro motivo'); otro.type = 'button'; todos.push(otro);
+    const area = el('div', 'motEscribir'), ta = el('textarea'); ta.rows = 3; ta.maxLength = 500; ta.placeholder = '¿Por qué mantienes tu precio? (por ejemplo: mi billete está más gastado que el de la oferta)'; ta.value = opc.inicial || '';
+    const g = el('button', 'motPrinc', 'Guardar'), c = el('button', '', 'Cancelar'); g.type = c.type = 'button'; todos.push(g, c);
+    g.onclick = e => { e.stopPropagation(); enviar(ta.value); }; c.onclick = e => { e.stopPropagation(); if (opc.cancelar) opc.cancelar(); };
+    const fila = el('div', 'motBot'); fila.append(g, c); area.append(ta, fila);
+    const abierto = opc.inicial !== undefined; area.style.display = abierto ? '' : 'none'; if (abierto) rap.style.display = 'none';
+    otro.onclick = e => { e.stopPropagation(); area.style.display = ''; ta.focus(); };
+    caja.append(rap, otro, area); if (abierto) otro.style.display = 'none';
+    return caja;
+  }
+  // aviso corto abajo (con "Deshacer" opcional, unos 10 segundos)
+  let relojToast = 0;
+  function toastValor(texto, deshacer) {
+    let t = $('toastValor'); if (!t) { t = el('div'); t.id = 'toastValor'; document.body.appendChild(t); }
+    t.textContent = texto + ' '; clearTimeout(relojToast);
+    if (deshacer) { const u = el('button', 'ofLink', 'Deshacer'); u.type = 'button'; u.onclick = async () => { u.disabled = true; try { await deshacer(); t.style.display = 'none'; } catch (e) { t.textContent = 'No se pudo deshacer: ' + e.message; } }; t.appendChild(u); }
+    t.style.display = 'block'; relojToast = setTimeout(() => { t.style.display = 'none'; }, 10000);
+  }
+  function refrescarPieza(id) { pintarPieza(id); totales(); actualizarPastillaMerc(); if ($('vFicha').classList.contains('abierta') && actual === id) pintarFicha(); }
+  async function aceptarPrecio(a) { // sube el valor al del mercado por el mismo guardado que el formulario; devuelve como deshacer
+    if (!conectado()) throw new Error('Primero conecta la app con tu clave.');
+    const id = a.id, ant = datos.piezas[id], r = reg(id), bono = bonoFirmas(base[id]) || 1;
+    const nuevo = limpiar(Object.assign({}, r, { valor: Math.round(a.p / bono), fechaValor: hoy(), fuenteValor: 'Precio de mercado aceptado por Miguel (' + fecha(hoy()) + ')' }));
+    const antes = { valor: r.valor, fechaValor: r.fechaValor, fuenteValor: r.fuenteValor };
+    datos.piezas[id] = nuevo; sucias.add(id);
+    try { await guardarDatos('Valor de ' + base[id].moneda + ' (' + nombrePieza(base[id]) + '): precio de mercado'); }
+    catch (e) { if (ant) datos.piezas[id] = ant; else delete datos.piezas[id]; throw e; }
+    refrescarPieza(id);
+    return async () => {
+      const ant2 = datos.piezas[id]; datos.piezas[id] = limpiar(Object.assign({}, reg(id), antes)); sucias.add(id);
+      try { await guardarDatos('Valor de ' + base[id].moneda + ' (' + nombrePieza(base[id]) + '): se deshizo el cambio'); }
+      catch (e) { datos.piezas[id] = ant2; throw e; }
+      refrescarPieza(id);
+    };
+  }
+  // piezas con pestañas de precio, MS sueltas o circuladas: el valor se cambia a mano en su pestaña (no se ofrece "Subir mi valor")
+  const soloManual = id => { const p = base[id], r = reg(id); return !!p && ((r.variantes || []).some(v => typeof v.valor === 'number' || v.estadoMS) || p.seccion === 'ms-sueltas' || !!r.valorCirculada); };
+  const valorPieza = id => { // el MISMO valor que muestra la ficha (valorT / valorU / valor con bono de firmas)
+    const v = reg(id).valor; if (!(typeof v === 'number' && v > 0) || !base[id]) return null;
+    const p = base[id], r = reg(id), tabs = (r.variantes || []).some(x => typeof x.valor === 'number' || x.estadoMS);
+    const m = tabs ? valorT(p) : (p.seccion === 'ms-sueltas' || r.valorCirculada) ? valorU(p) : v * (bonoFirmas(p) || 1);
+    return m > 0 ? Math.round(m) : null;
+  };
   function alertaMerc(id) { // datos de la alerta si el mercado esta mas de 10 % arriba del valor puesto; si no, null
     const m = mercadoPP[id], v = valorPieza(id);
     if (!m || !(m.p > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(m.p > v * 1.10)) return null;
     const subida = m.p - v; return { id, valor: v, p: m.p, subida, pct: Math.round(100 * subida / v), n: m.n, ult: m.ult };
   }
   const alertasMerc = () => Object.keys(mercadoPP).map(alertaMerc).filter(Boolean).sort((a, b) => b.pct - a.pct);
-  const sinVerMerc = lista => { const vs = vistasMerc(); return lista.filter(a => !(vs[a.id] !== undefined && a.p <= vs[a.id])); };
+  const sinVerMerc = lista => lista.filter(a => !revisVigente(revis[a.id], a.p));
   function actualizarPastillaMerc() {
     const n = alertasMerc().length; $('mAlertas').style.display = n ? '' : 'none'; $('mAlertasN').textContent = n;
   }
@@ -2470,22 +2553,70 @@
     return caja;
   }
   function pintarAlertas(lista) {
-    const caja = $('alLista'); caja.textContent = ''; const vs = vistasMerc();
+    const caja = $('alLista'); caja.textContent = ''; $('alTodasCaja').textContent = '';
     lista.forEach(a => {
-      const p = base[a.id], nom = p.otra ? p.moneda : p.moneda + ' · ' + nombrePieza(p), fila = el('div', 'alFila'), txt = el('div', 'alTxt'), b = el('b', '', '+' + a.pct + ' %');
+      const p = base[a.id], nom = p.otra ? p.moneda : p.moneda + ' · ' + nombrePieza(p), bloque = el('div', 'alBloque'), fila = el('div', 'alFila'), txt = el('div', 'alTxt'), b = el('b', '', '+' + a.pct + ' %');
       const pre = el('div', 'alPre'); pre.append('Tu valor ' + fmt(a.valor) + ' → mercado ' + fmt(a.p) + ' (', b, ')');
       txt.append(el('div', 'alNom', nom), pre, el('div', 'alSub', a.n + (a.n === 1 ? ' oferta' : ' ofertas') + (a.ult ? ', última ' + fecha(a.ult) : '')));
+      const prev = revis[a.id], prevDiv = prev && a.p > prev.p ? el('div', 'alSub alPrev', notaPrevia(prev)) : null; if (prevDiv) txt.appendChild(prevDiv);
       const ofs = mercadoPP[a.id] && listaOfertas(mercadoPP[a.id].o, 8);
       if (ofs) { const ver = el('button', 'ofLink', 'Ver ofertas (' + mercadoPP[a.id].o.length + ')'); ver.type = 'button'; ofs.style.display = 'none'; ver.onclick = e => { e.stopPropagation(); const abre = ofs.style.display === 'none'; ofs.style.display = abre ? '' : 'none'; ver.textContent = (abre ? 'Ocultar ofertas (' : 'Ver ofertas (') + mercadoPP[a.id].o.length + ')'; }; ofs.onclick = e => e.stopPropagation(); txt.append(ver, ofs); }
-      const btn = el('button', '', 'Ya lo revisé'); btn.type = 'button';
-      const marcar = () => { btn.textContent = 'Revisada'; btn.disabled = true; fila.classList.add('vista'); };
-      if (vs[a.id] !== undefined && a.p <= vs[a.id]) marcar();
-      btn.onclick = e => { e.stopPropagation(); const v2 = vistasMerc(); v2[a.id] = a.p; guardarVistasMerc(v2); marcar(); };
+      const mot = el('div', 'alMot'), local = el('div', 'alSub'); mot.style.display = 'none'; txt.append(mot, local);
+      const acc = el('div', 'alAcc'), btnSubir = el('button', 'btnVerde', 'Subir mi valor a ' + fmt(a.p)), btn = el('button', '', 'Mantener mi precio'); btnSubir.type = btn.type = 'button'; if (soloManual(a.id)) { acc.append(btn); txt.appendChild(el('div', 'alSub', 'Cambia el valor a mano en su pestaña')); btnSubir.style.display = 'none'; } else acc.append(btnSubir, btn);
+      let panel = null;
+      const activar = () => { fila.classList.remove('vista'); btn.disabled = false; btnSubir.disabled = false; btn.textContent = 'Mantener mi precio'; mot.style.display = 'none'; };
+      const marcar = (motivo, soloLocal) => { btn.textContent = 'Precio mantenido'; btn.disabled = true; btnSubir.disabled = true; fila.classList.add('vista'); mot.textContent = 'Precio mantenido' + (motivo ? ': ' + motivo : ''); mot.style.display = ''; local.textContent = soloLocal ? 'Guardado solo en este dispositivo' : ''; if (prevDiv) prevDiv.remove(); };
+      if (revisVigente(prev, a.p)) marcar(prev.motivo);
+      btn.onclick = e => {
+        e.stopPropagation();
+        if (panel) { panel.style.display = panel.style.display === 'none' ? '' : 'none'; return; }
+        panel = panelMotivo({ cancelar: () => { panel.style.display = 'none'; }, guardar: async m => { const ok = await guardarRevision(a.id, a.p, a.valor, m); panel.remove(); panel = null; marcar(revis[a.id].motivo, !ok); } });
+        bloque.appendChild(panel);
+      };
+      btnSubir.onclick = async e => {
+        e.stopPropagation(); btnSubir.disabled = btn.disabled = true;
+        try {
+          const deshacer = await aceptarPrecio(a);
+          fila.classList.add('vista'); btnSubir.textContent = 'Valor actualizado a ' + fmt(a.p); mot.textContent = 'Valor actualizado a ' + fmt(a.p); mot.style.display = '';
+          toastValor('Listo: tu valor ahora es ' + fmt(a.p) + '.', async () => { await deshacer(); activar(); btnSubir.textContent = 'Subir mi valor a ' + fmt(a.p); });
+        } catch (err) { btnSubir.disabled = btn.disabled = false; toastValor('No se cambió el valor: ' + err.message); }
+      };
       fila.onclick = () => abrirFicha(a.id);
-      fila.append(txt, btn); caja.appendChild(fila);
+      fila.append(txt, acc); bloque.appendChild(fila); caja.appendChild(bloque);
     });
-    $('alTodas').onclick = () => { const v2 = vistasMerc(); lista.forEach(a => { v2[a.id] = a.p; }); guardarVistasMerc(v2); $('vAlertas').classList.remove('abierta'); };
+    $('alTodas').onclick = () => {
+      const cj = $('alTodasCaja'); if (cj.firstChild) { cj.textContent = ''; return; }
+      cj.appendChild(el('div', 'alSub', 'Un solo motivo para todas las piezas que sigan sin revisar:'));
+      cj.appendChild(panelMotivo({ sinMotivo: true, cancelar: () => { cj.textContent = ''; }, guardar: async m => {
+        let soloLocal = false;
+        for (const a of lista) { if (revisVigente(revis[a.id], a.p)) continue; if (!(await guardarRevision(a.id, a.p, a.valor, m))) soloLocal = true; }
+        if (soloLocal) { pintarAlertas(lista); $('alTodasCaja').appendChild(el('div', 'alSub', 'Guardado solo en este dispositivo')); } else $('vAlertas').classList.remove('abierta');
+      } }));
+    };
     $('vAlertas').classList.add('abierta'); $('vAlertas').scrollTop = 0;
+  }
+  // bloque de la ficha: aviso dorado + botones, y la revision guardada (con "Cambiar motivo")
+  function bloqueMerc(det, id) {
+    const caja = el('div', 'revCaja'); det.appendChild(caja);
+    const pintar = () => {
+      caja.textContent = ''; const alM = alertaMerc(id), rev = revis[id];
+      if (alM && !revisVigente(rev, alM.p)) {
+        caja.appendChild(el('div', 'avisoMerc', '📈 Subió en el mercado: tu valor ' + fmt(alM.valor) + ' → ' + fmt(alM.p) + ' en el mercado (+' + alM.pct + ' %). Cámbialo a mano si estás de acuerdo.'));
+        if (rev) caja.appendChild(el('div', 'alSub alPrev', notaPrevia(rev)));
+        const acc = el('div', 'alAcc'), bSubir = el('button', 'btnVerde', 'Subir mi valor a ' + fmt(alM.p)), bMant = el('button', '', 'Mantener mi precio'), zona = el('div'); bSubir.type = bMant.type = 'button'; if (soloManual(id)) { acc.append(bMant); caja.appendChild(el('div', 'alSub', 'Cambia el valor a mano en su pestaña')); } else acc.append(bSubir, bMant);
+        bSubir.onclick = async () => { bSubir.disabled = bMant.disabled = true; try { const deshacer = await aceptarPrecio(alM); toastValor('Listo: tu valor ahora es ' + fmt(alM.p) + '.', deshacer); } catch (err) { bSubir.disabled = bMant.disabled = false; toastValor('No se cambió el valor: ' + err.message); } };
+        let panel = null;
+        bMant.onclick = () => { if (panel) { panel.remove(); panel = null; return; } panel = panelMotivo({ cancelar: () => { panel.remove(); panel = null; }, guardar: async m => { const ok = await guardarRevision(id, alM.p, alM.valor, m); pintar(); if (!ok) caja.appendChild(el('div', 'alSub', 'Guardado solo en este dispositivo')); } }); zona.appendChild(panel); };
+        caja.append(acc, zona);
+      }
+      if (rev) {
+        renglon(caja, 'Revisión de precio', fecha(rev.fecha) + ': mantuviste ' + (rev.valor > 0 ? fmt(rev.valor) : 'tu valor') + ' (mercado ' + fmt(rev.p) + ').' + (rev.motivo ? ' Motivo: ' + rev.motivo : ''));
+        const fila = caja.lastChild, cambiar = el('button', 'ofLink', 'Cambiar motivo'); cambiar.type = 'button'; fila.append(' ', cambiar);
+        let panel = null;
+        cambiar.onclick = () => { if (panel) { panel.remove(); panel = null; return; } panel = panelMotivo({ inicial: rev.motivo || '', cancelar: () => { panel.remove(); panel = null; }, guardar: async m => { const ok = await guardarRevision(id, rev.p, rev.valor, m); pintar(); if (!ok) caja.appendChild(el('div', 'alSub', 'Guardado solo en este dispositivo')); } }); caja.appendChild(panel); };
+      }
+    };
+    pintar();
   }
   $('alCerrar').onclick = () => $('vAlertas').classList.remove('abierta');
   $('vAlertas').addEventListener('mousedown', e => { if (e.target === $('vAlertas')) $('vAlertas').classList.remove('abierta'); });
@@ -2493,8 +2624,15 @@
   async function cargarMercado() { // una sola vez por visita; si algo falla no se muestra nada
     if (mercadoPedido || !conectado()) return; mercadoPedido = true;
     try {
-      const r = await fetch(API + '/mercado', { cache: 'no-store', headers: { Authorization: 'Bearer ' + ses.sesion } });
+      const cab = { Authorization: 'Bearer ' + ses.sesion };
+      const [r, rr] = await Promise.all([fetch(API + '/mercado', { cache: 'no-store', headers: cab }), fetch(API + '/mercado-revisiones', { cache: 'no-store', headers: cab }).catch(() => null)]);
       if (!r.ok) return;
+      let srv = {}; try { if (rr && rr.ok) { const s = await rr.json(); if (s && typeof s === 'object') srv = s; } } catch (e) {}
+      migrarVistasMerc();
+      const unidas = Object.assign({}, srv); for (const id in revis) if (!unidas[id] || String(revis[id].fecha) > String(unidas[id].fecha)) unidas[id] = revis[id]; // gana la mas reciente
+      const subir = Object.keys(revis).filter(id => !srv[id] || String(revis[id].fecha) > String(srv[id].fecha) || revis[id].motivo !== srv[id].motivo && String(revis[id].fecha) >= String(srv[id].fecha)); // solo locales o mas nuevas
+      revis = unidas; guardarRevisLocal();
+      (async () => { for (const id of subir) { const x = revis[id]; if (!x || !(x.valor >= 0) || typeof x.p !== 'number') continue; try { const rp = await fetch(API + '/mercado-revisiones', { method: 'PUT', headers: { Authorization: 'Bearer ' + ses.sesion, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, p: x.p, valor: x.valor, motivo: x.motivo || '' }) }); if (!rp.ok) break; } catch (e) { break; } } })(); // sin bloquear la ventana
       const j = await r.json(); mercadoPP = j && j.porPieza && typeof j.porPieza === 'object' ? j.porPieza : {};
       actualizarPastillaMerc();
       const nuevas = sinVerMerc(alertasMerc()); if (nuevas.length) pintarAlertas(nuevas);

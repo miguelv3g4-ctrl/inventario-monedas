@@ -21,11 +21,11 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 | `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |
 | `precios.html` | precios sugeridos para poner a la colección |
 | `mercado.html` | «Mercado numismático»: dashboard de precios de los grupos de WhatsApp; datos del Worker `GET /mercado` (KV `mercado.json`) |
-| `worker/index.js` | Worker `inventario-monedas-api`: `/entrar`, `/datos`, `/privado/<x>.jpg`, `/mercado`, testamento. Secretos: USUARIO, CLAVE, FIRMA, GITHUB_TOKEN |
+| `worker/index.js` | Worker `inventario-monedas-api`: `/entrar`, `/datos`, `/privado/<x>.jpg`, `/mercado`, `/mercado-revisiones` (GET/PUT, KV `mercado-revisiones.json`), testamento. Secretos: USUARIO, CLAVE, FIRMA, GITHUB_TOKEN |
 | `herramientas/` | `mapa.js` → `MAPA.txt` (ubicar piezas), `sugerir-precios.js`, `sinprecio.js` |
 
 ## Datos del mercado
-`C:\Users\Miguel Vega\Documents\Numismatica-CR`: `precios_numismatica_cr.csv`/`.xlsx`, `estado.json` (última lectura por grupo), `generar_dashboard.ps1` (dashboard local + llama `subir_mercado.js`, que sube `mercado.json` al KV). Alertas: `mercado-mapa.json` ({descripción: [ids]}) empareja ofertas con piezas; `subir_mercado.js` calcula `porPieza` (mediana 90 días) y `pendientes`; `emparejar_pendientes.js` lista lo sin emparejar, baja `piezas_inventario.txt` y mezcla con `--agregar`.
+`C:\Users\Miguel Vega\Documents\Numismatica-CR`: `precios_numismatica_cr.csv`/`.xlsx`, `estado.json` (última lectura por grupo), `generar_dashboard.ps1` (dashboard local + llama `subir_mercado.js`, que sube `mercado.json` al KV). Alertas: en la ventana y la ficha, «Subir mi valor a ₡Y» (usa el guardado normal de `/datos`, con «Deshacer») o «Mantener mi precio» con motivo de un toque; los motivos van a `/mercado-revisiones` (KV privado, nunca datos.json; copia en localStorage `alertasMercadoRevisiones`). `mercado-mapa.json` ({descripción: [ids]}) empareja ofertas con piezas; `subir_mercado.js` calcula `porPieza` (mediana 90 días) y `pendientes`; `emparejar_pendientes.js` lista lo sin emparejar, baja `piezas_inventario.txt` y mezcla con `--agregar`.
 
 ## Probar y publicar
 - `node <scratchpad>/prueba-dom/probar.js <repo>` → «errores: ninguno».

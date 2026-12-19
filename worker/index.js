@@ -95,6 +95,27 @@ export default {
         return new Response(m, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
       }
 
+      // revisiones de precio: cuando Miguel decide mantener su valor y por que (solo almacen privado, nunca datos.json)
+      if (ruta === '/mercado-revisiones') {
+        if (!env.INVENTARIO_PRIVADO) return json({ error: 'Falta el almacén privado.' }, 503);
+        const leer = async () => { try { const t = await env.INVENTARIO_PRIVADO.get('mercado-revisiones.json'); const o = t ? JSON.parse(t) : {}; return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+        if (req.method === 'GET') return json(await leer());
+        if (req.method === 'PUT') {
+          const c = await req.json().catch(() => null);
+          if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !/^[\w.\-]{1,120}$/.test(c.id)) return json({ error: 'Falta el id de la pieza.' }, 400);
+          const obj = await leer();
+          if (c.borrar === true && c.motivo === null) { delete obj[c.id]; }
+          else {
+            if (typeof c.p !== 'number' || !isFinite(c.p) || c.p < 0 || typeof c.valor !== 'number' || !isFinite(c.valor) || c.valor < 0) return json({ error: 'Precio o valor inválido.' }, 400);
+            if (c.motivo !== undefined && typeof c.motivo !== 'string') return json({ error: 'El motivo debe ser texto.' }, 400);
+            obj[c.id] = { p: c.p, valor: c.valor, motivo: String(c.motivo || '').trim().slice(0, 500), fecha: new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Costa_Rica' }) };
+          }
+          await env.INVENTARIO_PRIVADO.put('mercado-revisiones.json', JSON.stringify(obj));
+          return json(obj);
+        }
+        return json({ error: 'Método no permitido' }, 405);
+      }
+
       // imagenes privadas (capturas de catalogo): solo con sesion, nunca en el repositorio publico
       const mp = /^\/privado\/([A-Za-z0-9_-]{1,80}\.jpg)$/.exec(ruta);
       if (mp && req.method === 'GET') {
