@@ -15,7 +15,7 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 ## Archivos
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | toda la app (~3500 líneas): portada con clave (~2650), menú (~892), secciones, fichas, visor 3D CSS, `api()` (~1219), privados `ponerRef` (~1170) |
+| `index.html` | toda la app (~3500 líneas): portada con clave (~2650), menú (~892), secciones, fichas, visor 3D CSS, `api()` (~1219), privados `ponerRef` (~1170), alertas de subida de precio del mercado (`mercadoPP`, `alertasMerc`, ventana `vAlertas`; el valor se cambia siempre a mano) |
 | `datos.json` | `otras` (tarjetas: id, nombre, categoria, seccion) y `piezas[id]` (tengo, fotos, notas, valor, costo, caras3d, medida3d…). Sangría de 1 espacio |
 | `hoja.js` | hoja de conmemorativas del nuevo cono (no se toca) |
 | `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |
@@ -25,7 +25,7 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 | `herramientas/` | `mapa.js` → `MAPA.txt` (ubicar piezas), `sugerir-precios.js`, `sinprecio.js` |
 
 ## Datos del mercado
-`C:\Users\Miguel Vega\Documents\Numismatica-CR`: `precios_numismatica_cr.csv`/`.xlsx`, `estado.json` (última lectura por grupo), `generar_dashboard.ps1` (dashboard local + llama `subir_mercado.js`, que sube `mercado.json` al KV).
+`C:\Users\Miguel Vega\Documents\Numismatica-CR`: `precios_numismatica_cr.csv`/`.xlsx`, `estado.json` (última lectura por grupo), `generar_dashboard.ps1` (dashboard local + llama `subir_mercado.js`, que sube `mercado.json` al KV). Alertas: `mercado-mapa.json` ({descripción: [ids]}) empareja ofertas con piezas; `subir_mercado.js` calcula `porPieza` (mediana 90 días) y `pendientes`; `emparejar_pendientes.js` lista lo sin emparejar, baja `piezas_inventario.txt` y mezcla con `--agregar`.
 
 ## Probar y publicar
 - `node <scratchpad>/prueba-dom/probar.js <repo>` → «errores: ninguno».
