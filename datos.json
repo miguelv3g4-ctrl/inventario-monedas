@@ -2007,14 +2007,14 @@
    "tengo": true,
    "notas": "Material: Plata (0,900) · Peso: 1,00 g · Diámetro: 14,20 mm · Canto: Estriado\nFuente: Excel monedas costa rica, hoja \"5 centimos\".\nPrecio revendedor\nCartón de colección: hecho igual al de mi álbum (video del 29/11/2026), con la moneda dentro.",
    "costo": 4500,
-   "valor": 4500,
+   "valor": 6000,
    "km": "KM# 145",
    "fo": "FO# 11458",
    "fotosCompra": [
     "privado:km-KM145.jpg"
    ],
-   "fechaValor": "2026-11-20",
-   "fuenteValor": "Precio revendedor",
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)",
    "variantes": [
     {
      "nombre": "Normal",
