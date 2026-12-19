@@ -13100,7 +13100,7 @@
    "tengo": true,
    "notas": "Material: 0.750 Plata · Peso: 12.5 · Diámetro: 31mm\nPor confirmar si la tengo (la hoja de centavos no lo dice).\nFuente: Excel monedas costa rica, hoja \"centavos\".\nDiseño de arbolito (encina), 1864-1875. Valor de mercado entre ₡35 000 y ₡50 000 según la denominación.",
    "costo": 30000,
-   "valor": 65000,
+   "valor": 95000,
    "km": "KM# 112",
    "fo": "FO# 11438",
    "variantes": [
@@ -13136,12 +13136,13 @@
     "reversoAnterior": "fotos-3d/m-O-xd374888f5-v2.webp",
     "fuenteReverso": "Foto de internet (PCGS, 50 centavos 1875)"
    },
-   "fechaValor": "2026-12-01",
+   "fechaValor": "2026-12-19",
    "fotos": [
     "O-xd374888f5-propia-1.jpg",
     "O-xd374888f5-propia-2.jpg"
    ],
-   "cantidad": 1
+   "cantidad": 1,
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "O-xb997f5c30": {
    "tengo": false,
