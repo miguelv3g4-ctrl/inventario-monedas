@@ -1070,7 +1070,7 @@
   "M9": {
    "tengo": true,
    "producto": "75 años abolición del ejército. Serie 1020 y 1002/5600",
-   "valor": 50000,
+   "valor": 62500,
    "costo": 12883,
    "fotos": [
     "75-anos-abolicion-del-ejercito-serie-1020-y-1002-5.jpg",
@@ -1086,7 +1086,9 @@
    "fechaCompra": "2023-12-04",
    "origen": "Banco Central de Costa Rica (emisión)",
    "km": "KM# 243",
-   "fo": "FO# 21442"
+   "fo": "FO# 21442",
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "M10": {
    "tengo": true,
