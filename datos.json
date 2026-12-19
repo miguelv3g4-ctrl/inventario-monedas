@@ -21243,9 +21243,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwr": {
    "tengo": true,
@@ -21267,17 +21267,19 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkws": {
    "tengo": true,
    "anio": 1899,
-   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de el certificado de plata de 1899 con el águila sobre la bandera, y Lincoln y Grant abajo. Atrás tiene el dibujo verde de «Silver Certificate».\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1899; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
+   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de el certificado de plata de 1899 con el águila sobre la bandera, y Lincoln y Grant abajo. Atrás tiene el dibujo verde de «Silver Certificate».\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1899; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nHay 2 en la colección (uno repetido).\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
    "fotos": [
     "fantasia-oro-220.jpg",
-    "fantasia-oro-225.jpg"
+    "fantasia-oro-225.jpg",
+    "fantasia-oro-233.jpg",
+    "fantasia-oro-232.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-fant-O-xmxo2qkws-a.jpg",
@@ -21291,9 +21293,10 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)",
+   "cantidad": 2
   },
   "O-xmxo2qkwt": {
    "tengo": true,
@@ -21315,9 +21318,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwu": {
    "tengo": true,
@@ -21339,9 +21342,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwv": {
    "tengo": true,
@@ -21363,9 +21366,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkww": {
    "tengo": true,
@@ -21387,9 +21390,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwx": {
    "tengo": true,
@@ -21411,9 +21414,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwy": {
    "tengo": true,
@@ -21435,9 +21438,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkwz": {
    "tengo": true,
@@ -21459,9 +21462,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx0": {
    "tengo": true,
@@ -21483,9 +21486,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx1": {
    "tengo": true,
@@ -21507,9 +21510,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx2": {
    "tengo": true,
@@ -21531,9 +21534,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx3": {
    "tengo": true,
@@ -21555,9 +21558,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx4": {
    "tengo": true,
@@ -21581,9 +21584,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx5": {
    "tengo": true,
@@ -21607,9 +21610,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx6": {
    "tengo": true,
@@ -21633,9 +21636,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx7": {
    "tengo": true,
@@ -21659,9 +21662,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx8": {
    "tengo": true,
@@ -21685,9 +21688,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkx9": {
    "tengo": true,
@@ -21711,9 +21714,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxa": {
    "tengo": true,
@@ -21735,9 +21738,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxb": {
    "tengo": true,
@@ -21759,9 +21762,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxc": {
    "tengo": true,
@@ -21783,17 +21786,19 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxd": {
    "tengo": true,
    "anio": 1928,
-   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de un certificado de oro de 1928 con Benjamin Franklin. Atrás tiene el Salón de la Independencia.\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1928; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
+   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de un certificado de oro de 1928 con Benjamin Franklin. Atrás tiene el Salón de la Independencia.\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1928; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nHay 2 en la colección (uno repetido).\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
    "fotos": [
     "fantasia-oro-223.jpg",
-    "fantasia-oro-230.jpg"
+    "fantasia-oro-230.jpg",
+    "fantasia-oro-233.jpg",
+    "fantasia-oro-232.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-fant-O-xmxo2qkxd-a.jpg",
@@ -21807,9 +21812,10 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)",
+   "cantidad": 2
   },
   "O-xmxo2qkxe": {
    "tengo": true,
@@ -21831,9 +21837,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxf": {
    "tengo": true,
@@ -21855,9 +21861,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxg": {
    "tengo": true,
@@ -21879,17 +21885,19 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxh": {
    "tengo": true,
    "anio": 1928,
-   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de un certificado de oro de 1928 con Grover Cleveland. Atrás tiene «One Thousand Dollars» en el centro.\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1928; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
+   "notas": "Billete de fantasía en lámina dorada (abajo dice «24K GOLD»): es una copia de recuerdo de un certificado de oro de 1928 con Grover Cleveland. Atrás tiene «One Thousand Dollars» en el centro.\nNo es dinero de verdad: es una pieza decorativa de plástico con una capa muy fina de color oro. Los números como «WR999999» o «GOLD999999» son de adorno.\n¿Por qué es especial? Copia un billete antiguo de Estados Unidos del 1928; los de verdad hoy son muy caros, por eso hacen estas copias doradas para coleccionar.\nHay 2 en la colección (uno repetido).\nFotos propias (14/12/2026): la foto de los frentes y la de los reversos de esta familia. El 3D usa imágenes de vendedores en alta definición (privadas).",
    "fotos": [
     "fantasia-oro-223.jpg",
-    "fantasia-oro-230.jpg"
+    "fantasia-oro-230.jpg",
+    "fantasia-oro-233.jpg",
+    "fantasia-oro-232.jpg"
    ],
    "caras3d": {
     "anverso": "privado:b3d-fant-O-xmxo2qkxh-a.jpg",
@@ -21903,9 +21911,10 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)",
+   "cantidad": 2
   },
   "O-xmxo2qkxi": {
    "tengo": true,
@@ -21928,9 +21937,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxj": {
    "tengo": true,
@@ -21953,9 +21962,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxk": {
    "tengo": true,
@@ -21978,9 +21987,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxl": {
    "tengo": true,
@@ -22003,9 +22012,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   },
   "O-xmxo2qkxm": {
    "tengo": true,
@@ -22027,9 +22036,9 @@
    },
    "valor": 1500,
    "fechaValor": "2026-12-14",
-   "fuenteValor": "Precio puesto por Miguel: al detalle cuestan ₡1500 cada uno",
-   "costo": 1389,
-   "origen": "Lote de 36 billetes dorados (33 distintos y 3 repetidos) por ₡50 000, unos ₡1389 cada uno"
+   "fuenteValor": "Precio puesto por Miguel: se vende a ₡1500 cada uno",
+   "costo": 1000,
+   "origen": "Comprado a ₡1000 cada uno (lote de 36 billetes dorados: 33 distintos y 3 repetidos)"
   }
  },
  "sueltas": {},
