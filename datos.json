@@ -14482,8 +14482,9 @@
    "fotosCompra": [
     "O-x977278c81-billete-1.jpg"
    ],
-   "valor": 20000,
-   "fechaValor": "2026-12-02"
+   "valor": 27250,
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "O-msacfccd037": {
    "tengo": true,
