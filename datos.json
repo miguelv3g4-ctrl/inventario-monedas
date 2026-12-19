@@ -15260,15 +15260,15 @@
   },
   "C14": {
    "tengo": true,
-   "fechaValor": "2026-11-18",
-   "fuenteValor": "mercado numismatico",
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)",
    "costo": 25000,
    "fechaCompra": "2021-09-01",
    "origen": "Banco Central de Costa Rica (emisión)",
    "notas": "Fecha y precio de emisión según \"Programa de salida de las monedas del nuevo cono monetario\" (guía de Reyner Alpízar Medina); fecha: setiembre 2021 (el PDF no da el día).",
    "km": "KM# 241",
    "fo": "FO# 20094",
-   "valor": 300000
+   "valor": 350000
   },
   "H14": {
    "fechaCompra": "2023-08-01",
