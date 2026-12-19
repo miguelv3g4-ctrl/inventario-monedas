@@ -33,5 +33,5 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 - Publicar: pull --rebase, commit en español con Co-Authored-By, push a `main`.
 
 ## Pendientes
-- La lectura diaria de WhatsApp falla desde el 5-dic-2026: la corrida programada no puede aprobar el acceso a la app de WhatsApp.
+- Lectura diaria de WhatsApp: del 5 al 19-dic falló (la app de Windows pedía aprobación). Desde el 19-dic vuelve a WhatsApp Web en Chrome, que corre sola; Chrome debe estar abierto a las 7:10 p. m.
 - Precios de los billetes de EE. UU.; combo de los ₡20 000 papel serie A.
