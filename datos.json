@@ -9906,7 +9906,7 @@
     "privado:manati1974-proof-reverso.jpg",
     "privado:manati1974-proof-escudo.jpg"
    ],
-   "valor": 90000,
+   "valor": 110000,
    "costo": 90000,
    "caras3d": {
     "escudo": "privado:cara3d-O-x6907c6691-escudo.jpg",
@@ -9920,7 +9920,9 @@
     "grosor3d": 2.44,
     "metal": "plata (0,925)",
     "fuente": "Numista N# 17166 (KM 201a): 42 mm, 35 g, plata 0,925, canto estriado. Fotos de Numista. grosor3d = peso / (densidad × área)."
-   }
+   },
+   "fechaValor": "2026-12-19",
+   "fuenteValor": "Precio de mercado aceptado por Miguel (19/12/2026)"
   },
   "O-x322208290": {
    "tengo": true,
