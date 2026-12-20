@@ -125,7 +125,7 @@ select{font:inherit;background:#0d0b06;color:var(--tx);border:1px solid var(--ln
 
     <section>
       <h2>Suministros: ¿cuándo conviene comprar?</h2>
-      <p class="mu">Precio de los acrílicos y estuches vacíos (con su cápsula, sin moneda). Mira si va subiendo o bajando para comprar cuando estén baratos.</p>
+      <p class="mu">Precio de los acrílicos y estuches vacíos (con su cápsula, sin moneda) y de los coleccionadores vacíos. Recién salidos los revendedores los venden más caros y con el tiempo bajan. Mira si va subiendo o bajando para comprar cuando estén baratos.</p>
       <div id="suministros"></div>
     </section>
 
@@ -612,9 +612,9 @@ function buscar() {
   activarTips(cont, pts);
 }
 
-// ---------- Suministros: acrílicos y estuches vacíos ----------
+// ---------- Suministros: acrílicos, estuches y coleccionadores vacíos ----------
 function pintarSuministros(PS) {
-  const cont = $('suministros'), claves = [['SUM-acrilico', 'Acrílico vacío con cápsula'], ['SUM-estuche', 'Estuche vacío']];
+  const cont = $('suministros'), NOMSUM = { 'SUM-acrilico': 'Acrílico vacío con cápsula', 'SUM-estuche': 'Estuche vacío', 'SUM-coleccionador-fauna': 'Coleccionador vacío · Fauna (50 colones)', 'SUM-coleccionador-hitos': 'Coleccionador vacío · Hitos de la historia (500 colones)', 'SUM-coleccionador-provincias': 'Coleccionador vacío · Provincias (25 colones)', 'SUM-coleccionador-patrimonio': 'Coleccionador vacío · Patrimonio (100 colones)' }, claves = Object.keys(PS || {}).sort().map(k => [k, NOMSUM[k] || k.replace(/^SUM-/, '').replace(/-/g, ' ')]);
   cont.innerHTML = '';
   let hay = false;
   claves.forEach(([k, nombre]) => {
