@@ -2535,8 +2535,20 @@
     const m = tabs ? valorT(p) : (p.seccion === 'ms-sueltas' || r.valorCirculada) ? valorU(p) : v * (bonoFirmas(p) || 1);
     return m > 0 ? Math.round(m) : null;
   };
+  // serie especial (serie alta, baja, radar, consecutivos): vale mas y no se compara con las ofertas del mercado (son de series normales)
+  const serieEspecial = id => { const n = reg(id).notas, m = typeof n === 'string' && /series?\s+especial(?:es)?\s*[:,]?\s*([^.\n]*)/i.exec(n); return m ? (m[1].trim() || 'serie especial') : null; };
+  // valor aumentado (serie especial, combo de todas las series, otra firma, pestañas de precio): no se compara con las ofertas normales del mercado
+  const motivoAumento = id => {
+    const e = serieEspecial(id); if (e) return 'serie especial: ' + e;
+    const p = base[id]; if (!p) return null;
+    const x = extrasBillete(p); if (x.series) return 'colección completa'; if (x.firmas) return 'otra firma';
+    if ((reg(id).variantes || []).some(v => typeof v.valor === 'number' || v.estadoMS)) return 'valores por pestaña';
+    return null;
+  };
+  const textoAumento = id => { const m = motivoAumento(id); return m ? '★ Valor aumentado (' + m + '): no se compara con las ofertas normales del mercado.' : ''; };
   function alertaMerc(id) { // datos de la alerta si el mercado esta mas de 10 % arriba del valor puesto; si no, null
     const m = mercadoPP[id], v = valorPieza(id);
+    if (motivoAumento(id)) return null;
     if (!m || !(m.p > 0) || !(m.n > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(m.p > v * 1.10)) return null;
     const subida = m.p - v; return { id, valor: v, p: m.p, subida, pct: Math.round(100 * subida / v), n: m.n, ult: m.ult };
   }
@@ -2601,6 +2613,7 @@
     const caja = el('div', 'revCaja'); det.appendChild(caja);
     const pintar = () => {
       caja.textContent = ''; const alM = alertaMerc(id), rev = revis[id];
+      if (mercadoPP[id] && mercadoPP[id].p > 0 && motivoAumento(id)) caja.appendChild(el('div', 'avisoMerc', textoAumento(id)));
       if (alM && !revisVigente(rev, alM.p)) {
         caja.appendChild(el('div', 'avisoMerc', '📈 Subió en el mercado: tu valor ' + fmt(alM.valor) + ' → ' + fmt(alM.p) + ' en el mercado (+' + alM.pct + ' %). Cámbialo a mano si estás de acuerdo.'));
         if (rev) caja.appendChild(el('div', 'alSub alPrev', notaPrevia(rev)));

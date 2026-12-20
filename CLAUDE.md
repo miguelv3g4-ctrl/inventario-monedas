@@ -15,7 +15,7 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 ## Archivos
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | toda la app (~3500 líneas): portada con clave (~2650), menú (~892), secciones, fichas, visor 3D CSS, `api()` (~1219), privados `ponerRef` (~1170), alertas de subida de precio del mercado (`mercadoPP`, `alertasMerc`, ventana `vAlertas`; el valor se cambia siempre a mano) |
+| `index.html` | toda la app (~3500 líneas): portada con clave (~2650), menú (~892), secciones, fichas, visor 3D CSS, `api()` (~1219), privados `ponerRef` (~1170), alertas de subida de precio del mercado (`mercadoPP`, `alertasMerc`, ventana `vAlertas`; el valor se cambia siempre a mano; piezas con valor aumentado —serie especial, combo, otra firma, pestañas con precio: `motivoAumento`— no se comparan) |
 | `datos.json` | `otras` (tarjetas: id, nombre, categoria, seccion) y `piezas[id]` (tengo, fotos, notas, valor, costo, caras3d, medida3d…). Sangría de 1 espacio |
 | `hoja.js` | hoja de conmemorativas del nuevo cono (no se toca) |
 | `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |

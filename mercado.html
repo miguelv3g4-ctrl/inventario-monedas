@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Sego
 .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px}
 h1{font-size:21px;margin:4px 0;color:var(--or)}
 a{color:var(--or)}
-.mu{color:var(--mu);font-size:13px}.mal{color:var(--mal)}
+.mu{color:var(--mu);font-size:13px}.esp{display:inline-block;background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin:2px 0}.mal{color:var(--mal)}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 button,input{font:inherit;border-radius:6px;padding:8px 12px}
 button{background:var(--or);color:#2a2000;border:0;font-weight:600;cursor:pointer}
@@ -193,7 +193,7 @@ const lunes = dn => dn - ((dn + 3) % 7);            // el día 0 (1970-01-01) fu
 const mediana = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const prom = a => a.reduce((x, y) => x + y, 0) / a.length;
 
-let PP = {}, FILAS = [], NOMBRES = {}, VALORES = {}, NOTAS = {}, TARJ = [], filtro = 'todas', armado = false;
+let PP = {}, FILAS = [], NOMBRES = {}, VALORES = {}, NOTAS = {}, ESPECIAL = {}, TARJ = [], filtro = 'todas', armado = false;
 
 // ---------- Estado de cada oferta: Certificado, Nuevo (UNC), Usado, Estado no dicho ----------
 const ESTADOS = { cert: { n: 'Certificado', c: '#8ab4ff' }, unc: { n: 'Nuevo (UNC)', c: '#ffd966' }, usado: { n: 'Usado', c: '#e0a35a' }, nd: { n: 'Estado no dicho', c: '#a89c7c' } };
@@ -371,6 +371,12 @@ const flecha = tr => tr.tipo === 'sube' ? '<span class="up">▲ +' + tr.pct.toFi
 const flechaO = o => o.confiable ? flecha(o.tr) : flecha(o.tr).replace(/class="(up|down|flat)"/, 'class="nc"');
 const etiqNC = o => o.confiable ? '' : ' <span class="ncet">' + esc(o.motivoNC) + '</span>';
 
+// Valor aumentado (serie especial): no se compara con las ofertas normales
+function bloqueEsp(o) {
+  const t = ESPECIAL[o.id]; if (!t) return '';
+  return '<div class="espb"><span class="esp">★ Valor aumentado (serie especial: ' + esc(t) + '): no se compara con las ofertas normales del mercado.</span></div>';
+}
+
 function armarPiezas() {
   TARJ = [];
   for (const [id, r] of Object.entries(PP)) {
@@ -388,7 +394,7 @@ function armarPiezas() {
     const med = mediana(ptsG.map(x => x.p));
     const semsG = new Set(ptsG.map(x => lunes(diaNum(partes(x.f))))).size, psG = ptsG.map(x => x.p);
     const motivoNC = ptsG.length < MIN_OFERTAS || semsG < 2 ? 'Pocos datos: no confiable' : Math.max(...psG) / Math.min(...psG) > 6 ? 'Precios muy dispares: no confiable' : '';
-    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, alerta: !!valorOk && med > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
+    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, alerta: !ESPECIAL[id] && !!valorOk && med > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
   }
   TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
 }
@@ -403,11 +409,11 @@ function pintarTarjetas() {
   $('cuenta').textContent = 'Mostrando ' + arr.length + ' de ' + TARJ.length + ' piezas';
   $('tarjetas').innerHTML = arr.length ? arr.map(o =>
     '<div class="pz' + (o.alerta ? ' alerta' : '') + '" tabindex="0" role="button" data-id="' + esc(o.id) + '">' +
-    '<div class="nom">' + esc(o.nombre) + '</div>' + spark(o) + fechasTarj(o) +
+    '<div class="nom">' + esc(o.nombre) + '</div>' + bloqueEsp(o) + spark(o) + fechasTarj(o) +
     '<div class="ult">' + fmt(o.ult.p) + ' <small>el ' + esc(corta(o.ult.f)) + '</small></div>' +
     '<div class="fl"><span>' + o.pts.length + (o.pts.length === 1 ? ' oferta' : ' ofertas') + '</span>' + flechaO(o) + '</div>' +
     '<div class="tv cmp' + (o.confiable ? '' : ' nc') + '">Comparando: ' + esc(ESTADOS[o.est].n) + ', ' + o.ptsG.length + (o.ptsG.length === 1 ? ' oferta' : ' ofertas') + etiqNC(o) + '</div>' +
-    (o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.alerta ? ' · <span class="ins">En alerta</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
+    (ESPECIAL[o.id] ? '' : o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.alerta ? ' · <span class="ins">En alerta</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
     '</div>').join('') : '<div class="vacio">Ninguna pieza cumple ese filtro todavía.</div>';
 }
 
@@ -503,10 +509,10 @@ function pintarPieza(id, est) {
   if (!o) { cont.innerHTML = '<div class="vacio">Elige una pieza.</div>'; return; }
   est = est || 'todos';
   const pts = filtrarEst(o, est), ps = pts.map(x => x.p), ult = pts[pts.length - 1], sm = smEst(o, est);
-  cont.innerHTML = chipsEstado(o, est) +
+  cont.innerHTML = bloqueEsp(o) + chipsEstado(o, est) +
     '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Última oferta: <b>' + fmt(ult.p) + '</b> el ' + esc(corta(ult.f)) + '</span><span>Mediana: <b>' + fmt(mediana(ps)) + '</b></span>' +
     '<span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span></div>' +
-    graficaGrande(pts, o.valorOk, sm) +
+    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
     '<button type="button" id="verTodas" data-id="' + esc(o.id) + '">Ver todas sus ofertas</button>';
   activarTips(cont, pts, sm);
@@ -561,11 +567,11 @@ function abrirDetalle(id, est, quieto) {
     '<div class="cab"><div><h3>' + esc(o.nombre) + '</h3>' +
     '<div class="actual">' + fmt(o.ult.p) + ' <span class="mu">última oferta (' + esc(ESTADOS[o.est].n) + '), ' + esc(corta(o.ult.f)) + '</span></div></div>' +
     '<button type="button" class="cerrar" id="cerrar">Cerrar</button></div>' +
-    chipsEstado(o, est) +
+    bloqueEsp(o) + chipsEstado(o, est) +
     '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Mediana del mercado: <b>' + fmt(mediana(ps)) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span>' +
     '<span>Ofertas: <b>' + pts.length + '</b> en ' + grupos + ' grupo(s)</span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span>' +
-    (o.valorOk ? '<span>Tu valor: <b>' + fmt(o.valorOk) + '</b>' + (o.alerta ? ' · <span class="ins" style="background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px">En alerta: el mercado pide más</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</span>' : '') + '</div>' +
-    graficaGrande(pts, o.valorOk, sm) +
+    (o.valorOk && !ESPECIAL[o.id] ? '<span>Tu valor: <b>' + fmt(o.valorOk) + '</b>' + (o.alerta ? ' · <span class="ins" style="background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px">En alerta: el mercado pide más</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</span>' : '') + '</div>' +
+    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
     tablaOfertas(pts, sm);
   activarTips(cont, pts, sm);
@@ -717,7 +723,7 @@ function construir(DATA) {
 
 // Nombres y valores de tus piezas (públicos): datos.json y hoja.js. Si fallan, se usa el código de la pieza.
 async function cargarNombres() {
-  NOMBRES = {}; VALORES = {}; NOTAS = {};
+  NOMBRES = {}; VALORES = {}; NOTAS = {}; ESPECIAL = {};
   try {
     const r = await fetch('datos.json', { cache: 'no-store' });
     if (r.ok) {
@@ -735,6 +741,8 @@ async function cargarNombres() {
       hp.forEach(x => { if (x && x.id) NOMBRES[x.id] = (x.tipo ? x.tipo + ' · ' : '') + x.moneda + (x.anio ? ' ' + x.anio : '') + (x.serie ? ' · Serie ' + x.serie + (x.tiraje ? ' de ' + x.tiraje : '') : ''); });
     }
   } catch (e) {}
+  // series especiales: por las notas de la pieza
+  Object.entries(NOTAS).forEach(([id, n]) => { const m = typeof n === 'string' && /series?\s+especial(?:es)?\s*[:,]?\s*([^.\n]*)/i.exec(n); if (m) ESPECIAL[id] = m[1].trim() || 'serie especial'; });
 }
 
 async function cargar() {
