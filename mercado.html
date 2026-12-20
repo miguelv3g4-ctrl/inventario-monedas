@@ -150,7 +150,7 @@ select{font:inherit;background:#0d0b06;color:var(--tx);border:1px solid var(--ln
       <div class="card" id="resultado"><div class="vacio">Escribe arriba lo que quieres buscar.</div></div>
     </section>
 
-    <div class="nota">Son precios pedidos por los vendedores en los grupos de WhatsApp, no precios de venta cerrada. La flecha compara el promedio de la última semana con datos contra el de la primera semana con datos de esa pieza (si todo cae en una sola semana, compara el último día contra el primero). «Tu valor» es el que tienes anotado en el inventario; una pieza queda «en alerta» cuando su mediana en el mercado supera tu valor por más de 10 %. Cada oferta se clasifica por lo que dice su descripción: «Certificado» (PMG, PCGS, NGC, ANACS o ICG), «Nuevo (UNC)» (sin circular, flor de cuño, proof, BU…), «Usado» (circulada, buen estado, VF, XF…) o «Estado no dicho». Las subidas y bajadas se calculan comparando solo ofertas del mismo estado. Lo que sale en rojo tiene pocos datos todavía (menos de 10 piezas en la semana, o menos de 3 ofertas del mismo estado, todas de una sola semana, o precios que van de uno a más de seis veces otro): tómalo con cuidado. El «índice del mercado» pone en 100 la primera semana que anotamos y muestra, semana a semana, cuánto cambió en general (comparando cada semana con la anterior usando las mismas piezas).</div>
+    <div class="nota">Son precios pedidos por los vendedores en los grupos de WhatsApp, no precios de venta cerrada. La flecha compara el promedio de la última semana con datos contra el de la primera semana con datos de esa pieza (si todo cae en una sola semana, compara el último día contra el primero). «Tu valor» es el que tienes anotado en el inventario; una pieza queda «en alerta» cuando su mediana en el mercado supera tu valor por más de 10 %. Cada oferta se clasifica por lo que dice su descripción: «Certificado» (PMG, PCGS, NGC, ANACS o ICG), «Nuevo (UNC)» (sin circular, flor de cuño, proof, BU…), «Usado» (circulada, buen estado, VF, XF…) o «Estado no dicho». Las subidas y bajadas se calculan comparando solo ofertas del mismo estado. Lo que sale en rojo tiene pocos datos todavía (menos de 10 piezas en la semana, o menos de 3 ofertas del mismo estado, todas de una sola semana, o precios que van de uno a más de seis veces otro): tómalo con cuidado. El «índice del mercado» pone en 100 la primera semana que anotamos y muestra, semana a semana, cuánto cambió en general (comparando cada semana con la anterior usando las mismas piezas). Un acrílico o estuche que se ofrece por menos de lo que costaba en el Museo casi seguro viene sin la moneda (solo el acrílico o el estuche con la cápsula); esas ofertas salen con X gris y no se cuentan.</div>
   </div>
 </div>
 <div id="modal" hidden><div class="panel" role="dialog" aria-modal="true"><div id="modalcuerpo"></div></div></div>
@@ -266,13 +266,14 @@ function spark(o) {
 }
 
 // ---------- Gráfica grande (detalle y búsqueda) ----------
-function graficaGrande(pts, valor) {
+function graficaGrande(pts, valor, sm) {
+  sm = sm || [];
   const W = 720, H = 340, L = 78, R = 16, T = 16, B = 40;
-  const dias = pts.map(x => diaNum(partes(x.f)));
+  const dias = pts.concat(sm).map(x => diaNum(partes(x.f)));
   let a = Math.min(...dias), b = Math.max(...dias) + 1;    // de 00:00 del primer día a 24:00 del último
   if (b - a < 3) { const c = (a + b) / 2; a = c - 1.5; b = c + 1.5; }
   const X = t => L + (t / DIA - a) / (b - a) * (W - L - R);
-  const ps = pts.map(x => x.p);
+  const ps = pts.concat(sm).map(x => x.p);
   let lo = Math.min(...ps), hi = Math.max(...ps), tvTxt = '';
   let vv = 0;
   if (valor) {
@@ -305,20 +306,23 @@ function graficaGrande(pts, valor) {
     med.forEach(m => { s += '<circle class="med" cx="' + f2(X(m.t)) + '" cy="' + f2(Y(m.m)) + '" r="5" fill="' + col + '" stroke="#14110a" stroke-width="2"><title>Semana del ' + ddmm(m.w) + ': mediana ' + fmt(m.m) + ' (' + m.n + ' ofertas, ' + ESTADOS[e].n + ')</title></circle>'; });
   });
   pts.forEach((x, i) => { const c = ESTADOS[x.e] ? ESTADOS[x.e].c : ESTADOS.nd.c; s += '<circle class="pt" cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="5" fill="' + c + '" fill-opacity="0.5" stroke="' + c + '" stroke-opacity="0.9"/>'; });
-  pts.forEach((x, i) => { s += '<circle class="hit" data-i="' + i + '" data-cx="' + f2(X(x.t)) + '" data-cy="' + f2(Y(x.p)) + '" cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="15" fill="#fff" fill-opacity="0"/>'; });
+  sm.forEach(x => { const cx = X(x.t), cy = Y(x.p); s += '<path class="xsm" d="M' + f2(cx - 4) + ' ' + f2(cy - 4) + 'L' + f2(cx + 4) + ' ' + f2(cy + 4) + 'M' + f2(cx + 4) + ' ' + f2(cy - 4) + 'L' + f2(cx - 4) + ' ' + f2(cy + 4) + '" stroke="#8a8470" stroke-width="2" fill="none"/>'; });
+  pts.concat(sm).forEach((x, i) => { s += '<circle class="hit" data-i="' + i + '" data-cx="' + f2(X(x.t)) + '" data-cy="' + f2(Y(x.p)) + '" cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="15" fill="#fff" fill-opacity="0"/>'; });
   s += '</svg>';
   return '<div class="chartwrap" data-w="' + W + '" data-h="' + H + '"><div class="svgwrap">' + s + '</div><div class="tip" hidden></div></div>' +
     '<div class="leyenda">' + orden.map(e => '<span><i style="width:10px;height:10px;border-radius:50%;background:' + ESTADOS[e].c + ';opacity:.7;border:1px solid ' + ESTADOS[e].c + '"></i>' + ESTADOS[e].n + ': ' + gr.get(e).length + '</span>').join('') +
+    (sm.length ? '<span><i style="width:auto;color:#8a8470;font-style:normal;font-weight:700">X</i>X gris: probablemente sin moneda, no se cuenta</span>' : '') +
     '<span><i style="width:20px;height:3px;background:#ffd966"></i>Mediana de cada semana</span>' +
     '<span><i style="width:20px;height:0;border-top:1.5px solid rgba(255,217,102,.45)"></i>Línea: cómo fue cambiando cada oferta</span>' +
     (vv ? '<span><i style="width:20px;border-top:2px dashed #cfc6aa"></i>Tu valor</span>' : '') +
     (tvTxt ? '<span>Tu valor (' + fmt(tvTxt) + ') queda muy lejos de las ofertas y no se dibuja.</span>' : '') + '</div>';
 }
 
-function tablaOfertas(pts) {
-  const arr = pts.slice().sort((x, y) => x.f < y.f ? 1 : x.f > y.f ? -1 : 0);
+const TXT_SM = 'Probablemente sin moneda (solo el acrílico o estuche con la cápsula): no se cuenta';
+function tablaOfertas(pts, sm) {
+  const arr = pts.concat(sm || []).sort((x, y) => x.f < y.f ? 1 : x.f > y.f ? -1 : 0);
   return '<div class="tablewrap"><table><thead><tr><th>FECHA</th><th class="pr">PRECIO</th><th>DESCRIPCIÓN</th><th>GRUPO</th></tr></thead><tbody>' +
-    arr.map(x => '<tr><td class="f">' + esc(cortaHora(x.f)) + '</td><td class="pr">' + fmt(x.p) + '</td><td>' + esc(x.d) + '</td><td>' + esc(x.g) + '</td></tr>').join('') +
+    arr.map(x => '<tr' + (x.sm ? ' style="color:#8a8470"' : '') + '><td class="f">' + esc(cortaHora(x.f)) + '</td><td class="pr">' + fmt(x.p) + '</td><td>' + esc(x.d) + (x.sm ? '<br><small>' + TXT_SM + '</small>' : '') + '</td><td>' + esc(x.g) + '</td></tr>').join('') +
     '</tbody></table></div>';
 }
 
@@ -326,6 +330,7 @@ function tablaOfertas(pts) {
 function mostrarTip(c) {
   const wrap = c.closest('.chartwrap'); if (!wrap || !wrap._pts) return;
   const x = wrap._pts[+c.dataset.i], tip = wrap.querySelector('.tip'); if (!x) return;
+  if (x.sm) tip.innerHTML = '<b>' + fmt(x.p) + '</b><br>' + esc(cortaHora(x.f)) + '<br>' + esc(x.d) + '<br><span style="color:#a89c7c">' + TXT_SM + '</span>'; else
   tip.innerHTML = '<b>' + fmt(x.p) + '</b><br>' + esc(cortaHora(x.f)) + '<br>' + esc(x.d) + '<br><span style="color:' + (ESTADOS[x.e] || ESTADOS.nd).c + '">Estado: ' + esc((ESTADOS[x.e] || ESTADOS.nd).n) + '</span><br><span style="color:#a89c7c">' + esc(x.g) + '</span>';
   tip.hidden = false;
   const W = +wrap.dataset.w, H = +wrap.dataset.h, cx = +c.dataset.cx, cy = +c.dataset.cy;
@@ -335,8 +340,8 @@ function mostrarTip(c) {
   const izq = cx > W * 0.65, abajo = cy < H * 0.4;
   tip.style.transform = 'translate(' + (izq ? 'calc(-100% - 10px)' : '12px') + ',' + (abajo ? '10px' : 'calc(-100% - 10px)') + ')';
 }
-function activarTips(cont, pts) {
-  const w = cont.querySelector('.chartwrap'); if (w) w._pts = pts;
+function activarTips(cont, pts, sm) {
+  const w = cont.querySelector('.chartwrap'); if (w) w._pts = pts.concat(sm || []);
 }
 
 // ---------- Tarjetas ----------
@@ -361,9 +366,10 @@ const etiqNC = o => o.confiable ? '' : ' <span class="ncet">' + esc(o.motivoNC) 
 function armarPiezas() {
   TARJ = [];
   for (const [id, r] of Object.entries(PP)) {
-    const pts = (r.o || []).filter(x => Array.isArray(x) && typeof x[3] === 'number' && isFinite(x[3]) && partes(x[0]))
-      .map(x => ({ f: String(x[0]), g: String(x[1]), d: String(x[2]), p: x[3], t: Date.parse(String(x[0]).replace(' ', 'T') + 'Z'), e: clasif(x[2]) }))
+    const todas = (r.o || []).filter(x => Array.isArray(x) && typeof x[3] === 'number' && isFinite(x[3]) && partes(x[0]))
+      .map(x => ({ f: String(x[0]), g: String(x[1]), d: String(x[2]), p: x[3], t: Date.parse(String(x[0]).replace(' ', 'T') + 'Z'), e: clasif(x[2]), sm: x[4] === 'sm' }))
       .sort((x, y) => x.f < y.f ? -1 : x.f > y.f ? 1 : 0);
+    const pts = todas.filter(x => !x.sm), smPts = todas.filter(x => x.sm);   // «sm» = probablemente sin moneda: se ve, pero no se cuenta
     if (!pts.length) continue;
     const v = VALORES[id], valorOk = typeof v === 'number' && v > 0 ? v : 0;
     // grupo principal: el estado de tu pieza si tiene ofertas; si no, el que más se ofrece
@@ -374,7 +380,7 @@ function armarPiezas() {
     const med = mediana(ptsG.map(x => x.p));
     const semsG = new Set(ptsG.map(x => lunes(diaNum(partes(x.f))))).size, psG = ptsG.map(x => x.p);
     const motivoNC = ptsG.length < MIN_OFERTAS || semsG < 2 ? 'Pocos datos: no confiable' : Math.max(...psG) / Math.min(...psG) > 6 ? 'Precios muy dispares: no confiable' : '';
-    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, alerta: !!valorOk && med > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
+    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, alerta: !!valorOk && med > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
   }
   TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
 }
@@ -482,19 +488,20 @@ function chipsEstado(o, sel) {
     '<div class="mu" style="margin-bottom:8px">Las subidas y bajadas se calculan solo con ofertas ' + (o.estConocido ? 'en el mismo estado que tu pieza: ' : 'del estado que más se ofrece: ') + '<b>' + esc(ESTADOS[o.est].n) + '</b></div>';
 }
 const filtrarEst = (o, est) => est && est !== 'todos' ? o.pts.filter(x => x.e === est) : o.pts;
+const smEst = (o, est) => est && est !== 'todos' ? o.sm.filter(x => x.e === est) : o.sm;
 
 function pintarPieza(id, est) {
   const o = TARJ.find(x => x.id === id), cont = $('piezaGraf');
   if (!o) { cont.innerHTML = '<div class="vacio">Elige una pieza.</div>'; return; }
   est = est || 'todos';
-  const pts = filtrarEst(o, est), ps = pts.map(x => x.p), ult = pts[pts.length - 1];
+  const pts = filtrarEst(o, est), ps = pts.map(x => x.p), ult = pts[pts.length - 1], sm = smEst(o, est);
   cont.innerHTML = chipsEstado(o, est) +
-    '<div class="meta"><span>Última oferta: <b>' + fmt(ult.p) + '</b> el ' + esc(corta(ult.f)) + '</span><span>Mediana: <b>' + fmt(mediana(ps)) + '</b></span>' +
+    '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Última oferta: <b>' + fmt(ult.p) + '</b> el ' + esc(corta(ult.f)) + '</span><span>Mediana: <b>' + fmt(mediana(ps)) + '</b></span>' +
     '<span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span></div>' +
-    graficaGrande(pts, o.valorOk) +
+    graficaGrande(pts, o.valorOk, sm) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
     '<button type="button" id="verTodas" data-id="' + esc(o.id) + '">Ver todas sus ofertas</button>';
-  activarTips(cont, pts);
+  activarTips(cont, pts, sm);
   $('selPieza').value = o.id;
   $('chipsPieza').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === o.id ? 'true' : 'false'));
 }
@@ -540,20 +547,20 @@ function pintarRanking() {
 function abrirDetalle(id, est, quieto) {
   const o = TARJ.find(x => x.id === id); if (!o) return;
   est = est || 'todos';
-  const pts = filtrarEst(o, est), ps = pts.map(x => x.p), grupos = new Set(pts.map(x => x.g)).size;
+  const pts = filtrarEst(o, est), ps = pts.map(x => x.p), grupos = new Set(pts.map(x => x.g)).size, sm = smEst(o, est);
   const cont = $('modalcuerpo');
   cont.innerHTML =
     '<div class="cab"><div><h3>' + esc(o.nombre) + '</h3>' +
     '<div class="actual">' + fmt(o.ult.p) + ' <span class="mu">última oferta (' + esc(ESTADOS[o.est].n) + '), ' + esc(corta(o.ult.f)) + '</span></div></div>' +
     '<button type="button" class="cerrar" id="cerrar">Cerrar</button></div>' +
     chipsEstado(o, est) +
-    '<div class="meta"><span>Mediana del mercado: <b>' + fmt(mediana(ps)) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span>' +
+    '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Mediana del mercado: <b>' + fmt(mediana(ps)) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span>' +
     '<span>Ofertas: <b>' + pts.length + '</b> en ' + grupos + ' grupo(s)</span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span>' +
     (o.valorOk ? '<span>Tu valor: <b>' + fmt(o.valorOk) + '</b>' + (o.alerta ? ' · <span class="ins" style="background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px">En alerta: el mercado pide más</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</span>' : '') + '</div>' +
-    graficaGrande(pts, o.valorOk) +
+    graficaGrande(pts, o.valorOk, sm) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
-    tablaOfertas(pts);
-  activarTips(cont, pts);
+    tablaOfertas(pts, sm);
+  activarTips(cont, pts, sm);
   $('modal').hidden = false;
   if (!quieto) { $('modal').scrollTop = 0; const c = $('cerrar'); if (c) c.focus(); }
 }

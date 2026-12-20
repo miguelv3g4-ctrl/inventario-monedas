@@ -2537,7 +2537,7 @@
   };
   function alertaMerc(id) { // datos de la alerta si el mercado esta mas de 10 % arriba del valor puesto; si no, null
     const m = mercadoPP[id], v = valorPieza(id);
-    if (!m || !(m.p > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(m.p > v * 1.10)) return null;
+    if (!m || !(m.p > 0) || !(m.n > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(m.p > v * 1.10)) return null;
     const subida = m.p - v; return { id, valor: v, p: m.p, subida, pct: Math.round(100 * subida / v), n: m.n, ult: m.ult };
   }
   const alertasMerc = () => Object.keys(mercadoPP).map(alertaMerc).filter(Boolean).sort((a, b) => b.pct - a.pct);
@@ -2548,7 +2548,8 @@
   function listaOfertas(o, limite) { // ofertas del mercado: [fecha, grupo, descripcion, precio]; null si no vienen
     if (!Array.isArray(o) || !o.length) return null;
     const caja = el('div', 'ofLista');
-    o.slice(0, limite || o.length).forEach(x => { const d = el('div', 'ofItem'); d.append(fecha(String(x[0] || '').slice(0, 10)) + ' · ', el('b', '', fmt(x[3])), ' · ' + (x[2] || '') + (x[1] ? ' · ' + x[1] : '')); caja.appendChild(d); });
+    o = o.filter(x => x[4] !== 'sm').concat(o.filter(x => x[4] === 'sm')); // las «sin moneda» van al final, en gris
+    o.slice(0, limite || o.length).forEach(x => { const d = el('div', 'ofItem'); d.append(fecha(String(x[0] || '').slice(0, 10)) + ' · ', el('b', '', fmt(x[3])), ' · ' + (x[2] || '') + (x[1] ? ' · ' + x[1] : '')); if (x[4] === 'sm') { d.style.color = '#8a8470'; d.append(el('div', '', 'Probablemente sin moneda (solo el acrílico o estuche con la cápsula): no se cuenta')); } caja.appendChild(d); });
     if (limite && o.length > limite) caja.appendChild(el('div', 'ofMas', '… y ' + (o.length - limite) + ' más'));
     return caja;
   }
