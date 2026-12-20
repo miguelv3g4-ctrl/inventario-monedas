@@ -3162,10 +3162,16 @@
       const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, sc.nombre + ' · todas');
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
     // Miguel: en Billetes y en Colección extranjera también, los 3D que tengo y todos (billetes por valor y fecha; extranjeros por categoría y año)
-    if (sc.id === 'coleccion-extranjera') { const bil = false, t = el('div', 'nivel'); t.append(el('b', '', bil ? 'Billetes en 3D' : 'Piezas en 3D'), el('span', '', bil ? 'todos juntos, del menor al mayor valor' : 'billetes y monedas de otros países, juntos'));
-      const anioX = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = todasSec.slice().sort(bil ? (a, b) => denomDe(a) - denomDe(b) || fechaDe(a) - fechaDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }) : (a, b) => (a.coleccion || '').localeCompare(b.coleccion || '', 'es') || anioX(a) - anioX(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
-      const b1 = boton3d(bil ? 'Los que tengo' : 'Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · ' + (bil ? 'los que tengo' : 'las que tengo')), b2 = boton3d(bil ? 'Todos los 3D' : 'Todas las 3D', base, sc.nombre + ' · ' + (bil ? 'todos' : 'todas'));
-      if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
+    // Miguel: en Colección extranjera, los 3D que tengo y todos; con una categoría elegida, solo los de esa categoría (por valor y año).
+    // Con «Todas», además un botón por categoría. En la galería: doble clic lo agranda y ◀ ▶ a los lados pasan al siguiente
+    if (sc.id === 'coleccion-extranjera') { const t = el('div', 'nivel'), cat = sel.value;
+      const anioX = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), porValor = (a, b) => denomDe(a) - denomDe(b) || anioX(a) - anioX(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true });
+      const base = deCat.slice().sort((a, b) => (cat ? 0 : (a.coleccion || '').localeCompare(b.coleccion || '', 'es')) || porValor(a, b)), nom = cat || sc.nombre;
+      t.append(el('b', '', cat ? cat + ' en 3D' : 'Piezas en 3D'), el('span', '', cat ? 'juntos; doble clic para verlo en grande y ◀ ▶ para pasar' : 'billetes y monedas de otros países, juntos'));
+      const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), nom + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, nom + ' · todas');
+      for (const b of [b1, b2]) if (b) t.appendChild(b);
+      if (!cat) for (const c of cats) { const ps = todasSec.filter(p => p.coleccion === c).sort(porValor), b = boton3d(c, ps, c + ' · en 3D'); if (b) t.appendChild(b); }
+      if (t.querySelector('button')) g.appendChild(t); }
     // Miguel: en Coleccionadores acrílicos, botón con los sets en 3D que tengo
     if (sc.id === 'coleccionadores-acrilicos') { const ids = todasSec.filter(p => tengo(p.id) && !reg(p.id).vendida).map(p => p.id).filter(id => SET_ACRILICO[id]);
       if (ids.length) { const t = el('div', 'nivel'), b = el('button', 'fam3d', 'Los que tengo (' + ids.length + ')'); b.type = 'button'; b.onclick = () => abrirSets3D(ids, 0);
