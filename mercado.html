@@ -614,7 +614,7 @@ function buscar() {
 
 // ---------- Suministros: acrílicos, estuches y coleccionadores vacíos ----------
 function pintarSuministros(PS) {
-  const cont = $('suministros'), NOMSUM = { 'SUM-acrilico': 'Acrílico vacío con cápsula', 'SUM-estuche': 'Estuche vacío', 'SUM-coleccionador-fauna': 'Coleccionador vacío · Fauna (50 colones)', 'SUM-coleccionador-hitos': 'Coleccionador vacío · Hitos de la historia (500 colones)', 'SUM-coleccionador-provincias': 'Coleccionador vacío · Provincias (25 colones)', 'SUM-coleccionador-patrimonio': 'Coleccionador vacío · Patrimonio (100 colones)' }, claves = Object.keys(PS || {}).sort().map(k => [k, NOMSUM[k] || k.replace(/^SUM-/, '').replace(/-/g, ' ')]);
+  const cont = $('suministros'), NOMSUM = { 'SUM-acrilico': 'Acrílico vacío con cápsula', 'SUM-estuche': 'Estuche vacío', 'SUM-coleccionador-fauna': 'Coleccionador vacío · Fauna (50 colones)', 'SUM-coleccionador-hitos': 'Coleccionador vacío · Hitos de la historia (500 colones)', 'SUM-coleccionador-provincias': 'Coleccionador vacío · Provincias (25 colones)', 'SUM-coleccionador-patrimonio': 'Coleccionador vacío · Patrimonio (100 colones)', 'SUM-acrilico-ajustable': 'Acrílico ajustable (para moneda suelta)', 'SUM-capsula': 'Cápsula para moneda', 'SUM-base': 'Base para exhibir', 'SUM-caja-nuevo-cono': 'Caja del nuevo cono monetario' }, claves = Object.keys(PS || {}).sort().map(k => [k, NOMSUM[k] || k.replace(/^SUM-/, '').replace(/-/g, ' ')]);
   cont.innerHTML = '';
   let hay = false;
   claves.forEach(([k, nombre]) => {
