@@ -732,7 +732,7 @@ async function cargarNombres() {
       const t = await r.text();
       (new Function(t))();
       const hp = (window.HOJA && window.HOJA.piezas) || [];
-      hp.forEach(x => { if (x && x.id) NOMBRES[x.id] = (x.tipo ? x.tipo + ' · ' : '') + x.moneda + (x.anio ? ' ' + x.anio : ''); });
+      hp.forEach(x => { if (x && x.id) NOMBRES[x.id] = (x.tipo ? x.tipo + ' · ' : '') + x.moneda + (x.anio ? ' ' + x.anio : '') + (x.serie ? ' · Serie ' + x.serie + (x.tiraje ? ' de ' + x.tiraje : '') : ''); });
     }
   } catch (e) {}
 }
