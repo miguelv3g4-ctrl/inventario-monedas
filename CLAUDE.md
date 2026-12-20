@@ -20,7 +20,7 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 | `hoja.js` | hoja de conmemorativas del nuevo cono (no se toca) |
 | `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |
 | `precios.html` | precios sugeridos para poner a la colección |
-| `mercado.html` | «Mercado numismático»: líneas de tiempo (índice encadenado semanal `calcIndice`, gráfica de una pieza `pintarPieza`, ranking sube/baja `pintarRanking`), tarjetas por pieza y buscador; precios de los grupos de WhatsApp; datos del Worker `GET /mercado` (KV `mercado.json`) |
+| `mercado.html` | «Mercado numismático»: líneas de tiempo (índice encadenado semanal `calcIndice`, gráfica de una pieza `pintarPieza`, ranking sube/baja `pintarRanking`; ofertas separadas por estado con `clasif`: certificado, UNC, usado, no dicho; se compara solo el estado de la pieza), tarjetas por pieza y buscador; precios de los grupos de WhatsApp; datos del Worker `GET /mercado` (KV `mercado.json`) |
 | `worker/index.js` | Worker `inventario-monedas-api`: `/entrar`, `/datos`, `/privado/<x>.jpg`, `/mercado`, `/mercado-revisiones` (GET/PUT, KV `mercado-revisiones.json`), testamento. Secretos: USUARIO, CLAVE, FIRMA, GITHUB_TOKEN |
 | `herramientas/` | `mapa.js` → `MAPA.txt` (ubicar piezas), `sugerir-precios.js`, `sinprecio.js` |
 
