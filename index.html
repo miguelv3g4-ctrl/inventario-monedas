@@ -3170,7 +3170,6 @@
       t.append(el('b', '', cat ? cat + ' en 3D' : 'Piezas en 3D'), el('span', '', cat ? 'juntos; doble clic para verlo en grande y ◀ ▶ para pasar' : 'billetes y monedas de otros países, juntos'));
       const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), nom + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, nom + ' · todas');
       for (const b of [b1, b2]) if (b) t.appendChild(b);
-      if (!cat) for (const c of cats) { const ps = todasSec.filter(p => p.coleccion === c).sort(porValor), b = boton3d(c, ps, c + ' · en 3D'); if (b) t.appendChild(b); }
       if (t.querySelector('button')) g.appendChild(t); }
     // Miguel: en Coleccionadores acrílicos, botón con los sets en 3D que tengo
     if (sc.id === 'coleccionadores-acrilicos') { const ids = todasSec.filter(p => tengo(p.id) && !reg(p.id).vendida).map(p => p.id).filter(id => SET_ACRILICO[id]);
@@ -3291,6 +3290,12 @@
         g.appendChild(tt);
         for (const p of grupo) g.appendChild(tarjeta(p));
       }
+    } else if (sc.id === 'coleccion-extranjera' && !sel.value) {
+      // Miguel: en Colección extranjera con «Todas», separadas por categoría, cada una con su título y su botón 3D
+      for (const c of cats) { const grupo = lista.filter(p => p.coleccion === c); if (!grupo.length) continue;
+        const s = sumas(grupo), t = el('div', 'nivel'); t.append(el('b', '', c), el('span', '', grupo.length + (grupo.length === 1 ? ' pieza' : ' piezas') + (s.val ? ' · ' + fmt(s.val) : '')));
+        const b = boton3d('Ver en 3D', deCat.filter(p => p.coleccion === c).sort((x, y) => denomDe(x) - denomDe(y) || fechaDe(x) - fechaDe(y)), c + ' · en 3D'); if (b) t.appendChild(b);
+        g.appendChild(t); for (const p of grupo) g.appendChild(tarjeta(p)); }
     } else for (const p of lista) g.appendChild(tarjeta(p));
     const lasTengo = deCat.filter(p => tengo(p.id)).length;
     $('sCuenta').textContent = lista.length + (lista.length === 1 ? ' pieza' : ' piezas') + ' · tengo ' + lasTengo + ' de ' + deCat.length + ' · me faltan ' + (deCat.length - lasTengo);
