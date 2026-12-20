@@ -272,7 +272,7 @@ function spark(o) {
 }
 
 // ---------- Gráfica grande (detalle y búsqueda) ----------
-function graficaGrande(pts, valor, sm, tipico) {
+function graficaGrande(pts, valor, sm, tipico, sug) {
   sm = sm || [];
   const W = 720, H = 340, L = 78, R = 16, T = 16, B = 40;
   const dias = pts.concat(sm).map(x => diaNum(partes(x.f)));
@@ -286,6 +286,7 @@ function graficaGrande(pts, valor, sm, tipico) {
     if (valor >= lo / 3 && valor <= hi * 3) vv = valor; else tvTxt = valor;
   }
   if (vv) { lo = Math.min(lo, vv); hi = Math.max(hi, vv); }
+  if (sug > 0) { lo = Math.min(lo, sug); hi = Math.max(hi, sug); }
   if (lo === hi) { lo = lo * 0.85; hi = hi * 1.15; } else { const m = (hi - lo) * 0.1; lo = Math.max(0, lo - m); hi += m; }
   const tk = ticksBonitos(lo, hi, 5), yLo = tk.t[0], yHi = tk.t[tk.t.length - 1], enMil = tk.paso % 1000 === 0;
   const Y = v => T + (1 - (v - yLo) / (yHi - yLo)) * (H - T - B);
@@ -298,6 +299,7 @@ function graficaGrande(pts, valor, sm, tipico) {
   marcas.forEach(d => { const x = X(d * DIA); s += '<line x1="' + f2(x) + '" x2="' + f2(x) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#3a3220" stroke-opacity="0.55"/><text x="' + f2(x) + '" y="' + (H - 16) + '" text-anchor="middle">' + ddmm(d) + '</text>'; });
   s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#6b5f3f"/>';
   if (vv) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(vv)) + '" y2="' + f2(Y(vv)) + '" stroke="#cfc6aa" stroke-width="1.6" stroke-dasharray="6 5"/><text x="' + (W - R - 4) + '" y="' + f2(Y(vv) - 6) + '" text-anchor="end" style="fill:#e6dcbc">Tu valor ' + fmt(vv) + '</text>';
+  if (sug > 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(sug)) + '" y2="' + f2(Y(sug)) + '" stroke="#6ec6ff" stroke-width="1.6" stroke-dasharray="3 4"/><text x="' + (W - R - 4) + '" y="' + f2(Y(sug) + 14) + '" text-anchor="end" style="fill:#6ec6ff">Sugerido para tu estado ' + fmt(sug) + '</text>';
   if (tipico > 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(tipico)) + '" y2="' + f2(Y(tipico)) + '" stroke="#7ddc8a" stroke-width="1.6" stroke-dasharray="6 5"/><text x="' + (W - R - 4) + '" y="' + f2(Y(tipico) - 6) + '" text-anchor="end" style="fill:#7ddc8a">Precio típico ' + fmt(tipico) + '</text>';
   // por estado: línea fina que une las ofertas, mediana de cada semana y puntos
   const gr = new Map();
@@ -322,6 +324,7 @@ function graficaGrande(pts, valor, sm, tipico) {
     '<span><i style="width:20px;height:3px;background:#ffd966"></i>Mediana de cada semana</span>' +
     '<span><i style="width:20px;height:0;border-top:1.5px solid rgba(255,217,102,.45)"></i>Línea: cómo fue cambiando cada oferta</span>' +
     (vv ? '<span><i style="width:20px;border-top:2px dashed #cfc6aa"></i>Tu valor</span>' : '') +
+    (sug > 0 ? '<span><i style="width:20px;border-top:2px dotted #6ec6ff"></i>Sugerido para tu estado</span>' : '') +
     (tipico > 0 ? '<span><i style="width:20px;border-top:2px dashed #7ddc8a"></i>Precio típico (mediana de todas las ofertas)</span>' : '') +
     (tvTxt ? '<span>Tu valor (' + fmt(tvTxt) + ') queda muy lejos de las ofertas y no se dibuja.</span>' : '') + '</div>';
 }
@@ -377,6 +380,13 @@ function bloqueEsp(o) {
   return '<div class="espb"><span class="esp">★ Valor aumentado (serie especial: ' + esc(t) + '): no se compara con las ofertas normales del mercado.</span></div>';
 }
 
+// Precio sugerido según el estado de la pieza (cuando las ofertas son muy distintas): viene en r.sug
+function fraseSug(o) {
+  const q = o.sug, r = o.r, c = q.pct < 45 ? 'por debajo de' : q.pct > 55 ? 'por encima de' : 'cerca de';
+  return 'Las ofertas van de ' + fmt(r.min) + ' a ' + fmt(r.max) + ' (media ' + fmt(q.media) + ') porque vienen en estados muy distintos; como tu pieza está en estado ' + q.grado + ', se sugiere un precio ' + c + ' la media.';
+}
+const lineaSug = o => o.sug ? '<div class="tv">Sugerido para tu estado (' + esc(o.sug.grado) + '): <b>' + fmt(o.sug.p) + '</b></div>' : '';
+
 function armarPiezas() {
   TARJ = [];
   for (const [id, r] of Object.entries(PP)) {
@@ -394,7 +404,7 @@ function armarPiezas() {
     const med = mediana(ptsG.map(x => x.p));
     const semsG = new Set(ptsG.map(x => lunes(diaNum(partes(x.f))))).size, psG = ptsG.map(x => x.p);
     const motivoNC = ptsG.length < MIN_OFERTAS || semsG < 2 ? 'Pocos datos: no confiable' : Math.max(...psG) / Math.min(...psG) > 6 ? 'Precios muy dispares: no confiable' : '';
-    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, alerta: !ESPECIAL[id] && !!valorOk && med > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
+    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, sug: !ESPECIAL[id] && r.sug && r.sug.p > 0 ? r.sug : null, alerta: !ESPECIAL[id] && !!valorOk && (r.sug && r.sug.p > 0 ? r.sug.p : med) > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
   }
   TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
 }
@@ -413,6 +423,7 @@ function pintarTarjetas() {
     '<div class="ult">' + fmt(o.ult.p) + ' <small>el ' + esc(corta(o.ult.f)) + '</small></div>' +
     '<div class="fl"><span>' + o.pts.length + (o.pts.length === 1 ? ' oferta' : ' ofertas') + '</span>' + flechaO(o) + '</div>' +
     '<div class="tv cmp' + (o.confiable ? '' : ' nc') + '">Comparando: ' + esc(ESTADOS[o.est].n) + ', ' + o.ptsG.length + (o.ptsG.length === 1 ? ' oferta' : ' ofertas') + etiqNC(o) + '</div>' +
+    (ESPECIAL[o.id] ? '' : lineaSug(o)) +
     (ESPECIAL[o.id] ? '' : o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.alerta ? ' · <span class="ins">En alerta</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
     '</div>').join('') : '<div class="vacio">Ninguna pieza cumple ese filtro todavía.</div>';
 }
@@ -512,7 +523,8 @@ function pintarPieza(id, est) {
   cont.innerHTML = bloqueEsp(o) + chipsEstado(o, est) +
     '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Última oferta: <b>' + fmt(ult.p) + '</b> el ' + esc(corta(ult.f)) + '</span><span>Mediana: <b>' + fmt(mediana(ps)) + '</b></span>' +
     '<span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span></div>' +
-    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm) +
+    (o.sug ? lineaSug(o) : '') +
+    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm, 0, o.sug ? o.sug.p : 0) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
     '<button type="button" id="verTodas" data-id="' + esc(o.id) + '">Ver todas sus ofertas</button>';
   activarTips(cont, pts, sm);
@@ -571,7 +583,8 @@ function abrirDetalle(id, est, quieto) {
     '<div class="meta">' + (o.museo ? '<span>Precio en el Museo: <b>' + fmt(o.museo) + '</b></span>' : '') + '<span>Mediana del mercado: <b>' + fmt(mediana(ps)) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span>' +
     '<span>Ofertas: <b>' + pts.length + '</b> en ' + grupos + ' grupo(s)</span><span>Tendencia: ' + flechaO(o) + etiqNC(o) + '</span>' +
     (o.valorOk && !ESPECIAL[o.id] ? '<span>Tu valor: <b>' + fmt(o.valorOk) + '</b>' + (o.alerta ? ' · <span class="ins" style="background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px">En alerta: el mercado pide más</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</span>' : '') + '</div>' +
-    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm) +
+    (o.sug ? lineaSug(o) + '<p class="mu">' + esc(fraseSug(o)) + '</p>' : '') +
+    graficaGrande(pts, ESPECIAL[o.id] ? 0 : o.valorOk, sm, 0, o.sug ? o.sug.p : 0) +
     (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
     tablaOfertas(pts, sm);
   activarTips(cont, pts, sm);

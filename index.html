@@ -2421,7 +2421,7 @@
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
     if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) { renglon(det, 'Combo', 'Todas las series completas: ' + listaSeries(e.series)); renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); } }
     renglon(det, 'Catálogo', [r.km, r.fo].filter(Boolean).join(' · '));
-    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); const lo = listaOfertas(m.o); if (lo) { const dt = el('details', 'ofDet'); dt.append(el('summary', '', 'Ver las ofertas del mercado (' + m.o.length + ')'), lo); det.appendChild(dt); } }
+    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; if (m.sug && !motivoAumento(id)) { renglon(det, 'Precio sugerido para tu pieza (' + m.sug.grado + ')', fmt(m.sug.p)); det.appendChild(el('div', 'alSub', fraseSug(m))); } renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); const lo = listaOfertas(m.o); if (lo) { const dt = el('details', 'ofDet'); dt.append(el('summary', '', 'Ver las ofertas del mercado (' + m.o.length + ')'), lo); det.appendChild(dt); } }
     if (esValor) { renglon(det, 'Fecha del valor', r.valor ? fecha(hoy()) : fecha(r.fechaValor)); /* el valor actual siempre al dia de hoy */ renglon(det, 'Fuente', r.fuenteValor); if (!conTabs && r.valor && r.costo) renglon(det, 'Frente a lo que costó', conSigno(r.valor - r.costo)); }
     else { renglon(det, 'Fecha en que la conseguí', fecha(r.fechaCompra) || 'Sin fecha todavía (agrégala en «Cambiar datos y fotos»)'); renglon(det, 'Comprada a', r.origen); if (r.valor && r.costo) renglon(det, 'Valor actual', fmt(r.valor)); }
     const est = $('vEstado'); est.textContent = '';
@@ -2546,11 +2546,14 @@
     return null;
   };
   const textoAumento = id => { const m = motivoAumento(id); return m ? '★ Valor aumentado (' + m + '): no se compara con las ofertas normales del mercado.' : ''; };
+  const fraseSug = m => { const s = m.sug, c = s.pct < 45 ? 'por debajo de' : s.pct > 55 ? 'por encima de' : 'cerca de'; return 'Las ofertas van de ' + fmt(m.min) + ' a ' + fmt(m.max) + ' (media ' + fmt(s.media) + ') porque vienen en estados muy distintos; como tu pieza está en estado ' + s.grado + ', se sugiere un precio ' + c + ' la media.'; };
+  const filaSug = (cont, m) => { cont.appendChild(el('div', 'alPre', 'Precio sugerido para tu pieza (' + m.sug.grado + '): ' + fmt(m.sug.p))); const f = el('div', 'alSub', fraseSug(m)); cont.appendChild(f); };
   function alertaMerc(id) { // datos de la alerta si el mercado esta mas de 10 % arriba del valor puesto; si no, null
     const m = mercadoPP[id], v = valorPieza(id);
     if (motivoAumento(id)) return null;
-    if (!m || !(m.p > 0) || !(m.n > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(m.p > v * 1.10)) return null;
-    const subida = m.p - v; return { id, valor: v, p: m.p, subida, pct: Math.round(100 * subida / v), n: m.n, ult: m.ult };
+    const ref = m && m.sug && m.sug.p > 0 ? m.sug.p : m && m.p; // si hay precio sugerido segun el estado de la pieza, ese manda
+    if (!m || !(ref > 0) || !(m.n > 0) || v === null || !base[id] || !tengo(id) || reg(id).vendida || !(ref > v * 1.10)) return null;
+    const subida = ref - v; return { id, valor: v, p: ref, subida, pct: Math.round(100 * subida / v), n: m.n, ult: m.ult, sug: m.sug || null };
   }
   const alertasMerc = () => Object.keys(mercadoPP).map(alertaMerc).filter(Boolean).sort((a, b) => b.pct - a.pct);
   const sinVerMerc = lista => lista.filter(a => !revisVigente(revis[a.id], a.p));
@@ -2569,8 +2572,9 @@
     const caja = $('alLista'); caja.textContent = ''; $('alTodasCaja').textContent = '';
     lista.forEach(a => {
       const p = base[a.id], nom = p.otra ? p.moneda : p.moneda + ' · ' + nombrePieza(p), bloque = el('div', 'alBloque'), fila = el('div', 'alFila'), txt = el('div', 'alTxt'), b = el('b', '', '+' + a.pct + ' %');
-      const pre = el('div', 'alPre'); pre.append('Tu valor ' + fmt(a.valor) + ' → mercado ' + fmt(a.p) + ' (', b, ')');
-      txt.append(el('div', 'alNom', nom), pre, el('div', 'alSub', a.n + (a.n === 1 ? ' oferta' : ' ofertas') + (a.ult ? ', última ' + fecha(a.ult) : '')));
+      const pre = el('div', 'alPre'); pre.append('Tu valor ' + fmt(a.valor) + (a.sug ? ' → sugerido ' : ' → mercado ') + fmt(a.p) + ' (', b, ')');
+      txt.append(el('div', 'alNom', nom), pre); if (a.sug && mercadoPP[a.id]) filaSug(txt, mercadoPP[a.id]);
+      txt.append(el('div', 'alSub', a.n + (a.n === 1 ? ' oferta' : ' ofertas') + (a.ult ? ', última ' + fecha(a.ult) : '')));
       const prev = revis[a.id], prevDiv = prev && a.p > prev.p ? el('div', 'alSub alPrev', notaPrevia(prev)) : null; if (prevDiv) txt.appendChild(prevDiv);
       const ofs = mercadoPP[a.id] && listaOfertas(mercadoPP[a.id].o, 8);
       if (ofs) { const ver = el('button', 'ofLink', 'Ver ofertas (' + mercadoPP[a.id].o.length + ')'); ver.type = 'button'; ofs.style.display = 'none'; ver.onclick = e => { e.stopPropagation(); const abre = ofs.style.display === 'none'; ofs.style.display = abre ? '' : 'none'; ver.textContent = (abre ? 'Ocultar ofertas (' : 'Ver ofertas (') + mercadoPP[a.id].o.length + ')'; }; ofs.onclick = e => e.stopPropagation(); txt.append(ver, ofs); }
@@ -2615,7 +2619,7 @@
       caja.textContent = ''; const alM = alertaMerc(id), rev = revis[id];
       if (mercadoPP[id] && mercadoPP[id].p > 0 && motivoAumento(id)) caja.appendChild(el('div', 'avisoMerc', textoAumento(id)));
       if (alM && !revisVigente(rev, alM.p)) {
-        caja.appendChild(el('div', 'avisoMerc', '📈 Subió en el mercado: tu valor ' + fmt(alM.valor) + ' → ' + fmt(alM.p) + ' en el mercado (+' + alM.pct + ' %). Cámbialo a mano si estás de acuerdo.'));
+        caja.appendChild(el('div', 'avisoMerc', '📈 Subió en el mercado: tu valor ' + fmt(alM.valor) + ' → ' + fmt(alM.p) + (alM.sug ? ' sugerido para tu pieza' : ' en el mercado') + ' (+' + alM.pct + ' %). Cámbialo a mano si estás de acuerdo.'));
         if (rev) caja.appendChild(el('div', 'alSub alPrev', notaPrevia(rev)));
         const acc = el('div', 'alAcc'), bSubir = el('button', 'btnVerde', 'Subir mi valor a ' + fmt(alM.p)), bMant = el('button', '', 'Mantener mi precio'), zona = el('div'); bSubir.type = bMant.type = 'button'; if (soloManual(id)) { acc.append(bMant); caja.appendChild(el('div', 'alSub', 'Cambia el valor a mano en su pestaña')); } else acc.append(bSubir, bMant);
         bSubir.onclick = async () => { bSubir.disabled = bMant.disabled = true; try { const deshacer = await aceptarPrecio(alM); toastValor('Listo: tu valor ahora es ' + fmt(alM.p) + '.', deshacer); } catch (err) { bSubir.disabled = bMant.disabled = false; toastValor('No se cambió el valor: ' + err.message); } };
