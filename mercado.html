@@ -124,6 +124,12 @@ select{font:inherit;background:#0d0b06;color:var(--tx);border:1px solid var(--ln
     </section>
 
     <section>
+      <h2>Suministros: ¿cuándo conviene comprar?</h2>
+      <p class="mu">Precio de los acrílicos y estuches vacíos (con su cápsula, sin moneda). Mira si va subiendo o bajando para comprar cuando estén baratos.</p>
+      <div id="suministros"></div>
+    </section>
+
+    <section>
       <h2>Actividad del mercado</h2>
       <p class="mu">Cuántas ofertas nuevas se vieron cada semana en los grupos (cada barra empieza el lunes).</p>
       <div class="card"><div class="svgwrap" id="actividad"></div></div>
@@ -266,7 +272,7 @@ function spark(o) {
 }
 
 // ---------- Gráfica grande (detalle y búsqueda) ----------
-function graficaGrande(pts, valor, sm) {
+function graficaGrande(pts, valor, sm, tipico) {
   sm = sm || [];
   const W = 720, H = 340, L = 78, R = 16, T = 16, B = 40;
   const dias = pts.concat(sm).map(x => diaNum(partes(x.f)));
@@ -292,6 +298,7 @@ function graficaGrande(pts, valor, sm) {
   marcas.forEach(d => { const x = X(d * DIA); s += '<line x1="' + f2(x) + '" x2="' + f2(x) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#3a3220" stroke-opacity="0.55"/><text x="' + f2(x) + '" y="' + (H - 16) + '" text-anchor="middle">' + ddmm(d) + '</text>'; });
   s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#6b5f3f"/>';
   if (vv) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(vv)) + '" y2="' + f2(Y(vv)) + '" stroke="#cfc6aa" stroke-width="1.6" stroke-dasharray="6 5"/><text x="' + (W - R - 4) + '" y="' + f2(Y(vv) - 6) + '" text-anchor="end" style="fill:#e6dcbc">Tu valor ' + fmt(vv) + '</text>';
+  if (tipico > 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(tipico)) + '" y2="' + f2(Y(tipico)) + '" stroke="#7ddc8a" stroke-width="1.6" stroke-dasharray="6 5"/><text x="' + (W - R - 4) + '" y="' + f2(Y(tipico) - 6) + '" text-anchor="end" style="fill:#7ddc8a">Precio típico ' + fmt(tipico) + '</text>';
   // por estado: línea fina que une las ofertas, mediana de cada semana y puntos
   const gr = new Map();
   pts.forEach((x, i) => { const e = ESTADOS[x.e] ? x.e : 'nd'; if (!gr.has(e)) gr.set(e, []); gr.get(e).push(i); });
@@ -315,6 +322,7 @@ function graficaGrande(pts, valor, sm) {
     '<span><i style="width:20px;height:3px;background:#ffd966"></i>Mediana de cada semana</span>' +
     '<span><i style="width:20px;height:0;border-top:1.5px solid rgba(255,217,102,.45)"></i>Línea: cómo fue cambiando cada oferta</span>' +
     (vv ? '<span><i style="width:20px;border-top:2px dashed #cfc6aa"></i>Tu valor</span>' : '') +
+    (tipico > 0 ? '<span><i style="width:20px;border-top:2px dashed #7ddc8a"></i>Precio típico (mediana de todas las ofertas)</span>' : '') +
     (tvTxt ? '<span>Tu valor (' + fmt(tvTxt) + ') queda muy lejos de las ofertas y no se dibuja.</span>' : '') + '</div>';
 }
 
@@ -585,6 +593,44 @@ function buscar() {
   activarTips(cont, pts);
 }
 
+// ---------- Suministros: acrílicos y estuches vacíos ----------
+function pintarSuministros(PS) {
+  const cont = $('suministros'), claves = [['SUM-acrilico', 'Acrílico vacío con cápsula'], ['SUM-estuche', 'Estuche vacío']];
+  cont.innerHTML = '';
+  let hay = false;
+  claves.forEach(([k, nombre]) => {
+    const r = PS && PS[k]; if (!r) return;
+    const pts = (r.o || []).filter(x => Array.isArray(x) && typeof x[3] === 'number' && isFinite(x[3]) && partes(x[0]))
+      .map(x => ({ f: String(x[0]), g: String(x[1]), d: String(x[2]), p: x[3], t: Date.parse(String(x[0]).replace(' ', 'T') + 'Z'), e: clasif(x[2]) }))
+      .sort((x, y) => x.f < y.f ? -1 : x.f > y.f ? 1 : 0);
+    if (!pts.length) return;
+    hay = true;
+    const ps = pts.map(x => x.p), med = mediana(ps), div = document.createElement('div');
+    div.className = 'card';
+    const tr = tendencia(pts), semanas = new Set(pts.map(x => lunes(diaNum(partes(x.f))))).size, conf = pts.length >= MIN_OFERTAS && semanas >= 2;
+    const ult = pts[pts.length - 1], vsTxt = '(' + fmt(ult.p) + ' vs ' + fmt(med) + ')', pocos = conf ? '' : ' (con pocos datos)';
+    const sem = ult.p <= med * 0.9 ? '<div class="frase up">Buen momento: está más barato que lo normal ' + esc(vsTxt) + esc(pocos) + '</div>'
+      : ult.p >= med * 1.1 ? '<div class="frase down">Caro: espera, está más alto que lo normal ' + esc(vsTxt) + esc(pocos) + '</div>'
+      : '<div class="frase flat">Precio normal ' + esc(vsTxt) + esc(pocos) + '</div>';
+    const tend = tr.tipo === 'sube' ? '<span class="up">▲ subiendo ' + tr.pct.toFixed(0) + ' %</span>' : tr.tipo === 'baja' ? '<span class="down">▼ bajando ' + Math.abs(tr.pct).toFixed(0) + ' %</span>' : tr.tipo === 'igual' ? '<span class="flat">● estable</span>' : '<span class="flat">Una sola fecha</span>';
+    const meses = new Map(); pts.forEach(x => { const k = x.f.slice(0, 7); if (!meses.has(k)) meses.set(k, []); meses.get(k).push(x.p); });
+    const filasM = [...meses.entries()].sort((x, y) => x[0] < y[0] ? -1 : 1).map(([k, v]) => ({ k, m: mediana(v), n: v.length }));
+    const baratoM = filasM.length > 1 ? filasM.reduce((q, r) => r.m < q.m ? r : q).k : '';
+    div.innerHTML = '<h3 class="sub">' + esc(nombre) + '</h3>' +
+      '<div class="meta"><span>Precio típico: <b style="font-size:1.5em">' + fmt(med) + '</b></span><span>Más bajo: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alto: <b>' + fmt(Math.max(...ps)) + '</b></span><span>Ofertas: <b>' + pts.length + '</b></span><span>Tendencia: ' + tend + '</span></div>' +
+      (conf ? '' : '<div class="nc" style="margin:6px 0">Pocos datos: no confiable</div>') +
+      '<h4 style="margin:10px 0 2px">¿Conviene comprar ahora?</h4>' + sem +
+      graficaGrande(pts, 0, null, med) +
+      '<h4 style="margin:12px 0 4px">Precio por mes</h4><div class="tablewrap"><table><thead><tr><th>MES</th><th class="pr">PRECIO TÍPICO</th><th class="pr">OFERTAS</th></tr></thead><tbody>' +
+      filasM.map(r => '<tr><td>' + esc(MESES[+r.k.slice(5, 7) - 1] + ' ' + r.k.slice(0, 4)) + (r.k === baratoM ? ' ★ <small>Mes más barato hasta ahora</small>' : '') + '</td><td class="pr">' + fmt(r.m) + '</td><td class="pr">' + r.n + '</td></tr>').join('') +
+      '</tbody></table></div><div class="mu">Con más meses de datos se verá qué temporada del año sale más barata.</div>' +
+      tablaOfertas(pts);
+    cont.appendChild(div);
+    activarTips(div, pts);
+  });
+  if (!hay) cont.innerHTML = '<div class="card"><div class="vacio">Todavía no hay ofertas de acrílicos o estuches vacíos.</div></div>';
+}
+
 // ---------- Armado de la página ----------
 function construir(DATA) {
   PP = DATA.porPieza && typeof DATA.porPieza === 'object' ? DATA.porPieza : {};
@@ -633,6 +679,7 @@ function construir(DATA) {
   pintarRanking();
   graficaActividad();
   pintarTarjetas();
+  pintarSuministros(DATA.porSuministro && typeof DATA.porSuministro === 'object' ? DATA.porSuministro : {});
   buscar();
 
   if (!armado) {
