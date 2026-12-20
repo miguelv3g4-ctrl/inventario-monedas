@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#141312">
 <meta name="referrer" content="no-referrer">
 <style>
-:root{--bg:#14110a;--card:#1f1a10;--ln:#3a3220;--tx:#f1e9d2;--mu:#a89c7c;--or:#ffd966;--ok:#5fb36b;--mal:#e0705a}
+:root{--bg:#14110a;--card:#1f1a10;--ln:#3a3220;--tx:#f1e9d2;--mu:#a89c7c;--or:#ffd966;--ok:#7fe08a;--mal:#ff8a80}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px}
@@ -27,37 +27,58 @@ input{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);width:140px}
 #fecha details{margin-top:6px;font-size:13px;color:var(--mu)}
 #fecha summary{cursor:pointer}
 #fecha ul{margin:6px 0 0;padding-left:18px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:8px}
 .kpi{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px}
 .kpi b{display:block;font-size:22px;color:var(--or)}
-.kpi span{color:var(--mu);font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-.card h2{font-size:14px;margin:0 0 8px;color:var(--mu);font-weight:600}
-.lista{list-style:none;margin:0;padding:0}
-.lista li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--ln);cursor:pointer;font-size:13px}
-.lista li:first-child{border-top:0}
-.lista .d{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.up{color:var(--ok);font-weight:600}.down{color:var(--mal);font-weight:600}.flat{color:var(--mu)}
+.kpi span{color:var(--mu);font-size:13px}
+.kpi.alerta b{color:var(--mal)}
+.honesta{color:var(--mu);font-size:13px;margin:0 0 18px}
+section{margin-bottom:22px}
+section>h2{font-size:17px;margin:0 0 4px;color:var(--or)}
+section>.mu{margin:0 0 10px}
+.svgwrap{overflow-x:auto}
+.svgwrap svg{display:block;width:100%;min-width:520px;height:auto}
+svg text{fill:var(--mu);font-size:13px}
+.chartwrap{position:relative}
+.tip{position:absolute;z-index:5;background:#0d0b06;border:1px solid var(--or);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:300px;pointer-events:none;box-shadow:0 4px 14px #000a}
+.tip b{color:var(--or);font-size:15px}
+.tip[hidden]{display:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin:6px 0 10px}
+.leyenda i{display:inline-block;vertical-align:middle;margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{background:#2c2515;color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:9px 16px;font-weight:600;min-height:40px}
+.chip[aria-pressed=true]{background:var(--or);color:#2a2000;border-color:var(--or)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.pz{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;-webkit-tap-highlight-color:transparent}
+.pz:hover,.pz:focus{border-color:var(--or);outline:0}
+.pz.alerta{border-color:#b8902f}
+.pz .nom{font-weight:600;font-size:14px;line-height:1.3;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz svg{display:block;width:100%;height:auto}
+.pz .ult{font-size:18px;font-weight:700;color:var(--or)}
+.pz .ult small{font-size:12px;font-weight:400;color:var(--mu)}
+.pz .fl{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.pz .tv{font-size:12px;color:var(--mu)}
+.pz .ins{display:inline-block;background:#4a3a0a;color:var(--or);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600}
+.up{color:var(--ok);font-weight:600}.down{color:var(--mal);font-weight:600}.flat{color:var(--mu);font-weight:600}
 .vacio{color:var(--mu);font-size:13px}
-.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-input[type=search],select{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:inherit}
-input[type=search]{flex:1;min-width:200px;width:auto}
-label.chk{font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}
-#detalle{margin-bottom:16px}
-#detalle h2{color:var(--or);font-size:16px}
-.actual{font-size:22px;font-weight:700;color:var(--or)}
-.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin:4px 0 8px}
+.buscar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input[type=search]{background:#0d0b06;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font:inherit;flex:1;min-width:220px;width:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mu);margin:6px 0 10px}
 .meta b{color:var(--tx)}
-svg text{fill:var(--mu);font-size:11px}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--ln)}
-th,td{padding:8px 9px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal;min-width:240px}
-th{cursor:pointer;color:var(--mu);font-weight:600;background:var(--card)}
-tr.fila{cursor:pointer}
-tr.fila:hover,tr.sel{background:#2c2515}
+.tablewrap{overflow:auto;max-height:420px;border:1px solid var(--ln);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+th,td{padding:8px 9px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600;background:#2a2314;position:sticky;top:0}
+td.f{white-space:nowrap}td.pr{white-space:nowrap;text-align:right;font-weight:700;color:var(--or)}
+th.pr{text-align:right}
 .nota{color:var(--mu);font-size:12px;margin-top:10px}
+#modal{position:fixed;inset:0;background:#000c;z-index:20;overflow-y:auto;padding:12px}
+#modal[hidden]{display:none}
+#modal .panel{max-width:900px;margin:0 auto;background:var(--bg);border:1px solid var(--or);border-radius:12px;padding:14px}
+#modal .cab{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+#modal h3{margin:0 0 4px;color:var(--or);font-size:18px}
+#modal .cerrar{flex:none;min-height:44px;min-width:90px}
+.actual{font-size:22px;font-weight:700;color:var(--or)}
 </style></head><body>
 <div class="wrap">
   <div class="top"><h1>Mercado numismático</h1><a href="index.html#menu">Volver al inventario</a></div>
@@ -68,25 +89,38 @@ tr.fila:hover,tr.sel{background:#2c2515}
   <div id="contenido" hidden>
     <div class="card" id="fecha"></div>
     <div class="kpis" id="kpis"></div>
-    <div class="grid2">
-      <div class="card"><h2>Mayores subidas (primer → último precio)</h2><ul class="lista" id="subidas"></ul></div>
-      <div class="card"><h2>Mayores bajadas</h2><ul class="lista" id="bajadas"></ul></div>
-    </div>
-    <div class="card" id="detalle"><div class="vacio">Toca una pieza de la tabla para ver su evolución en el tiempo y el precio más alto que alcanzó.</div></div>
-    <div class="barra">
-      <input type="search" id="q" placeholder="Buscar pieza (ej. cangrejo, 500 colones, PMG)…">
-      <select id="tipo"><option value="">Todos los tipos</option></select>
-      <label class="chk"><input type="checkbox" id="rep" style="width:auto"> Solo piezas con 2+ ofertas</label>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr id="enc"></tr></thead>
-        <tbody id="cuerpo"></tbody>
-      </table>
-    </div>
-    <div class="nota">Son precios pedidos por los vendedores en los grupos de WhatsApp, no precios de venta cerrada. La tendencia se calcula entre el primer y el último precio de la misma descripción exacta; con menos de dos días de datos aparece "sin historial". El precio actual es el promedio de las ofertas de los últimos 30 días de datos; si no hay ofertas en esos días, se usa el último precio visto.</div>
+    <p class="honesta" id="honesta"></p>
+
+    <section>
+      <h2>Actividad del mercado</h2>
+      <p class="mu">Cuántas ofertas nuevas se vieron cada semana en los grupos (cada barra empieza el lunes).</p>
+      <div class="card"><div class="svgwrap" id="actividad"></div></div>
+    </section>
+
+    <section>
+      <h2>Tus piezas en el mercado</h2>
+      <p class="mu">Toca una pieza para ver su gráfica grande y todas sus ofertas con fecha.</p>
+      <div class="chips" id="filtros">
+        <button class="chip" type="button" data-f="todas" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-f="suben" aria-pressed="false">Solo las que subieron</button>
+        <button class="chip" type="button" data-f="alerta" aria-pressed="false">Solo en alerta</button>
+      </div>
+      <div class="mu" id="cuenta" style="margin-bottom:8px"></div>
+      <div class="tarjetas" id="tarjetas"></div>
+    </section>
+
+    <section>
+      <h2>Buscar cualquier pieza</h2>
+      <p class="mu">Busca en todas las ofertas, aunque no sean de tu colección. Varias palabras: tienen que aparecer todas.</p>
+      <div class="buscar"><input type="search" id="q" placeholder="Ej.: cangrejo, 500 serie b, PMG…" autocomplete="off"></div>
+      <div class="chips" id="ejemplos"><button class="chip" type="button" data-q="cangrejo">cangrejo</button><button class="chip" type="button" data-q="500 serie b">500 serie b</button></div>
+      <div class="card" id="resultado"><div class="vacio">Escribe arriba lo que quieres buscar.</div></div>
+    </section>
+
+    <div class="nota">Son precios pedidos por los vendedores en los grupos de WhatsApp, no precios de venta cerrada. La flecha compara el promedio de la última semana con datos contra el de la primera semana con datos de esa pieza (si todo cae en una sola semana, compara el último día contra el primero). «Tu valor» es el que tienes anotado en el inventario; una pieza queda «en alerta» cuando su mediana en el mercado supera tu valor por más de 10 %.</div>
   </div>
 </div>
+<div id="modal" hidden><div class="panel" role="dialog" aria-modal="true"><div id="modalcuerpo"></div></div></div>
 <script>
 (function () {
 'use strict';
@@ -96,68 +130,239 @@ const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || d
 const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const sesion = () => { const s = leer('sesionInventario', {}); return s.sesion && s.vence > Date.now() ? s.sesion : ''; };
 
-const fmt = n => '₡' + new Intl.NumberFormat('es-CR').format(Math.round(n));
-const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+const nf = new Intl.NumberFormat('es-CR');
+const fmt = n => '₡' + nf.format(Math.round(n));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sinTilde = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const dos = n => String(n).padStart(2, '0');
 const partes = s => { const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(String(s || '')); return m ? { a: +m[1], m: +m[2], d: +m[3], h: m[4] === undefined ? null : +m[4], n: m[5] === undefined ? null : +m[5] } : null; };
-const corta = s => { const p = partes(s); return p ? String(p.d).padStart(2, '0') + '/' + String(p.m).padStart(2, '0') + '/' + p.a : String(s || ''); };
+const corta = s => { const p = partes(s); return p ? dos(p.d) + '/' + dos(p.m) + '/' + p.a : String(s || ''); };
+const cortaHora = s => { const p = partes(s); return p ? dos(p.d) + '/' + dos(p.m) + '/' + p.a + (p.h !== null ? ' ' + dos(p.h) + ':' + dos(p.n) : '') : String(s || ''); };
 function larga(s) {
   const p = partes(s); if (!p) return String(s || '');
   let t = p.d + ' de ' + MESES[p.m - 1] + ' de ' + p.a;
-  if (p.h !== null) { const h12 = p.h % 12 === 0 ? 12 : p.h % 12; t += ', ' + h12 + ':' + String(p.n).padStart(2, '0') + ' ' + (p.h >= 12 ? 'p. m.' : 'a. m.'); }
+  if (p.h !== null) { const h12 = p.h % 12 === 0 ? 12 : p.h % 12; t += ', ' + h12 + ':' + dos(p.n) + ' ' + (p.h >= 12 ? 'p. m.' : 'a. m.'); }
   return t;
 }
 const diaNum = p => Math.floor(Date.UTC(p.a, p.m - 1, p.d) / 86400000);
-const diaTxt = n => new Date(n * 86400000).toISOString().slice(0, 10);
+const DIA = 86400000;
+const ddmm = dn => { const d = new Date(dn * DIA); return dos(d.getUTCDate()) + '/' + dos(d.getUTCMonth() + 1); };
+const lunes = dn => dn - ((dn + 3) % 7);            // el día 0 (1970-01-01) fue jueves
+const mediana = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const prom = a => a.reduce((x, y) => x + y, 0) / a.length;
 
-const TIPOS = ['Moneda', 'Billete', 'Ficha', 'Medalla', 'Set', 'Lote'];
-let mapa = new Map(), piezas = [], orden = 'n', desc = true, sel = null, armado = false;
-const cols = [
-  ['d', 'Pieza', (a, b) => a.d.localeCompare(b.d, 'es')],
-  ['n', 'Ofertas', (a, b) => a.n - b.n],
-  ['act', 'Precio actual', (a, b) => a.actual - b.actual],
-  ['prom', 'Promedio', (a, b) => a.prom - b.prom],
-  ['min', 'Mínimo', (a, b) => a.min - b.min],
-  ['max', 'Más alto', (a, b) => a.max - b.max],
-  ['ult', 'Último', (a, b) => a.ultimo.p - b.ultimo.p],
-  ['var', 'Tendencia', (a, b) => (a.varp === null ? -1e9 : a.varp) - (b.varp === null ? -1e9 : b.varp)]
-];
-const flecha = o => o.tend === 'sube' ? '<span class="up">▲ ' + o.varp.toFixed(1) + '%</span>'
-  : o.tend === 'baja' ? '<span class="down">▼ ' + o.varp.toFixed(1) + '%</span>'
-  : o.tend === 'estable' ? '<span class="flat">● ' + o.varp.toFixed(1) + '%</span>'
-  : '<span class="flat">—</span>';
+let PP = {}, FILAS = [], NOMBRES = {}, VALORES = {}, TARJ = [], filtro = 'todas', armado = false;
 
-function construir(DATA) {
-  const filas = (DATA.filas || []).filter(r => Array.isArray(r) && typeof r[3] === 'number' && isFinite(r[3]));
-  mapa = new Map();
-  for (const r of filas) {
-    const k = norm(r[2]);
-    if (!mapa.has(k)) mapa.set(k, { d: String(r[2]), pts: [] });
-    mapa.get(k).pts.push({ f: String(r[0]), g: String(r[1]), p: r[3] });
-  }
-  // fecha más nueva de todos los datos: de ahí se cuentan los 30 días
-  const fechas = filas.map(r => String(r[0])).sort();
-  const pMax = fechas.length ? partes(fechas[fechas.length - 1]) : null;
-  const corte = pMax ? diaTxt(diaNum(pMax) - 30) : '';
-  piezas = [...mapa.values()].map(o => {
-    o.pts.sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0);
-    const ps = o.pts.map(x => x.p);
-    o.n = ps.length;
-    o.prom = ps.reduce((a, b) => a + b, 0) / o.n;
-    o.min = Math.min(...ps); o.max = Math.max(...ps);
-    o.pmax = o.pts.filter(x => x.p === o.max).pop();
-    o.primero = o.pts[0]; o.ultimo = o.pts[o.n - 1];
-    o.dias = new Set(o.pts.map(x => x.f.slice(0, 10))).size;
-    o.varp = (o.dias >= 2 && o.primero.p > 0) ? (o.ultimo.p / o.primero.p - 1) * 100 : null;
-    o.tend = o.varp === null ? 'sin historial' : o.varp >= 3 ? 'sube' : o.varp <= -3 ? 'baja' : 'estable';
-    const rec = o.pts.filter(x => x.f.slice(0, 10) >= corte);
-    o.actual = rec.length ? rec.reduce((a, x) => a + x.p, 0) / rec.length : o.ultimo.p;
-    o.nRec = rec.length;
-    const w = o.d.split(/[\s-]+/)[0];
-    o.tipo = TIPOS.includes(w) ? w : 'Otro';
-    return o;
+// ---------- Escalas ----------
+function ticksBonitos(lo, hi, n) {
+  if (!(hi > lo)) { hi = lo + 1; }
+  const paso0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(paso0))), nn = paso0 / mag;
+  const paso = (nn <= 1 ? 1 : nn <= 2 ? 2 : nn <= 5 ? 5 : 10) * mag;
+  const a = Math.floor(lo / paso) * paso, t = [];
+  for (let v = a; v < hi + paso * 0.999; v += paso) t.push(Math.round(v * 1e6) / 1e6);
+  return { t, paso };
+}
+const fmtY = (v, enMil) => enMil && v >= 1000 ? '₡' + nf.format(v / 1000) + ' mil' : '₡' + nf.format(Math.round(v));
+const f2 = n => Math.round(n * 10) / 10;
+
+// ---------- Gráfica de barras: ofertas por semana ----------
+function graficaActividad() {
+  if (!FILAS.length) { $('actividad').innerHTML = '<div class="vacio">Todavía no hay ofertas.</div>'; return; }
+  const cuenta = new Map();
+  for (const r of FILAS) { const w = lunes(diaNum(partes(r.f))); cuenta.set(w, (cuenta.get(w) || 0) + 1); }
+  const ws = [...cuenta.keys()], w0 = Math.min(...ws), w1 = Math.max(...ws), sem = [];
+  for (let w = w0; w <= w1; w += 7) sem.push([w, cuenta.get(w) || 0]);
+  const W = 720, H = 260, L = 50, R = 12, T = 22, B = 38;
+  const tk = ticksBonitos(0, Math.max(...sem.map(x => x[1])), 4), top = tk.t[tk.t.length - 1];
+  const Y = v => T + (1 - v / top) * (H - T - B), bw = (W - L - R) / sem.length;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ofertas por semana">';
+  tk.t.forEach(v => { const y = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#3a3220"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + nf.format(v) + '</text>'; });
+  const salto = sem.length > 16 ? 2 : 1;
+  sem.forEach(([w, c], i) => {
+    const x = L + i * bw, h = (H - T - B) - (Y(c) - T);
+    s += '<rect class="barra" x="' + f2(x + bw * 0.12) + '" y="' + f2(Y(c)) + '" width="' + f2(bw * 0.76) + '" height="' + f2(h) + '" rx="3" fill="#ffd966" fill-opacity="0.85"><title>Semana del ' + ddmm(w) + ': ' + c + ' ofertas</title></rect>';
+    if (c) s += '<text x="' + f2(x + bw / 2) + '" y="' + f2(Y(c) - 5) + '" text-anchor="middle" style="fill:#f1e9d2">' + c + '</text>';
+    if (i % salto === 0) s += '<text x="' + f2(x + bw / 2) + '" y="' + (H - 14) + '" text-anchor="middle">' + ddmm(w) + '</text>';
   });
+  s += '</svg>';
+  $('actividad').innerHTML = s;
+}
+
+// ---------- Sparkline de tarjeta ----------
+function spark(o) {
+  const W = 220, H = 62, px = 8, py = 8, pts = o.pts;
+  const ts = pts.map(x => x.t), t0 = Math.min(...ts), t1 = Math.max(...ts);
+  const ps = pts.map(x => x.p);
+  let lo = Math.min(...ps), hi = Math.max(...ps);
+  const vv = o.valorOk;
+  if (vv) { lo = Math.min(lo, vv); hi = Math.max(hi, vv); }
+  if (hi === lo) { lo *= 0.9; hi *= 1.1; }
+  const X = t => t1 === t0 ? W / 2 : px + (t - t0) / (t1 - t0) * (W - 2 * px);
+  const Y = v => py + (1 - (v - lo) / (hi - lo)) * (H - 2 * py);
+  let s = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+  if (vv) s += '<line x1="0" x2="' + W + '" y1="' + f2(Y(vv)) + '" y2="' + f2(Y(vv)) + '" stroke="#cfc6aa" stroke-opacity="0.8" stroke-dasharray="4 4"/>';
+  if (pts.length > 1) s += '<polyline fill="none" stroke="#ffd966" stroke-width="1.6" stroke-opacity="0.8" points="' + pts.map(x => f2(X(x.t)) + ',' + f2(Y(x.p))).join(' ') + '"/>';
+  pts.forEach(x => { s += '<circle cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="3" fill="#ffd966" fill-opacity="0.65"/>'; });
+  return s + '</svg>';
+}
+
+// ---------- Gráfica grande (detalle y búsqueda) ----------
+function graficaGrande(pts, valor) {
+  const W = 720, H = 340, L = 78, R = 16, T = 16, B = 40;
+  const dias = pts.map(x => diaNum(partes(x.f)));
+  let a = Math.min(...dias), b = Math.max(...dias) + 1;    // de 00:00 del primer día a 24:00 del último
+  if (b - a < 3) { const c = (a + b) / 2; a = c - 1.5; b = c + 1.5; }
+  const X = t => L + (t / DIA - a) / (b - a) * (W - L - R);
+  const ps = pts.map(x => x.p);
+  let lo = Math.min(...ps), hi = Math.max(...ps), tvTxt = '';
+  let vv = 0;
+  if (valor) {
+    if (valor >= lo / 3 && valor <= hi * 3) vv = valor; else tvTxt = valor;
+  }
+  if (vv) { lo = Math.min(lo, vv); hi = Math.max(hi, vv); }
+  if (lo === hi) { lo = lo * 0.85; hi = hi * 1.15; } else { const m = (hi - lo) * 0.1; lo = Math.max(0, lo - m); hi += m; }
+  const tk = ticksBonitos(lo, hi, 5), yLo = tk.t[0], yHi = tk.t[tk.t.length - 1], enMil = tk.paso % 1000 === 0;
+  const Y = v => T + (1 - (v - yLo) / (yHi - yLo)) * (H - T - B);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Precio de las ofertas en el tiempo">';
+  tk.t.forEach(v => { const y = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(y) + '" y2="' + f2(y) + '" stroke="#3a3220"/><text x="' + (L - 7) + '" y="' + f2(y + 4) + '" text-anchor="end">' + fmtY(v, enMil) + '</text>'; });
+  // marcas del eje X: cada semana (lunes); si el rango es corto, cada 1 o 2 días
+  const rango = b - a, marcas = [];
+  if (rango > 14) { const paso = 7 * Math.max(1, Math.ceil(rango / 7 / 9)); for (let d = lunes(Math.ceil(a)); d <= b; d += paso) if (d >= a) marcas.push(d); }
+  else { const paso = rango <= 8 ? 1 : 2; for (let d = Math.ceil(a); d <= b; d += paso) marcas.push(d); }
+  marcas.forEach(d => { const x = X(d * DIA); s += '<line x1="' + f2(x) + '" x2="' + f2(x) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#3a3220" stroke-opacity="0.55"/><text x="' + f2(x) + '" y="' + (H - 16) + '" text-anchor="middle">' + ddmm(d) + '</text>'; });
+  s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#6b5f3f"/>';
+  if (vv) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f2(Y(vv)) + '" y2="' + f2(Y(vv)) + '" stroke="#cfc6aa" stroke-width="1.6" stroke-dasharray="6 5"/><text x="' + (W - R - 4) + '" y="' + f2(Y(vv) - 6) + '" text-anchor="end" style="fill:#e6dcbc">Tu valor ' + fmt(vv) + '</text>';
+  // mediana semanal
+  const sem = new Map();
+  pts.forEach((x, i) => { const w = lunes(diaNum(partes(x.f))); if (!sem.has(w)) sem.set(w, []); sem.get(w).push(i); });
+  const med = [...sem.entries()].sort((x, y) => x[0] - y[0]).map(([w, ix]) => ({ w, n: ix.length, m: mediana(ix.map(i => pts[i].p)), t: prom(ix.map(i => pts[i].t)) }));
+  if (med.length > 1) s += '<polyline fill="none" stroke="#ffd966" stroke-width="3" stroke-linejoin="round" points="' + med.map(m => f2(X(m.t)) + ',' + f2(Y(m.m))).join(' ') + '"/>';
+  med.forEach(m => { s += '<circle class="med" cx="' + f2(X(m.t)) + '" cy="' + f2(Y(m.m)) + '" r="5" fill="#ffd966" stroke="#14110a" stroke-width="2"><title>Semana del ' + ddmm(m.w) + ': mediana ' + fmt(m.m) + ' (' + m.n + ' ofertas)</title></circle>'; });
+  // puntos de cada oferta
+  pts.forEach((x, i) => { s += '<circle class="pt" cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="5" fill="#ffd966" fill-opacity="0.5" stroke="#ffd966" stroke-opacity="0.9"/>'; });
+  pts.forEach((x, i) => { s += '<circle class="hit" data-i="' + i + '" data-cx="' + f2(X(x.t)) + '" data-cy="' + f2(Y(x.p)) + '" cx="' + f2(X(x.t)) + '" cy="' + f2(Y(x.p)) + '" r="15" fill="#fff" fill-opacity="0"/>'; });
+  s += '</svg>';
+  return '<div class="chartwrap" data-w="' + W + '" data-h="' + H + '"><div class="svgwrap">' + s + '</div><div class="tip" hidden></div></div>' +
+    '<div class="leyenda"><span><i style="width:10px;height:10px;border-radius:50%;background:#ffd966;opacity:.55;border:1px solid #ffd966"></i>Cada oferta</span>' +
+    '<span><i style="width:20px;height:3px;background:#ffd966"></i>Mediana de cada semana</span>' +
+    (vv ? '<span><i style="width:20px;border-top:2px dashed #cfc6aa"></i>Tu valor</span>' : '') +
+    (tvTxt ? '<span>Tu valor (' + fmt(tvTxt) + ') queda muy lejos de las ofertas y no se dibuja.</span>' : '') + '</div>';
+}
+
+function tablaOfertas(pts) {
+  const arr = pts.slice().sort((x, y) => x.f < y.f ? 1 : x.f > y.f ? -1 : 0);
+  return '<div class="tablewrap"><table><thead><tr><th>FECHA</th><th class="pr">PRECIO</th><th>DESCRIPCIÓN</th><th>GRUPO</th></tr></thead><tbody>' +
+    arr.map(x => '<tr><td class="f">' + esc(cortaHora(x.f)) + '</td><td class="pr">' + fmt(x.p) + '</td><td>' + esc(x.d) + '</td><td>' + esc(x.g) + '</td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+// Recuadro al tocar o pasar el dedo/ratón sobre un punto
+function mostrarTip(c) {
+  const wrap = c.closest('.chartwrap'); if (!wrap || !wrap._pts) return;
+  const x = wrap._pts[+c.dataset.i], tip = wrap.querySelector('.tip'); if (!x) return;
+  tip.innerHTML = '<b>' + fmt(x.p) + '</b><br>' + esc(cortaHora(x.f)) + '<br>' + esc(x.d) + '<br><span style="color:#a89c7c">' + esc(x.g) + '</span>';
+  tip.hidden = false;
+  const W = +wrap.dataset.w, H = +wrap.dataset.h, cx = +c.dataset.cx, cy = +c.dataset.cy;
+  const svg = wrap.querySelector('svg'), sw = svg.getBoundingClientRect().width || W, esc2 = sw / W;
+  const sc = wrap.querySelector('.svgwrap').scrollLeft;
+  tip.style.left = (cx * esc2 - sc) + 'px'; tip.style.top = (cy * esc2) + 'px';
+  const izq = cx > W * 0.65, abajo = cy < H * 0.4;
+  tip.style.transform = 'translate(' + (izq ? 'calc(-100% - 10px)' : '12px') + ',' + (abajo ? '10px' : 'calc(-100% - 10px)') + ')';
+}
+function activarTips(cont, pts) {
+  const w = cont.querySelector('.chartwrap'); if (w) w._pts = pts;
+}
+
+// ---------- Tarjetas ----------
+function tendencia(pts) {
+  const dias = new Set(pts.map(x => x.f.slice(0, 10)));
+  if (dias.size < 2) return { tipo: 'una', pct: null };
+  const por = fn => { const m = new Map(); pts.forEach(x => { const k = fn(diaNum(partes(x.f))); if (!m.has(k)) m.set(k, []); m.get(k).push(x.p); }); return [...m.entries()].sort((x, y) => x[0] - y[0]); };
+  let g = por(lunes);
+  if (g.length < 2) g = por(d => d);
+  const pa = prom(g[0][1]), pb = prom(g[g.length - 1][1]);
+  const pct = pa > 0 ? (pb / pa - 1) * 100 : 0;
+  return { tipo: pct >= 3 ? 'sube' : pct <= -3 ? 'baja' : 'igual', pct };
+}
+const flecha = tr => tr.tipo === 'sube' ? '<span class="up">▲ +' + tr.pct.toFixed(0) + '%</span>'
+  : tr.tipo === 'baja' ? '<span class="down">▼ ' + tr.pct.toFixed(0) + '%</span>'
+  : tr.tipo === 'igual' ? '<span class="flat">● ' + (tr.pct > 0 ? '+' : '') + tr.pct.toFixed(0) + '%</span>'
+  : '<span class="flat">Una sola fecha</span>';
+
+function armarPiezas() {
+  TARJ = [];
+  for (const [id, r] of Object.entries(PP)) {
+    const pts = (r.o || []).filter(x => Array.isArray(x) && typeof x[3] === 'number' && isFinite(x[3]) && partes(x[0]))
+      .map(x => ({ f: String(x[0]), g: String(x[1]), d: String(x[2]), p: x[3], t: Date.parse(String(x[0]).replace(' ', 'T') + 'Z') }))
+      .sort((x, y) => x.f < y.f ? -1 : x.f > y.f ? 1 : 0);
+    if (!pts.length) continue;
+    const v = VALORES[id], valorOk = typeof v === 'number' && v > 0 ? v : 0;
+    const med = typeof r.p === 'number' ? r.p : mediana(pts.map(x => x.p));
+    TARJ.push({ id, r, pts, nombre: NOMBRES[id] || id, valorOk, med, alerta: !!valorOk && med > valorOk * 1.1, tr: tendencia(pts), ult: pts[pts.length - 1] });
+  }
+  TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+function pintarTarjetas() {
+  const arr = TARJ.filter(o => filtro === 'suben' ? o.tr.tipo === 'sube' : filtro === 'alerta' ? o.alerta : true);
+  $('cuenta').textContent = 'Mostrando ' + arr.length + ' de ' + TARJ.length + ' piezas';
+  $('tarjetas').innerHTML = arr.length ? arr.map(o =>
+    '<div class="pz' + (o.alerta ? ' alerta' : '') + '" tabindex="0" role="button" data-id="' + esc(o.id) + '">' +
+    '<div class="nom">' + esc(o.nombre) + '</div>' + spark(o) +
+    '<div class="ult">' + fmt(o.ult.p) + ' <small>el ' + esc(corta(o.ult.f)) + '</small></div>' +
+    '<div class="fl"><span>' + o.pts.length + (o.pts.length === 1 ? ' oferta' : ' ofertas') + '</span>' + flecha(o.tr) + '</div>' +
+    (o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.alerta ? ' · <span class="ins">En alerta</span>' : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
+    '</div>').join('') : '<div class="vacio">Ninguna pieza cumple ese filtro todavía.</div>';
+}
+
+// ---------- Detalle ----------
+function abrirDetalle(id) {
+  const o = TARJ.find(x => x.id === id); if (!o) return;
+  const ps = o.pts.map(x => x.p), grupos = new Set(o.pts.map(x => x.g)).size;
+  const cont = $('modalcuerpo');
+  cont.innerHTML =
+    '<div class="cab"><div><h3>' + esc(o.nombre) + '</h3>' +
+    '<div class="actual">' + fmt(o.ult.p) + ' <span class="mu">última oferta, ' + esc(corta(o.ult.f)) + '</span></div></div>' +
+    '<button type="button" class="cerrar" id="cerrar">Cerrar</button></div>' +
+    '<div class="meta"><span>Mediana del mercado: <b>' + fmt(o.med) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span>' +
+    '<span>Ofertas: <b>' + o.pts.length + '</b> en ' + grupos + ' grupo(s)</span><span>Tendencia: ' + flecha(o.tr) + '</span>' +
+    (o.valorOk ? '<span>Tu valor: <b>' + fmt(o.valorOk) + '</b>' + (o.alerta ? ' · <span class="ins" style="background:#4a3a0a;color:#ffd966;border-radius:10px;padding:1px 8px">En alerta: el mercado pide más</span>' : '') + '</span>' : '') + '</div>' +
+    graficaGrande(o.pts, o.valorOk) +
+    (o.tr.tipo === 'una' ? '<p class="vacio">Todavía hay ofertas de una sola fecha: la línea aparecerá cuando esta pieza se vuelva a ofrecer otro día.</p>' : '') +
+    tablaOfertas(o.pts);
+  activarTips(cont, o.pts);
+  $('modal').hidden = false; $('modal').scrollTop = 0;
+  const c = $('cerrar'); if (c) c.focus();
+}
+function cerrarDetalle() { $('modal').hidden = true; }
+
+// ---------- Buscador ----------
+let FILAS_N = [];
+function buscar() {
+  const q = sinTilde($('q').value), cont = $('resultado');
+  if (!q) { cont.innerHTML = '<div class="vacio">Escribe arriba lo que quieres buscar.</div>'; return; }
+  const toks = q.split(' ').filter(Boolean).map(t => t.length === 1 ? new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])') : t);
+  const pts = [];
+  FILAS_N.forEach((n, i) => { if (toks.every(t => typeof t === 'string' ? n.includes(t) : t.test(n))) pts.push(FILAS[i]); });
+  if (!pts.length) { cont.innerHTML = '<div class="vacio">No hay ofertas con esas palabras. Prueba con menos palabras.</div>'; return; }
+  pts.sort((x, y) => x.f < y.f ? -1 : x.f > y.f ? 1 : 0);
+  const ps = pts.map(x => x.p), grupos = new Set(pts.map(x => x.g)).size;
+  cont.innerHTML =
+    '<div class="meta"><span>Ofertas encontradas: <b>' + pts.length + '</b> en ' + grupos + ' grupo(s)</span>' +
+    '<span>Del <b>' + esc(corta(pts[0].f)) + '</b> al <b>' + esc(corta(pts[pts.length - 1].f)) + '</b></span>' +
+    '<span>Mediana: <b>' + fmt(mediana(ps)) + '</b></span><span>Más baja: <b>' + fmt(Math.min(...ps)) + '</b></span><span>Más alta: <b>' + fmt(Math.max(...ps)) + '</b></span></div>' +
+    graficaGrande(pts, 0) + tablaOfertas(pts);
+  activarTips(cont, pts);
+}
+
+// ---------- Armado de la página ----------
+function construir(DATA) {
+  PP = DATA.porPieza && typeof DATA.porPieza === 'object' ? DATA.porPieza : {};
+  const filasOk = (DATA.filas || []).filter(r => Array.isArray(r) && typeof r[3] === 'number' && isFinite(r[3]) && partes(r[0]));
+  FILAS = filasOk.map(r => ({ f: String(r[0]), g: String(r[1]), d: String(r[2]), p: r[3], t: Date.parse(String(r[0]).replace(' ', 'T') + 'Z') }));
+  FILAS_N = FILAS.map(x => sinTilde(x.d));
+  const fechas = FILAS.map(x => x.f).sort();
 
   // Tarjeta de la fecha de actualización
   const lect = DATA.ultimaLectura || DATA.gen || '';
@@ -176,100 +381,73 @@ function construir(DATA) {
   caja.innerHTML =
     '<div class="grande">Última actualización de precios: ' + esc(larga(lect)) + (hace ? ' (' + esc(hace) + ')' : '') + '</div>' +
     (viejo ? '<div class="aviso">Los precios pueden estar desactualizados: desde esa fecha no se han leído los grupos</div>' : '') +
-    '<div class="peq">' + esc(rango + filas.length + ' ofertas · subido a la app el ' + larga(DATA.gen)) + '</div>' +
+    '<div class="peq">' + esc(rango + FILAS.length + ' ofertas · subido a la app el ' + larga(DATA.gen)) + '</div>' +
     (grupos.length ? '<details><summary>Última lectura de cada grupo</summary><ul>' +
       grupos.map(g => '<li>' + esc(g[0]) + ': ' + esc(larga(g[1])) + '</li>').join('') + '</ul></details>' : '');
 
-  // KPIs
-  const rep = piezas.filter(o => o.n >= 2).length, conHist = piezas.filter(o => o.varp !== null).length;
-  const top = piezas.slice().sort((a, b) => b.max - a.max)[0];
+  armarPiezas();
+  const nAlerta = TARJ.filter(o => o.alerta).length;
   $('kpis').innerHTML =
-    '<div class="kpi"><b>' + piezas.length + '</b><span>piezas distintas con precio</span></div>' +
-    '<div class="kpi"><b>' + filas.length + '</b><span>ofertas registradas</span></div>' +
-    '<div class="kpi"><b>' + rep + '</b><span>piezas con 2+ ofertas</span></div>' +
-    '<div class="kpi"><b>' + conHist + '</b><span>piezas con historial (2+ días)</span></div>' +
-    (top ? '<div class="kpi"><b>' + fmt(top.max) + '</b><span>precio más alto registrado<br>' + esc(top.d.length > 46 ? top.d.slice(0, 46) + '…' : top.d) + '</span></div>' : '');
+    '<div class="kpi"><b>' + nf.format(FILAS.length) + '</b><span>ofertas registradas</span></div>' +
+    '<div class="kpi"><b>' + (fechas.length ? esc(corta(fechas[0])) : '—') + '</b><span>' + (fechas.length ? 'Datos desde el ' + esc(corta(fechas[0])) : 'Sin datos todavía') + '</span></div>' +
+    '<div class="kpi"><b>' + TARJ.length + '</b><span>piezas tuyas con precio de mercado</span></div>' +
+    '<div class="kpi' + (nAlerta ? ' alerta' : '') + '"><b>' + nAlerta + '</b><span>piezas tuyas en alerta (mercado más de 10 % sobre tu valor)</span></div>';
+  let txt = 'Las gráficas se van llenando día a día: ';
+  if (fechas.length) {
+    const dd = diaNum(partes(fechas[fechas.length - 1])) - diaNum(partes(fechas[0])) + 1;
+    txt += dd < 10 ? 'hoy hay solo ' + dd + ' día(s) de datos.' : dd < 28 ? 'hoy hay unas ' + Math.round(dd / 7) + ' semanas de datos.' : dd <= 45 ? 'hoy hay poco más de un mes de datos.' : 'hoy hay unos ' + Math.round(dd / 30) + ' meses de datos.';
+  } else txt += 'todavía no hay datos.';
+  $('honesta').textContent = txt;
 
-  // Subidas y bajadas
-  const lista = (id, arr, cls) => {
-    $(id).innerHTML = arr.length ? arr.map(o => '<li data-k="' + esc(norm(o.d)) + '"><span class="d">' + esc(o.d) + '</span><span class="' + cls + '">' + (o.varp > 0 ? '+' : '') + o.varp.toFixed(1) + '%</span></li>').join('')
-      : '<li class="vacio">Aún no hay piezas con historial de 2 o más días.</li>';
-  };
-  const hist = piezas.filter(o => o.varp !== null && o.varp !== 0);
-  lista('subidas', hist.filter(o => o.varp > 0).sort((a, b) => b.varp - a.varp).slice(0, 5), 'up');
-  lista('bajadas', hist.filter(o => o.varp < 0).sort((a, b) => a.varp - b.varp).slice(0, 5), 'down');
+  graficaActividad();
+  pintarTarjetas();
+  buscar();
 
-  // Filtro por tipo
-  const tipoSel = $('tipo'), actual = tipoSel.value;
-  tipoSel.innerHTML = '<option value="">Todos los tipos</option>';
-  [...new Set(piezas.map(o => o.tipo))].sort().forEach(t => { const op = document.createElement('option'); op.value = t; op.textContent = t; tipoSel.appendChild(op); });
-  tipoSel.value = actual;
-
-  $('enc').innerHTML = cols.map(c => '<th data-c="' + c[0] + '">' + c[1] + '</th>').join('');
   if (!armado) {
     armado = true;
-    $('enc').addEventListener('click', e => {
-      const c = e.target.dataset.c; if (!c) return;
-      if (orden === c) desc = !desc; else { orden = c; desc = c !== 'd'; }
-      tabla();
+    $('filtros').addEventListener('click', e => {
+      const b = e.target.closest('button[data-f]'); if (!b) return;
+      filtro = b.dataset.f;
+      $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      pintarTarjetas();
     });
-    ['q', 'tipo', 'rep'].forEach(id => $(id).addEventListener('input', tabla));
-    $('cuerpo').addEventListener('click', e => { const tr = e.target.closest('tr[data-k]'); if (tr) detalle(tr.dataset.k); });
-    ['subidas', 'bajadas'].forEach(id => $(id).addEventListener('click', e => { const li = e.target.closest('li[data-k]'); if (li) detalle(li.dataset.k); }));
+    const abre = e => { const t = e.target.closest('.pz'); if (t) abrirDetalle(t.dataset.id); };
+    $('tarjetas').addEventListener('click', abre);
+    $('tarjetas').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(e); } });
+    let tm = 0;
+    $('q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(buscar, 150); });
+    $('ejemplos').addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (b) { $('q').value = b.dataset.q; buscar(); } });
+    document.addEventListener('click', e => {
+      if (e.target.id === 'cerrar' || e.target.id === 'modal') { cerrarDetalle(); return; }
+      const h = e.target.closest && e.target.closest('circle.hit');
+      if (h) { mostrarTip(h); return; }
+      document.querySelectorAll('.tip').forEach(t => { t.hidden = true; });
+    });
+    document.addEventListener('mouseover', e => { const h = e.target.closest && e.target.closest('circle.hit'); if (h) mostrarTip(h); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDetalle(); });
   }
-  sel = null;
-  $('detalle').innerHTML = '<div class="vacio">Toca una pieza de la tabla para ver su evolución en el tiempo y el precio más alto que alcanzó.</div>';
-  tabla();
 }
 
-function tabla() {
-  const q = norm($('q').value), t = $('tipo').value, soloRep = $('rep').checked;
-  const c = cols.find(x => x[0] === orden);
-  const arr = piezas.filter(o => (!q || norm(o.d).includes(q)) && (!t || o.tipo === t) && (!soloRep || o.n >= 2))
-    .sort((a, b) => (desc ? -1 : 1) * c[2](a, b) || a.d.localeCompare(b.d, 'es'));
-  $('cuerpo').innerHTML = arr.length ? arr.map(o =>
-    '<tr class="fila' + (sel === norm(o.d) ? ' sel' : '') + '" data-k="' + esc(norm(o.d)) + '"><td>' + esc(o.d) + '</td><td>' + o.n + '</td><td><b>' + fmt(o.actual) + '</b></td><td>' + fmt(o.prom) + '</td><td>' + fmt(o.min) + '</td><td>' + fmt(o.max) + '</td><td>' + fmt(o.ultimo.p) + '</td><td>' + flecha(o) + '</td></tr>'
-  ).join('') : '<tr><td colspan="8" class="vacio">Sin resultados.</td></tr>';
-}
-
-function detalle(k) {
-  sel = k; tabla();
-  const o = mapa.get(k); if (!o) return;
-  const W = 760, H = 260, L = 64, R = 18, T = 16, B = 34;
-  const ms = o.pts.map(x => Date.parse(x.f.replace(' ', 'T')));
-  const t0 = Math.min(...ms), t1 = Math.max(...ms);
-  let lo = o.min, hi = o.max; if (lo === hi) { lo = lo * 0.9; hi = hi * 1.1; } else { const m = (hi - lo) * 0.12; lo -= m; hi += m; }
-  const X = t => t1 === t0 ? (L + (W - L - R) / 2) : L + (t - t0) / (t1 - t0) * (W - L - R);
-  const Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Evolución del precio">';
-  for (let i = 0; i <= 4; i++) {
-    const v = lo + (hi - lo) * i / 4, y = Y(v);
-    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#3a3220"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(v) + '</text>';
-  }
-  const nt = t1 === t0 ? 1 : 4;
-  for (let i = 0; i <= nt; i++) {
-    const t = t1 === t0 ? t0 : t0 + (t1 - t0) * i / nt, x = X(t), d = new Date(t);
-    s += '<text x="' + x + '" y="' + (H - 12) + '" text-anchor="middle">' + d.getDate() + '/' + (d.getMonth() + 1) + '</text>';
-  }
-  s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(o.prom) + '" y2="' + Y(o.prom) + '" stroke="#a89c7c" stroke-dasharray="4 4"/>';
-  s += '<text x="' + (W - R) + '" y="' + (Y(o.prom) - 4) + '" text-anchor="end">promedio ' + fmt(o.prom) + '</text>';
-  if (o.pts.length > 1) s += '<polyline fill="none" stroke="#ffd966" stroke-width="2" points="' + o.pts.map((x, i) => X(ms[i]) + ',' + Y(x.p)).join(' ') + '"/>';
-  o.pts.forEach((x, i) => {
-    const esMax = x === o.pmax;
-    s += '<circle cx="' + X(ms[i]) + '" cy="' + Y(x.p) + '" r="' + (esMax ? 6 : 4) + '" fill="' + (esMax ? '#5fb36b' : '#ffd966') + '"><title>' + esc(x.f + ' · ' + fmt(x.p) + ' · ' + x.g) + '</title></circle>';
-  });
-  s += '</svg>';
-  const nGrupos = new Set(o.pts.map(x => x.g)).size;
-  $('detalle').innerHTML =
-    '<h2>' + esc(o.d) + '</h2>' +
-    '<div><span class="mu">Precio actual de mercado</span><div class="actual">' + fmt(o.actual) + '</div>' +
-    '<div class="mu">' + (o.nRec ? 'Promedio de ' + o.nRec + ' oferta(s) de los últimos 30 días' : 'Sin ofertas en los últimos 30 días: es el último precio visto') + ' · última oferta: ' + esc(corta(o.ultimo.f)) + '</div></div>' +
-    '<div class="meta"><span>Precio más alto: <b>' + fmt(o.max) + '</b> (' + esc(corta(o.pmax.f)) + ', ' + esc(o.pmax.g) + ')</span>' +
-    '<span>Mínimo: <b>' + fmt(o.min) + '</b></span><span>Promedio: <b>' + fmt(o.prom) + '</b></span>' +
-    '<span>Ofertas: <b>' + o.n + '</b> en ' + nGrupos + ' grupo(s) y ' + o.dias + ' día(s)</span>' +
-    '<span>Tendencia: ' + flecha(o) + '</span></div>' + s +
-    (o.dias < 2 ? '<div class="vacio">Todavía solo hay datos de un día: la línea aparecerá cuando la pieza se vuelva a ofrecer otro día.</div>' : '');
-  if ($('detalle').scrollIntoView) $('detalle').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+// Nombres y valores de tus piezas (públicos): datos.json y hoja.js. Si fallan, se usa el código de la pieza.
+async function cargarNombres() {
+  NOMBRES = {}; VALORES = {};
+  try {
+    const r = await fetch('datos.json', { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      (d.otras || []).forEach(x => { if (x && x.id && x.nombre) NOMBRES[x.id] = x.nombre; });
+      Object.entries(d.piezas || {}).forEach(([id, p]) => { if (p && typeof p.valor === 'number') VALORES[id] = p.valor; });
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch('hoja.js');
+    if (r.ok) {
+      const t = await r.text();
+      (new Function(t))();
+      const hp = (window.HOJA && window.HOJA.piezas) || [];
+      hp.forEach(x => { if (x && x.id) NOMBRES[x.id] = (x.tipo ? x.tipo + ' · ' : '') + x.moneda + (x.anio ? ' ' + x.anio : ''); });
+    }
+  } catch (e) {}
 }
 
 async function cargar() {
@@ -282,10 +460,11 @@ async function cargar() {
     if (r.status === 404) { $('estado').textContent = 'Todavía no hay datos del mercado guardados.'; return; }
     if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) {} $('estado').textContent = j.error || 'No se pudo cargar. Revisa el internet y recarga.'; return; }
     const j = await r.json();
+    await cargarNombres();
     construir(j);
     $('estado').textContent = '';
     $('contenido').hidden = false;
-  } catch (e) { $('estado').textContent = 'No se pudo cargar. Revisa el internet y recarga.'; }
+  } catch (e) { console.error(e && e.stack || e); $('estado').textContent = 'No se pudo cargar. Revisa el internet y recarga.'; }
 }
 
 $('entrar').onsubmit = async e => {
