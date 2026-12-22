@@ -385,7 +385,7 @@ function fraseSug(o) {
   const q = o.sug, r = o.r, c = q.pct < 45 ? 'por debajo de' : q.pct > 55 ? 'por encima de' : 'cerca de';
   return 'Las ofertas van de ' + fmt(r.min) + ' a ' + fmt(r.max) + ' (media ' + fmt(q.media) + ') porque vienen en estados muy distintos; como tu pieza está en estado ' + q.grado + ', se sugiere un precio ' + c + ' la media.';
 }
-const lineaSug = o => o.sug ? '<div class="tv">Sugerido para tu estado (' + esc(o.sug.grado) + '): <b>' + fmt(o.sug.p) + '</b></div>' : '';
+const lineaSug = o => o.sug && !o.r.ga ? '<div class="tv">Sugerido para tu estado (' + esc(o.sug.grado) + '): <b>' + fmt(o.sug.p) + '</b></div>' : '';
 
 function armarPiezas() {
   TARJ = [];
@@ -404,7 +404,7 @@ function armarPiezas() {
     const med = mediana(ptsG.map(x => x.p));
     const semsG = new Set(ptsG.map(x => lunes(diaNum(partes(x.f))))).size, psG = ptsG.map(x => x.p);
     const motivoNC = ptsG.length < MIN_OFERTAS || semsG < 2 ? 'Pocos datos: no confiable' : Math.max(...psG) / Math.min(...psG) > 6 ? 'Precios muy dispares: no confiable' : '';
-    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, sug: !ESPECIAL[id] && r.sug && r.sug.p > 0 ? r.sug : null, alerta: !ESPECIAL[id] && !!valorOk && (r.sug && r.sug.p > 0 ? r.sug.p : med) > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
+    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, sug: !ESPECIAL[id] && r.sug && r.sug.p > 0 && !r.ga ? r.sug : null, alerta: !ESPECIAL[id] && !!valorOk && (r.sug && r.sug.p > 0 ? r.sug.p : med) > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
   }
   TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
 }
