@@ -387,6 +387,24 @@ function fraseSug(o) {
 }
 const lineaSug = o => o.sug && !o.r.ga ? '<div class="tv">Sugerido para tu estado (' + esc(o.sug.grado) + '): <b>' + fmt(o.sug.p) + '</b></div>' : '';
 
+// misma regla que la app (index.html sostenidoMerc): alerta solo si el precio ajustado al grado se sostiene 60 dias
+function sostenidoMerc(m, v, hoy) { // { estado: 'alerta'|'observacion'|null, p, dia, n60, grupos }
+  // una publicacion repetida cuenta una vez (dup): para las ventanas vale su fecha mas reciente (dupf), para «dia X» la primera
+  const res = { estado: null, p: null, dia: 0, n60: 0, grupos: 0 };
+  if (!m || !Array.isArray(m.o) || !(v > 0)) return res;
+  const edad = f => Math.round((Date.parse(hoy) - Date.parse(f)) / 864e5), alto = x => x > v * 1.10;
+  const med = a => { const s = a.map(x => x.r).sort((x, y) => x - y), h = s.length >> 1; return !s.length ? null : s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  const refs = m.o.map((x, i) => x[4] === 'sm' || (m.dup || []).includes(i) ? null : { r: m.ga && m.ga[i] ? m.ga[i][1] : x[3], e: edad(String((m.dupf && m.dupf[i]) || x[0]).slice(0, 10)), e0: edad(String(x[0]).slice(0, 10)), g: x[1] }).filter(Boolean);
+  const r60 = refs.filter(x => x.e <= 60), p60 = med(r60), p30 = med(refs.filter(x => x.e <= 30));
+  res.n60 = r60.length; res.grupos = new Set(r60.map(x => x.g)).size;
+  if (p60 === null || !alto(p60) || (p30 !== null && !alto(p30))) return res; // p30 bajo: ya bajo
+  res.dia = Math.min(60, Math.max(...refs.filter(x => x.e <= 90 && alto(x.r)).map(x => x.e0)));
+  const x = p30 === null ? p60 : p30;
+  res.p = Math.round(x / 500) * 500; if (!(res.p > v)) res.p = Math.round(x); // en piezas baratas redondear a 500 podia dar 0 o menos que el valor
+  res.estado = res.dia >= 60 && p30 !== null && res.n60 >= 3 && res.grupos >= 2 ? 'alerta' : 'observacion';
+  return res;
+}
+let sos = null; const hoyMerc = (d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date());
 function armarPiezas() {
   TARJ = [];
   for (const [id, r] of Object.entries(PP)) {
@@ -404,7 +422,7 @@ function armarPiezas() {
     const med = mediana(ptsG.map(x => x.p));
     const semsG = new Set(ptsG.map(x => lunes(diaNum(partes(x.f))))).size, psG = ptsG.map(x => x.p);
     const motivoNC = ptsG.length < MIN_OFERTAS || semsG < 2 ? 'Pocos datos: no confiable' : Math.max(...psG) / Math.min(...psG) > 6 ? 'Precios muy dispares: no confiable' : '';
-    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, sug: !ESPECIAL[id] && r.sug && r.sug.p > 0 && !r.ga ? r.sug : null, alerta: !ESPECIAL[id] && !!valorOk && (r.sug && r.sug.p > 0 ? r.sug.p : med) > valorOk * 1.1, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
+    TARJ.push({ confiable: !motivoNC, motivoNC, id, r, pts, sm: smPts, museo: typeof r.museo === 'number' && r.museo > 0 ? r.museo : 0, ptsG, est, estConocido: conocido, nombre: NOMBRES[id] || id, valorOk, med, sug: !ESPECIAL[id] && r.sug && r.sug.p > 0 && !r.ga ? r.sug : null, alerta: (sos = !ESPECIAL[id] && !!valorOk ? sostenidoMerc(r, valorOk, hoyMerc) : null) && sos.estado === 'alerta', obs: sos && sos.estado === 'observacion' ? sos.dia : 0, tr: tendencia(ptsG), ult: ptsG[ptsG.length - 1] });
   }
   TARJ.sort((a, b) => (b.alerta - a.alerta) || (b.pts.length - a.pts.length) || a.nombre.localeCompare(b.nombre, 'es'));
 }
@@ -424,7 +442,7 @@ function pintarTarjetas() {
     '<div class="fl"><span>' + o.pts.length + (o.pts.length === 1 ? ' oferta' : ' ofertas') + '</span>' + flechaO(o) + '</div>' +
     '<div class="tv cmp' + (o.confiable ? '' : ' nc') + '">Comparando: ' + esc(ESTADOS[o.est].n) + ', ' + o.ptsG.length + (o.ptsG.length === 1 ? ' oferta' : ' ofertas') + etiqNC(o) + '</div>' +
     (ESPECIAL[o.id] ? '' : lineaSug(o)) +
-    (ESPECIAL[o.id] ? '' : o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.alerta ? ' · <span class="ins">En alerta</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
+    (ESPECIAL[o.id] ? '' : o.valorOk ? '<div class="tv">Tu valor: ' + fmt(o.valorOk) + (o.obs ? ' · 👀 En observación: día ' + o.obs + ' de 60' : '') + (o.alerta ? ' · <span class="ins">En alerta</span>' + (o.confiable ? '' : ' <span class="nc">(con pocos datos)</span>') : '') + '</div>' : '<div class="tv">Sin valor tuyo anotado</div>') +
     '</div>').join('') : '<div class="vacio">Ninguna pieza cumple ese filtro todavía.</div>';
 }
 
