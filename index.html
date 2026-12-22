@@ -2421,7 +2421,7 @@
     if (esMS) { const q = tengo(id) ? cant(id) : 0; renglon(det, 'Cantidad', q + (q === 1 ? ' pieza' : ' piezas')); if (monto) renglon(det, 'Total', q + ' × ' + fmt(monto) + ' = ' + fmt(monto * q)); }
     if (esValor) { const e = extrasBillete(base[id]); if (e.firmas) renglon(det, 'Incluye', '30 % más por tener también otra firma de la misma serie'); if (e.series) { renglon(det, 'Combo', 'Todas las series completas: ' + listaSeries(e.series)); renglon(det, 'Incluye', '20 % más por tener todas las series de este billete'); } }
     renglon(det, 'Catálogo', [r.km, r.fo].filter(Boolean).join(' · '));
-    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; if (m.sug && !motivoAumento(id)) { renglon(det, 'Precio sugerido para tu pieza (' + m.sug.grado + ')', fmt(m.sug.p)); det.appendChild(el('div', 'alSub', fraseSug(m))); } renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); const lo = listaOfertas(m.o); if (lo) { const dt = el('details', 'ofDet'); dt.append(el('summary', '', 'Ver las ofertas del mercado (' + m.o.length + ')'), lo); det.appendChild(dt); } }
+    if (esValor && mercadoPP[id] && mercadoPP[id].p) { const m = mercadoPP[id]; if (m.sug && !motivoAumento(id)) { renglon(det, 'Precio sugerido para tu pieza (' + m.sug.grado + ')', fmt(m.sug.p)); det.appendChild(el('div', 'alSub', fraseSug(m))); } renglon(det, 'Precio de mercado', fmt(m.p) + ' (mediana de ' + m.n + (m.n === 1 ? ' oferta' : ' ofertas') + ', ' + fmt(m.min) + '–' + fmt(m.max) + (m.ult ? ', última ' + fecha(m.ult) : '') + ')'); const lo = listaOfertas(m.o, 0, m.fo); if (lo) { const dt = el('details', 'ofDet'); dt.append(el('summary', '', 'Ver las ofertas del mercado (' + m.o.length + ')'), lo); det.appendChild(dt); } }
     if (esValor) { renglon(det, 'Fecha del valor', r.valor ? fecha(hoy()) : fecha(r.fechaValor)); /* el valor actual siempre al dia de hoy */ renglon(det, 'Fuente', r.fuenteValor); if (!conTabs && r.valor && r.costo) renglon(det, 'Frente a lo que costó', conSigno(r.valor - r.costo)); }
     else { renglon(det, 'Fecha en que la conseguí', fecha(r.fechaCompra) || 'Sin fecha todavía (agrégala en «Cambiar datos y fotos»)'); renglon(det, 'Comprada a', r.origen); if (r.valor && r.costo) renglon(det, 'Valor actual', fmt(r.valor)); }
     const est = $('vEstado'); est.textContent = '';
@@ -2560,11 +2560,17 @@
   function actualizarPastillaMerc() {
     const n = alertasMerc().length; $('mAlertas').style.display = n ? '' : 'none'; $('mAlertasN').textContent = n;
   }
-  function listaOfertas(o, limite) { // ofertas del mercado: [fecha, grupo, descripcion, precio]; null si no vienen
+  function listaOfertas(o, limite, fo) { // ofertas del mercado: [fecha, grupo, descripcion, precio]; fo: { indice: foto privada }; null si no vienen
     if (!Array.isArray(o) || !o.length) return null;
     const caja = el('div', 'ofLista');
+    const o0 = o; // fo va por el indice original (antes de mover las «sin moneda» al final)
     o = o.filter(x => x[4] !== 'sm').concat(o.filter(x => x[4] === 'sm')); // las «sin moneda» van al final, en gris
-    o.slice(0, limite || o.length).forEach(x => { const d = el('div', 'ofItem'); d.append(fecha(String(x[0] || '').slice(0, 10)) + ' · ', el('b', '', fmt(x[3])), ' · ' + (x[2] || '') + (x[1] ? ' · ' + x[1] : '')); if (x[4] === 'sm') { d.style.color = '#8a8470'; d.append(el('div', '', 'Probablemente sin moneda (solo el acrílico o estuche con la cápsula): no se cuenta')); } caja.appendChild(d); });
+    o.slice(0, limite || o.length).forEach(x => { const d = el('div', 'ofItem'); d.append(fecha(String(x[0] || '').slice(0, 10)) + ' · ', el('b', '', fmt(x[3])), ' · ' + (x[2] || '') + (x[1] ? ' · ' + x[1] : '')); if (x[4] === 'sm') { d.style.color = '#8a8470'; d.append(el('div', '', 'Probablemente sin moneda (solo el acrílico o estuche con la cápsula): no se cuenta')); } caja.appendChild(d);
+      const foto = fo && fo[o0.indexOf(x)]; if (!foto) return;
+      const b = el('button', 'ofLink', '📷 Ver la publicación'), img = el('img'); b.type = 'button'; b.style.cssText = 'display:block;min-height:44px';
+      img.alt = 'Foto de la publicación'; img.loading = 'lazy'; img.style.cssText = 'display:none;max-width:100%';
+      b.onclick = e => { e.stopPropagation(); const abre = img.style.display === 'none'; img.style.display = abre ? 'block' : 'none'; if (abre && !img.getAttribute('src')) ponerRef(img, 'privado:' + foto); };
+      d.append(b, img); });
     if (limite && o.length > limite) caja.appendChild(el('div', 'ofMas', '… y ' + (o.length - limite) + ' más'));
     return caja;
   }
@@ -2576,7 +2582,7 @@
       txt.append(el('div', 'alNom', nom), pre); if (a.sug && mercadoPP[a.id]) filaSug(txt, mercadoPP[a.id]);
       txt.append(el('div', 'alSub', a.n + (a.n === 1 ? ' oferta' : ' ofertas') + (a.ult ? ', última ' + fecha(a.ult) : '')));
       const prev = revis[a.id], prevDiv = prev && a.p > prev.p ? el('div', 'alSub alPrev', notaPrevia(prev)) : null; if (prevDiv) txt.appendChild(prevDiv);
-      const ofs = mercadoPP[a.id] && listaOfertas(mercadoPP[a.id].o, 8);
+      const ofs = mercadoPP[a.id] && listaOfertas(mercadoPP[a.id].o, 8, mercadoPP[a.id].fo);
       if (ofs) { const ver = el('button', 'ofLink', 'Ver ofertas (' + mercadoPP[a.id].o.length + ')'); ver.type = 'button'; ofs.style.display = 'none'; ver.onclick = e => { e.stopPropagation(); const abre = ofs.style.display === 'none'; ofs.style.display = abre ? '' : 'none'; ver.textContent = (abre ? 'Ocultar ofertas (' : 'Ver ofertas (') + mercadoPP[a.id].o.length + ')'; }; ofs.onclick = e => e.stopPropagation(); txt.append(ver, ofs); }
       const mot = el('div', 'alMot'), local = el('div', 'alSub'); mot.style.display = 'none'; txt.append(mot, local);
       const acc = el('div', 'alAcc'), btnSubir = el('button', 'btnVerde', 'Subir mi valor a ' + fmt(a.p)), btn = el('button', '', 'Mantener mi precio'); btnSubir.type = btn.type = 'button'; if (soloManual(a.id)) { acc.append(btn); txt.appendChild(el('div', 'alSub', 'Cambia el valor a mano en su pestaña')); btnSubir.style.display = 'none'; } else acc.append(btnSubir, btn);
