@@ -91,7 +91,7 @@
   body, .capa, #portada { background: #000 url("fotos/fondo-menu.jpg?v=2") center top / cover no-repeat !important; background-attachment: fixed !important; } /* el mismo fondo en todas las pantallas */
   @media (max-width: 800px) { body, .capa, #portada { background-attachment: scroll !important; background-size: auto 100vh !important; background-repeat: repeat-y !important; } } /* fondo del menú principal: tapiz negro y dorado */
   #seccion { z-index: 14; }
-  #menu .arriba, #seccion .arriba { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--linea); flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
+  #menu .arriba, #seccion .arriba, #albumes .arriba { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--linea); flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
   .arriba .sep { flex: 1; }
   .arriba .dato { color: var(--gris); font-size: 14px; white-space: nowrap; }
   .arriba .dato b { color: var(--oro); font-size: 15px; margin-left: 4px; font-variant-numeric: tabular-nums; }
@@ -142,7 +142,8 @@
   .sello3d canvas { display: block; width: 100%; height: 100%; }
   .escudoHoja3d { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); }
   #menu h1 { font: 24px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); margin: 6px 0 14px; }
-  #mBotones { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; text-align: left; }
+  #aBotones .boton-seccion { min-height: 150px; }
+  #mBotones, #aBotones { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; text-align: left; }
   #mTotal { margin: -8px auto 12px; padding: 14px 18px 12px; max-width: 520px; border: 1px solid var(--oro2); border-radius: 10px; background: linear-gradient(180deg, #221b0c, #0b0a09); }
   #mTotal .rot { color: var(--oro2); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
   #mTotal .monto { color: var(--oro); font: 40px "Copperplate Gothic Bold", Copperplate, Georgia, serif; font-variant-numeric: tabular-nums; margin: 4px 0 6px; line-height: 1.1; }
@@ -170,7 +171,7 @@
   .boton-seccion .num { color: var(--gris); font-size: 14px; margin-top: auto; }
   .boton-seccion .desc { color: var(--oro2); font-size: 13px; line-height: 1.3; }
   .boton-seccion .num b { color: var(--oro); font-weight: normal; }
-  #seccion .cuerpo { max-width: 1250px; margin: 0 auto; padding: 14px 16px 40px; }
+  #seccion .cuerpo, #albumes .cuerpo { max-width: 1250px; margin: 0 auto; padding: 14px 16px 40px; }
   #seccion h2 { font: 22px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); margin: 0; }
   :is(#sGrid, #oGrid) .nivel { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; padding: 6px 2px; border-bottom: 1px solid var(--oro2); }
   :is(#sGrid, #oGrid) .nivel:first-child { margin-top: 0; }
@@ -186,18 +187,18 @@
   #sGrid .tarjetaColeccion3d.apagada .ic3d, #sGrid .tarjetaColeccion3d.apagada b { color: #8f8572; border-color: #5a5140; }
   /* galería 3D de una colección: todos juntos, se voltean al pasar el cursor */
   /* coleccionador del cono 1995 (Miguel): un álbum con una hoja por año, marcos dorados y el mismo fondo de la app */
-  #album95 { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); color: #e9e1d2; perspective: 2400px; overflow: hidden; --oroV: linear-gradient(135deg, #8a6a1f, #f7e7a6 22%, #b98d2c 42%, #fff3c4 55%, #a87b22 74%, #f0d680 90%, #7d5e1a); }
+  #album95 { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); color: #e9e1d2; perspective: 2400px; overflow: hidden; --oroV: linear-gradient(135deg, #8a6a1f, #f7e7a6 22%, #b98d2c 42%, #fff3c4 55%, #a87b22 74%, #f0d680 90%, #7d5e1a); }
   #album95, .a95Hoja { background: #000 url("fotos/fondo-menu.jpg?v=2") center / cover no-repeat; }
   #album95[hidden] { display: none; }
-  .a95Cab { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; } .a95Cab b { color: var(--oro); font-size: 18px; }
-  .a95Libro { position: relative; flex: 1; min-height: 0; width: min(1180px, 100%); transform-style: preserve-3d; }
+  .a95Libro { position: relative; flex: 1; min-height: 0; width: 100%; transform-style: preserve-3d; }
   .a95Hoja { position: absolute; inset: 0; container-type: size; box-sizing: border-box; border: 5px solid transparent; border-radius: 6px; background: linear-gradient(rgba(8, 6, 3, .5), rgba(8, 6, 3, .5)) padding-box, url("fotos/fondo-menu.jpg?v=2") center / cover padding-box, var(--oroV) border-box; box-shadow: 0 18px 50px rgba(0, 0, 0, .8); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-origin: 0 50%; }
   .a95Hoja::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(231, 200, 110, .75); box-shadow: 0 0 0 3px rgba(0, 0, 0, .35), inset 0 0 60px rgba(0, 0, 0, .55); pointer-events: none; }
   .a95Esq { position: absolute; width: 58px; height: 58px; color: #e7c86e; pointer-events: none; filter: drop-shadow(0 1px 1px #000); } .a95Esq:nth-of-type(1) { left: 13px; top: 13px; } .a95Esq:nth-of-type(2) { right: 13px; top: 13px; transform: scaleX(-1); } .a95Esq:nth-of-type(3) { left: 13px; bottom: 13px; transform: scaleY(-1); } .a95Esq:nth-of-type(4) { right: 13px; bottom: 13px; transform: scale(-1); }
   .a95Dentro { position: absolute; inset: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden auto; scrollbar-width: thin; text-align: center; } .a95Dentro > * { margin-block: auto; }
   .a95Anio { margin: 0; font: 400 clamp(38px, 11cqh, 74px)/1.25 Georgia, "Times New Roman", serif; letter-spacing: .1em; text-indent: .1em; background: var(--oroV); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 2px #000); }
-  .a95Filete { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2px; color: #d9c79a; font: italic 15px Georgia, serif; } .a95Filete::before, .a95Filete::after { content: ""; width: min(130px, 16cqw); height: 1px; background: linear-gradient(90deg, transparent, #e7c86e); } .a95Filete::after { transform: scaleX(-1); }
-  /* --u = píxeles por milímetro, la misma para monedas y billetes (Miguel: respetar las dimensiones entre ellos). La calcula acomodarAlbum95 */
+  .a95Filete { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2px; color: #d9c79a; font: italic 15px Georgia, serif; } .a95Filete::before, .a95Filete::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #e7c86e); } .a95Filete::after { transform: scaleX(-1); }
+  /* --u = píxeles por milímetro, calculada en acomodarAlbum95: una para todas las monedas y otra para todos los billetes, iguales en todo el álbum */
+  .a95Banda { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; } .a95Vert .a95Banda { display: flex; flex-direction: column; }
   .a95Monedas { display: grid; grid-template-columns: repeat(var(--c), max(112px, calc(43 * var(--u)))); justify-content: center; gap: 10px 0; }
   .a95Pieza { display: grid; grid-template-rows: calc(38 * var(--u)) auto; justify-items: center; }
   .a95Hueco { align-self: center; box-sizing: content-box; width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); padding: calc(1.1 * var(--u)); border: calc(.9 * var(--u)) solid transparent; border-radius: 50%; background: radial-gradient(circle, #070503 60%, #1d150a) padding-box, conic-gradient(from 20deg, #7d5e1a, #f7e7a6, #a87b22, #fff3c4, #8a6a1f, #f0d680, #a87b22, #f7e7a6, #7d5e1a) border-box; box-shadow: 0 0 0 1px #3a2b0c, 0 6px 14px rgba(0, 0, 0, .75); cursor: pointer; }
@@ -205,22 +206,30 @@
   .a95Hueco .g3Moneda { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .9)); }
   .a95Falta .g3Bil { opacity: .22; filter: grayscale(1); }
   .a95Placa { align-self: start; margin-top: 8px; width: max-content; max-width: max(108px, calc(41 * var(--u))); min-width: 92px; padding: 5px 10px 6px; box-sizing: border-box; border: 1px solid #5f4714; border-radius: 3px; background: linear-gradient(160deg, #f3dc93, #c79c3c 45%, #e9cd7c 70%, #a87b22); color: #2c1f05; box-shadow: inset 0 0 0 1px rgba(255, 245, 205, .55), 0 3px 6px rgba(0, 0, 0, .6); } .a95Placa b { display: block; white-space: nowrap; font: 700 15px/1.2 Georgia, serif; } .a95Placa small { display: block; font-size: 12px; line-height: 1.25; }
-  /* billetes con fecha de ese mismo año: a la derecha de las monedas; en vertical, debajo */
-  .a95Cuerpo { width: 100%; display: flex; align-items: center; justify-content: center; gap: 26px; } .a95Cuerpo.a95Abajo { flex-direction: column; gap: 14px; }
-  .a95Bills { flex: none; display: grid; gap: 8px; justify-items: center; } .a95Bills h3 { margin: 0; font: italic 16px/22px Georgia, serif; color: #f0d680; }
-  /* en cascada: cada billete deja ver su franja de arriba; al pasar el cursor sale al frente completo */
-  .a95BillGrid { position: relative; }
-  #album95 .a95Bill { position: absolute; display: flex; flex-direction: column; align-items: center; width: calc(160 * var(--u)); padding: 0; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; } .a95Bill i { flex: none; box-sizing: border-box; width: calc(var(--w) * var(--u)); border: 2px solid transparent; border-radius: 3px; background: linear-gradient(#14100a, #14100a) padding-box, var(--oroV) border-box; box-shadow: 0 -3px 12px rgba(0, 0, 0, .7), 0 4px 10px rgba(0, 0, 0, .75); overflow: hidden; transition: transform .2s ease; } .a95Bill i span { display: block; background: center / 100% 100% no-repeat; }
-  .a95Bill:hover, .a95Bill:focus-visible { z-index: 9; } .a95Bill:hover i, .a95Bill:focus-visible i { transform: scale(1.02); }
-  .a95Txt { width: 100%; height: 22px; padding: 2px 0; text-align: center; white-space: nowrap; background: rgba(8, 6, 3, .88); } #album95 .a95Txt b, #album95 .a95Txt small { display: inline; margin: 0 3px; }
+  .a95Cuerpo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .a95Bills { display: grid; gap: 6px; justify-items: center; } .a95Bills h3 { margin: 0; font: italic 16px/22px Georgia, serif; color: #f0d680; }
+  .a95BillGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+  #album95 .a95Bill, #album95 .a95Bill:hover { display: flex; flex-direction: column; align-items: center; width: calc(160 * var(--u)); padding: 0; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; } .a95Bill i { box-sizing: border-box; width: calc(var(--w) * var(--u)); border: 2px solid transparent; border-radius: 3px; background: linear-gradient(#14100a, #14100a) padding-box, var(--oroV) border-box; box-shadow: 0 4px 10px rgba(0, 0, 0, .75); overflow: hidden; transition: transform .2s ease; } .a95Bill i span { display: block; background: center / 100% 100% no-repeat; }
+  .a95Bill:hover i, .a95Bill:focus-visible i { transform: scale(1.02); }
+  .a95Txt { width: 100%; height: 22px; padding: 2px 0; text-align: center; white-space: nowrap; } #album95 .a95Txt b, #album95 .a95Txt small { display: inline; margin: 0 3px; }
   .a95Bill:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; } .a95Bill b { display: block; margin-top: 4px; font: 700 14px/1.2 Georgia, serif; color: #f0d680; } .a95Bill small { display: block; font-size: 12px; line-height: 1.25; color: #d9d0bd; } .a95Bill.a95Falta i span { filter: grayscale(.85) brightness(.6); }
-  .a95Hito { max-width: 88cqw; font: italic 15px/1.35 Georgia, serif; color: #efe0b4; }
+  .a95Hito { max-width: min(88cqw, 300px); justify-self: center; font: italic 15px/1.35 Georgia, serif; color: #efe0b4; }
 
+  .a95Dentro .a95AnioF { font-size: clamp(26px, 6cqh, 44px); letter-spacing: .05em; }
+  .a95Firmas { width: 100%; box-sizing: border-box; padding: 0 14px; display: flex; justify-content: center; gap: 26px; }
+  #album95 .a95Firma, #album95 .a95Firma:hover { flex: 1 1 0; min-width: 0; max-width: min(430px, calc((100cqh - 280px) * 1.4)); box-sizing: border-box; display: grid; gap: 8px; align-content: start; padding: 0; background: none; border: 0; color: #e9e1d2; font: inherit; text-align: center; } #album95 button.a95Firma { cursor: pointer; }
+  .a95Firma i { width: 100%; box-sizing: border-box; border: 2px solid #b98d2c; border-radius: 3px; background: #14100a center / 100% 100% no-repeat; box-shadow: 0 4px 10px rgba(0, 0, 0, .75); }
+  .a95Firma img { display: block; width: 100%; box-sizing: border-box; border: 1px solid #b98d2c; border-radius: 3px; }
+  .a95Quien { display: grid; gap: 2px; font-size: 14px; line-height: 1.3; } .a95Quien b { font: 700 22px/1.25 Georgia, serif; color: #f0d680; } .a95Quien small { font: italic 13px/1.25 Georgia, serif; color: #d9c79a; }
+  .a95SinFoto i { border-style: dashed; filter: grayscale(.9) brightness(.75); }
+  #album95 button.a95Firma:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+  @container (max-width: 900px) { .a95Firmas { flex-direction: column; align-items: center; gap: 22px; } #album95 .a95Firma, #album95 .a95Firma:hover { flex: none; width: 100%; max-width: 680px; grid-template: auto auto / 1fr 1fr; align-items: center; gap: 8px 16px; } .a95Firma i { grid-row: 1 / 3; } }
+  @container (max-width: 560px) { .a95Firmas { gap: 14px; padding: 0; } #album95 .a95Firma, #album95 .a95Firma:hover { gap: 4px 10px; } .a95Quien { font-size: 12px; } .a95Quien b { font-size: 16px; } .a95Quien small { font-size: 11px; } }
   .a95Portada img { width: min(38cqw, 40cqh); } .a95Portada .a95Anio { font-size: clamp(28px, 7.5cqw, 66px); letter-spacing: .05em; }
-  .a95Nav { display: flex; align-items: center; gap: 10px; max-width: 100%; } .a95Anios { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; scrollbar-width: thin; }
+  .a95Nav { display: flex; align-items: center; gap: 10px; max-width: 100%; } .a95Nav > button { flex: none; white-space: nowrap; } .a95Anios { min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; }
   .a95Anios button { flex: none; padding: 6px 9px; font-size: 13px; background: rgba(0, 0, 0, .6); color: #e7c86e; border: 1px solid #6b5220; } .a95Anios button[aria-current] { background: linear-gradient(160deg, #f3dc93, #b98d2c); color: #2c1f05; font-weight: 700; }
   @media (max-aspect-ratio: 1/1) { .a95Esq { width: 40px; height: 40px; } .a95Hito { font-size: 13px; } }
-  @media (max-width: 700px) { .a95Nav { width: 100%; } }
+  @media (max-width: 900px) { .a95Nav { width: 100%; flex-wrap: wrap; justify-content: center; gap: 6px; } .a95Anios { flex: 1 1 60%; } }
   #galeria3d { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; gap: 10px; padding: 12px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); background: radial-gradient(ellipse 70% 55% at 50% 40%, #1d1810, #070605 75%); color: #e9e1d2; }
   #galeria3d[hidden] { display: none; }
   .g3Cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .g3Cab b { display: block; color: var(--oro); font-size: 18px; } .g3Cab span { color: var(--gris); font-size: 13px; }
@@ -977,9 +986,8 @@
   <div id="g3Zoom" hidden><button type="button" id="g3Ant" class="g3Flecha" aria-label="Billete anterior">◀</button><div class="g3ZoomCaja"></div><button type="button" id="g3Sig" class="g3Flecha" aria-label="Billete siguiente">▶</button><span id="g3Cuenta"></span><button type="button" id="g3ZoomCerrar">Cerrar</button></div>
 </div>
 <div id="album95" hidden role="dialog" aria-label="Coleccionador del cono monetario 1995 a 2021">
-  <div class="a95Cab"><b>Coleccionador · cono monetario 1995 a 2021</b><button id="a95Cerrar" type="button">Cerrar</button></div>
   <div class="a95Libro"></div>
-  <div class="a95Nav"><button type="button" id="a95Ant" aria-label="Hoja anterior">◀</button><div class="a95Anios"></div><button type="button" id="a95Sig" aria-label="Hoja siguiente">▶</button></div>
+  <div class="a95Nav"><button type="button" id="a95Ant" aria-label="Hoja anterior">◀</button><div class="a95Anios"></div><button type="button" id="a95Sig" aria-label="Hoja siguiente">▶</button><button type="button" id="a95Rev">Ver reverso</button><button type="button" id="a95Full">Pantalla completa</button><button id="a95Cerrar" type="button">Cerrar</button></div>
 </div>
 <div id="visor3d" hidden>
   <div class="v3dCab"><div class="v3dTit"><b id="v3dNombre"></b><span id="v3dDatos"></span></div><button id="v3dCerrar" type="button">Cerrar</button></div>
@@ -1013,6 +1021,15 @@
       <button id="mFideicomiso" class="boton-testamento"><span class="nom">Fideicomiso</span><span class="desc">Contrato para mi hijo</span></button>
     </div>
     <div id="mBotones"></div>
+  </div>
+</div>
+
+<div class="capa" id="albumes">
+  <div class="arriba"><button id="aMenu">← Menú</button></div>
+  <div class="cuerpo">
+    <h2>Álbumes</h2>
+    <p>Solo para ver la colección. Los datos y los precios se llevan en cada sección del inventario.</p>
+    <div id="aBotones"></div>
   </div>
 </div>
 
@@ -3248,12 +3265,22 @@
       b.onclick = () => { location.hash = sc.id === 'conmemorativas' ? '#conmemorativas' : '#s/' + sc.id; };
       caja.appendChild(b);
     }
+    { const b = el('button', 'boton-seccion'); b.append(el('span', 'nom', '📖 Álbumes'), el('span', 'desc', 'La colección en libros, solo para ver'), el('span', 'num', ALBUMES.length + (ALBUMES.length === 1 ? ' álbum' : ' álbumes'))); b.onclick = () => { location.hash = '#albumes'; }; caja.appendChild(b); }
     const t = sumas(todas());
     $('mPiezas').textContent = t.n; $('mVal').textContent = fmt(t.val); $('mInv').textContent = fmt(t.inv);
     $('mTotalMonto').textContent = fmt(t.val);
     const det = $('mTotalDet'); det.textContent = ''; det.append(t.n + (t.n === 1 ? ' pieza' : ' piezas') + ' · invertido '); det.appendChild(el('b', '', fmt(t.inv)));
     if (t.val && t.inv) { det.append(' · diferencia '); det.appendChild(el('b', '', conSigno(t.val - t.inv))); }
   }
+  // Miguel: los álbumes son para mirar, aparte del inventario; cada uno es una subsección y toma las piezas de su sección
+  const ALBUMES = [{ nombre: 'Cono monetario 1995', desc: 'Una hoja por año, con sus billetes, y las diferentes firmas', fondo: 'privado:cono-500.jpg', abrir: () => abrirAlbum95(piezasAlbum95()) }];
+  function piezasAlbum95() {
+    const val = p => parseFloat(p.moneda), anio = p => reg(p.id).anio || +(/\b(19|20)\d\d\b/.exec(p.moneda) || [9999])[0];
+    return deSeccion('cono-1995-2021').sort((a, b) => anio(a) - anio(b) || val(a) - val(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }))
+      .map(p => { const x = item3d(p); return x && { ...x, anio: anio(p), tengo: tengo(p.id) && !reg(p.id).vendida }; }).filter(Boolean); }
+  function pintarAlbumes() {
+    $('aBotones').replaceChildren(...ALBUMES.map(a => { const b = el('button', 'boton-seccion'), im = new Image(); b.type = 'button'; b.append(el('span', 'nom', a.nombre), el('span', 'desc', a.desc)); b.onclick = a.abrir;
+      im.onload = () => { b.style.background = `linear-gradient(180deg, rgba(10,8,4,.55), rgba(10,8,4,.9) 70%), url("${im.src}")`; }; ponerRef(im, a.fondo); return b; })); }
   function pintarSeccion() {
     const sc = SECCIONES.find(x => x.id === seccionActual); if (!sc) return;
     $('sTitulo').textContent = sc.nombre;
@@ -3281,7 +3308,6 @@
     if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
       const anio3d = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = sc.id === 'plata' ? todasSec : todasSec.slice().sort((a, b) => anio3d(a) - anio3d(b) || denomDe(a) - denomDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
       const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, sc.nombre + ' · todas');
-      if (sc.id === 'cono-1995-2021') { const b = el('button', 'fam3d', '📖 Coleccionador por año'); b.type = 'button'; b.onclick = () => abrirAlbum95(base.map(p => { const x = item3d(p); return x && { ...x, anio: anio3d(p), tengo: tengo(p.id) && !reg(p.id).vendida }; }).filter(Boolean)); t.appendChild(b); }
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
     // Miguel: en Billetes y en Colección extranjera también, los 3D que tengo y todos (billetes por valor y fecha; extranjeros por categoría y año)
     // Miguel: en Colección extranjera, los 3D que tengo y todos; con una categoría elegida, solo los de esa categoría (por valor y año).
@@ -3332,7 +3358,7 @@
         ['Banco Central: series de la A a la Z', '1951–2009', 'Los billetes clásicos del Banco Central. Cada valor tuvo varias series (A, B, C…); aquí van de menor a mayor valor y, en cada valor, del más viejo al más nuevo.'],
         ['Billetes conmemorativos', '1970–2000', 'Billetes especiales para celebrar algo: 150 años de la Independencia, el centenario del Banco de Costa Rica, los aniversarios del Banco Central.'],
         ['Familia actual en papel', '2009–hoy', 'La familia de personajes y ecosistemas de Costa Rica, impresa en papel. La misma serie puede salir con distintas firmas.'],
-        ['Familia actual en polímero', '2018–hoy', 'Los mismos diseños de la familia actual, pero en polímero: un plástico más resistente, con ventana transparente.'],
+        ['Familia actual en polímero', '2009–hoy', 'Los mismos diseños de la familia actual, pero en polímero: un plástico más resistente, con ventana transparente.'],
         ['Sin familia anotada', '', 'Billetes a los que todavía les falta la fecha.']];
       const famDe = p => { const n = p.moneda || '', y = Math.floor(fechaB(p) / 1e4);
         if (/resell|provisional/i.test(n)) return 2; if (/conmemorativ|aniversario|centenario/i.test(n)) return 4;
@@ -3345,13 +3371,13 @@
         const CONM = [[/150 años de la Independencia/i, '150 años de la Independencia'], [/XX Aniversario/i, 'XX Aniversario del Banco Central'], [/Centenario del Banco de Costa Rica/i, 'Centenario del Banco de Costa Rica'], [/50 años del Banco Central/i, '50 años del Banco Central']];
         const subDe = p => { const f = famDe(p), t = p.moneda + ' ' + (p.coleccion || '');
           if (f === 4) { const i = CONM.findIndex(c => c[0].test(t)); return i < 0 ? [99, 'Otros conmemorativos'] : [i, CONM[i][1]]; }
-          if (f === 3 && /Emma Gamboa|Mauro Fern/i.test(t)) return [1993 + 1000, 'Emisión 1993–2007']; // Miguel: mismo diseño que la emisión 1993-2007 (2 000 Mauro Fernández, 5 000, 10 000 Emma Gamboa)
+          if (f === 3 && /Emma Gamboa|Clodomiro Picado/i.test(t)) return [1993 + 1000, 'Emisión 1993–2007']; // Miguel: mismo diseño que la emisión 1993-2007 (2 000 Clodomiro Picado, 5 000, 10 000 Emma Gamboa)
           if (f === 3 || f === 5 || f === 6) { const m = /\bserie ([A-Z])\b/i.exec(t); if (m) return [m[1].toUpperCase().charCodeAt(0), 'Serie ' + m[1].toUpperCase()];
             // sin letra de serie (Miguel): una columna por emisión, en orden de año
             const e = /Emisi[oó]n (\d{4})-(\d{4})/i.exec(t) || /Impreso por FCO \((\d{4})-(\d{4})\)/i.exec(t); if (e) return [1000 + +e[1], (/FCO/.test(e[0]) ? 'Impreso por FCO ' : 'Emisión ') + e[1] + '–' + e[2]];
             const y = Math.floor(fechaB(p) / 1e4); return y && y < 9999 ? [1000 + y, 'Emisión de ' + y] : [9999, 'Otras emisiones']; }
           return [0, FAMS[f][0]]; };
-        const COLUMNA = { 'O-f2e2bbd5': [6, [66, 'Serie B']], 'O-55fda5b4': [5, [65, 'Serie A']] }; // Miguel: el 1 000 de 2013 va con el polímero serie B y el 5 000 de 2012 con la serie A en papel
+        const COLUMNA = { 'O-651bdef0': [5, [65, 'Serie A']], 'O-f2e2bbd5': [6, [66, 'Serie B']], 'O-55fda5b4': [5, [65, 'Serie A']] }; // Miguel: el 1 000 de 2013 va con el polímero serie B y el 5 000 de 2012 con la serie A en papel
         const orden = ps => ps.map(p => ({ p, f: COLUMNA[p.id] ? COLUMNA[p.id][0] : famDe(p), s: COLUMNA[p.id] ? COLUMNA[p.id][1] : subDe(p) })).sort((a, b) => a.f - b.f || a.s[0] - b.s[0] || den(a.p) - den(b.p) || fechaB(a.p) - fechaB(b.p) || a.p.moneda.localeCompare(b.p.moneda, 'es', { numeric: true }));
         const boton = (txt, ps, tit) => { const its = orden(ps).map(({ p, f, s }) => { const x = item3d(p); if (!x) return null; const fb = fechaB(p);
             x.grupo = f + '|' + s[1]; x.grupoTit = s[1]; x.familia = FAMS[f][0]; x.anio = fb < 99999999 ? Math.floor(fb / 1e4) : 0; x.valor = nomV(den(p)); x.sub = (x.anio || 'sin año') + (tengo(p.id) ? ' · lo tengo' : ' · me falta'); return x; }).filter(Boolean);
@@ -3426,7 +3452,7 @@
   }
   // ---------- galería 3D de una colección (Miguel): todos los billetes juntos; al pasar el cursor se voltean y muestran el reverso,
   // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
-  window.V3D = '20261224c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+  window.V3D = '20261224d'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
   function billeteVolteable(x, grande) {
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
@@ -3471,7 +3497,7 @@
     1999: { l: [['O-4467cbac', '1 000 colones', '1999'], ['O-bm5000c08735250', '5 000 colones', '1999', 1]] },
     2000: { l: [['O-3fbed6cd', '500 colones', '50 años', 1], ['O-7d5f223f', '1 000 colones', '50 años', 1], ['O-64975712', '2 000 colones', '50 años', 1], ['O-5d13ed11', '5 000 colones', '50 años', 1], ['O-3149e581', '10 000 colones', '50 años', 1]] },
     2002: { l: [['O-4c2b8499', '10 000 colones', '2002']] },
-    2003: { l: [['O-4467cbac', '1 000 colones', '2003'], ['O-3da65515', '2 000 colones', '2003']] },
+    2003: { l: [['O-4467cbac', '1 000 colones', '2003'], ['O-bm2000a23335851', '2 000 colones', '2003', 1]] },
     2005: { de: 2004, l: [['O-4467cbac', '1 000 colones', '2004 y 2005', 1], ['O-3da65515', '2 000 colones', '2005', 1], ['O-e4ded366', '5 000 colones', '2004 y 2005', 1], ['O-4c2b8499', '10 000 colones', '2004 y 2005', 1]] },
     2007: { l: [['O-4c2b8499', '10 000 colones', '2007', 1]] },
     2012: { de: 2009, l: [['O-651bdef0', '1 000 colones', '2009', 1], ['O-bf2000a09', '2 000 colones', '2009', 1], ['O-55fda5b4', '5 000 colones', '2009 y 2012', 1], ['O-bf10ka09', '10 000 colones', '2009', 1], ['O-bf20ka12', '20 000 colones', '2009 y 2012', 1], ['O-3b385d72', '50 000 colones', '2009', 1]] },
@@ -3479,37 +3505,75 @@
     2015: { l: [['O-70300eba', '2 000 colones', '2015', 1]] },
     2018: { l: [['O-a5ae9afe', '2 000 colones', '2018', 1], ['O-5559cb3c', '5 000 colones', '2018', 1], ['O-41ae872b', '20 000 colones', '2018', 1]] },
     2021: { de: 2019, l: [['O-20887687', '1 000 colones', '2019', 1], ['O-d60930f7', '10 000 colones', '2019', 1]] } };
-  const A95_HITOS = { 1997: 'Un hito: este año nacieron los billetes de 2 000 y de 10 000 colones.', 2000: 'El Banco Central cumplió 50 años y lo celebró con billetes conmemorativos.', 2012: 'Entre 2011 y 2012 cambió toda la familia: cada billete con su propio color y tamaño.', 2018: 'Los primeros billetes de plástico (polímero) llevan fecha de 2018.', 2021: 'Entre 2020 y 2021 salieron a la calle los billetes de plástico (polímero).' };
-  function billetesAlbum95(anio) {
+  const A95_HITOS = { 1997: 'Un hito: este año nacieron los billetes de 2 000 y de 10 000 colones.', 2000: 'El Banco Central cumplió 50 años y lo celebró con billetes conmemorativos.', 2012: 'Entre 2011 y 2012 cambió toda la familia: cada billete con su propio color y tamaño.', 2018: 'Los billetes de 2 000, 5 000 y 20 000 pasaron a plástico (polímero). El de 1 000 ya lo era desde 2011.', 2021: 'Entre 2020 y 2021 salió a la calle toda la familia de billetes de plástico (polímero).' };
+  // Miguel: al final del libro, una hoja por billete («2 000 colones») con sus ejemplares de distinta firma y el año de cada uno; nunca mezclar valores en la misma hoja.
+  // [valor, [[fecha impresa, presidente, gerente, tarjeta que lo tiene, firmas de otra tarjeta con los mismos firmantes, foto]…]]
+  // Sin tarjeta = me falta: la foto es de otro billete del mismo diseño, o la de esa misma fecha si empieza con «=» (las de internet, solo en el almacén privado)
+  // Fechas y firmantes: Numista (N# 204555, 204558, 204561, 211742, 208540, 204563, 204567, 224560, 224552) y tabla de emisiones del Banco Central (24/12/2026)
+  const A95_FIRMAS = {
+    1995: { t: '1990 a 1995', l: [
+      ['5 colones', [['1990', 'Eduardo Lizano', 'Félix Delgado', 'O-9c868f3a'], ['1991', 'Álvaro Trejos', 'Carlos Hernández', '', 'privado:firma-5c1991-tira.jpg', '=privado:firma-5c1991.jpg'], ['1992', 'Jorge Guardia', 'Luis Carlos Mora', 'O-b5d64204999']]],
+      ['50 colones', [['1991 y 1992', 'Jorge Guardia', 'Carlos Hernández', 'O-d520f6d6'], ['junio 1993', 'Jorge Guardia', 'Luis Carlos Mora', '', 'O-3b57f770', 'O-d520f6d6'], ['julio 1993', 'Carlos Ml. Castillo', 'Carlos Muñoz', 'O-b50e48426412']]],
+      ['100 colones', [['1990', 'Jorge Guardia', 'Carlos Hernández', '', 'O-d520f6d6', 'O-738fe285'], ['1992', 'Rodolfo Méndez', 'Carlos Hernández', 'O-738fe285'], ['1993', 'Jorge Guardia', 'Luis Carlos Mora', 'O-3b57f770']]],
+      ['1 000 colones', [['abril 1990', 'Eduardo Lizano', 'Carlos Hernández', 'O-1cdfe314'], ['octubre 1990', 'Jorge Guardia', 'Carlos Hernández', '', 'O-d520f6d6', 'O-1cdfe314'], ['1994', 'Carlos Ml. Castillo', 'Carlos Muñoz', '', 'O-b50e48426412', 'O-1cdfe314']]],
+      ['5 000 colones', [['1991 y 1992', 'Jorge Guardia', 'Carlos Hernández', '', 'O-d520f6d6', 'privado:firma-5000c1994.jpg'], ['mayo 1994', 'Jorge Corrales', 'Carlos Muñoz', '', 'privado:firma-5000c1994-tira.jpg', '=privado:firma-5000c1994.jpg'], ['1995', 'Carlos Ml. Castillo', 'Carlos Muñoz', '', 'O-b50e48426412', 'privado:firma-5000c1994.jpg']]]] },
+    2007: { t: '1996 a 2007', l: [
+      ['1 000 colones', [['1997', 'Rodrigo Bolaños', 'Carlos Muñoz', '', 'O-bm5000b15235388', 'O-4467cbac'], ['1998 y 1999', 'Eduardo Lizano', 'José Rafael Brenes', '', 'O-bm5000c08735250', 'O-4467cbac'], ['2003', 'Fco. de Paula Gutiérrez', 'Ronulfo Jiménez', '', 'O-bm2000a23335851', 'O-4467cbac'], ['2004 y 2005', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-4467cbac']]],
+      ['2 000 colones', [['1997', 'Rodrigo Bolaños', 'Carlos Muñoz', '', 'O-bm5000b15235388', 'O-3da65515'], ['2003', 'Fco. de Paula Gutiérrez', 'Ronulfo Jiménez', 'O-bm2000a23335851'], ['2005', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-3da65515']]],
+      ['5 000 colones', [['1996', 'Rodrigo Bolaños', 'Carlos Muñoz', 'O-bm5000b15235388'], ['1999', 'Eduardo Lizano', 'José Rafael Brenes', 'O-bm5000c08735250'], ['2004 y 2005', 'Fco. de Paula Gutiérrez', 'Roy González', '', 'O-186c13b1', 'O-bm5000c08735250']]],
+      ['10 000 colones', [['1997', 'Rodrigo Bolaños', 'Carlos Muñoz', '', 'O-bm5000b15235388', 'O-4c2b8499'], ['2002', 'Eduardo Lizano', 'José Rafael Brenes', '', 'O-bm5000c08735250', 'O-4c2b8499'], ['2004 a 2007', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-4c2b8499']]]] },
+    2015: { t: '2009 a 2015', l: [
+      ['1 000 colones', [['2009', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-651bdef0'], ['2013', 'Rodrigo Bolaños', 'Félix Delgado', 'O-f2e2bbd5']]],
+      ['2 000 colones', [['2009', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-bf2000a09', 'O-651bdef0', 'fotos-3d/b-O-bf2000a09-billete-1.webp'], ['2013', 'Rodrigo Bolaños', 'Félix Delgado', 'O-bf2000a13', 'O-bf20ka12', 'fotos-3d/b-O-bf2000a13-billete-1.webp'], ['2015', 'Olivier Castro', 'Eduardo Prado', 'O-70300eba']]],
+      ['5 000 colones', [['2009', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-186c13b1'], ['2012', 'Rodrigo Bolaños', 'Félix Delgado', 'O-55fda5b4']]],
+      ['10 000 colones', [['2009', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-bf10ka09', 'O-186c13b1', 'fotos-3d/b-O-bf10ka09-billete-1.webp'], ['2014', 'Olivier Castro', 'Eduardo Prado', 'O-00d26b62']]],
+      ['20 000 colones', [['2009', 'Fco. de Paula Gutiérrez', 'Roy González', 'O-10f61ea8'], ['2012', 'Rodrigo Bolaños', 'Félix Delgado', 'O-bf20ka12']]]] },
+    2021: { t: '2018 a 2022', l: [
+      ['2 000 colones', [['2018', 'Rodrigo Cubero', 'Eduardo Prado', 'O-a5ae9afe'], ['2022', 'Róger Madrigal', 'Hazel Valverde', '', 'O-xmxicyfcf', 'O-a5ae9afe']]],
+      ['10 000 colones', [['2019', 'Rodrigo Cubero', 'Eduardo Prado', 'O-d60930f7'], ['2022', 'Róger Madrigal', 'Hazel Valverde', '', 'O-xmxicyfcf', 'O-d60930f7']]],
+      ['20 000 colones', [['2018', 'Rodrigo Cubero', 'Eduardo Prado', 'O-41ae872b'], ['2022', 'Róger Madrigal', 'Hazel Valverde', 'O-xmxicyfcf']]]] } };
+  const hojasFirmas = () => Object.values(A95_FIRMAS).flatMap(g => g.l).map(([valor, cs]) => { const a = cs.map(c => c[0].match(/\d{4}/g)).flat(); return { items: [], firmas: { valor, cs, t: a[0] + ' a ' + a[a.length - 1] } }; })
+    .sort((x, y) => parseInt(x.firmas.valor.replace(/\D/g, '')) - parseInt(y.firmas.valor.replace(/\D/g, '')));
+  function firmasAlbum95({ cs }) {
+    const g = el('div', 'a95Firmas');
+      for (const [fecha, pre, ger, id, otra, foto] of cs) { const falta = !id, mia = foto && foto.startsWith('O-'), info = window.infoPieza3d && window.infoPieza3d(id || (mia ? foto : 'O-0b550b44')), b = el(falta ? 'div' : 'button', 'a95Firma' + (falta ? ' a95SinFoto' : '')), tx = el('span', 'a95Quien'), im = el('i'), ti = new Image(); if (!info) continue;
+        tx.append(el('b', '', fecha), el('span', '', pre), el('span', '', ger)); im.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto;
+        urlCara(foto && !mia ? foto.replace('=', '') : info.caras[0]).then(u => { if (u) im.style.backgroundImage = 'url("' + u + '")'; });
+        ti.alt = 'Firmas de ' + pre + ' y ' + ger; urlCara((otra || '').startsWith('privado:') ? otra : 'fotos-3d/firmas/' + (otra || id) + '.webp').then(u => { if (u) ti.src = u; }); b.append(im, ti);
+        if (falta) tx.append(el('small', '', foto.startsWith('=') ? 'me falta' : 'me falta · foto: mismo diseño')); else { b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(id); if (otra) tx.append(el('small', '', 'firmas vistas en otro billete mío')); }
+        b.appendChild(tx); g.appendChild(b); }
+    return g; }
+  function billetesAlbum95(anio, rev) {
     const R = A95_BILLETES[anio] || { l: [] }, l = R.l.map(b => [b[0], b[1], b[2], b[3], window.infoPieza3d && window.infoPieza3d(b[0])]).filter(b => b[4]); if (!l.length) return null;
     const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'); c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : 'Billetes de ' + anio), g);
     for (const [id, valor, fecha, exacto, info] of l) { const b = el('button', 'a95Bill' + (exacto && !tengo(id) ? ' a95Falta' : '')), i = el('i'), s = el('span'); b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(id);
-      b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; urlCara(info.caras[0]).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
+      b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; urlCara(info.caras[rev ? 1 : 0]).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
       i.appendChild(s); const tx = el('span', 'a95Txt'); b.append(tx, i); tx.append(el('b', '', valor), el('small', '', fecha + (exacto ? (tengo(id) ? ' · lo tengo' : ' · me falta') : ' · foto: mismo diseño'))); g.appendChild(b); }
     return c; }
   let a95Hojas = [], a95Idx = 0, a95Antes = null;
   const A95_ESQ = '<svg class="a95Esq" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 57V14Q3 3 14 3H57"/><path d="M9 44Q9 22 24 24Q33 26 29 33Q25 37 21 32M44 9Q22 9 24 24"/><path d="M9 9Q19 11 24 24Q11 19 9 9Z" fill="currentColor" stroke="none"/><circle cx="9" cy="50" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="9" r="1.8" fill="currentColor" stroke="none"/></svg>'.repeat(4);
-  const mini95 = u => /^fotos-3d\/cono\//.test(u) ? u.replace(/\.webp$/, '-mini.webp') : u; // copia de 160 px: la grande, reducida de golpe, se ve con puntitos
-  // la escala (px por mm) sale del tamaño de la pantalla, no de lo que trae cada hoja: así es la misma en todo el álbum. Los billetes van en dos columnas (una en el celular); si no caben, cada uno tapa la parte de abajo del anterior
+  const mini95 = u => /^fotos-3d\/cono\//.test(u) ? u.replace(/\.webp$/, '-mini.webp') : u; // copia de 256 px: la grande, reducida de golpe, se ve con puntitos
+  // Miguel: cada año en una sola página, billetes enteros y sin taparse, y monedas y billetes a la misma escala (1:1 entre ellos: no agrandar las monedas).
+  // La escala sale de la pantalla y de la hoja más llena (6 billetes), así es la misma en todo el álbum
   function acomodarAlbum95(h) {
     const d = h.querySelector('.a95Dentro'), cu = h.querySelector('.a95Cuerpo'); if (!cu) return;
-    const n = cu.querySelectorAll('.a95Pieza').length, bs = [...cu.querySelectorAll('.a95Bill')], W = d.clientWidth - 24, vert = W < 760, H = d.clientHeight - d.firstElementChild.offsetHeight - 74; // vert: celular, billetes debajo y la hoja se desliza
-    const u = vert ? Math.min(3, W / 160) : Math.max(1.75, Math.min(5, (W - 26 - 14 - 224) / 320, (W - 26 - 14) / 406, (H / 2 - 66) / 38, (H - 98) / 134)), alto = 67 * u + 26;
-    cu.classList.toggle('a95Abajo', vert); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--c', bs.length || vert ? Math.min(n, 2) : n);
-    if (!bs.length) return; const cols = vert || bs.length < 3 ? 1 : 2, filas = Math.ceil(bs.length / cols), paso = vert ? alto * .6 : filas > 1 ? Math.min(alto + 10, (H - 30 - alto) / (filas - 1)) : 0, g = cu.querySelector('.a95BillGrid');
-    bs.forEach((b, i) => { const f = Math.floor(i / cols), solo = cols === 2 && i === bs.length - 1 && i % 2 === 0; b.style.top = f * paso + 'px'; b.style.left = solo ? 80 * u + 7 + 'px' : (i % cols) * (160 * u + 14) + 'px'; });
-    g.style.width = cols * 160 * u + (cols - 1) * 14 + 'px'; g.style.height = (filas - 1) * paso + alto + 'px'; }
+    const n = cu.querySelectorAll('.a95Pieza').length, nb = cu.querySelectorAll('.a95Bill').length, W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H;
+    const u = cel ? W / 160 : vert ? Math.min((W - 14) / 320, (H - 340) / 240) : Math.max(1.2, Math.min((W - 28) / 480, (H - 160) / 173)); // cel: una columna y la hoja se desliza
+    const cols = cel ? 1 : vert || nb === 4 ? 2 : 3;
+    cu.classList.toggle('a95Vert', vert); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.querySelector('.a95Monedas').style.setProperty('--c', Math.min(n, Math.floor((W - (vert ? 0 : 380)) / Math.max(112, 43 * u))));
+    if (nb) cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil(cols * (160 * u + 14)) + 'px'; }
   window.addEventListener('resize', () => { if (!$('album95').hidden) for (const h of $('album95').querySelectorAll('.a95Hoja')) acomodarAlbum95(h); });
   function hojaAlbum95(i) {
-    const { anio, items } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ;
-    if (!anio) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', 'Cono monetario'), el('div', 'a95Filete', '1995 – 2021')); d.append(im, tx); }
-    else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', n + (n === 1 ? ' moneda' : ' monedas')));
+    const { anio, items, rev, firmas } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ;
+    if (!anio && !firmas) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', 'Cono monetario'), el('div', 'a95Filete', '1995 – 2021')); d.append(im, tx); }
+    else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', 'diferentes firmas · ' + firmas.t)); d.append(cab, firmasAlbum95(firmas)); }
+    else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : n + (n === 1 ? ' moneda' : ' monedas')));
       for (const x of items) { const p = el('div', 'a95Pieza' + (x.tengo ? '' : ' a95Falta')), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.id); };
         const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
         hu.style.setProperty('--d', x.d); hu.tabIndex = 0; hu.setAttribute('role', 'button'); hu.setAttribute('aria-label', x.nombre + ': verla en 3D'); hu.addEventListener('click', abrir, true); hu.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } };
-        hu.appendChild(billeteVolteable({ ...x, a: mini95(x.a), r: mini95(x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm' + (x.tengo ? '' : ' · me falta')].join(' · '))); p.append(hu, pl); m.appendChild(p); }
-      const cu = el('div', 'a95Cuerpo'), bi = billetesAlbum95(anio); cu.append(m); if (bi) cu.append(bi);
-      d.append(cab, cu); const hito = A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.'); if (hito) d.append(el('div', 'a95Hito', hito)); }
+        hu.appendChild(billeteVolteable({ ...x, a: mini95(rev ? x.r : x.a), r: mini95(rev ? x.a : x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm' + (x.tengo ? '' : ' · me falta')].join(' · '))); p.append(hu, pl); m.appendChild(p); }
+      const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'), bi = billetesAlbum95(anio, rev), hito = A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.');
+      ba.append(cab, m); if (hito) ba.append(el('div', 'a95Hito', hito)); cu.append(ba); if (bi) cu.append(bi); d.append(cu); }
     h.appendChild(d); return h; }
   function irAlbum95(i) {
     if (i < 0 || i >= a95Hojas.length || (i === a95Idx && $('album95').querySelector('.a95Hoja'))) return;
@@ -3518,15 +3582,20 @@
     else { const giro = ['rotateY(0)', 'rotateY(-100deg)'], op = { duration: 750, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' }; let a; // adelante: la hoja vieja se levanta; atrás: la nueva baja encima
       if (adelante) { L.prepend(nueva); acomodarAlbum95(nueva); a = vieja.animate({ transform: giro }, op); } else { L.append(nueva); acomodarAlbum95(nueva); a = nueva.animate({ transform: giro.slice().reverse() }, op); }
       a.onfinish = () => { vieja.remove(); if (!adelante) a.cancel(); }; }
-    $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
-    [...$('album95').querySelector('.a95Anios').children].forEach((b, k) => { if (k === i) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
+    const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio; $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
+    [...$('album95').querySelector('.a95Anios').children].forEach(b => { if (b.i === (H.rev ? i - 1 : i)) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
   function abrirAlbum95(items) {
     const por = {}; for (const x of items) (por[x.anio] = por[x.anio] || []).push(x);
-    a95Hojas = [{ items: [] }, ...Object.keys(por).sort().map(anio => ({ anio, items: por[anio] }))]; a95Antes = document.activeElement;
-    $('album95').querySelector('.a95Anios').replaceChildren(...a95Hojas.map((h, i) => { const b = el('button', '', h.anio || 'Portada'); b.type = 'button'; b.onclick = () => irAlbum95(i); return b; }));
-    $('album95').querySelector('.a95Libro').textContent = ''; $('album95').hidden = false; a95Idx = 0; irAlbum95(0); $('a95Sig').focus(); }
-  const cerrarAlbum95 = () => { $('album95').hidden = true; $('album95').querySelector('.a95Libro').textContent = ''; if (a95Antes) a95Antes.focus(); };
-  $('a95Cerrar').onclick = cerrarAlbum95; $('a95Ant').onclick = () => irAlbum95(a95Idx - 1); $('a95Sig').onclick = () => irAlbum95(a95Idx + 1);
+    a95Hojas = [{ items: [] }, ...Object.keys(por).sort().flatMap(anio => [{ anio, items: por[anio] }, { anio, items: por[anio], rev: true }]), ...hojasFirmas()]; // cada hoja tiene frente y reverso, como en un álbum; las de firmas van aparte
+    a95Antes = document.activeElement;
+    $('album95').querySelector('.a95Anios').replaceChildren(...a95Hojas.flatMap((h, i) => { if (h.rev) return []; const b = el('button', '', h.firmas ? '✒ ' + h.firmas.valor.replace(' colones', '') + ' · ' + h.firmas.t.replace(' a ', '-') : h.anio || 'Portada'); b.type = 'button'; b.i = i; b.title = h.firmas ? 'Diferentes firmas de ' + h.firmas.valor + ', ' + h.firmas.t : ''; b.onclick = () => irAlbum95(i); return b; }));
+    $('album95').querySelector('.a95Libro').textContent = ''; $('album95').hidden = false; pantalla95(true); a95Idx = 0; irAlbum95(0); $('a95Sig').focus(); }
+  // pantalla completa de todo el documento, para que el visor 3D también se vea encima; el iPhone no la tiene y se queda en la ventana
+  const pantalla95 = si => { const p = si ? document.fullscreenElement || !document.documentElement.requestFullscreen ? null : document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); if (p) p.catch(() => {}); };
+  document.addEventListener('fullscreenchange', () => { $('a95Full').hidden = !!document.fullscreenElement; });
+  if (!document.documentElement.requestFullscreen) $('a95Full').hidden = true;
+  const cerrarAlbum95 = () => { pantalla95(false); $('album95').hidden = true; $('album95').querySelector('.a95Libro').textContent = ''; if (a95Antes) a95Antes.focus(); };
+  $('a95Cerrar').onclick = cerrarAlbum95; $('a95Full').onclick = () => pantalla95(true); $('a95Rev').onclick = () => irAlbum95(a95Idx + (a95Hojas[a95Idx].rev ? -1 : 1)); $('a95Ant').onclick = () => irAlbum95(a95Idx - 1); $('a95Sig').onclick = () => irAlbum95(a95Idx + 1);
   document.addEventListener('keydown', e => { if (window.VISOR3D_ABIERTO || $('album95').hidden) return; if (e.key === 'ArrowLeft') irAlbum95(a95Idx - 1); else if (e.key === 'ArrowRight') irAlbum95(a95Idx + 1); else if (e.key === 'Escape') cerrarAlbum95(); });
   { let x0 = null; const L = $('album95').querySelector('.a95Libro'); L.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); L.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) irAlbum95(a95Idx + (dx < 0 ? 1 : -1)); }); }
   let g3Items = [], g3Idx = 0; // la colección abierta y el billete que está en grande, para las flechas
@@ -3562,7 +3631,7 @@
   $('sCat').addEventListener('change', pintarSeccion);
   $('sEstado').addEventListener('change', pintarSeccion);
   $('sNueva').onclick = () => nuevaPieza(seccionActual, $('sCat').value);
-  $('sMenu').onclick = $('bMenu').onclick = () => { location.hash = '#menu'; };
+  $('sMenu').onclick = $('aMenu').onclick = $('bMenu').onclick = () => { location.hash = '#menu'; };
   $('mLista').onclick = () => $('bLista').click();
   $('mSalir').onclick = () => $('bConectar').click();
 
@@ -3801,12 +3870,13 @@
     const h = location.hash;
     let m = /^#s\/([\w-]+)$/.exec(h);
     const sc = m && SECCIONES.find(x => x.id === m[1]);
-    $('menu').classList.toggle('abierta', !sc && h !== '#conmemorativas');
+    const alb = h === '#albumes'; $('menu').classList.toggle('abierta', !sc && !alb && h !== '#conmemorativas');
+    $('albumes').classList.toggle('abierta', alb); if (!alb && !$('album95').hidden) cerrarAlbum95();
     $('seccion').classList.toggle('abierta', !!sc);
     seccionActual = sc ? sc.id : null;
     if (sc) { $('sCat').value = ''; pintarSeccion(); $('seccion').scrollTop = 0; }
-    else if (h !== '#conmemorativas') pintarMenu();
-    document.title = sc ? sc.nombre : h === '#conmemorativas' ? SECCIONES[0].nombre : 'Inventario de la colección';
+    else if (alb) pintarAlbumes(); else if (h !== '#conmemorativas') pintarMenu();
+    document.title = sc ? sc.nombre : alb ? 'Álbumes' : h === '#conmemorativas' ? SECCIONES[0].nombre : 'Inventario de la colección';
   }
   window.addEventListener('hashchange', irA);
 
