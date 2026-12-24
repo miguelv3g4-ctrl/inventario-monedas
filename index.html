@@ -15,7 +15,6 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; color: var(--oro); font-family: Calibri, "Segoe UI", Arial, sans-serif; }
   body { display: flex; flex-direction: column; }
-
   /* pantalla de entrada */
   #portada { position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse at center, #1c170c 0%, #000 70%); display: none; align-items: center; justify-content: center; padding: 20px; overflow: auto; }
   #portada.abierta { display: flex; }
@@ -186,6 +185,42 @@
   #sGrid .tarjetaColeccion3d.apagada { cursor: default; border-color: #4a4232; background: #15120c; filter: grayscale(.8); opacity: .7; box-shadow: none; }
   #sGrid .tarjetaColeccion3d.apagada .ic3d, #sGrid .tarjetaColeccion3d.apagada b { color: #8f8572; border-color: #5a5140; }
   /* galería 3D de una colección: todos juntos, se voltean al pasar el cursor */
+  /* coleccionador del cono 1995 (Miguel): un álbum con una hoja por año, marcos dorados y el mismo fondo de la app */
+  #album95 { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); color: #e9e1d2; perspective: 2400px; overflow: hidden; --oroV: linear-gradient(135deg, #8a6a1f, #f7e7a6 22%, #b98d2c 42%, #fff3c4 55%, #a87b22 74%, #f0d680 90%, #7d5e1a); }
+  #album95, .a95Hoja { background: #000 url("fotos/fondo-menu.jpg?v=2") center / cover no-repeat; }
+  #album95[hidden] { display: none; }
+  .a95Cab { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; } .a95Cab b { color: var(--oro); font-size: 18px; }
+  .a95Libro { position: relative; flex: 1; min-height: 0; width: min(1180px, 100%); transform-style: preserve-3d; }
+  .a95Hoja { position: absolute; inset: 0; container-type: size; box-sizing: border-box; border: 5px solid transparent; border-radius: 6px; background: linear-gradient(rgba(8, 6, 3, .5), rgba(8, 6, 3, .5)) padding-box, url("fotos/fondo-menu.jpg?v=2") center / cover padding-box, var(--oroV) border-box; box-shadow: 0 18px 50px rgba(0, 0, 0, .8); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-origin: 0 50%; }
+  .a95Hoja::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(231, 200, 110, .75); box-shadow: 0 0 0 3px rgba(0, 0, 0, .35), inset 0 0 60px rgba(0, 0, 0, .55); pointer-events: none; }
+  .a95Esq { position: absolute; width: 58px; height: 58px; color: #e7c86e; pointer-events: none; filter: drop-shadow(0 1px 1px #000); } .a95Esq:nth-of-type(1) { left: 13px; top: 13px; } .a95Esq:nth-of-type(2) { right: 13px; top: 13px; transform: scaleX(-1); } .a95Esq:nth-of-type(3) { left: 13px; bottom: 13px; transform: scaleY(-1); } .a95Esq:nth-of-type(4) { right: 13px; bottom: 13px; transform: scale(-1); }
+  .a95Dentro { position: absolute; inset: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden auto; scrollbar-width: thin; text-align: center; } .a95Dentro > * { margin-block: auto; }
+  .a95Anio { margin: 0; font: 400 clamp(38px, 11cqh, 74px)/1.25 Georgia, "Times New Roman", serif; letter-spacing: .1em; text-indent: .1em; background: var(--oroV); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 2px #000); }
+  .a95Filete { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2px; color: #d9c79a; font: italic 15px Georgia, serif; } .a95Filete::before, .a95Filete::after { content: ""; width: min(130px, 16cqw); height: 1px; background: linear-gradient(90deg, transparent, #e7c86e); } .a95Filete::after { transform: scaleX(-1); }
+  /* --u = píxeles por milímetro, la misma para monedas y billetes (Miguel: respetar las dimensiones entre ellos). La calcula acomodarAlbum95 */
+  .a95Monedas { display: grid; grid-template-columns: repeat(var(--c), max(112px, calc(43 * var(--u)))); justify-content: center; gap: 10px 0; }
+  .a95Pieza { display: grid; grid-template-rows: calc(38 * var(--u)) auto; justify-items: center; }
+  .a95Hueco { align-self: center; box-sizing: content-box; width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); padding: calc(1.1 * var(--u)); border: calc(.9 * var(--u)) solid transparent; border-radius: 50%; background: radial-gradient(circle, #070503 60%, #1d150a) padding-box, conic-gradient(from 20deg, #7d5e1a, #f7e7a6, #a87b22, #fff3c4, #8a6a1f, #f0d680, #a87b22, #f7e7a6, #7d5e1a) border-box; box-shadow: 0 0 0 1px #3a2b0c, 0 6px 14px rgba(0, 0, 0, .75); cursor: pointer; }
+  .a95Hueco:focus-visible { outline: 2px solid #fff3c4; outline-offset: 4px; }
+  .a95Hueco .g3Moneda { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .9)); }
+  .a95Falta .g3Bil { opacity: .22; filter: grayscale(1); }
+  .a95Placa { align-self: start; margin-top: 8px; width: max-content; max-width: max(108px, calc(41 * var(--u))); min-width: 92px; padding: 5px 10px 6px; box-sizing: border-box; border: 1px solid #5f4714; border-radius: 3px; background: linear-gradient(160deg, #f3dc93, #c79c3c 45%, #e9cd7c 70%, #a87b22); color: #2c1f05; box-shadow: inset 0 0 0 1px rgba(255, 245, 205, .55), 0 3px 6px rgba(0, 0, 0, .6); } .a95Placa b { display: block; white-space: nowrap; font: 700 15px/1.2 Georgia, serif; } .a95Placa small { display: block; font-size: 12px; line-height: 1.25; }
+  /* billetes con fecha de ese mismo año: a la derecha de las monedas; en vertical, debajo */
+  .a95Cuerpo { width: 100%; display: flex; align-items: center; justify-content: center; gap: 26px; } .a95Cuerpo.a95Abajo { flex-direction: column; gap: 14px; }
+  .a95Bills { flex: none; display: grid; gap: 8px; justify-items: center; } .a95Bills h3 { margin: 0; font: italic 16px/22px Georgia, serif; color: #f0d680; }
+  /* en cascada: cada billete deja ver su franja de arriba; al pasar el cursor sale al frente completo */
+  .a95BillGrid { position: relative; }
+  #album95 .a95Bill { position: absolute; display: flex; flex-direction: column; align-items: center; width: calc(160 * var(--u)); padding: 0; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; } .a95Bill i { flex: none; box-sizing: border-box; width: calc(var(--w) * var(--u)); border: 2px solid transparent; border-radius: 3px; background: linear-gradient(#14100a, #14100a) padding-box, var(--oroV) border-box; box-shadow: 0 -3px 12px rgba(0, 0, 0, .7), 0 4px 10px rgba(0, 0, 0, .75); overflow: hidden; transition: transform .2s ease; } .a95Bill i span { display: block; background: center / 100% 100% no-repeat; }
+  .a95Bill:hover, .a95Bill:focus-visible { z-index: 9; } .a95Bill:hover i, .a95Bill:focus-visible i { transform: scale(1.02); }
+  .a95Txt { width: 100%; height: 22px; padding: 2px 0; text-align: center; white-space: nowrap; background: rgba(8, 6, 3, .88); } #album95 .a95Txt b, #album95 .a95Txt small { display: inline; margin: 0 3px; }
+  .a95Bill:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; } .a95Bill b { display: block; margin-top: 4px; font: 700 14px/1.2 Georgia, serif; color: #f0d680; } .a95Bill small { display: block; font-size: 12px; line-height: 1.25; color: #d9d0bd; } .a95Bill.a95Falta i span { filter: grayscale(.85) brightness(.6); }
+  .a95Hito { max-width: 88cqw; font: italic 15px/1.35 Georgia, serif; color: #efe0b4; }
+
+  .a95Portada img { width: min(38cqw, 40cqh); } .a95Portada .a95Anio { font-size: clamp(28px, 7.5cqw, 66px); letter-spacing: .05em; }
+  .a95Nav { display: flex; align-items: center; gap: 10px; max-width: 100%; } .a95Anios { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; scrollbar-width: thin; }
+  .a95Anios button { flex: none; padding: 6px 9px; font-size: 13px; background: rgba(0, 0, 0, .6); color: #e7c86e; border: 1px solid #6b5220; } .a95Anios button[aria-current] { background: linear-gradient(160deg, #f3dc93, #b98d2c); color: #2c1f05; font-weight: 700; }
+  @media (max-aspect-ratio: 1/1) { .a95Esq { width: 40px; height: 40px; } .a95Hito { font-size: 13px; } }
+  @media (max-width: 700px) { .a95Nav { width: 100%; } }
   #galeria3d { position: fixed; inset: 0; z-index: 8500; display: flex; flex-direction: column; gap: 10px; padding: 12px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); background: radial-gradient(ellipse 70% 55% at 50% 40%, #1d1810, #070605 75%); color: #e9e1d2; }
   #galeria3d[hidden] { display: none; }
   .g3Cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .g3Cab b { display: block; color: var(--oro); font-size: 18px; } .g3Cab span { color: var(--gris); font-size: 13px; }
@@ -591,7 +626,7 @@
       const im = tx.image, c = document.createElement('canvas'), n = 64; c.width = c.height = n; const g = c.getContext('2d'); g.drawImage(im, 0, 0, n, n); const p = g.getImageData(0, 0, n, n).data;
       let r = 0, gg = 0, b = 0, k = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const d = Math.hypot(x - n / 2 + .5, y - n / 2 + .5) / (n / 2); if (d < .8 || d > .95) continue; const o = (y * n + x) * 4; r += p[o]; gg += p[o + 1]; b += p[o + 2]; k++; }
       return new THREE.Color(r / k / 255, gg / k / 255, b / k / 255).convertSRGBToLinear(); }
-    // ----- relieve trazado (cono 1995): caras3d.relieve = [escudo, número] con la pendiente en rojo y verde y los huecos en azul; metal liso, sin foto
+    // ----- relieve trazado (cono 1995): caras3d.relieve = [escudo, número] con la pendiente en rojo y verde y la altura en azul; metal liso, sin foto
     function luzEstudio(x, y, z) { // luces de estudio para el metal en la dirección (x, y, z): ventana grande arriba a la izquierda, sombra al otro lado y dos paneles angostos
       const paso = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
       const f = .02 + .26 * (1 - paso(.3, 1, z)) + .34 * paso(.1, 1, z) + .55 * paso(-.02, .42, .6 * y - .5 * x) * Math.max(0, z) - .12 * paso(0, .5, .5 * x - .5 * y) * z, v = 1.3 * paso(.3, .9, -.62 * x + .72 * y + .15 * z), c = [f + v, f * .99 + v * .97, f * .97 + v * .92];
@@ -606,12 +641,20 @@
     // destello en abanico de la moneda recién acuñada (líneas finísimas del centro al borde); las luces van fijas a la cámara y por eso gira al moverla
     const ABANICO = `{ vec3 vv = normalize(vViewPosition), ra = normalMatrix * vec3(pr / (rr + 1e-5), 0.); ra = normalize(ra - normal * dot(ra, normal)); vec3 h1 = normalize(normalize(vec3(-.45, .6, .66)) + vv), h2 = normalize(normalize(vec3(.62, .25, .74)) + vv); float p1 = dot(h1, ra), p2 = dot(h2, ra);
       reflectedLight.directSpecular += diffuseColor.rgb * smoothstep(.03, .3, rr) * (1.5 * exp(-p1 * p1 / .016) * smoothstep(.6, .97, dot(h1, normal)) + .7 * exp(-p2 * p2 / .016) * smoothstep(.6, .97, dot(h2, normal))); }`;
+    // altura de verdad: cada rayo de la cámara baja desde el borde de la moneda hasta tocar el relieve; así lo que sobresale tapa lo de atrás al inclinarla. HONDO: alto máximo en diámetros (exagerado ~2 veces para que se note)
+    const ALTURA = `
+      #define HONDO .022
+      float altoRel(vec2 p, vec2 dx, vec2 dy) { return max(textureGrad(tRel, p, dx, dy).b, .85 * smoothstep(.95, .974, length(p * 2. - 1.))); }
+      vec2 tocaRel(vec2 p) { vec3 v = normalize(transpose(normalMatrix) * vViewPosition); vec2 d = -v.xy / max(v.z, .1) * HONDO, dx = dFdx(p), dy = dFdy(p); float n = mix(44., 14., clamp(v.z, 0., 1.)), a = 0., b = 1.;
+        for (int i = 1; i <= 44; i++) { float t = float(i) / n; if (1. - t <= altoRel(p + d * t, dx, dy)) { b = t; break; } a = t; if (t >= 1.) break; }
+        for (int i = 0; i < 5; i++) { float m = (a + b) * .5; if (1. - m <= altoRel(p + d * m, dx, dy)) b = m; else a = m; }
+        return p + d * b; }`;
     function matRelieve(tx, metal, env) {
       const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...(METALES[metal] || METALES['latón'])), metalness: 1, roughness: .09, envMap: env, envMapIntensity: 1.05 }); m.defines.USE_UV = '';
       m.onBeforeCompile = s => { s.uniforms.tRel = { value: tx }; s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform sampler2D tRel; uniform mat3 normalMatrix;')
-        .replace('#include <map_fragment>', 'vec3 rel = texture2D(tRel, vUv).rgb * 255.; diffuseColor.rgb *= mix(vec3(1.), vec3(.58, .5, .42), clamp((128. - rel.b) / 110., 0., 1.));')
-        .replace('#include <normal_fragment_maps>', 'vec2 pr = vUv * 2. - 1.; float rr = length(pr), bor = (smoothstep(.95, .962, rr) - smoothstep(.962, .974, rr)) * -.9 + smoothstep(.982, 1., rr) * 1.3; vec2 pend = (rel.rg - 127.5) / 63.; normal = normalize(normalMatrix * vec3(vec2(-pend.x, pend.y) * 1.45 + pr / (rr + 1e-5) * bor, 1.));')
+        .replace('#include <common>', '#include <common>\nuniform sampler2D tRel; uniform mat3 normalMatrix;').replace('void main() {', ALTURA + '\nvoid main() {')
+        .replace('#include <map_fragment>', 'vec2 uvR = tocaRel(vUv), dxR = dFdx(vUv), dyR = dFdy(vUv); vec3 rel = textureGrad(tRel, uvR, dxR, dyR).rgb * 255.; float hueco = clamp((textureGrad(tRel, uvR, dxR * 8. + vec2(.006, 0.), dyR * 8. + vec2(0., .006)).b - rel.b / 255.) * 5.6, 0., 1.); diffuseColor.rgb *= mix(vec3(1.), vec3(.58, .5, .42), hueco);')
+        .replace('#include <normal_fragment_maps>', 'vec2 pr = uvR * 2. - 1.; float rr = length(pr), bor = (smoothstep(.95, .962, rr) - smoothstep(.962, .974, rr)) * -.9 + smoothstep(.982, 1., rr) * 1.3; vec2 pend = (rel.rg - 127.5) / 63.; normal = normalize(normalMatrix * vec3(vec2(-pend.x, pend.y) * 1.45 + pr / (rr + 1e-5) * bor, 1.));')
         .replace('#include <lights_fragment_begin>', luzSinLamparas).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + ABANICO); };
       return m; }
     function armarMoneda(M, txE, txR, medalla, metal, env) {
@@ -932,6 +975,11 @@
   <div class="g3Cab"><div><b id="g3Tit"></b><span>Pasa el cursor sobre un billete para ver el reverso · un clic lo deja fijo y otro lo suelta · doble clic para verlo en grande</span></div><button id="g3Cerrar" type="button">Cerrar</button></div>
   <div id="g3Grid"></div>
   <div id="g3Zoom" hidden><button type="button" id="g3Ant" class="g3Flecha" aria-label="Billete anterior">◀</button><div class="g3ZoomCaja"></div><button type="button" id="g3Sig" class="g3Flecha" aria-label="Billete siguiente">▶</button><span id="g3Cuenta"></span><button type="button" id="g3ZoomCerrar">Cerrar</button></div>
+</div>
+<div id="album95" hidden role="dialog" aria-label="Coleccionador del cono monetario 1995 a 2021">
+  <div class="a95Cab"><b>Coleccionador · cono monetario 1995 a 2021</b><button id="a95Cerrar" type="button">Cerrar</button></div>
+  <div class="a95Libro"></div>
+  <div class="a95Nav"><button type="button" id="a95Ant" aria-label="Hoja anterior">◀</button><div class="a95Anios"></div><button type="button" id="a95Sig" aria-label="Hoja siguiente">▶</button></div>
 </div>
 <div id="visor3d" hidden>
   <div class="v3dCab"><div class="v3dTit"><b id="v3dNombre"></b><span id="v3dDatos"></span></div><button id="v3dCerrar" type="button">Cerrar</button></div>
@@ -3233,6 +3281,7 @@
     if (sc.id === 'plata' || sc.id === 'antano' || sc.id === 'cono-1995-2021') { const t = el('div', 'nivel'); t.append(el('b', '', 'Monedas en 3D'), el('span', '', 'juntas, con el diseño al frente'));
       const anio3d = p => reg(p.id).anio || Math.floor(fechaDe(p) / 1e4), base = sc.id === 'plata' ? todasSec : todasSec.slice().sort((a, b) => anio3d(a) - anio3d(b) || denomDe(a) - denomDe(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }));
       const b1 = boton3d('Las que tengo', base.filter(p => tengo(p.id) && !reg(p.id).vendida), sc.nombre + ' · las que tengo'), b2 = boton3d('Todas las 3D', base, sc.nombre + ' · todas');
+      if (sc.id === 'cono-1995-2021') { const b = el('button', 'fam3d', '📖 Coleccionador por año'); b.type = 'button'; b.onclick = () => abrirAlbum95(base.map(p => { const x = item3d(p); return x && { ...x, anio: anio3d(p), tengo: tengo(p.id) && !reg(p.id).vendida }; }).filter(Boolean)); t.appendChild(b); }
       if (b1 || b2) { for (const b of [b1, b2]) if (b) t.appendChild(b); g.appendChild(t); } }
     // Miguel: en Billetes y en Colección extranjera también, los 3D que tengo y todos (billetes por valor y fecha; extranjeros por categoría y año)
     // Miguel: en Colección extranjera, los 3D que tengo y todos; con una categoría elegida, solo los de esa categoría (por valor y año).
@@ -3377,7 +3426,7 @@
   }
   // ---------- galería 3D de una colección (Miguel): todos los billetes juntos; al pasar el cursor se voltean y muestran el reverso,
   // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
-  window.V3D = '20261224b'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
+  window.V3D = '20261224c'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
   function billeteVolteable(x, grande) {
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
@@ -3412,6 +3461,74 @@
     if (!grande) b.addEventListener('dblclick', () => zoomGaleria(x));
     return b;
   }
+  // ---------- coleccionador del cono 1995 (Miguel): portada y una hoja por año; un toque en la moneda la abre en el visor 3D
+  // Miguel: cada hoja es un solo año de monedas (nunca mezclar años de monedas); los billetes cubren desde el año siguiente a la hoja anterior hasta el de esta hoja, para no saltarse ninguno.
+  // [tarjeta que presta la imagen, valor, fechas impresas, ¿esa tarjeta tiene una de esas fechas?]. Fechas: catálogo banknote.ws (Pick 236-284) y tarjetas de Miguel (24/12/2026)
+  const A95_BILLETES = {
+    1995: { de: 1990, l: [['O-b5d64204999', '5 colones', '1990 a 1992', 1], ['O-b50e48426412', '50 colones', '1991 a 1993', 1], ['O-3b57f770', '100 colones', '1990, 1992 y 1993', 1], ['O-4054b4c8', '500 colones', '1994', 1], ['O-1cdfe314', '1 000 colones', '1990, 1991 y 1994', 1], ['O-0b550b44', '5 000 colones', '1991 a 1995', 1]] },
+    1997: { de: 1996, l: [['O-4467cbac', '1 000 colones', '1997'], ['O-3da65515', '2 000 colones', '1997'], ['O-bm5000b15235388', '5 000 colones', '1996', 1], ['O-4c2b8499', '10 000 colones', '1997']] },
+    1998: { l: [['O-4467cbac', '1 000 colones', '1998']] },
+    1999: { l: [['O-4467cbac', '1 000 colones', '1999'], ['O-bm5000c08735250', '5 000 colones', '1999', 1]] },
+    2000: { l: [['O-3fbed6cd', '500 colones', '50 años', 1], ['O-7d5f223f', '1 000 colones', '50 años', 1], ['O-64975712', '2 000 colones', '50 años', 1], ['O-5d13ed11', '5 000 colones', '50 años', 1], ['O-3149e581', '10 000 colones', '50 años', 1]] },
+    2002: { l: [['O-4c2b8499', '10 000 colones', '2002']] },
+    2003: { l: [['O-4467cbac', '1 000 colones', '2003'], ['O-3da65515', '2 000 colones', '2003']] },
+    2005: { de: 2004, l: [['O-4467cbac', '1 000 colones', '2004 y 2005', 1], ['O-3da65515', '2 000 colones', '2005', 1], ['O-e4ded366', '5 000 colones', '2004 y 2005', 1], ['O-4c2b8499', '10 000 colones', '2004 y 2005', 1]] },
+    2007: { l: [['O-4c2b8499', '10 000 colones', '2007', 1]] },
+    2012: { de: 2009, l: [['O-651bdef0', '1 000 colones', '2009', 1], ['O-bf2000a09', '2 000 colones', '2009', 1], ['O-55fda5b4', '5 000 colones', '2009 y 2012', 1], ['O-bf10ka09', '10 000 colones', '2009', 1], ['O-bf20ka12', '20 000 colones', '2009 y 2012', 1], ['O-3b385d72', '50 000 colones', '2009', 1]] },
+    2014: { de: 2013, l: [['O-f2e2bbd5', '1 000 colones', '2013', 1], ['O-bf2000a13', '2 000 colones', '2013', 1], ['O-00d26b62', '10 000 colones', '2014', 1]] },
+    2015: { l: [['O-70300eba', '2 000 colones', '2015', 1]] },
+    2018: { l: [['O-a5ae9afe', '2 000 colones', '2018', 1], ['O-5559cb3c', '5 000 colones', '2018', 1], ['O-41ae872b', '20 000 colones', '2018', 1]] },
+    2021: { de: 2019, l: [['O-20887687', '1 000 colones', '2019', 1], ['O-d60930f7', '10 000 colones', '2019', 1]] } };
+  const A95_HITOS = { 1997: 'Un hito: este año nacieron los billetes de 2 000 y de 10 000 colones.', 2000: 'El Banco Central cumplió 50 años y lo celebró con billetes conmemorativos.', 2012: 'Entre 2011 y 2012 cambió toda la familia: cada billete con su propio color y tamaño.', 2018: 'Los primeros billetes de plástico (polímero) llevan fecha de 2018.', 2021: 'Entre 2020 y 2021 salieron a la calle los billetes de plástico (polímero).' };
+  function billetesAlbum95(anio) {
+    const R = A95_BILLETES[anio] || { l: [] }, l = R.l.map(b => [b[0], b[1], b[2], b[3], window.infoPieza3d && window.infoPieza3d(b[0])]).filter(b => b[4]); if (!l.length) return null;
+    const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'); c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : 'Billetes de ' + anio), g);
+    for (const [id, valor, fecha, exacto, info] of l) { const b = el('button', 'a95Bill' + (exacto && !tengo(id) ? ' a95Falta' : '')), i = el('i'), s = el('span'); b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(id);
+      b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; urlCara(info.caras[0]).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
+      i.appendChild(s); const tx = el('span', 'a95Txt'); b.append(tx, i); tx.append(el('b', '', valor), el('small', '', fecha + (exacto ? (tengo(id) ? ' · lo tengo' : ' · me falta') : ' · foto: mismo diseño'))); g.appendChild(b); }
+    return c; }
+  let a95Hojas = [], a95Idx = 0, a95Antes = null;
+  const A95_ESQ = '<svg class="a95Esq" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 57V14Q3 3 14 3H57"/><path d="M9 44Q9 22 24 24Q33 26 29 33Q25 37 21 32M44 9Q22 9 24 24"/><path d="M9 9Q19 11 24 24Q11 19 9 9Z" fill="currentColor" stroke="none"/><circle cx="9" cy="50" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="9" r="1.8" fill="currentColor" stroke="none"/></svg>'.repeat(4);
+  const mini95 = u => /^fotos-3d\/cono\//.test(u) ? u.replace(/\.webp$/, '-mini.webp') : u; // copia de 160 px: la grande, reducida de golpe, se ve con puntitos
+  // la escala (px por mm) sale del tamaño de la pantalla, no de lo que trae cada hoja: así es la misma en todo el álbum. Los billetes van en dos columnas (una en el celular); si no caben, cada uno tapa la parte de abajo del anterior
+  function acomodarAlbum95(h) {
+    const d = h.querySelector('.a95Dentro'), cu = h.querySelector('.a95Cuerpo'); if (!cu) return;
+    const n = cu.querySelectorAll('.a95Pieza').length, bs = [...cu.querySelectorAll('.a95Bill')], W = d.clientWidth - 24, vert = W < 760, H = d.clientHeight - d.firstElementChild.offsetHeight - 74; // vert: celular, billetes debajo y la hoja se desliza
+    const u = vert ? Math.min(3, W / 160) : Math.max(1.75, Math.min(5, (W - 26 - 14 - 224) / 320, (W - 26 - 14) / 406, (H / 2 - 66) / 38, (H - 98) / 134)), alto = 67 * u + 26;
+    cu.classList.toggle('a95Abajo', vert); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--c', bs.length || vert ? Math.min(n, 2) : n);
+    if (!bs.length) return; const cols = vert || bs.length < 3 ? 1 : 2, filas = Math.ceil(bs.length / cols), paso = vert ? alto * .6 : filas > 1 ? Math.min(alto + 10, (H - 30 - alto) / (filas - 1)) : 0, g = cu.querySelector('.a95BillGrid');
+    bs.forEach((b, i) => { const f = Math.floor(i / cols), solo = cols === 2 && i === bs.length - 1 && i % 2 === 0; b.style.top = f * paso + 'px'; b.style.left = solo ? 80 * u + 7 + 'px' : (i % cols) * (160 * u + 14) + 'px'; });
+    g.style.width = cols * 160 * u + (cols - 1) * 14 + 'px'; g.style.height = (filas - 1) * paso + alto + 'px'; }
+  window.addEventListener('resize', () => { if (!$('album95').hidden) for (const h of $('album95').querySelectorAll('.a95Hoja')) acomodarAlbum95(h); });
+  function hojaAlbum95(i) {
+    const { anio, items } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ;
+    if (!anio) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', 'Cono monetario'), el('div', 'a95Filete', '1995 – 2021')); d.append(im, tx); }
+    else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', n + (n === 1 ? ' moneda' : ' monedas')));
+      for (const x of items) { const p = el('div', 'a95Pieza' + (x.tengo ? '' : ' a95Falta')), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.id); };
+        const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
+        hu.style.setProperty('--d', x.d); hu.tabIndex = 0; hu.setAttribute('role', 'button'); hu.setAttribute('aria-label', x.nombre + ': verla en 3D'); hu.addEventListener('click', abrir, true); hu.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } };
+        hu.appendChild(billeteVolteable({ ...x, a: mini95(x.a), r: mini95(x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm' + (x.tengo ? '' : ' · me falta')].join(' · '))); p.append(hu, pl); m.appendChild(p); }
+      const cu = el('div', 'a95Cuerpo'), bi = billetesAlbum95(anio); cu.append(m); if (bi) cu.append(bi);
+      d.append(cab, cu); const hito = A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.'); if (hito) d.append(el('div', 'a95Hito', hito)); }
+    h.appendChild(d); return h; }
+  function irAlbum95(i) {
+    if (i < 0 || i >= a95Hojas.length || (i === a95Idx && $('album95').querySelector('.a95Hoja'))) return;
+    const L = $('album95').querySelector('.a95Libro'), viejas = [...L.children], vieja = viejas.pop(), adelante = i > a95Idx, nueva = hojaAlbum95(i); for (const v of viejas) v.remove(); a95Idx = i;
+    if (!vieja || matchMedia('(prefers-reduced-motion: reduce)').matches) { L.replaceChildren(nueva); acomodarAlbum95(nueva); }
+    else { const giro = ['rotateY(0)', 'rotateY(-100deg)'], op = { duration: 750, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' }; let a; // adelante: la hoja vieja se levanta; atrás: la nueva baja encima
+      if (adelante) { L.prepend(nueva); acomodarAlbum95(nueva); a = vieja.animate({ transform: giro }, op); } else { L.append(nueva); acomodarAlbum95(nueva); a = nueva.animate({ transform: giro.slice().reverse() }, op); }
+      a.onfinish = () => { vieja.remove(); if (!adelante) a.cancel(); }; }
+    $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
+    [...$('album95').querySelector('.a95Anios').children].forEach((b, k) => { if (k === i) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
+  function abrirAlbum95(items) {
+    const por = {}; for (const x of items) (por[x.anio] = por[x.anio] || []).push(x);
+    a95Hojas = [{ items: [] }, ...Object.keys(por).sort().map(anio => ({ anio, items: por[anio] }))]; a95Antes = document.activeElement;
+    $('album95').querySelector('.a95Anios').replaceChildren(...a95Hojas.map((h, i) => { const b = el('button', '', h.anio || 'Portada'); b.type = 'button'; b.onclick = () => irAlbum95(i); return b; }));
+    $('album95').querySelector('.a95Libro').textContent = ''; $('album95').hidden = false; a95Idx = 0; irAlbum95(0); $('a95Sig').focus(); }
+  const cerrarAlbum95 = () => { $('album95').hidden = true; $('album95').querySelector('.a95Libro').textContent = ''; if (a95Antes) a95Antes.focus(); };
+  $('a95Cerrar').onclick = cerrarAlbum95; $('a95Ant').onclick = () => irAlbum95(a95Idx - 1); $('a95Sig').onclick = () => irAlbum95(a95Idx + 1);
+  document.addEventListener('keydown', e => { if (window.VISOR3D_ABIERTO || $('album95').hidden) return; if (e.key === 'ArrowLeft') irAlbum95(a95Idx - 1); else if (e.key === 'ArrowRight') irAlbum95(a95Idx + 1); else if (e.key === 'Escape') cerrarAlbum95(); });
+  { let x0 = null; const L = $('album95').querySelector('.a95Libro'); L.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); L.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) irAlbum95(a95Idx + (dx < 0 ? 1 : -1)); }); }
   let g3Items = [], g3Idx = 0; // la colección abierta y el billete que está en grande, para las flechas
   const g3Mover = paso => { if (g3Items.length < 2 || $('g3Zoom').hidden) return; zoomGaleria(g3Items[(g3Idx + paso + g3Items.length) % g3Items.length]); };
   function zoomGaleria(x) {
