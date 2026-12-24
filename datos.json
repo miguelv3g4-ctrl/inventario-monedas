@@ -20227,7 +20227,7 @@
     "grosor": 0.1,
     "fuente": "aproximado"
    },
-   "notas": "Banco Central de Costa Rica, 5 colones serie D, 15 de enero de 1992, número D 64204999.\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
+   "notas": "Banco Central de Costa Rica, 5 colones serie D, 15 de enero de 1992, número D 64204958 (antes decía 64204999; corregido con la foto).\nFoto propia del álbum (29/11/2026). El 3D usa la foto de atrás de otro billete igual."
   },
   "O-b10c1977117": {
    "fotos": [
@@ -22549,7 +22549,7 @@
   },
   {
    "id": "O-b5d64204999",
-   "nombre": "5 colones 15 de enero de 1992. Serie D 64204999",
+   "nombre": "5 colones 15 de enero de 1992. Serie D 64204958",
    "categoria": "Billetes",
    "seccion": "billetes"
   },
