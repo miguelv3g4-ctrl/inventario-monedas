@@ -19,6 +19,7 @@ Opus orquesta y revisa; explorador (Haiku) lee; programador (Sonnet) escribe. Lo
 | `datos.json` | `otras` (tarjetas: id, nombre, categoria, seccion) y `piezas[id]` (tengo, fotos, notas, valor, costo, caras3d, medida3d…). Sangría de 1 espacio |
 | `hoja.js` | hoja de conmemorativas del nuevo cono (no se toca) |
 | `fotos/`, `fotos-3d/` | fotos propias y caras 3D públicas |
+| `fotos-3d/cono/` | 3D trazado del cono 1995-2021 (dibujo propio, metal liso): `e-…`/`v-…` cara lista para galería y `…-relieve.webp` mapa para el visor. En datos: `caras3d.relieve` [escudo, número] + `metal`; la foto de antes queda en `escudoFoto`/`reversoFoto`. En `index.html`: `matRelieve`, `luzEstudio`. Generador: `D:/Escritorio/prueba-3d-cono-1995/seccion/` |
 | `precios.html` | precios sugeridos para poner a la colección |
 | `mercado.html` | «Mercado numismático»: líneas de tiempo (índice encadenado semanal `calcIndice`, gráfica de una pieza `pintarPieza`, ranking sube/baja `pintarRanking`; ofertas separadas por estado con `clasif`: certificado, UNC, usado, no dicho; se compara solo el estado de la pieza), tarjetas por pieza y buscador; precios de los grupos de WhatsApp; datos del Worker `GET /mercado` (KV `mercado.json`) |
 | `worker/index.js` | Worker `inventario-monedas-api`: `/entrar`, `/datos`, `/privado/<x>.jpg`, `/mercado`, `/mercado-revisiones` (GET/PUT, KV `mercado-revisiones.json`), testamento. Secretos: USUARIO, CLAVE, FIRMA, GITHUB_TOKEN |

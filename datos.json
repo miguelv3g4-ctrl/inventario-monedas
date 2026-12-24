@@ -7020,11 +7020,18 @@
     "grosor3d": 2.2
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0085cc125-escudo-e-bl.jpg",
-    "reverso": "privado:cara3d-O-x0085cc125-reverso-e-bl.jpg",
+    "escudo": "fotos-3d/cono/e-n1-1998.webp",
+    "reverso": "fotos-3d/cono/v-v0.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x0085cc125-escudo-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-x0085cc125-reverso-e.jpg"
+    "reversoAnterior": "privado:cara3d-O-x0085cc125-reverso-e.jpg",
+    "escudoFoto": "privado:cara3d-O-x0085cc125-escudo-e-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x0085cc125-reverso-e-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-n1-1998-relieve.webp",
+     "fotos-3d/cono/v-v0-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x41e23a1e6": {
@@ -7709,12 +7716,19 @@
     "grosor3d": 1.41
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x150f54e4a-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-x150f54e4a-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-95-5-1995.webp",
+    "reverso": "fotos-3d/cono/v-v1.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x150f54e4a-escudo.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-x150f54e4a-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x150f54e4a-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x150f54e4a-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-x150f54e4a-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-95-5-1995-relieve.webp",
+     "fotos-3d/cono/v-v1-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xd20f2c5d2": {
@@ -7774,12 +7788,19 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xd20f2c5d2-escudo-e-bb.webp",
-    "reverso": "privado:cara3d-O-xd20f2c5d2-reverso-nu-bl.jpg",
+    "escudo": "fotos-3d/cono/e-97-5-1997.webp",
+    "reverso": "fotos-3d/cono/v-5-97.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-xd20f2c5d2-reverso-e.webp",
     "escudoAnterior": "fotos-3d/O-xd20f2c5d2-escudo-e.webp",
-    "fuenteEscudo": "Recortada sin el borde blanco que sobraba"
+    "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
+    "escudoFoto": "fotos-3d/O-xd20f2c5d2-escudo-e-bb.webp",
+    "reversoFoto": "privado:cara3d-O-xd20f2c5d2-reverso-nu-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-97-5-1997-relieve.webp",
+     "fotos-3d/cono/v-5-97-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xd7c4d06a4": {
@@ -7839,11 +7860,18 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xd7c4d06a4-escudo-w.webp",
-    "reverso": "fotos-3d/O-xd7c4d06a4-reverso-w2.webp",
+    "escudo": "fotos-3d/cono/e-99-1999.webp",
+    "reverso": "fotos-3d/cono/v-5-99.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xd7c4d06a4-escudo-e.webp",
-    "reversoAnterior": "fotos-3d/O-xd7c4d06a4-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xd7c4d06a4-reverso.webp",
+    "escudoFoto": "fotos-3d/O-xd7c4d06a4-escudo-w.webp",
+    "reversoFoto": "fotos-3d/O-xd7c4d06a4-reverso-w2.webp",
+    "relieve": [
+     "fotos-3d/cono/e-99-1999-relieve.webp",
+     "fotos-3d/cono/v-5-99-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x109cb7dca": {
@@ -7902,12 +7930,19 @@
     "grosor3d": 1.28
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x109cb7dca-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-x109cb7dca-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-01-2001.webp",
+    "reverso": "fotos-3d/cono/v-5-97.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x109cb7dca-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2001) y tipo",
-    "reversoAnterior": "fotos-3d/O-x109cb7dca-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x109cb7dca-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-x109cb7dca-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-x109cb7dca-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-01-2001-relieve.webp",
+     "fotos-3d/cono/v-5-97-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x7567e6ed2": {
@@ -7966,12 +8001,19 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
-    "reverso": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05al-2005-a.webp",
+    "reverso": "fotos-3d/cono/v-5-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x7567e6ed2-escudo.webp",
     "fuenteEscudo": "Escudo del mismo año (2005) tomado del 500 colones 2005 (foto nítida de Numista), pasado a tono plateado y ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "reversoAnterior": "fotos-3d/O-x7567e6ed2-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x7567e6ed2-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
+    "reversoFoto": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05al-2005-relieve.webp",
+     "fotos-3d/cono/v-5-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xead7a029a": {
@@ -8027,12 +8069,19 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xead7a029a-escudo-nu-bl.jpg",
-    "reverso": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-08-2008-a.webp",
+    "reverso": "fotos-3d/cono/v-5-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xead7a029a-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2008) y tipo",
-    "reversoAnterior": "fotos-3d/O-xead7a029a-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-xead7a029a-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-xead7a029a-escudo-nu-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-08-2008-relieve.webp",
+     "fotos-3d/cono/v-5-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xce0766872": {
@@ -8088,12 +8137,19 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xfd1398080-escudo-e-bl.jpg",
-    "reverso": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-12al-2012-a.webp",
+    "reverso": "fotos-3d/cono/v-5-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xce0766872-escudo.webp",
     "fuenteEscudo": "Escudo del mismo año tomado de 10 colones 2012 · Aluminio (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "reversoAnterior": "fotos-3d/O-xce0766872-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xce0766872-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-xfd1398080-escudo-e-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12al-2012-relieve.webp",
+     "fotos-3d/cono/v-5-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-x561dfed7f": {
@@ -8151,11 +8207,18 @@
     "grosor3d": 0.92
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x561dfed7f-escudo-e-bl.webp",
-    "reverso": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-16-2016-a.webp",
+    "reverso": "fotos-3d/cono/v-5-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x561dfed7f-reverso.webp",
-    "escudoAnterior": "fotos-3d/O-x561dfed7f-escudo-e.webp"
+    "escudoAnterior": "fotos-3d/O-x561dfed7f-escudo-e.webp",
+    "escudoFoto": "fotos-3d/O-x561dfed7f-escudo-e-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x7567e6ed2-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-16-2016-relieve.webp",
+     "fotos-3d/cono/v-5-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xea6d56c8d": {
@@ -8325,12 +8388,19 @@
     "grosor3d": 1.18
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc3fc2b519-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-xc3fc2b519-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-95-10-1995.webp",
+    "reverso": "fotos-3d/cono/v-v2.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xc3fc2b519-escudo.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-xc3fc2b519-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xc3fc2b519-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xc3fc2b519-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-xc3fc2b519-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-95-10-1995-relieve.webp",
+     "fotos-3d/cono/v-v2-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xe0aaf7616": {
@@ -8380,13 +8450,20 @@
     "grosor3d": 1.37
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xe0aaf7616-escudo-e-bb.jpg",
-    "reverso": "privado:cara3d-O-xe0aaf7616-reverso-e-bb.jpg",
+    "escudo": "fotos-3d/cono/e-97-10-1997.webp",
+    "reverso": "fotos-3d/cono/v-10-97.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xe0aaf7616-escudo-e.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
     "reversoAnterior": "privado:cara3d-O-xe0aaf7616-reverso-e.jpg",
-    "fuenteReverso": "Recortada sin el borde blanco que sobraba"
+    "fuenteReverso": "Recortada sin el borde blanco que sobraba",
+    "escudoFoto": "privado:cara3d-O-xe0aaf7616-escudo-e-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-xe0aaf7616-reverso-e-bb.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-97-10-1997-relieve.webp",
+     "fotos-3d/cono/v-10-97-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x8a6998b28": {
@@ -8434,12 +8511,19 @@
     "grosor3d": 1.36
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x8a6998b28-escudo-e-bb.jpg",
-    "reverso": "privado:cara3d-O-x8a6998b28-reverso-e-bl.jpg",
+    "escudo": "fotos-3d/cono/e-99-1999.webp",
+    "reverso": "fotos-3d/cono/v-10-99.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x8a6998b28-escudo-e.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-x8a6998b28-reverso-e.jpg"
+    "reversoAnterior": "privado:cara3d-O-x8a6998b28-reverso-e.jpg",
+    "escudoFoto": "privado:cara3d-O-x8a6998b28-escudo-e-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-x8a6998b28-reverso-e-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-99-1999-relieve.webp",
+     "fotos-3d/cono/v-10-99-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xb067abf23": {
@@ -8497,12 +8581,19 @@
     "grosor3d": 1.36
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb067abf23-escudo-nu-bl.jpg",
-    "reverso": "privado:cara3d-O-xb067abf23-reverso-nu-bl.jpg",
+    "escudo": "fotos-3d/cono/e-02-2002.webp",
+    "reverso": "fotos-3d/cono/v-10-02.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xb067abf23-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2002) y tipo",
-    "reversoAnterior": "fotos-3d/O-xb067abf23-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-xb067abf23-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-xb067abf23-escudo-nu-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-xb067abf23-reverso-nu-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-02-2002-relieve.webp",
+     "fotos-3d/cono/v-10-02-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x11bee65fb": {
@@ -8558,12 +8649,19 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
-    "reverso": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05al-2005-a.webp",
+    "reverso": "fotos-3d/cono/v-10-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x11bee65fb-reverso.webp",
     "escudoAnterior": "fotos-3d/O-x11bee65fb-escudo-e.webp",
-    "fuenteEscudo": "Escudo del mismo año (2005) tomado del 500 colones 2005 (foto nítida de Numista), pasado a tono plateado y ajustado al diámetro (regla de Miguel 06/12/2026)"
+    "fuenteEscudo": "Escudo del mismo año (2005) tomado del 500 colones 2005 (foto nítida de Numista), pasado a tono plateado y ajustado al diámetro (regla de Miguel 06/12/2026)",
+    "escudoFoto": "privado:cara3d-O-x11bee65fb-escudo-p.jpg",
+    "reversoFoto": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05al-2005-relieve.webp",
+     "fotos-3d/cono/v-10-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-x2bfc2e585": {
@@ -8622,12 +8720,19 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xead7a029a-escudo-nu-bl.jpg",
-    "reverso": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-08-2008-a.webp",
+    "reverso": "fotos-3d/cono/v-10-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x2bfc2e585-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2008) y tipo",
-    "reversoAnterior": "fotos-3d/O-x2bfc2e585-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x2bfc2e585-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-xead7a029a-escudo-nu-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-08-2008-relieve.webp",
+     "fotos-3d/cono/v-10-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xfd1398080": {
@@ -8694,11 +8799,18 @@
     "grosor3d": 1
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xfd1398080-escudo-e-bl.jpg",
-    "reverso": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-12al-2012-a.webp",
+    "reverso": "fotos-3d/cono/v-10-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xfd1398080-escudo-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-xfd1398080-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xfd1398080-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xfd1398080-escudo-e-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12al-2012-relieve.webp",
+     "fotos-3d/cono/v-10-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xb55357d3b": {
@@ -8761,11 +8873,18 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb55357d3b-escudo-e-bl.jpg",
-    "reverso": "privado:cara3d-O-xb55357d3b-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-12al-2012-a.webp",
+    "reverso": "fotos-3d/cono/v-10-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xb55357d3b-escudo-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-xb55357d3b-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xb55357d3b-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xb55357d3b-escudo-e-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-xb55357d3b-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12al-2012-relieve.webp",
+     "fotos-3d/cono/v-10-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-xeea12af89": {
@@ -8821,12 +8940,19 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xeea12af89-escudo-nu-bl.jpg",
-    "reverso": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-16-2016-a.webp",
+    "reverso": "fotos-3d/cono/v-10-al-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xeea12af89-escudo.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2016) y tipo",
-    "reversoAnterior": "fotos-3d/O-xeea12af89-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xeea12af89-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-xeea12af89-escudo-nu-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-xfd1398080-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-16-2016-relieve.webp",
+     "fotos-3d/cono/v-10-al-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-x8ce0a9cbe": {
@@ -8885,12 +9011,19 @@
     "grosor3d": 0.94
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x8ce0a9cbe-escudo-m-bl.jpg",
-    "reverso": "privado:cara3d-O-x8ce0a9cbe-reverso-nu-bl.jpg",
+    "escudo": "fotos-3d/cono/e-18-2018-a.webp",
+    "reverso": "fotos-3d/cono/v-10-18-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x8ce0a9cbe-reverso.webp",
     "escudoAnterior": "fotos-3d/O-x8ce0a9cbe-escudo-e.webp",
-    "fuenteEscudo": "Foto nítida de un 10 colones 2018 que encontró Miguel en internet (mismo año y tipo)"
+    "fuenteEscudo": "Foto nítida de un 10 colones 2018 que encontró Miguel en internet (mismo año y tipo)",
+    "escudoFoto": "privado:cara3d-O-x8ce0a9cbe-escudo-m-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x8ce0a9cbe-reverso-nu-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-18-2018-relieve.webp",
+     "fotos-3d/cono/v-10-18-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-x39370c2df": {
@@ -9060,12 +9193,19 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1562341e0-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-x1562341e0-reverso-e-bl.jpg",
+    "escudo": "fotos-3d/cono/e-95-25-1995.webp",
+    "reverso": "fotos-3d/cono/v-v3.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x1562341e0-escudo.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-x1562341e0-reverso-e.jpg"
+    "reversoAnterior": "privado:cara3d-O-x1562341e0-reverso-e.jpg",
+    "escudoFoto": "privado:cara3d-O-x1562341e0-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-x1562341e0-reverso-e-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-95-25-1995-relieve.webp",
+     "fotos-3d/cono/v-v3-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xb2a0db2d6": {
@@ -9124,12 +9264,19 @@
     "grosor3d": 1.61
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb2a0db2d6-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-xb2a0db2d6-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-01-2001.webp",
+    "reverso": "fotos-3d/cono/v-25-01.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xb2a0db2d6-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2001) y tipo",
-    "reversoAnterior": "fotos-3d/O-xb2a0db2d6-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xb2a0db2d6-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-xb2a0db2d6-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-xb2a0db2d6-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-01-2001-relieve.webp",
+     "fotos-3d/cono/v-25-01-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xd4802a3a4": {
@@ -9188,10 +9335,17 @@
     "grosor3d": 1.61
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xd4802a3a4-escudo.webp",
-    "reverso": "privado:cara3d-O-xb2a0db2d6-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05-2003.webp",
+    "reverso": "fotos-3d/cono/v-25-01.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "fotos-3d/O-xd4802a3a4-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xd4802a3a4-reverso.webp",
+    "escudoFoto": "fotos-3d/O-xd4802a3a4-escudo.webp",
+    "reversoFoto": "privado:cara3d-O-xb2a0db2d6-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2003-relieve.webp",
+     "fotos-3d/cono/v-25-01-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x847ed7e7c": {
@@ -9247,12 +9401,19 @@
     "grosor3d": 1.61
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x847ed7e7c-escudo-nu-bl.jpg",
-    "reverso": "privado:cara3d-O-x847ed7e7c-reverso-nu-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2005.webp",
+    "reverso": "fotos-3d/cono/v-25-05.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x847ed7e7c-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2005) y tipo",
-    "reversoAnterior": "fotos-3d/O-x847ed7e7c-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x847ed7e7c-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-x847ed7e7c-escudo-nu-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x847ed7e7c-reverso-nu-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2005-relieve.webp",
+     "fotos-3d/cono/v-25-05-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xa8ced4273": {
@@ -9313,13 +9474,20 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xa8ced4273-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-07-2007.webp",
+    "reverso": "fotos-3d/cono/v-25-07.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-xa8ced4273-reverso.webp",
     "fuenteReverso": "Cara del valor de la 25 colones 2014 (mismo tipo y metal, el valor no lleva año): la foto anterior tenía un pedazo del fondo dentro de la moneda.",
     "escudoAnterior": "fotos-3d/O-xa8ced4273-escudo.webp",
-    "fuenteEscudo": "Foto nítida de Numista del mismo año (2007) y tipo"
+    "fuenteEscudo": "Foto nítida de Numista del mismo año (2007) y tipo",
+    "escudoFoto": "privado:cara3d-O-xa8ced4273-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-07-2007-relieve.webp",
+     "fotos-3d/cono/v-25-07-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x19b5a2c7f": {
@@ -9377,13 +9545,20 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x19b5a2c7f-escudo-nc.jpg",
-    "reverso": "privado:cara3d-O-x19b5a2c7f-reverso-nc.jpg",
+    "escudo": "fotos-3d/cono/e-14-2014.webp",
+    "reverso": "fotos-3d/cono/v-25-14.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x19b5a2c7f-reverso.webp",
     "escudoAnterior": "fotos-3d/O-x19b5a2c7f-escudo-e.webp",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba; Foto nítida de un 25 colones 2014 sin circular (Numiscorner)",
-    "fuenteReverso": "Foto nítida de un 25 colones 2014 sin circular (Numiscorner), misma fuente que el escudo"
+    "fuenteReverso": "Foto nítida de un 25 colones 2014 sin circular (Numiscorner), misma fuente que el escudo",
+    "escudoFoto": "privado:cara3d-O-x19b5a2c7f-escudo-nc.jpg",
+    "reversoFoto": "privado:cara3d-O-x19b5a2c7f-reverso-nc.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-14-2014-relieve.webp",
+     "fotos-3d/cono/v-25-14-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x6b8c69a51": {
@@ -9441,11 +9616,18 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x6b8c69a51-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-21l-2017.webp",
+    "reverso": "fotos-3d/cono/v-25-07.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x6b8c69a51-reverso.webp",
-    "escudoAnterior": "fotos-3d/O-x6b8c69a51-escudo.webp"
+    "escudoAnterior": "fotos-3d/O-x6b8c69a51-escudo.webp",
+    "escudoFoto": "fotos-3d/O-x6b8c69a51-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-21l-2017-relieve.webp",
+     "fotos-3d/cono/v-25-07-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x003714af8": {
@@ -9521,11 +9703,18 @@
     "grosor3d": 1.54
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xbec1cd63b-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-xbec1cd63b-reverso.jpg",
+    "escudo": "fotos-3d/cono/e-97-50-1997.webp",
+    "reverso": "fotos-3d/cono/v-50-97.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xbec1cd63b-escudo.jpg",
-    "fuenteEscudo": "Recortada sin el borde blanco que sobraba"
+    "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
+    "escudoFoto": "privado:cara3d-O-xbec1cd63b-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-xbec1cd63b-reverso.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-97-50-1997-relieve.webp",
+     "fotos-3d/cono/v-50-97-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x1d00c2792": {
@@ -9573,10 +9762,17 @@
     "grosor3d": 1.54
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x1d00c2792-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-x1d00c2792-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-99-1999.webp",
+    "reverso": "fotos-3d/cono/v-50-99.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "privado:cara3d-O-x1d00c2792-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x1d00c2792-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x1d00c2792-escudo-e.jpg",
+    "reversoFoto": "privado:cara3d-O-x1d00c2792-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-99-1999-relieve.webp",
+     "fotos-3d/cono/v-50-99-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xeb9bba39d": {
@@ -9632,12 +9828,19 @@
     "grosor3d": 1.73
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xeb9bba39d-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-xeb9bba39d-reverso-nu-bl.jpg",
+    "escudo": "fotos-3d/cono/e-02-2002.webp",
+    "reverso": "fotos-3d/cono/v-50-02.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xeb9bba39d-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2002) y tipo",
-    "reversoAnterior": "fotos-3d/O-xeb9bba39d-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xeb9bba39d-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-xeb9bba39d-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-xeb9bba39d-reverso-nu-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-02-2002-relieve.webp",
+     "fotos-3d/cono/v-50-02-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x97e4c2697": {
@@ -9719,12 +9922,19 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x97e4c2697-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05-2006.webp",
+    "reverso": "fotos-3d/cono/v-50-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x97e4c2697-escudo.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2006) y tipo",
-    "reversoAnterior": "fotos-3d/O-x97e4c2697-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x97e4c2697-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-x97e4c2697-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2006-relieve.webp",
+     "fotos-3d/cono/v-50-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x0357cfcad": {
@@ -9774,10 +9984,17 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0357cfcad-escudo.jpg",
-    "reverso": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05-2007.webp",
+    "reverso": "fotos-3d/cono/v-50-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "fotos-3d/O-x0357cfcad-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x0357cfcad-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-x0357cfcad-escudo.jpg",
+    "reversoFoto": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2007-relieve.webp",
+     "fotos-3d/cono/v-50-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x4ff6ed81f": {
@@ -9833,12 +10050,19 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x4ff6ed81f-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-12-2012.webp",
+    "reverso": "fotos-3d/cono/v-50-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x4ff6ed81f-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2012) y tipo",
-    "reversoAnterior": "fotos-3d/O-x4ff6ed81f-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x4ff6ed81f-reverso-e.webp",
+    "escudoFoto": "privado:cara3d-O-x4ff6ed81f-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12-2012-relieve.webp",
+     "fotos-3d/cono/v-50-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xead69f4e3": {
@@ -9894,10 +10118,17 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xead69f4e3-escudo-e.webp",
-    "reverso": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-12-2015.webp",
+    "reverso": "fotos-3d/cono/v-50-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "fotos-3d/O-xead69f4e3-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-xead69f4e3-reverso.webp",
+    "escudoFoto": "fotos-3d/O-xead69f4e3-escudo-e.webp",
+    "reversoFoto": "privado:cara3d-O-x97e4c2697-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12-2015-relieve.webp",
+     "fotos-3d/cono/v-50-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x6907c6691": {
@@ -10033,10 +10264,17 @@
     "grosor3d": 1.55
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc0213beb3-escudo.jpg",
-    "reverso": "privado:cara3d-O-xc0213beb3-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-95-100-1995.webp",
+    "reverso": "fotos-3d/cono/v-v5.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
-    "reversoAnterior": "privado:cara3d-O-xc0213beb3-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xc0213beb3-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xc0213beb3-escudo.jpg",
+    "reversoFoto": "privado:cara3d-O-xc0213beb3-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-95-100-1995-relieve.webp",
+     "fotos-3d/cono/v-v5-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x55e57c564": {
@@ -10083,11 +10321,18 @@
     "grosor3d": 1.55
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x55e57c564-escudo-bl.jpg",
-    "reverso": "privado:cara3d-O-x55e57c564-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-97-100-1997.webp",
+    "reverso": "fotos-3d/cono/v-100-97.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x55e57c564-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x55e57c564-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x55e57c564-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x55e57c564-escudo-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x55e57c564-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-97-100-1997-relieve.webp",
+     "fotos-3d/cono/v-100-97-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x6ddfa1ed1": {
@@ -10135,12 +10380,19 @@
     "grosor3d": 1.55
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x6ddfa1ed1-escudo-e-bb.jpg",
-    "reverso": "privado:cara3d-O-x6ddfa1ed1-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-98-100-1998.webp",
+    "reverso": "fotos-3d/cono/v-v5.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x6ddfa1ed1-escudo-e.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-x6ddfa1ed1-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x6ddfa1ed1-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x6ddfa1ed1-escudo-e-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-x6ddfa1ed1-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-98-100-1998-relieve.webp",
+     "fotos-3d/cono/v-v5-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xd662fda1c": {
@@ -10189,12 +10441,19 @@
     "grosor3d": 1.55
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xd662fda1c-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-xd662fda1c-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-99-100-1999.webp",
+    "reverso": "fotos-3d/cono/v-100-99.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xd662fda1c-escudo.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-xd662fda1c-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xd662fda1c-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xd662fda1c-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-xd662fda1c-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-99-100-1999-relieve.webp",
+     "fotos-3d/cono/v-100-99-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x0250cf030": {
@@ -10243,12 +10502,19 @@
     "grosor3d": 1.57
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x0250cf030-escudo-bb.jpg",
-    "reverso": "privado:cara3d-O-x0250cf030-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-00-2000.webp",
+    "reverso": "fotos-3d/cono/v-100-00.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x0250cf030-escudo.jpg",
     "fuenteEscudo": "Recortada sin el borde blanco que sobraba",
-    "reversoAnterior": "privado:cara3d-O-x0250cf030-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x0250cf030-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x0250cf030-escudo-bb.jpg",
+    "reversoFoto": "privado:cara3d-O-x0250cf030-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-00-2000-relieve.webp",
+     "fotos-3d/cono/v-100-00-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x9074baa28": {
@@ -10297,11 +10563,18 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x9074baa28-escudo-bl.jpg",
-    "reverso": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2006.webp",
+    "reverso": "fotos-3d/cono/v-100-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x9074baa28-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x9074baa28-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x9074baa28-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x9074baa28-escudo-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2006-relieve.webp",
+     "fotos-3d/cono/v-100-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xdf61763bf": {
@@ -10356,11 +10629,18 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-xdf61763bf-escudo-e-bl.webp",
-    "reverso": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2007.webp",
+    "reverso": "fotos-3d/cono/v-100-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-xdf61763bf-reverso-e.webp",
-    "escudoAnterior": "fotos-3d/O-xdf61763bf-escudo-e.webp"
+    "escudoAnterior": "fotos-3d/O-xdf61763bf-escudo-e.webp",
+    "escudoFoto": "fotos-3d/O-xdf61763bf-escudo-e-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2007-relieve.webp",
+     "fotos-3d/cono/v-100-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x51beaee62": {
@@ -10417,13 +10697,20 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x51beaee62-escudo-nc.jpg",
-    "reverso": "privado:cara3d-O-x51beaee62-reverso-nc.jpg",
+    "escudo": "fotos-3d/cono/e-14-2014.webp",
+    "reverso": "fotos-3d/cono/v-100-14.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x51beaee62-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de un 100 colones 2014 (Numiscorner), escudo propio de esta moneda",
     "reversoAnterior": "fotos-3d/O-x51beaee62-reverso-e.webp",
-    "fuenteReverso": "Misma moneda 100 colones 2014 (Numiscorner)"
+    "fuenteReverso": "Misma moneda 100 colones 2014 (Numiscorner)",
+    "escudoFoto": "privado:cara3d-O-x51beaee62-escudo-nc.jpg",
+    "reversoFoto": "privado:cara3d-O-x51beaee62-reverso-nc.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-14-2014-relieve.webp",
+     "fotos-3d/cono/v-100-14-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xc36b26f4f": {
@@ -10480,12 +10767,19 @@
     "grosor3d": 1.7
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x6b8c69a51-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-21l-2017.webp",
+    "reverso": "fotos-3d/cono/v-100-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-xc36b26f4f-escudo-e.webp",
     "fuenteEscudo": "Escudo del mismo año tomado de 25 colones 2017 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "reversoAnterior": "fotos-3d/O-xc36b26f4f-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-xc36b26f4f-reverso-e.webp",
+    "escudoFoto": "fotos-3d/O-x6b8c69a51-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-21l-2017-relieve.webp",
+     "fotos-3d/cono/v-100-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-xe27fb207b": {
@@ -10533,9 +10827,16 @@
     "grosor3d": 1.48
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xe27fb207b-escudo-e.jpg",
-    "reverso": "privado:cara3d-O-xe27fb207b-reverso.jpg",
-    "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda)."
+    "escudo": "fotos-3d/cono/e-00-2000-b.webp",
+    "reverso": "fotos-3d/cono/v-edificio-b.webp",
+    "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
+    "escudoFoto": "privado:cara3d-O-xe27fb207b-escudo-e.jpg",
+    "reversoFoto": "privado:cara3d-O-xe27fb207b-reverso.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-00-2000-relieve.webp",
+     "fotos-3d/cono/v-edificio-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x367dc9a8d": {
@@ -10591,12 +10892,19 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x367dc9a8d-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-x367dc9a8d-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05-2003-b.webp",
+    "reverso": "fotos-3d/cono/v-500-05-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x367dc9a8d-reverso.webp",
     "fuenteReverso": "Cara del valor de la 500 colones 2005 (mismo tipo y metal, el valor no lleva año): la foto anterior tenía un pedazo del fondo dentro de la moneda.",
-    "escudoAnterior": "fotos-3d/O-x367dc9a8d-escudo.webp"
+    "escudoAnterior": "fotos-3d/O-x367dc9a8d-escudo.webp",
+    "escudoFoto": "fotos-3d/O-x367dc9a8d-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x367dc9a8d-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2003-relieve.webp",
+     "fotos-3d/cono/v-500-05-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x7a50c185a": {
@@ -10644,11 +10952,18 @@
     "grosor3d": 1.51
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x7a50c185a-escudo-bl.jpg",
-    "reverso": "privado:cara3d-O-x7a50c185a-reverso-e-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2003-b.webp",
+    "reverso": "fotos-3d/cono/v-500-03-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x7a50c185a-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x7a50c185a-reverso-e.jpg"
+    "reversoAnterior": "privado:cara3d-O-x7a50c185a-reverso-e.jpg",
+    "escudoFoto": "privado:cara3d-O-x7a50c185a-escudo-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x7a50c185a-reverso-e-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2003-relieve.webp",
+     "fotos-3d/cono/v-500-03-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x23d1289ee": {
@@ -10704,12 +11019,19 @@
     "grosor3d": 1.67
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x23d1289ee-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-x367dc9a8d-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-05-2005-b.webp",
+    "reverso": "fotos-3d/cono/v-500-05-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x23d1289ee-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2005) y tipo",
-    "reversoAnterior": "fotos-3d/O-x23d1289ee-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x23d1289ee-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-x23d1289ee-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-x367dc9a8d-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2005-relieve.webp",
+     "fotos-3d/cono/v-500-05-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x4ffdc79ec": {
@@ -10757,11 +11079,18 @@
     "grosor3d": 1.64
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x4ffdc79ec-escudo-bl.jpg",
-    "reverso": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2006-b.webp",
+    "reverso": "fotos-3d/cono/v-500-06-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x4ffdc79ec-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x4ffdc79ec-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x4ffdc79ec-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x4ffdc79ec-escudo-bl.jpg",
+    "reversoFoto": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2006-relieve.webp",
+     "fotos-3d/cono/v-500-06-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x69eae3145": {
@@ -10820,11 +11149,18 @@
     "grosor3d": 1.64
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x69eae3145-escudo-e-bl.webp",
-    "reverso": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-05-2007-b.webp",
+    "reverso": "fotos-3d/cono/v-500-06-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x69eae3145-reverso.webp",
-    "escudoAnterior": "fotos-3d/O-x69eae3145-escudo-e.webp"
+    "escudoAnterior": "fotos-3d/O-x69eae3145-escudo-e.webp",
+    "escudoFoto": "fotos-3d/O-x69eae3145-escudo-e-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-05-2007-relieve.webp",
+     "fotos-3d/cono/v-500-06-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x39afa064d": {
@@ -10880,11 +11216,18 @@
     "grosor3d": 1.64
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x39afa064d-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-12-2015-b.webp",
+    "reverso": "fotos-3d/cono/v-500-06-b.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x39afa064d-reverso.webp",
-    "escudoAnterior": "fotos-3d/O-x39afa064d-escudo.webp"
+    "escudoAnterior": "fotos-3d/O-x39afa064d-escudo.webp",
+    "escudoFoto": "fotos-3d/O-x39afa064d-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x4ffdc79ec-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-12-2015-relieve.webp",
+     "fotos-3d/cono/v-500-06-relieve.webp"
+    ],
+    "metal": "bronce"
    }
   },
   "O-x2678c4f97": {
@@ -15777,12 +16120,19 @@
     "grosor3d": 1.02
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x83a8e659f-escudo-nu.jpg",
-    "reverso": "privado:cara3d-O-x83a8e659f-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-21-2021-a.webp",
+    "reverso": "fotos-3d/cono/v-10-21-a.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x83a8e659f-escudo-e.webp",
     "fuenteEscudo": "Foto nítida de Numista del mismo año (2021) y tipo",
-    "reversoAnterior": "fotos-3d/O-x83a8e659f-reverso.webp"
+    "reversoAnterior": "fotos-3d/O-x83a8e659f-reverso.webp",
+    "escudoFoto": "privado:cara3d-O-x83a8e659f-escudo-nu.jpg",
+    "reversoFoto": "privado:cara3d-O-x83a8e659f-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-21-2021-relieve.webp",
+     "fotos-3d/cono/v-10-21-relieve.webp"
+    ],
+    "metal": "aluminio"
    }
   },
   "O-x465ccbc47": {
@@ -15832,11 +16182,18 @@
     "grosor3d": 1.75
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x465ccbc47-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "escudo": "fotos-3d/cono/e-21l-2021.webp",
+    "reverso": "fotos-3d/cono/v-25-07.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "reversoAnterior": "fotos-3d/O-x465ccbc47-reverso.webp",
-    "escudoAnterior": "fotos-3d/O-x465ccbc47-escudo.webp"
+    "escudoAnterior": "fotos-3d/O-x465ccbc47-escudo.webp",
+    "escudoFoto": "fotos-3d/O-x465ccbc47-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-xa8ced4273-reverso-nu.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-21l-2021-relieve.webp",
+     "fotos-3d/cono/v-25-07-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x5b5bad0ec": {
@@ -15886,12 +16243,19 @@
     "grosor3d": 1.68
    },
    "caras3d": {
-    "escudo": "fotos-3d/O-x465ccbc47-escudo-bl.webp",
-    "reverso": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "escudo": "fotos-3d/cono/e-21l-2021.webp",
+    "reverso": "fotos-3d/cono/v-100-06.webp",
     "montaje": "El reverso va girado 180° respecto al escudo (alineación de moneda).",
     "escudoAnterior": "fotos-3d/O-x5b5bad0ec-escudo-e.webp",
     "fuenteEscudo": "Escudo del mismo año tomado de 25 colones 2021 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "reversoAnterior": "fotos-3d/O-x5b5bad0ec-reverso-e.webp"
+    "reversoAnterior": "fotos-3d/O-x5b5bad0ec-reverso-e.webp",
+    "escudoFoto": "fotos-3d/O-x465ccbc47-escudo-bl.webp",
+    "reversoFoto": "privado:cara3d-O-x9074baa28-reverso-bl.jpg",
+    "relieve": [
+     "fotos-3d/cono/e-21l-2021-relieve.webp",
+     "fotos-3d/cono/v-100-06-relieve.webp"
+    ],
+    "metal": "latón"
    }
   },
   "O-x945fee44e": {
