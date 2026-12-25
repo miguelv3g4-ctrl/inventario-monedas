@@ -3285,7 +3285,7 @@
   }
   // Miguel: los álbumes son para mirar, aparte del inventario; cada uno es una subsección y toma las piezas de su sección
   const ALBUMES = [{ nombre: 'Cono monetario 1995', desc: 'Sección A: monedas y billetes por año. Sección B: firmas', fondo: 'privado:cono-500.jpg', abrir: () => abrirAlbum95(ALBUM_1995) },
-    { nombre: 'Nuevo cono monetario', desc: 'Desde 2021. Sección A: monedas. Sección B: billetes', fondo: 'privado:album23-500-escudo.jpg', abrir: () => abrirAlbum95(ALBUM_2021) }];
+    { nombre: 'Nuevo cono monetario', desc: 'Desde 2021. Sección A: monedas. Sección B: billetes y firmas', fondo: 'privado:album23-500-escudo.jpg', abrir: () => abrirAlbum95(ALBUM_2021) }];
   function piezasAlbum95() {
     const val = p => parseFloat(p.moneda), anio = p => reg(p.id).anio || +(/\b(19|20)\d\d\b/.exec(p.moneda) || [9999])[0];
     return deSeccion('cono-1995-2021').sort((a, b) => anio(a) - anio(b) || val(a) - val(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }))
@@ -3609,11 +3609,11 @@
       const caras = [cara23(k), cara23(v + '-valor')], M = b.M, [a, r] = porValor ? [caras[1], caras[0]] : caras;
       return { a: a.replace('.jpg', '-m.jpg'), r: r.replace('.jpg', '-m.jpg'), M: { ancho: 1, alto: 1 }, moneda: true, d: M.diametro, g: (M.grosor3d || M.grosor) / M.diametro, canto: M.canto, metal: M.metal, nombre, placa: [...nombre.split(' · '), fecha + ' · ' + String(M.diametro).replace('.', ',') + ' mm'], info: { ...b, caras, clave: 'album23-' + k, nombre: (porValor ? '' : v + ' colones · ') + nombre + ' · ' + fecha } }; }).filter(Boolean);
     return [{ anio, items, sub, hito }, { anio, items, sub, hito, rev: true }]; });
-  // únicos billetes nuevos desde el cambio de monedas (BCCR, «Detalle de la emisión»; el de 20 000 no sale en esa tabla, pero Miguel lo tiene): misma fecha impresa, 7 set 2022
-  const billetes23 = () => [['2 000 colones', '2000-2022', '2000p', '26 de '], ['10 000 colones', '10000-2022', '10000p', '25 de '], ['20 000 colones', 'O-xmxicyfcf', '20000p', '']].map(([valor, k, seg, dia]) => ({ items: [], firmas: { valor, seg, t: '2022', nota: 'circula desde ' + (dia && 'el ') + dia + 'noviembre de 2024', cs: [[k, 'Róger Madrigal y Hazel Valverde', 'B']] } }));
+  // Miguel: misma estrategia que las firmas de 1995. Los billetes con fecha 2022 (la única posterior a 2021), junto al mismo billete con la firma anterior
+  const billetes23 = () => hojasFirmas().filter(h => h.firmas.cs.some(c => /2022/.test(A95_FECHA[c[0]])));
   const hojas95 = () => { const por = {}; for (const x of piezasAlbum95()) (por[x.anio] = por[x.anio] || []).push(x); return Object.keys(por).sort().flatMap(anio => [{ anio, items: por[anio] }, { anio, items: por[anio], rev: true }]); };
   const ALBUM_1995 = { titulo: 'Cono monetario', anios: '1995 – 2021', A: ['Monedas y billetes', hojas95], B: ['Firmas', hojasFirmas] };
-  const ALBUM_2021 = { titulo: 'Nuevo cono monetario', anios: 'desde 2021', A: ['Monedas', hojas23], B: ['Billetes', billetes23], solas: true };
+  const ALBUM_2021 = { titulo: 'Nuevo cono monetario', anios: 'desde 2021', A: ['Monedas', hojas23], B: ['Billetes y firmas', billetes23], solas: true };
   let a95Hojas = [], a95Idx = 0, a95Antes = null, a95Alb = ALBUM_1995, a95Sec = 'A', a95T = 0, a95Toca = false, a95Luz = null;
   const A95_ESQ = '<svg class="a95Esq" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 57V14Q3 3 14 3H57"/><path d="M9 44Q9 22 24 24Q33 26 29 33Q25 37 21 32M44 9Q22 9 24 24"/><path d="M9 9Q19 11 24 24Q11 19 9 9Z" fill="currentColor" stroke="none"/><circle cx="9" cy="50" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="9" r="1.8" fill="currentColor" stroke="none"/></svg>'.repeat(4);
   const mini95 = u => /^fotos-3d\/cono\//.test(u) ? u.replace(/\.webp$/, '-mini.webp') : u; // copia de 256 px: la grande, reducida de golpe, se ve con puntitos
@@ -3641,7 +3641,7 @@
   function hojaAlbum95(i) {
     const { anio, items, rev, firmas, sub, hito: hitoHoja } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ; if (rev) h.classList.add('a95Reverso');
     if (!anio && !firmas) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', a95Alb.titulo), el('div', 'a95Filete', a95Alb.anios), el('div', 'a95Hito', 'Sección ' + a95Sec + ' · ' + a95Alb[a95Sec][0])); d.append(im, tx); }
-    else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', (firmas.nota ? firmas.nota : (rev ? 'reverso · ' : firmas.cs[1] ? 'diferentes fechas y firmas · ' : 'una sola fecha · ') + firmas.t))); const me = el('div', 'a95Mesa'), [iz, de] = seguridadAlbum95(firmas.seg, firmas.cs, firmas.valor), av = avisoAlbum(); if ((A95_SEG[firmas.seg] || []).some(s => s[6] || typeof s[0] === 'string')) av.textContent += ' La marca de agua es un dibujo: en el billete solo se ve a contraluz.'; me.append(iz, firmasAlbum95(firmas, rev), de); d.append(cab, me, av); }
+    else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', (rev ? 'reverso · ' : firmas.cs[1] ? 'diferentes fechas y firmas · ' : 'una sola fecha · ') + firmas.t)); const me = el('div', 'a95Mesa'), [iz, de] = seguridadAlbum95(firmas.seg, firmas.cs, firmas.valor), av = avisoAlbum(); if ((A95_SEG[firmas.seg] || []).some(s => s[6] || typeof s[0] === 'string')) av.textContent += ' La marca de agua es un dibujo: en el billete solo se ve a contraluz.'; me.append(iz, firmasAlbum95(firmas, rev), de); d.append(cab, me, av); }
     else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : sub || n + (n === 1 ? ' moneda' : ' monedas')));
       for (const x of items) { const p = el('div', 'a95Pieza'), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.info || x.id); };
         const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
