@@ -207,6 +207,9 @@
   /* Miguel: alineación moneda. Al pasar la hoja el reverso queda de cabeza (180°); al voltearla ahí gira de lado y la otra cara sale derecha */
   .a95Reverso .g3Moneda:not(.g3Medalla) { transform: rotate(180deg); filter: drop-shadow(0 -3px 4px rgba(0, 0, 0, .9)); } .a95Reverso .g3Moneda:not(.g3Medalla).volteado .g3In { transform: rotateY(180deg); }
   .a95Placa { align-self: start; margin-top: 8px; width: max-content; max-width: max(108px, calc(41 * var(--u))); min-width: 92px; padding: 5px 10px 6px; box-sizing: border-box; border: 1px solid #5f4714; border-radius: 3px; background: linear-gradient(160deg, #f3dc93, #c79c3c 45%, #e9cd7c 70%, #a87b22); color: #2c1f05; box-shadow: inset 0 0 0 1px rgba(255, 245, 205, .55), 0 3px 6px rgba(0, 0, 0, .6); } .a95Placa b { display: block; white-space: nowrap; font: 700 15px/1.2 Georgia, serif; } .a95Placa small { display: block; font-size: 12px; line-height: 1.25; }
+  .a95Especial .a95Hueco { box-shadow: 0 0 0 2px #a3172b, 0 0 22px 5px rgba(255, 70, 80, .75); }
+  .a95Cinta { display: block; width: max-content; margin: 5px auto 0; padding: 2px 4px; border: 1px solid #f0d680; border-radius: 3px; background: linear-gradient(160deg, #c4253c, #7d0f20); color: #fff3c4; font: 700 11px/1.2 Georgia, serif; white-space: nowrap; box-shadow: 0 2px 6px #000; }
+  .a95Especial .a95Placa { margin-top: 2px; border-color: #f0d680; background: linear-gradient(160deg, #a81d33, #6d0c1b); color: #fff3c4; box-shadow: 0 3px 6px rgba(0, 0, 0, .6); } .a95Especial .a95Placa small { color: #ffe9b0; }
   .a95Cuerpo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .a95Bills { display: grid; gap: 6px; justify-items: center; } .a95Bills h3 { margin: 0; font: italic 16px/22px Georgia, serif; color: #f0d680; }
   .a95BillGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
@@ -3596,6 +3599,8 @@
     cu.classList.toggle('a95Vert', vert); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.querySelector('.a95Monedas').style.setProperty('--c', Math.min(n, Math.floor((W - (vert ? 0 : 380)) / Math.max(112, 43 * u))));
     if (nb) cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil(cols * (160 * u + 14)) + 'px'; }
   window.addEventListener('resize', () => { if (!$('album95').hidden) for (const h of $('album95').querySelectorAll('.a95Hoja')) acomodarAlbum95(h); });
+  // Miguel: las piezas fuera de lo común llevan cinta y placa roja: [cinta, qué la hace distinta]. La 500 de 2003 de ceros redondos es una variante conocida; no hay fuente que diga que sea error de acuñación
+  const A95_ESPECIAL = { 'O-x7a50c185a': ['Variante rara', 'ceros redondos'], 'O-xe27fb207b': ['Edición especial', '50 años BCCR'] };
   function hojaAlbum95(i) {
     const { anio, items, rev, firmas } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ; if (rev) h.classList.add('a95Reverso');
     if (!anio && !firmas) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', 'Cono monetario'), el('div', 'a95Filete', '1995 – 2021'), el('div', 'a95Hito', a95Sec === 'A' ? 'Sección A · Monedas y billetes' : 'Sección B · Firmas')); d.append(im, tx); }
@@ -3604,7 +3609,8 @@
       for (const x of items) { const p = el('div', 'a95Pieza'), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.id); };
         const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
         hu.style.setProperty('--d', x.d); hu.tabIndex = 0; hu.setAttribute('role', 'button'); hu.setAttribute('aria-label', x.nombre + ': verla en 3D'); hu.addEventListener('click', abrir, true); hu.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } };
-        hu.appendChild(billeteVolteable({ ...x, a: mini95(rev ? x.r : x.a), r: mini95(rev ? x.a : x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm'].join(' · '))); p.append(hu, pl); m.appendChild(p); }
+        hu.appendChild(billeteVolteable({ ...x, a: mini95(rev ? x.r : x.a), r: mini95(rev ? x.a : x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm'].join(' · '))); const es = A95_ESPECIAL[x.id]; let cinta = ''; if (es) { p.classList.add('a95Especial'); cinta = el('span', 'a95Cinta', '★ ' + es[0]); pl.lastChild.textContent = es[1] + ' · ' + String(x.d).replace('.', ',') + ' mm'; }
+        p.append(hu, cinta, pl); m.appendChild(p); }
       const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'), bi = billetesAlbum95(anio, rev), hito = A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.');
       ba.append(cab, m); if (hito) ba.append(el('div', 'a95Hito', hito)); cu.append(ba); if (bi) cu.append(bi); d.append(cu); }
     h.appendChild(d); return h; }
