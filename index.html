@@ -3618,9 +3618,9 @@
     turnoAlbum95();
     const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio && !H.firmas; $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
     [...$('album95').querySelector('.a95Anios').children].forEach(b => { if (b.i === (H.rev ? i - 1 : i)) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
-  // Miguel: las hojas pasan solas; 3,5 segundos quieta cada una (más lo que tarda en voltearse). Espera si está abierto el visor 3D y se detiene al final de la sección
+  // Miguel: las hojas pasan solas; la portada 1 segundo y las demás 3,5 quietas (más lo que tarda en voltearse). Espera si está abierto el visor 3D y se detiene al final de la sección
   function turnoAlbum95() { clearTimeout(a95T); if (!a95Toca) return; if (a95Hojas[a95Idx + 1]) hojaAlbum95(a95Idx + 1); /* va bajando las imágenes de la siguiente */
-    a95T = setTimeout(() => { if (window.VISOR3D_ABIERTO || document.hidden) turnoAlbum95(); else if (a95Idx < a95Hojas.length - 1) irAlbum95(a95Idx + 1); else tocarAlbum95(false); }, 4250); }
+    a95T = setTimeout(() => { if (window.VISOR3D_ABIERTO || document.hidden) turnoAlbum95(); else if (a95Idx < a95Hojas.length - 1) irAlbum95(a95Idx + 1); else tocarAlbum95(false); }, a95Idx ? 4250 : 1000); }
   function tocarAlbum95(si) { a95Toca = si; $('a95Play').textContent = si ? '❚❚ Pausar' : '▶ Reproducir'; $('a95Play').setAttribute('aria-pressed', si);
     if (a95Luz) a95Luz.then(l => l && l.release()); a95Luz = si && navigator.wakeLock ? navigator.wakeLock.request('screen').catch(() => null) : null; // que la tablet no se apague mientras pasan
     if (si && a95Idx === a95Hojas.length - 1) irAlbum95(0); else turnoAlbum95(); }
