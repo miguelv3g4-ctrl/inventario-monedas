@@ -216,6 +216,7 @@
   .a95BillGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
   #album95 .a95Bill, #album95 .a95Bill:hover { display: flex; flex-direction: column; align-items: center; width: calc(160 * var(--u)); padding: 0; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; } .a95Bill i { box-sizing: border-box; width: calc(var(--w) * var(--u)); border: 2px solid transparent; border-radius: 3px; background: linear-gradient(#14100a, #14100a) padding-box, var(--oroV) border-box; box-shadow: 0 4px 10px rgba(0, 0, 0, .75); overflow: hidden; transition: transform .2s ease; } .a95Bill i span { display: block; background: center / 100% 100% no-repeat; }
   .a95Bill:hover i, .a95Bill:focus-visible i { transform: scale(1.02); }
+  #album95 .a95De18 .a95Bill { width: calc(188 * var(--u)); } .a95De18 { gap: 14px; }
   .a95Aviso { flex-basis: 100%; margin: 6px 0 0; text-align: center; font: italic 12px/1.3 Georgia, serif; color: #b9a878; } .a95Txt { width: 100%; height: 38px; padding: 2px 0; text-align: center; white-space: nowrap; } #album95 .a95Txt b, #album95 .a95Txt small { display: inline; margin: 0 3px; } #album95 .a95Txt .a95Foto { display: block; color: #d9c79a; }
   .a95Bill:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; } .a95Bill b { display: block; margin-top: 4px; font: 700 14px/1.2 Georgia, serif; color: #f0d680; } .a95Bill small { display: block; font-size: 12px; line-height: 1.25; color: #d9d0bd; }
   .a95Hito { max-width: min(88cqw, 300px); justify-self: center; font: italic 15px/1.35 Georgia, serif; color: #efe0b4; }
@@ -3284,7 +3285,8 @@
     if (t.val && t.inv) { det.append(' · diferencia '); det.appendChild(el('b', '', conSigno(t.val - t.inv))); }
   }
   // Miguel: los álbumes son para mirar, aparte del inventario; cada uno es una subsección y toma las piezas de su sección
-  const ALBUMES = [{ nombre: 'Cono monetario 1995', desc: 'Sección A: monedas y billetes por año. Sección B: firmas', fondo: 'privado:cono-500.jpg', abrir: () => abrirAlbum95(ALBUM_1995) },
+  const ALBUMES = [{ nombre: 'Los años 1800', desc: 'De 1825 a 1899: escudos, reales y pesos. Sección A: por año. Sección B: billetes por banco', fondo: 'privado:album18-onza-1850-a.jpg', abrir: () => abrirAlbum95(ALBUM_1800) },
+    { nombre: 'Cono monetario 1995', desc: 'Sección A: monedas y billetes por año. Sección B: firmas', fondo: 'privado:cono-500.jpg', abrir: () => abrirAlbum95(ALBUM_1995) },
     { nombre: 'Nuevo cono monetario', desc: 'Desde 2021. Sección A: monedas. Sección B: billetes y firmas', fondo: 'privado:album23-500-escudo.jpg', abrir: () => abrirAlbum95(ALBUM_2021) }];
   function piezasAlbum95() {
     const val = p => parseFloat(p.moneda), anio = p => reg(p.id).anio || +(/\b(19|20)\d\d\b/.exec(p.moneda) || [9999])[0];
@@ -3589,12 +3591,12 @@
       tx.append(...(atras ? [el('b', '', 'Reverso')] : [el('b', '', A95_FECHA[k]), el('em', '', 'Serie ' + serie)]), ...quienes.split(' y ').map(q => el('small', '', q))); b.append(im, tx); g.appendChild(b); }
     return g; }
   function billetesAlbum95(anio, rev) {
-    const R = A95_BILLETES[anio] || { l: [] }, l = R.l.map(b => [...b, infoAlbum(b[0], b[1])]).filter(b => b[3]); if (!l.length) return null;
-    const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'); c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : 'Billetes de ' + anio), g);
-    for (const [k, valor, fecha, info] of l) { const b = el('button', 'a95Bill'), i = el('i'), s = el('span'), rango = / [ay] /.test(fecha), tx = el('span', 'a95Txt'); b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info);
+    const de18 = a95Alb === ALBUM_1800, R = (de18 ? A18_BILLETES : A95_BILLETES)[anio] || { l: [] }, l = R.l.map(b => [...b.slice(0, 3), de18 ? info18b(b) : infoAlbum(b[0], b[1]), b[3]]).filter(b => b[3]); if (!l.length) return null;
+    const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'); c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : /\D/.test(anio) ? 'Sus billetes' : 'Billetes de ' + anio), g);
+    for (const [k, valor, fecha, info, nota] of l) { const b = el('button', 'a95Bill'), i = el('i'), s = el('span'), rango = / [ay] /.test(fecha), tx = el('span', 'a95Txt'); b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info);
       b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; caraAlbum(info, rev ? 1 : 0).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
-      i.appendChild(s); b.append(tx, i); tx.append(el('b', '', valor), el('small', '', rango ? 'con fechas de ' + fecha : fecha), el('small', 'a95Foto', (rango ? 'en la foto: ' : 'fecha impresa: ') + A95_FECHA[k] + (/años/.test(fecha) ? ' · sello de los 50 años: 2000' : ''))); g.appendChild(b); }
-    c.appendChild(avisoAlbum()); return c; }
+      i.appendChild(s); if (de18) { b.append(tx, i); tx.append(el('b', '', valor), el('small', '', fecha), el('small', 'a95Foto', nota)); g.appendChild(b); continue; } b.append(tx, i); tx.append(el('b', '', valor), el('small', '', rango ? 'con fechas de ' + fecha : fecha), el('small', 'a95Foto', (rango ? 'en la foto: ' : 'fecha impresa: ') + A95_FECHA[k] + (/años/.test(fecha) ? ' · sello de los 50 años: 2000' : ''))); g.appendChild(b); }
+    c.appendChild(de18 ? el('p', 'a95Aviso', 'Las monedas guardan su tamaño real entre ellas; el de los billetes es aproximado.') : avisoAlbum()); return c; }
   // ---------- álbum del nuevo cono (Miguel): aparte del de 1995, una hoja por valor. [cara, nombre, fecha acuñada]. Fuente: BCCR (25/12/2026)
   const A23_BASE = { 10: 'O-7c90e7c8', 25: 'O-ms1be002f96', 50: 'O-ms6183d92ac', 100: 'O-msde9df0025', 500: 'O-msacfccd037' }; // de estas tarjetas salen las medidas y el canto
   const A23_HOJAS = [
@@ -3609,9 +3611,63 @@
       const caras = [cara23(k), cara23(v + '-valor')], M = b.M, [a, r] = porValor ? [caras[1], caras[0]] : caras;
       return { a: a.replace('.jpg', '-m.jpg'), r: r.replace('.jpg', '-m.jpg'), M: { ancho: 1, alto: 1 }, moneda: true, d: M.diametro, g: (M.grosor3d || M.grosor) / M.diametro, canto: M.canto, metal: M.metal, nombre, placa: [...nombre.split(' · '), fecha + ' · ' + String(M.diametro).replace('.', ',') + ' mm'], info: { ...b, caras, clave: 'album23-' + k, nombre: (porValor ? '' : v + ' colones · ') + nombre + ' · ' + fecha } }; }).filter(Boolean);
     return [{ anio, items, sub, hito }, { anio, items, sub, hito, rev: true }]; });
+  // ---------- álbum de los años 1800 (Miguel: antaño, monedas y billetes, por épocas). Una hoja por año y, en la sección B, una por banco.
+  // Las monedas de cobre y plata desde 1846 salen de sus tarjetas; las que no hay en el inventario, de fotos del Smithsonian y del libro de billetes de los Museos del Banco Central (25/12/2026, solo en privado)
+  // [cara, valor, seña, diámetro, grosor (sale del peso), metal]
+  const A18_PIEZAS = [['05e-1825', '½ escudo', 'con la palmera', 14, 0.64, 'oro 0,875'],
+    ['8e-1828', '8 escudos', 'onza de oro', 36.5, 1.49, 'oro 0,875'],
+    ['4e-1828', '4 escudos', 'media onza', 29.5, 1.14, 'oro 0,875'],
+    ['2e-1828', '2 escudos', '', 23, 0.94, 'oro 0,875'],
+    ['8r-1831', '8 reales', 'de plata', 38, 2.33, 'plata 0,903'],
+    ['8e-1833', '8 escudos', 'onza de oro', 36.5, 1.49, 'oro 0,875'],
+    ['4e-1835', '4 escudos', 'media onza', 29.5, 1.14, 'oro 0,875'],
+    ['4e-1837', '4 escudos', 'media onza', 29.5, 1.14, 'oro 0,875'],
+    ['1e-1842', '1 escudo', 'con la estrella', 18.5, 0.67, 'oro 0,875'],
+    ['4s-1846', '4 soles de Bolivia', 'resello de Costa Rica', 32, 1.63, 'plata'],
+    ['1e-1847', '1 escudo', 'resello del león', 18.5, 0.67, 'oro 0,875'],
+    ['05e-1848', '½ escudo', '', 14, 0.6, 'oro 0,875'],
+    ['1e-1849', '1 escudo', 'resello del león', 18.5, 0.67, 'oro 0,875'],
+    ['2e-1850', '2 escudos', 'con el árbol', 23, 0.88, 'oro 0,875'],
+    ['2i-1850', '2 escudos', 'con la india', 23, 0.88, 'oro 0,875'],
+    ['onza-1850', '½ onza', 'con la india', 29, 1.1, 'oro 0,875'],
+    ['5p-1867', '5 pesos', '', 21.5, 1.16, 'oro'],
+    ['5p-1869', '5 pesos', '', 21.5, 1.16, 'oro'],
+    ['10p-1870', '10 pesos', '', 29, 1.29, 'oro'],
+    ['1p-1871', '1 peso', '', 14, 0.56, 'oro'],
+    ['10p-1872', '10 pesos', '', 29, 1.29, 'oro'],
+    ['5p-1873', '5 pesos', '', 22, 1.23, 'oro 0,900'],
+    ['20p-1873', '20 pesos', '', 34, 2.05, 'oro 0,900'],
+    ['10p-1876', '10 pesos', '', 29, 1.41, 'oro 0,900'],
+    ['20c-1897', '20 colones', 'Cristóbal Colón', 28, 1.46, 'oro 0,900'],
+    ['5c-1899', '5 colones', 'Cristóbal Colón', 18, 0.88, 'oro 0,900'],
+    ['20c-1899', '20 colones', 'Cristóbal Colón', 28, 1.46, 'oro 0,900']];
+  const A18_M = Object.fromEntries(A18_PIEZAS.map(x => [x[0], x]));
+  // [cara, valor, fecha, quién lo hizo, ancho / alto de la foto]. Solo el de 5 pesos tiene medida publicada (184 × 82 mm); a los demás se les pone el mismo ancho
+  const A18_BI = { '1-1858': ['1 peso', '1858', 'Banco Nacional · sin llenar', 2.307], '10-1858': ['10 pesos', '1858', 'Banco Nacional · sin llenar', 2.303], '100-1864': ['100 pesos', '1864', 'Banco Anglo · anulado con huequitos', 1.555], '1-1865': ['1 peso', '2 ene 1865', 'República de Costa Rica', 2.192], '100-1865': ['100 pesos', '2 ene 1865', 'República de Costa Rica', 1.935], '100-1867': ['100 pesos', 'fecha impresa: 2 ene 1865', 'resellado por el Banco Nacional en 1867', 1.924], '1-1872': ['1 peso', '15 abr 1872', 'Ferro Carril de Costa Rica', 1.831], '10-1877': ['10 pesos', '1877', 'Banco Nacional · sin firmar', 2.447], '50-1881': ['50 pesos', '2 may 1881', 'Banco Herediano', 2.51], '100-1881': ['100 pesos', '2 may 1881', 'Banco Herediano', 2.417], '100-1885': ['100 pesos', '1885', 'República · Próspero Fernández', 2.347], '50-1889': ['50 pesos', '1 may 1889', 'Banco de la Unión', 2.242], '100-1889': ['100 pesos', '1 may 1889', 'Banco de la Unión', 2.258], '1-1895': ['1 peso', '1 ene 1895', 'Banco de Costa Rica · serie B', 2.448], '5-1899': ['5 pesos', '1 abr 1899', 'Banco de Costa Rica · fórmula', 2.244], '20-1899': ['20 pesos', '1 abr 1899', 'Banco de Costa Rica · fórmula', 2.244] };
+  const A18_BANCOS = [['República', 'billetes del Gobierno', 'Entre 1863 y 1884 el propio Gobierno también hizo billetes.', ['1-1865', '100-1865', '100-1867', '100-1885']],
+    ['Banco Nacional', '1858 y 1877', 'El de 1858 fue el primer banco con billetes del país. Cerró en 1859; en 1877 nació otro con el mismo nombre.', ['1-1858', '10-1858', '10-1877']],
+    ['Banco Anglo', '1864', 'Banco Anglo Costarricense. A este billete le hicieron huequitos para que nadie lo volviera a usar.', ['100-1864']],
+    ['Ferrocarril', '1872', 'Faltaban monedas, y la empresa que construía el ferrocarril recibió permiso para pagar con sus propios billetes.', ['1-1872']],
+    ['Banco Herediano', '1881', 'Un banco de vida corta: de 1879 a 1884.', ['50-1881', '100-1881']],
+    ['Banco de la Unión', '1889', 'Nació en 1877. En 1890 cambió su nombre a Banco de Costa Rica.', ['50-1889', '100-1889']],
+    ['Banco de Costa Rica', '1895 y 1899', 'Es el mismo Banco de la Unión con su nombre nuevo. «Fórmula» es un billete que nunca se firmó.', ['1-1895', '5-1899', '20-1899']]];
+  const A18_BILLETES = {}; for (const k in A18_BI) (A18_BILLETES[k.split('-')[1]] = A18_BILLETES[k.split('-')[1]] || { l: [] }).l.push([k, ...A18_BI[k]]); for (const [b, , , ks] of A18_BANCOS) A18_BILLETES[b] = { l: ks.map(k => [k, ...A18_BI[k]]) };
+  const A18_HITOS = { 1825: 'El sol, los volcanes y la palmera: Costa Rica era parte de la República Federal de Centro América.', 1842: 'Costa Rica ya era un Estado aparte y puso una estrella en su moneda.', 1846: 'Faltaban monedas. Entre 1845 y 1846 se les puso un sello a monedas de otros países para poder usarlas aquí.', 1848: 'El 31 de agosto de 1848 Costa Rica se declaró República.', 1850: 'En el oro aparecen el escudo de la República y la india, apoyada en una columna.', 1858: 'Abrió el Banco Nacional Costarricense, con los primeros billetes de banco del país.', 1864: 'Llega el sistema decimal: 1 peso vale 100 centavos.', 1865: 'El Gobierno puso en circulación sus propios billetes.', 1872: 'La empresa que construía el ferrocarril pagaba con sus propios billetes.', 1897: 'La reforma de 1896 creó el colón, que lleva el nombre de Cristóbal Colón.', 1899: 'Se juntan los últimos pesos en billete y los primeros colones de oro.' };
+  const info18b = ([k, valor, fecha, , asp]) => { const b = window.infoPieza3d('O-4467cbac'), c = s => 'privado:album18-b' + k + '-' + s + '.jpg'; return b && { ...b, r: {}, M: { ancho: 184, alto: Math.round(184 / asp), grosor: .1 }, clave: 'album18-b' + k, nombre: valor + ' · ' + fecha + (k === '5-1899' ? '' : ' · tamaño aproximado'), caras: [c('a'), c('r')], vieja: [] }; };
+  const oro18 = k => { const [, valor, nota, d, grosor, metal] = A18_M[k], b = window.infoPieza3d('O-x9d354d99e'), c = s => 'privado:album18-' + k + '-' + s + '.jpg', anio = k.slice(-4); if (!b) return null;
+    return { anio, v: d, a: c('a-m'), r: c('r-m'), M: { ancho: 1, alto: 1 }, moneda: true, d, g: grosor / d, canto: 'Estriado', metal, nombre: valor + ' ' + anio, placa: [valor, nota, String(d).replace('.', ',') + ' mm'].filter(Boolean), info: { ...b, r: {}, M: { diametro: d, grosor, grosor3d: grosor, canto: 'Estriado', metal }, metal, relieve: undefined, medalla: false, caras: [c('a'), c('r')], clave: 'album18-' + k, nombre: valor + ' ' + anio } }; };
+  // una moneda por valor y año: los ensayos, pruebas y microletras quedan en el inventario
+  function hojas18() { const por = {}, vistas = new Set(), pon = x => (por[x.anio] = por[x.anio] || []).push(x);
+    for (const p of deSeccion('antano').slice().sort((a, b) => a.moneda.length - b.moneda.length)) { const m = /^(.+?) (18\d\d)\b(.*)/.exec(p.moneda); if (!m || /ensayo|prueba|proof|medalla/i.test(m[3])) continue; const chico = m[2] === '1864' ? (/peq/.test(m[3]) ? 'números pequeños' : 'números grandes') : /resell/.test(m[3]) ? 'con resello' : '', id = m[1] + m[2] + (m[2] === '1864' ? chico : ''); if (vistas.has(id)) continue;
+      const x = item3d(p); if (!x) continue; vistas.add(id); const valor = m[1].replace('1/4', '¼'); pon({ ...x, anio: m[2], v: x.d, placa: [valor, chico, String(x.d).replace('.', ',') + ' mm'].filter(Boolean) }); }
+    for (const [k] of A18_PIEZAS) { const x = oro18(k); if (x) pon(x); }
+    for (const k in A18_BILLETES) if (/^\d+$/.test(k)) por[k] = por[k] || [];
+    return Object.keys(por).filter(k => /^18/.test(k)).sort().flatMap(anio => { const items = por[anio].sort((a, b) => /oro/.test(a.metal) - /oro/.test(b.metal) || a.v - b.v), n = items.length, sub = n ? undefined : 'ese año solo hay billetes', h = { anio, items, sub, hito: A18_HITOS[anio] || ' ' }; return [h, { ...h, rev: true, sub: undefined }]; }); }
+  const bancos18 = () => A18_BANCOS.flatMap(([anio, sub, hito]) => [{ anio, items: [], sub, hito }, { anio, items: [], hito, rev: true }]);
   // Miguel: misma estrategia que las firmas de 1995. Los billetes con fecha 2022 (la única posterior a 2021), junto al mismo billete con la firma anterior
   const billetes23 = () => hojasFirmas().filter(h => h.firmas.cs.some(c => /2022/.test(A95_FECHA[c[0]])));
   const hojas95 = () => { const por = {}; for (const x of piezasAlbum95()) (por[x.anio] = por[x.anio] || []).push(x); return Object.keys(por).sort().flatMap(anio => [{ anio, items: por[anio] }, { anio, items: por[anio], rev: true }]); };
+  const ALBUM_1800 = { titulo: 'Los años 1800', anios: '1825 – 1899', A: ['Monedas y billetes', hojas18], B: ['Billetes por banco', bancos18] };
   const ALBUM_1995 = { titulo: 'Cono monetario', anios: '1995 – 2021', A: ['Monedas y billetes', hojas95], B: ['Firmas', hojasFirmas] };
   const ALBUM_2021 = { titulo: 'Nuevo cono monetario', anios: 'desde 2021', A: ['Monedas', hojas23], B: ['Billetes y firmas', billetes23], solas: true };
   let a95Hojas = [], a95Idx = 0, a95Antes = null, a95Alb = ALBUM_1995, a95Sec = 'A', a95T = 0, a95Toca = false, a95Luz = null;
@@ -3630,6 +3686,11 @@
         for (let c = 1; c <= n; c++) { const f = Math.ceil(n / c), v = Math.min(W / (c * (D + 7)), (H - f * 78) / (f * (D + 5))); if (v > mejor[0]) mejor = [v, c]; }
         u = Math.min(u, Math.max(mejor[0], 2.6)); if (o === a95Hojas[a95Idx]) { col = mejor[1]; ancho = D; } }
       cu.classList.add('a95Vert', 'a95Solas'); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--cel', Math.max(108, (ancho + 7) * u).toFixed(1) + 'px'); cu.style.setProperty('--dm', ancho); cu.style.setProperty('--c', col); return; }
+    if (a95Alb === ALBUM_1800) { // la misma escala en toda la sección: la da la hoja más llena
+      const W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H; let u = cel ? W / 190 : 2.6;
+      if (!cel) for (const o of a95Hojas) { const nb = ((A18_BILLETES[o.anio] || {}).l || []).length, nm = Math.ceil(o.items.length / Math.floor((W - (vert ? 0 : 420)) / 112)) /* filas de monedas */, c = vert ? 1 : Math.min(2, nb), f = nb ? Math.ceil(nb / c) : 0; if (o.anio) u = Math.min(u, nb ? (W - 30) / (c * 190) : 2.6, (H - (vert ? 235 : f > 1 ? 185 : 150) - nm * 80 - f * 70) / (nm * 38 + f * (nb === 1 ? 100 : 90))); }
+      const nb = cu.querySelectorAll('.a95Bill').length, nm = cu.querySelectorAll('.a95Pieza').length; if (!nb) u = cel ? Math.min(4, W / 86) : Math.min(2 * u, (W - (vert ? 0 : 420)) / 210); /* sin billetes sobra hoja: el doble de grandes, todas esas hojas con la misma escala */ const ce = Math.max(112, 42 * u); cu.classList.toggle('a95Vert', vert); cu.classList.add('a95De18'); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.querySelector('.a95Monedas').style.setProperty('--c', Math.max(1, Math.min(nm, Math.floor((W - (vert ? 0 : 420)) / ce))));
+      if (nb) cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil((vert ? 1 : 2) * (188 * u + 14)) + 'px'; return; }
     const n = cu.querySelectorAll('.a95Pieza').length, nb = cu.querySelectorAll('.a95Bill').length, W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H;
     const u = cel ? W / 160 : vert ? Math.min((W - 14) / 320, (H - 410) / 240) : Math.max(1.2, Math.min((W - 28) / 480, (H - 242) / 173)); // cel: una columna y la hoja se desliza
     const cols = cel ? 1 : vert || nb === 4 ? 2 : 3;
@@ -3649,7 +3710,7 @@
         hu.appendChild(billeteVolteable({ ...x, a: mini95(rev ? x.r : x.a), r: mini95(rev ? x.a : x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm'].join(' · '))); if (x.placa) pl.replaceChildren(...x.placa.map((s, j) => el(j ? 'small' : 'b', '', s))); const es = A95_ESPECIAL[x.id]; let cinta = ''; if (es) { p.classList.add('a95Especial'); cinta = el('span', 'a95Cinta', '★ ' + es[0]); pl.lastChild.textContent = es[1] + ' · ' + String(x.d).replace('.', ',') + ' mm'; }
         p.append(hu, cinta, pl); m.appendChild(p); }
       const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'), bi = billetesAlbum95(anio, rev), hito = hitoHoja || A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.');
-      ba.append(cab, m); if (hito) ba.append(el('div', 'a95Hito', hito)); cu.append(ba); if (bi) cu.append(bi); d.append(cu); }
+      ba.append(cab, m); if (hito) ba.append(el('div', 'a95Hito', hito)); cu.append(ba); if (bi) cu.append(bi); else if (a95Alb === ALBUM_1800) cu.append(el('p', 'a95Aviso', 'En las hojas sin billetes las monedas se ven más grandes, siempre a su tamaño real entre ellas.')); d.append(cu); }
     h.appendChild(d); return h; }
   function irAlbum95(i) {
     if (i < 0 || i >= a95Hojas.length || (i === a95Idx && $('album95').querySelector('.a95Hoja'))) return;
