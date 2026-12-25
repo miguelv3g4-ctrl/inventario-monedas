@@ -230,8 +230,8 @@
   .a95Med { display: grid; justify-items: center; gap: 2px; text-align: center; } .a95Abajo .a95Med { width: 150px; } .a95Med b { margin-top: 5px; font: 700 15px/1.2 Georgia, serif; color: #f0d680; } .a95Med small { font: italic 12.5px/1.3 Georgia, serif; color: #d9c79a; }
   .a95Med i { box-sizing: border-box; width: min(100%, 150px); aspect-ratio: 1; padding: 5px; border: 3px solid transparent; border-radius: 50%; background: linear-gradient(#070503, #070503) padding-box, var(--oroV) border-box; box-shadow: 0 4px 12px rgba(0, 0, 0, .8); } .a95Abajo .a95Med i { width: 108px; }
   .a95Med span { display: block; width: 100%; height: 100%; border-radius: 50%; background-color: #14100a; background-repeat: no-repeat; }
-  .a95Med .a95Agua { background: radial-gradient(circle, #fbf6e6, #e4dcc3) padding-box, var(--oroV) border-box; } .a95Agua span { background-color: transparent; filter: grayscale(1) sepia(.3) contrast(.62) brightness(1.38) blur(.7px); -webkit-mask: radial-gradient(circle, #000 45%, transparent 70%); mask: radial-gradient(circle, #000 45%, transparent 70%); }
-  .a95Quien { display: grid; gap: 2px; } .a95Quien b { font: 700 20px/1.25 Georgia, serif; color: #f0d680; } .a95Quien small { font: italic 13px/1.3 Georgia, serif; color: #d9c79a; }
+  .a95Med .a95Agua { background: radial-gradient(circle, #fbf6e6, #e4dcc3) padding-box, var(--oroV) border-box; } .a95Agua span { background-color: transparent; filter: grayscale(1) sepia(.3) contrast(.62) brightness(1.38) blur(.7px); -webkit-mask: radial-gradient(circle, #000 45%, transparent 70%); mask: radial-gradient(circle, #000 45%, transparent 70%); } .a95Agua.tenue span { filter: grayscale(1) sepia(.3) contrast(1.05) brightness(1.02) blur(.5px); }
+  .a95Quien { display: grid; gap: 2px; } .a95Quien b { font: 700 20px/1.25 Georgia, serif; color: #f0d680; } .a95Quien em { font: 700 13px/1.3 Georgia, serif; color: #fff3cf; } .a95Quien small { font: italic 13px/1.3 Georgia, serif; color: #d9c79a; }
   #album95 .a95Cel .a95Firma, #album95 .a95Cel .a95Firma:hover { grid-template-columns: var(--an); gap: 3px; text-align: center; } .a95Cel .a95Quien b { font-size: 16px; }
   #album95 .a95Firma:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
   .a95Portada img { width: min(38cqw, 40cqh); } .a95Portada .a95Anio { font-size: clamp(28px, 7.5cqw, 66px); letter-spacing: .05em; }
@@ -3520,60 +3520,71 @@
   // fechas que no están en una tarjeta con 3D: tarjeta del mismo diseño que da el tamaño y el reverso
   const A95_BASE = { '50-1991': 'O-d520f6d6', '5000-1992': 'O-0b550b44', '1000-2005': 'O-4467cbac', '10000-2004': 'O-4c2b8499', '5-1991': 'O-b5d64204999', '50-1993': 'O-d520f6d6', '100-1990': 'O-738fe285', '1000-1990': 'O-1cdfe314', '1000-1994': 'O-1cdfe314', '5000-1991': 'O-0b550b44', '5000-1994': 'O-0b550b44', '5000-1996': 'O-bm5000b15235388', '1000-1997': 'O-4467cbac', '1000-1998': 'O-4467cbac', '1000-1999': 'O-4467cbac', '1000-2003': 'O-4467cbac', '2000-1997': 'O-3da65515', '10000-1997': 'O-4c2b8499', '10000-2002': 'O-4c2b8499', '10000-2005': 'O-4c2b8499', '2000-2022': 'O-a5ae9afe', '10000-2022': 'O-d60930f7' };
   // Miguel: en el álbum los billetes se ven recién salidos del banco (con su serie, su fecha y sus firmas); el inventario y el 3D siguen con sus fotos de verdad
-  const venA95 = k => /f2e2bbd5|20887687|41ae872b|xmxicyfcf/.test(k) ? k + '-v2' : k; // ventana transparente sobre fondo oscuro: clave nueva, para no usar la imagen vieja guardada
+  const venA95 = k => /f2e2bbd5|20887687|41ae872b|xmxicyfcf|55fda5b4/.test(k) ? k + '-v2' : k; // ventana transparente sobre fondo oscuro, o hilo rojo de la serie B: clave nueva, para no usar la imagen vieja guardada
   const infoAlbum = (k, valor) => { const info = window.infoPieza3d && window.infoPieza3d(A95_BASE[k] || k); return info && { ...info, clave: 'album-' + k, nombre: valor + ' · ' + A95_FECHA[k], vieja: info.caras, caras: ['privado:album-' + venA95(k) + '-a.jpg', 'privado:album-' + venA95(/-2022$/.test(k) ? k : A95_BASE[k] || k) + '-r.jpg'] }; };
   const caraAlbum = (info, r) => urlCara(info.caras[r]).then(u => u || urlCara(info.vieja[r]));
   const avisoAlbum = () => el('p', 'a95Aviso', 'Billetes ilustrados como nuevos.');
   const A95_HITOS = { 1997: 'Un hito: este año nacieron los billetes de 2 000 y de 10 000 colones.', 2000: 'El Banco Central cumplió 50 años y lo celebró con billetes conmemorativos.', 2012: 'Entre 2011 y 2012 cambió toda la familia: cada billete con su propio color y tamaño.', 2018: 'Los billetes de 2 000, 5 000 y 20 000 pasaron a plástico (polímero). El de 1 000 ya lo era desde 2011.', 2021: 'Entre 2020 y 2021 salió a la calle toda la familia de billetes de plástico (polímero).' };
   // Miguel: al final del libro, una hoja por billete con todas sus fechas: billetes enteros, uno encima del otro, y al pasar la hoja sus reversos; nunca mezclar valores.
-  // [valor, [[cara, presidente y gerente]…]]. Fechas y firmantes: Numista (N# 204555, 204558, 204561, 211742, 208540, 204563, 204567, 224560, 224552), banknote.ws y emisiones del Banco Central (24/12/2026)
+  // [valor, [[cara, presidente y gerente, serie]…], clave de A95_SEG]. Fechas y firmantes: Numista (N# 204555, 204558, 204561, 211742, 208540, 204563, 204567, 224560, 224552), banknote.ws y emisiones del Banco Central (24/12/2026)
   const A95_FIRMAS = [
-    ['5 colones', [['O-9c868f3a', 'Eduardo Lizano y Félix Delgado'], ['5-1991', 'Álvaro Trejos y Carlos Hernández'], ['O-b5d64204999', 'Jorge Guardia y Luis Carlos Mora']]],
-    ['50 colones', [['50-1991', 'Jorge Guardia y Carlos Hernández'], ['O-d520f6d6', 'Jorge Guardia y Carlos Hernández'], ['50-1993', 'Jorge Guardia y Luis Carlos Mora'], ['O-b50e48426412', 'Carlos Ml. Castillo y Carlos Muñoz']]],
-    ['100 colones', [['100-1990', 'Jorge Guardia y Carlos Hernández'], ['O-738fe285', 'Rodolfo Méndez y Carlos Hernández'], ['O-3b57f770', 'Jorge Guardia y Luis Carlos Mora']]],
-    ['1 000 colones', [['O-1cdfe314', 'Eduardo Lizano y Carlos Hernández'], ['1000-1990', 'Jorge Guardia y Carlos Hernández'], ['1000-1994', 'Carlos Ml. Castillo y Carlos Muñoz']]],
-    ['1 000 colones', [['1000-1997', 'Rodrigo Bolaños y Carlos Muñoz'], ['1000-1998', 'Eduardo Lizano y José Rafael Brenes'], ['1000-1999', 'Eduardo Lizano y José Rafael Brenes'], ['1000-2003', 'Fco. de Paula Gutiérrez y Ronulfo Jiménez'], ['O-4467cbac', 'Fco. de Paula Gutiérrez y Roy González'], ['1000-2005', 'Fco. de Paula Gutiérrez y Roy González']], '1000d'],
-    ['1 000 colones', [['O-651bdef0', 'Fco. de Paula Gutiérrez y Roy González'], ['O-f2e2bbd5', 'Rodrigo Bolaños y Félix Delgado']], '1000p'],
-    ['2 000 colones', [['2000-1997', 'Rodrigo Bolaños y Carlos Muñoz'], ['O-bm2000a23335851', 'Fco. de Paula Gutiérrez y Ronulfo Jiménez'], ['O-3da65515', 'Fco. de Paula Gutiérrez y Roy González']], '2000a'],
-    ['2 000 colones', [['O-bf2000a09', 'Fco. de Paula Gutiérrez y Roy González'], ['O-bf2000a13', 'Rodrigo Bolaños y Félix Delgado'], ['O-70300eba', 'Olivier Castro y Eduardo Prado']], '2000n'],
-    ['2 000 colones', [['O-a5ae9afe', 'Rodrigo Cubero y Eduardo Prado'], ['2000-2022', 'Róger Madrigal y Hazel Valverde']], '2000p'],
-    ['5 000 colones', [['5000-1991', 'Jorge Guardia y Carlos Hernández'], ['5000-1992', 'Jorge Guardia y Carlos Hernández'], ['5000-1994', 'Jorge Corrales y Carlos Muñoz'], ['O-0b550b44', 'Carlos Ml. Castillo y Carlos Muñoz']]],
-    ['5 000 colones', [['5000-1996', 'Rodrigo Bolaños y Carlos Muñoz'], ['O-bm5000c08735250', 'Eduardo Lizano y José Rafael Brenes'], ['O-e4ded366', 'Fco. de Paula Gutiérrez y Roy González']], '5000c'],
-    ['5 000 colones', [['O-186c13b1', 'Fco. de Paula Gutiérrez y Roy González'], ['O-55fda5b4', 'Rodrigo Bolaños y Félix Delgado']], '5000n'],
-    ['10 000 colones', [['10000-1997', 'Rodrigo Bolaños y Carlos Muñoz'], ['10000-2002', 'Eduardo Lizano y José Rafael Brenes'], ['10000-2004', 'Fco. de Paula Gutiérrez y Roy González'], ['10000-2005', 'Fco. de Paula Gutiérrez y Roy González'], ['O-4c2b8499', 'Fco. de Paula Gutiérrez y Roy González']], '10000a'],
-    ['10 000 colones', [['O-bf10ka09', 'Fco. de Paula Gutiérrez y Roy González'], ['O-00d26b62', 'Olivier Castro y Eduardo Prado']], '10000n'],
-    ['10 000 colones', [['O-d60930f7', 'Rodrigo Cubero y Eduardo Prado'], ['10000-2022', 'Róger Madrigal y Hazel Valverde']], '10000p'],
-    ['20 000 colones', [['O-10f61ea8', 'Fco. de Paula Gutiérrez y Roy González'], ['O-bf20ka12', 'Rodrigo Bolaños y Félix Delgado']], '20000n'],
-    ['20 000 colones', [['O-41ae872b', 'Rodrigo Cubero y Eduardo Prado'], ['O-xmxicyfcf', 'Róger Madrigal y Hazel Valverde']], '20000p']];
+    ['5 colones', [['O-9c868f3a', 'Eduardo Lizano y Félix Delgado', 'D'], ['5-1991', 'Álvaro Trejos y Carlos Hernández', 'D'], ['O-b5d64204999', 'Jorge Guardia y Luis Carlos Mora', 'D']]],
+    ['50 colones', [['50-1991', 'Jorge Guardia y Carlos Hernández', 'E'], ['O-d520f6d6', 'Jorge Guardia y Carlos Hernández', 'E'], ['50-1993', 'Jorge Guardia y Luis Carlos Mora', 'E'], ['O-b50e48426412', 'Carlos Ml. Castillo y Carlos Muñoz', 'E']]],
+    ['100 colones', [['100-1990', 'Jorge Guardia y Carlos Hernández', 'F'], ['O-738fe285', 'Rodolfo Méndez y Carlos Hernández', 'G'], ['O-3b57f770', 'Jorge Guardia y Luis Carlos Mora', 'H']], '100h'],
+    ['500 colones', [['O-4054b4c8', 'Carlos Ml. Castillo y Carlos Muñoz', 'D']], '500d'],
+    ['1 000 colones', [['O-1cdfe314', 'Eduardo Lizano y Carlos Hernández', 'C'], ['1000-1990', 'Jorge Guardia y Carlos Hernández', 'C'], ['1000-1994', 'Carlos Ml. Castillo y Carlos Muñoz', 'C']], '1000c'],
+    ['1 000 colones', [['1000-1997', 'Rodrigo Bolaños y Carlos Muñoz', 'D'], ['1000-1998', 'Eduardo Lizano y José Rafael Brenes', 'D'], ['1000-1999', 'Eduardo Lizano y José Rafael Brenes', 'D'], ['1000-2003', 'Fco. de Paula Gutiérrez y Ronulfo Jiménez', 'D'], ['O-4467cbac', 'Fco. de Paula Gutiérrez y Roy González', 'D'], ['1000-2005', 'Fco. de Paula Gutiérrez y Roy González', 'D']], '1000d'],
+    ['1 000 colones', [['O-651bdef0', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-f2e2bbd5', 'Rodrigo Bolaños y Félix Delgado', 'B']], '1000p'],
+    ['1 000 colones', [['O-20887687', 'Rodrigo Cubero y Eduardo Prado', 'C']], '1000q'],
+    ['2 000 colones', [['2000-1997', 'Rodrigo Bolaños y Carlos Muñoz', 'A'], ['O-bm2000a23335851', 'Fco. de Paula Gutiérrez y Ronulfo Jiménez', 'A'], ['O-3da65515', 'Fco. de Paula Gutiérrez y Roy González', 'A']], '2000a'],
+    ['2 000 colones', [['O-bf2000a09', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-bf2000a13', 'Rodrigo Bolaños y Félix Delgado', 'A'], ['O-70300eba', 'Olivier Castro y Eduardo Prado', 'A']], '2000n'],
+    ['2 000 colones', [['O-a5ae9afe', 'Rodrigo Cubero y Eduardo Prado', 'B'], ['2000-2022', 'Róger Madrigal y Hazel Valverde', 'B']], '2000p'],
+    ['5 000 colones', [['5000-1991', 'Jorge Guardia y Carlos Hernández', 'A'], ['5000-1992', 'Jorge Guardia y Carlos Hernández', 'A'], ['5000-1994', 'Jorge Corrales y Carlos Muñoz', 'A'], ['O-0b550b44', 'Carlos Ml. Castillo y Carlos Muñoz', 'A'], ['5000-1996', 'Rodrigo Bolaños y Carlos Muñoz', 'B']], '5000a'],
+    ['5 000 colones', [['O-bm5000c08735250', 'Eduardo Lizano y José Rafael Brenes', 'C'], ['O-e4ded366', 'Fco. de Paula Gutiérrez y Roy González', 'C']], '5000c'],
+    ['5 000 colones', [['O-186c13b1', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-55fda5b4', 'Rodrigo Bolaños y Félix Delgado', 'B']], '5000n'],
+    ['5 000 colones', [['O-5559cb3c', 'Rodrigo Cubero y Eduardo Prado', 'C']], '5000p'],
+    ['10 000 colones', [['10000-1997', 'Rodrigo Bolaños y Carlos Muñoz', 'A'], ['10000-2002', 'Eduardo Lizano y José Rafael Brenes', 'A'], ['10000-2004', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['10000-2005', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-4c2b8499', 'Fco. de Paula Gutiérrez y Roy González', 'A']], '10000a'],
+    ['10 000 colones', [['O-bf10ka09', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-00d26b62', 'Olivier Castro y Eduardo Prado', 'A']], '10000n'],
+    ['10 000 colones', [['O-d60930f7', 'Rodrigo Cubero y Eduardo Prado', 'B'], ['10000-2022', 'Róger Madrigal y Hazel Valverde', 'B']], '10000p'],
+    ['20 000 colones', [['O-10f61ea8', 'Fco. de Paula Gutiérrez y Roy González', 'A'], ['O-bf20ka12', 'Rodrigo Bolaños y Félix Delgado', 'A']], '20000n'],
+    ['20 000 colones', [['O-41ae872b', 'Rodrigo Cubero y Eduardo Prado', 'B'], ['O-xmxicyfcf', 'Róger Madrigal y Hazel Valverde', 'B']], '20000p'],
+    ['50 000 colones', [['O-3b385d72', 'Fco. de Paula Gutiérrez y Roy González', 'A']], '50000n']];
   // Miguel: a los lados de los billetes, solo sus seguridades principales (una a cada lado, para que no se vea cargado). [cara 0 frente / 1 reverso, centro x, centro y, ancho (fracciones del billete), título, explicación, 'agua' = ilustrada, billete]
-  // Fuentes: folletos del Banco Central (bccr.fi.cr, serie A y serie 2) y banknotes.com (marcas de agua de 1997 a 2005). Sin dato confirmado no se pone
+  // Fuentes: folletos del Banco Central (bccr.fi.cr, serie A y serie 2) y banknotes.com (marcas de agua de 1997 a 2005). Marcas de agua revisadas a contraluz en Numista, billete por billete (24/12/2026); los de 5 y 50 colones no llevan. Primer dato con texto = dibujo de fotos-3d/
   const agua = (cx, cy, quien, w = .3) => [0, cx, cy, w, 'Marca de agua', 'A contraluz: ' + quien, 'agua'], hilo = (x, txt = 'Metálico, entra y sale del papel', w = .14) => [0, x, .5, w, 'Hilo de seguridad', txt], ventana = y => [0, .805, y, .2, 'Ventana transparente', 'Su retrato se ve sobre fondo oscuro'];
   const A95_SEG = {
+    '100h': [['agua-bccr100', 0, 0, 1, 'Marca de agua', 'Solo la serie H: «BCCR-100» repetido']],
+    '500d': [[...agua(.705, .4, 'Manuel María Gutiérrez', .27).slice(0, 6), 'tenue']],
+    '1000c': [['agua-arbol', 0, 0, 1, 'Marca de agua', 'A contraluz: el árbol de Guanacaste']],
     '1000d': [agua(.3, .42, 'Tomás Soley Güell', .25), hilo(.6)],
     '1000p': [[0, .885, .22, .19, 'Ventana transparente', 'Braulio Carrillo, sobre fondo oscuro'], [0, .785, .5, .2, 'Hoja de café', 'De rosado a dorado al inclinarlo']],
+    '1000q': [ventana(.68), [0, .145, .51, .2, 'Mapa que cambia', 'De verde a azul al girarlo']],
     '2000a': [agua(.65, .36, 'Clodomiro Picado', .25), hilo(.365)],
     '2000n': [agua(.335, .4, 'Mauro Fernández'), hilo(.103, 'De azul a violeta al girarlo', .17)],
     '2000p': [ventana(.7), [0, .145, .51, .2, 'Mapa que cambia', 'De verde a azul al girarlo']],
-    '5000c': [[1, .507, .2, .135, 'Marca de agua', 'A contraluz: un tucán (serie C)', 'agua', 'O-bm5000c08735250'], [...hilo(.27, 'Metálico, en la serie C'), '', 'O-bm5000c08735250']],
-    '5000n': [agua(.333, .4, 'Alfredo González Flores'), hilo(.15, 'De rojo a verde al girarlo', .17)],
+    '5000a': [['agua-tucan', 0, 0, 1, 'Marca de agua', 'A contraluz: un tucán'], ['agua-hilo5000', 0, 0, 1, 'Hilo escondido', 'Dentro del papel: solo se ve a contraluz']],
+    '5000c': [['agua-tucan', 0, 0, 1, 'Marca de agua', 'A contraluz: un tucán'], hilo(.27)],
+    '5000n': [agua(.333, .4, 'Alfredo González Flores'), [...hilo(.15, 'La serie B lo trae rojo', .17), '', 'O-55fda5b4']],
+    '5000p': [ventana(.7), [0, .145, .57, .2, 'Mapa que cambia', 'De verde a azul al girarlo']],
     '10000a': [agua(.675, .38, 'Emma Gamboa', .27), hilo(.36)],
     '10000n': [agua(.338, .4, 'José Figueres Ferrer'), hilo(.128, 'Sus imágenes flotan al girarlo', .17)],
     '10000p': [ventana(.76), [0, .81, .26, .13, 'Holograma', 'Cambia de colores al girarlo']],
     '20000n': [agua(.333, .4, 'Carmen Lyra'), hilo(.117, 'Sus imágenes flotan al girarlo', .17)],
-    '20000p': [ventana(.72), [0, .81, .27, .13, 'Holograma', 'Cambia de colores al girarlo']] };
+    '20000p': [ventana(.72), [0, .81, .27, .13, 'Holograma', 'Cambia de colores al girarlo']],
+    '50000n': [agua(.335, .42, 'Ricardo Jiménez'), hilo(.125, 'Sus imágenes flotan al girarlo', .17)] };
   function seguridadAlbum95(clave, cs, valor) {
     const lados = [el('div', 'a95Seg'), el('div', 'a95Seg')];
     (A95_SEG[clave] || []).forEach(([cara, cx, cy, w, tit, txt, tipo, k], n) => { const info = infoAlbum(k || cs[0][0], valor); if (!info) return;
-      const m = el('div', 'a95Med'), i = el('i', tipo ? 'a95Agua' : ''), s = el('span'), h = w * info.M.ancho / info.M.alto, en = (c, p) => Math.max(0, Math.min(100, (c - p / 2) / (1 - p) * 100)) + '%';
+      const m = el('div', 'a95Med'), i = el('i', tipo ? 'a95Agua ' + tipo : ''), s = el('span'), h = w * info.M.ancho / info.M.alto, en = (c, p) => Math.max(0, Math.min(100, (c - p / 2) / (1 - p) * 100)) + '%';
       s.style.backgroundSize = 100 / w + '% ' + 100 / h + '%'; s.style.backgroundPosition = en(cx, w) + ' ' + en(cy, h);
-      caraAlbum(info, cara).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; }); i.append(s); m.append(i, el('b', '', tit), el('small', '', txt)); lados[n].append(m); });
+      if (typeof cara === 'string') { i.className = 'a95Dibujo'; s.style.background = 'url(fotos-3d/' + cara + '.jpg) center / cover'; } else caraAlbum(info, cara).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; }); i.append(s); m.append(i, el('b', '', tit), el('small', '', txt)); lados[n].append(m); });
     return lados; }
-  const hojasFirmas = () => A95_FIRMAS.flatMap(([valor, cs, seg]) => { const a = cs.map(c => A95_FECHA[c[0]].slice(-4)), firmas = { valor, cs, seg, t: a[0] + ' a ' + a[a.length - 1] }; return [{ items: [], firmas }, { items: [], firmas, rev: true }]; });
+  const hojasFirmas = () => A95_FIRMAS.flatMap(([valor, cs, seg]) => { const a = cs.map(c => A95_FECHA[c[0]].slice(-4)), firmas = { valor, cs, seg, t: [...new Set([a[0], a[a.length - 1]])].join(' a ') }; return cs[1] ? [{ items: [], firmas }, { items: [], firmas, rev: true }] : [{ items: [], firmas }]; }); // un solo billete: frente y reverso en la misma hoja
   function firmasAlbum95({ valor, cs }, rev) {
     const g = el('div', 'a95Firmas');
-    for (const [k, quienes] of cs) { const info = infoAlbum(k, valor); if (!info) continue; const b = el('button', 'a95Firma'), tx = el('span', 'a95Quien'), im = el('i');
-      b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info); im.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; caraAlbum(info, rev ? 1 : 0).then(u => { if (u) im.style.backgroundImage = 'url("' + u + '")'; });
-      tx.append(el('b', '', A95_FECHA[k]), ...quienes.split(' y ').map(q => el('small', '', q))); b.append(im, tx); g.appendChild(b); }
+    for (const [k, quienes, serie, atras] of cs[1] ? cs : [cs[0], [cs[0][0], '', cs[0][2], true]]) { const info = infoAlbum(k, valor); if (!info) continue; const b = el('button', 'a95Firma'), tx = el('span', 'a95Quien'), im = el('i');
+      b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info); im.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; caraAlbum(info, rev || atras ? 1 : 0).then(u => { if (u) im.style.backgroundImage = 'url("' + u + '")'; });
+      tx.append(...(atras ? [el('b', '', 'Reverso')] : [el('b', '', A95_FECHA[k]), el('em', '', 'Serie ' + serie)]), ...quienes.split(' y ').map(q => el('small', '', q))); b.append(im, tx); g.appendChild(b); }
     return g; }
   function billetesAlbum95(anio, rev) {
     const R = A95_BILLETES[anio] || { l: [] }, l = R.l.map(b => [...b, infoAlbum(b[0], b[1])]).filter(b => b[3]); if (!l.length) return null;
@@ -3604,7 +3615,7 @@
   function hojaAlbum95(i) {
     const { anio, items, rev, firmas } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ; if (rev) h.classList.add('a95Reverso');
     if (!anio && !firmas) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', 'Cono monetario'), el('div', 'a95Filete', '1995 – 2021'), el('div', 'a95Hito', a95Sec === 'A' ? 'Sección A · Monedas y billetes' : 'Sección B · Firmas')); d.append(im, tx); }
-    else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', (rev ? 'reverso · ' : 'diferentes fechas y firmas · ') + firmas.t)); const me = el('div', 'a95Mesa'), [iz, de] = seguridadAlbum95(firmas.seg, firmas.cs, firmas.valor), av = avisoAlbum(); if ((A95_SEG[firmas.seg] || []).some(s => s[6])) av.textContent += ' La marca de agua es un dibujo: en el billete solo se ve a contraluz.'; me.append(iz, firmasAlbum95(firmas, rev), de); d.append(cab, me, av); }
+    else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', (rev ? 'reverso · ' : firmas.cs[1] ? 'diferentes fechas y firmas · ' : 'una sola fecha · ') + firmas.t)); const me = el('div', 'a95Mesa'), [iz, de] = seguridadAlbum95(firmas.seg, firmas.cs, firmas.valor), av = avisoAlbum(); if ((A95_SEG[firmas.seg] || []).some(s => s[6] || typeof s[0] === 'string')) av.textContent += ' La marca de agua es un dibujo: en el billete solo se ve a contraluz.'; me.append(iz, firmasAlbum95(firmas, rev), de); d.append(cab, me, av); }
     else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : n + (n === 1 ? ' moneda' : ' monedas')));
       for (const x of items) { const p = el('div', 'a95Pieza'), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.id); };
         const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
@@ -3622,7 +3633,7 @@
       if (adelante) { L.prepend(nueva); acomodarAlbum95(nueva); a = vieja.animate({ transform: giro }, op); } else { L.append(nueva); acomodarAlbum95(nueva); a = nueva.animate({ transform: giro.slice().reverse() }, op); }
       a.onfinish = () => { vieja.remove(); if (!adelante) a.cancel(); }; }
     turnoAlbum95();
-    const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio && !H.firmas; $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
+    const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio && !(H.firmas && H.firmas.cs[1]); $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
     [...$('album95').querySelector('.a95Anios').children].forEach(b => { if (b.i === (H.rev ? i - 1 : i)) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
   // Miguel: las hojas pasan solas; la portada 1 segundo y las demás 3,5 quietas (más lo que tarda en voltearse). Espera si está abierto el visor 3D y se detiene al final de la sección
   function turnoAlbum95() { clearTimeout(a95T); if (!a95Toca) return; if (a95Hojas[a95Idx + 1]) hojaAlbum95(a95Idx + 1); /* va bajando las imágenes de la siguiente */
