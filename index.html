@@ -218,8 +218,14 @@
   .a95Grupo .a95Monedas { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px 10px; } .a95Grupo .a95Pieza { display: flex; flex-direction: column; align-items: center; }
   .a95Grupo .a95Placa { align-self: center; min-width: 84px; max-width: max(120px, calc(var(--d) * var(--u) + 14px)); padding: 4px 8px 5px; } .a95Grupo .a95Placa b, .a95Grupo .a95Placa small { white-space: normal; text-wrap: balance; }
   .a95Grupo .a95Bills { gap: 2px; } .a95Grupo .a95Bills h3 { font-size: 14px; line-height: 18px; } #album95 .a95Grupo .a95Bill { width: max(188px, calc(var(--w) * var(--ub))); } .a95Grupo .a95Bill i { width: calc(var(--w) * var(--ub)); } .a95Grupo .a95Txt { height: auto; min-height: 20px; white-space: normal; }
-  .a95VitUna .vtDesliza { transform: none !important; } .a95VitUna .vtDesliza:has(~ .vtDesliza) { display: none; } /* al girar en la hoja, el estuche va centrado y sin la funda; en grande sí sale */
-  #album95 .a95VitUna, #album95 .a95VitUna:hover { background: none; }
+  .a95VitUna .vtDesliza, .soloCaja .vtDesliza { transform: none !important; } .soloCaja .vtGiro { margin-top: 9vh; } .a95VitUna .vtDesliza:has(~ .vtDesliza), .soloCaja .vtDesliza:has(~ .vtDesliza) { display: none; } /* al girar en la hoja, el estuche va centrado y sin la funda; en grande sí sale */
+  #album95 .a95VitUna, #album95 .a95VitUna:hover { background: none; } .a95VitUna.mira :is(.vtCert, .dMoneda *, .dCapsula *) { pointer-events: auto; }
+  /* desarmar: imanes, mitades, cápsula y por último la moneda sola; la opacidad va en cada cara (en el grupo aplanaría el 3D) */
+  .vtCompleta :is(.dImanes, .dFrente, .dFondo, .dCapsula, .dCaja, .dMoneda) { transition: translate 1s ease-in-out, rotate 1s ease-in-out, scale 1s ease-in-out, opacity .5s .5s; } .vtCompleta .dCaja.dCaja { transition: translate 1s ease-in-out, transform 1.1s ease-in-out; }
+  .vtCompleta :is(.dImanes, .dFrente, .dFondo, .dCapsula, .dCaja) :is(.vtCara, .vtImanLado, .vtCapPared, .vtCapPesta), .vtCompleta .dHoyo { transition: opacity .5s .5s; }
+  .desarma .dImanes { translate: 0 0 260px; } .desarma .dFrente { translate: 0 0 230px; transition-delay: .5s, .5s, .5s, 1.1s !important; } .desarma .dFondo { translate: 0 0 -230px; transition-delay: .5s !important; } .desarma .dCapsula { translate: 0 0 120px; transition-delay: 1.2s !important; } .desarma .dCaja { translate: 0 260px 0; transition-delay: .9s !important; }
+  .desarma .dMoneda { transition-duration: 1.4s !important; transition-delay: 1.5s !important; } .desarma .vtDesliza { transform: none !important; } .desarma .vtGiro { margin-top: 0 !important; }
+  .desarma :is(.dImanes, .dFrente, .dFondo, .dCapsula, .dCaja) :is(.vtCara, .vtImanLado, .vtCapPared, .vtCapPesta), .desarma .dFrente.vtCara, .desarma .dHoyo { opacity: 0; } .desarma .dImanes * { transition-delay: .4s !important; } .desarma :is(.dFrente, .dFondo) * { transition-delay: 1s !important; } .desarma .dCapsula * { transition-delay: 1.7s !important; } .desarma .dCaja *, .desarma .dHoyo { transition-delay: 1.4s !important; }
   .a95Hueco, .a95Bill, .a95Firma, .a95VitUna { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .g3In.gira { animation: a95Gira 7s linear infinite; } @keyframes a95Gira { to { transform: rotateY(360deg); } }
   .a95Giro { position: relative; } .a95Giro u { position: absolute; inset: 0; background: #14100a center / 100% 100% no-repeat; border-radius: 2px; transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden; }
@@ -1785,6 +1791,15 @@
     L.append(hoja, tapa); L.dataset.estado = 'frente';
     return L;
   }
+  // Miguel: tocar la moneda desarma el acrílico (imanes, las dos mitades, cápsula) o la saca del estuche, y queda ella sola girando, grande, con su acabado; otro toque lo vuelve a armar
+  const tocaMoneda = e => document.elementsFromPoint(e.clientX, e.clientY).some(x => x.closest('.dMoneda, .dCapsula'));
+  function desarmable(V, D, sube, acostada, listo) { let on = false, t = 0;
+    V._desarmar = () => { if (!listo() || Date.now() - t < 500) return; t = Date.now(); on = !on; V.classList.toggle('desarma', on); if (on && V.classList.contains('pausa')) pantalla.pausar(); // sola, siempre sale girando
+      const m = V.querySelector('.dMoneda'), esc = V.querySelector('.vtEscena'), g = V.querySelector('.vtGiro'), k = Math.max(1, .62 * Math.min(esc.clientWidth, esc.clientHeight) / (D * V.kBase * V.zoom));
+      m.style.scale = on ? `${k} ${k} ${k}` : ''; m.style.rotate = on && acostada ? 'x -90deg' : ''; m.style.translate = !on ? '' : acostada ? `0 0 ${sube}px` : `0 ${-sube * k}px 0`;
+      g.style.transition = 'transform 1.2s ease'; setTimeout(() => { g.style.transition = ''; }, 1300); V._px = V._py = 0; V.mover(); V._rx = on ? -6 : V._rx0; V._ry = 0; V.giro(); }; }
+  // ¿el toque cayó sobre el certificado de la tapa? (Miguel: tocar el certificado lo muestra; tocar el estuche, no)
+  const tocaCert = e => document.elementsFromPoint(e.clientX, e.clientY).some(x => x.closest('.vtCert'));
   // escena 3D reutilizable: la ventana que se abre desde la hoja y el primer cuadro de la ficha de cada estuche o acrilico
   function nuevaEscena(completa) {
     const V = el('div', 'vtCont' + (completa ? ' vtCompleta' : ''));
@@ -1793,7 +1808,7 @@
     const esc = V.querySelector('.vtEscena');
     V.aplicarK = () => esc.style.setProperty('--k', (V.kBase * V.zoom).toFixed(3));
     V.giro = () => { V.querySelector('.vtGiro').style.transform = `rotateX(${V._rx}deg) rotateY(${V._ry}deg)`; };
-    V.querySelector('.vtCertGrande').onclick = e => { e.stopPropagation(); if (V._abrirCerrar) V._abrirCerrar(); };
+    V.querySelector('.vtCertGrande').onclick = e => { e.stopPropagation(); if (V._abrirCerrar && Date.now() - (V._certT || 0) > 400) V._abrirCerrar(); }; // 400 ms: el segundo toque de un doble no lo cierra
     // boton chico para enderezar la pieza
     const end = el('button', 'vtEnderezar', '⟲'); end.type = 'button'; end.title = 'Enderezar la pieza';
     end.onclick = e => { e.stopPropagation(); V._rx = V._rx0; V._ry = V._ry0; V._px = V._py = 0; V.mover(); V.giro(); }; V.appendChild(end);
@@ -1822,14 +1837,15 @@
     const soltar = e => {
       dedos.delete(e.pointerId); if (dedos.size < 2) pinza = null; if (dedos.size) return;
       const clic = arr && arr.mov < 6 && e.type === 'pointerup'; arr = null; esc.classList.remove('arrastra');
-      if (clic && V._abrirCerrar) { clearTimeout(reloj); reloj = setTimeout(() => { if (V._abrirCerrar) V._abrirCerrar(); }, 260); }
+      if (clic && completa && V._desarmar && (V.classList.contains('desarma') || tocaMoneda(e))) { clearTimeout(reloj); reloj = setTimeout(() => { if (V._desarmar) V._desarmar(); }, 260); return; }
+      if (clic && V._abrirCerrar) { const enCert = tocaCert(e); clearTimeout(reloj); reloj = setTimeout(() => { if (V._abrirCerrar) V._abrirCerrar(enCert); }, 260); }
     };
     esc.addEventListener('pointerup', soltar); esc.addEventListener('pointercancel', soltar);
     esc.addEventListener('click', e => e.stopPropagation());
     esc.addEventListener('dblclick', e => { e.stopPropagation(); clearTimeout(reloj); if (V.alDoble) V.alDoble(); });
     esc.addEventListener('wheel', e => { if (!completa) return; e.preventDefault(); V.zoom = Math.max(.5, Math.min(5, V.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); V.aplicarK(); }, { passive: false });
     V.alDoble = completa ? null : () => { if (V._params) pantallaCompleta(V._params, V); };
-    V.vaciar = () => { clearTimeout(reloj); V._px = V._py = 0; V.mover(); V._espera = null; { const av = V.querySelector('.vtCargando'); if (av) av.hidden = true; } V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = null; };
+    V.vaciar = () => { clearTimeout(reloj); V._px = V._py = 0; V.mover(); V._espera = null; { const av = V.querySelector('.vtCargando'); if (av) av.hidden = true; } V.classList.remove('vtMece'); V.querySelector('.vtVaiven').textContent = ''; V.querySelector('.vtCertGrande').classList.remove('ver'); V._abrirCerrar = V._desarmar = null; V.classList.remove('desarma'); };
     return V;
   }
   // el mismo 3D en pantalla completa, con imagenes de mejor resolucion; doble clic, Esc o la X lo cierran
@@ -1934,6 +1950,7 @@
     const lg = el('img'); lg.src = 'img/estuches/logo-bccr.webp'; lg.alt = 'Banco Central de Costa Rica'; lg.draggable = false; lg.style.width = (30 * P) + 'px';
     gr.append(lg, el('b', '', 'Moneda conmemorativa'));
     for (const l of GRABADO[nombre] || [nombre]) gr.appendChild(el('span', ITALICA.test(l) ? 'it' : '', l));
+    for (const [x, c] of [[mitadF, 'dFrente'], [gr, 'dFrente'], [mitadB, 'dFondo'], [cap, 'dCapsula'], [moneda, 'dMoneda'], [tor, 'dImanes']]) x.classList.add(c); // para desarmarlo
     const g = el('div', 'vtCubo'); g.append(bloque, cap, moneda, tor, gr); return g;
   }
   // sets en acrilico del Museo: una bandeja con 12 acrilicos (cols por set; 2 si no se dice), cada uno con su
@@ -2043,8 +2060,8 @@
     const P = PX_VIT, moneda = monedaSolida(nombre, archivo, den, acabado, V.hd), M = MEDIDAS_MONEDA[den], mm = n => String(n).replace('.', ',');
     if (enAcrilico) {
       const A = ACRILICO; caja.appendChild(acrilicoPieza(nombre, archivo, den, acabado, V.hd));
-      V._rx0 = -8; V._ry0 = 0;
-      V.querySelector('.vtNota').textContent = 'Acrílico ' + A.ancho + ' × ' + A.alto + ' × ' + A.grueso + ' mm (medido en sus fotos con regla, aproximado) · moneda ' + mm(M.d) + ' mm, a la misma escala · gira solo; arrástrelo para inclinarlo';
+      V._rx0 = -8; V._ry0 = 0; desarmable(V, M.d * P, (A.centroY - A.alto / 2) * P, false, () => true);
+      V.querySelector('.vtNota').textContent = (V.hd ? 'Toque la moneda: desarmar el acrílico y verla sola · ' : '') + 'Acrílico ' + A.ancho + ' × ' + A.alto + ' × ' + A.grueso + ' mm (medido en sus fotos con regla, aproximado) · moneda ' + mm(M.d) + ' mm, a la misma escala · gira solo; arrástrelo para inclinarlo';
     } else {
       // la misma caja negra para todas (106 × 83 × 46 mm, tapa de 20), dentro de la funda de carton de su tematica
       const E = ESTUCHE, w = E.ancho * P, hd = E.largo * P, H0 = E.alto * P, hb = (E.alto - E.tapa) * P, ht = E.tapa * P;
@@ -2090,17 +2107,18 @@
       piso.style.cssText = `width:${L}px;height:${L}px;margin:${-L / 2}px 0 0 ${-L / 2}px;transform:translateZ(${zs - prof}px);background:url("img/estuches/${tela.img}.webp") 0 0/${14 * P}px repeat,${telaOsc};-webkit-backface-visibility:visible;backface-visibility:visible`;
       const paredes = [], NP = 48, anchoP = Math.PI * 2 * cR / NP + 0.6;
       for (let i = 0; i < NP; i++) { const s = el('div', 'vtHoyoPared'); s.style.cssText = `width:${anchoP.toFixed(2)}px;height:${prof}px;margin:${-prof / 2}px 0 0 ${-anchoP / 2}px;background:linear-gradient(${telaOsc},rgb(${tela.rgb}));transform:translateZ(${zs - prof / 2}px) rotateZ(${i * 360 / NP}deg) translateY(${cR}px) rotateX(90deg)`; paredes.push(s); }
-      acostada.append(piso, ...paredes, moneda, ...capsulaEstuche(M, P, CAP));
+      const capE = el('div', 'vtCubo dCapsula'); capE.append(...capsulaEstuche(M, P, CAP)); moneda.classList.add('dMoneda'); for (const x of [piso, ...paredes]) x.classList.add('dHoyo');
+      acostada.append(piso, ...paredes, moneda, capE);
       acostada.style.transform = `translateY(${yTope + zs}px) rotateX(90deg)`;
-      const cajaG = el('div', 'vtCubo vtDesliza'); cajaG.append(base, bis, acostada);
+      const cajaG = el('div', 'vtCubo vtDesliza'); cajaG.append(base, bis, acostada); base.classList.add('dCaja'); bis.classList.add('dCaja');
       // funda de carton (abierta por los dos extremos): el frente es la foto de la funda de esta moneda; los lados, el color de su tematica
       const tema = FUNDA_COLOR[(H.piezas.find(x => x.moneda === nombre) || {}).coleccion] || [40, 40, 40], cf = `rgb(${tema})`, cfo = `rgb(${tema.map(c => c * .8 | 0)})`;
       const fl = `background:linear-gradient(${cf},${cfo});border:1px solid rgba(0,0,0,.25)`;
       const funda = cubo(w + 2 * P, H0 + 2 * P, hd - 2 * P, { l: fl, r: fl, u: `background:${cfo}`, t: `background:url("img/estuches/funda-${archivo}.webp") center/100% 100%,${cf}` });
-      funda.classList.add('vtDesliza');
+      funda.classList.add('vtDesliza', 'dCaja');
       // clic: sacar de la funda → abrir la tapa → ver el certificado blanco en grande → la funda de color abierta (por dentro)
       // → verla por detras → guardar todo, cerrar y meterla
-      let paso = 0;
+      let paso = 0, suelto = false; // suelto: se tocó el certificado; al guardarlo se vuelve al estuche abierto, con la moneda a la vista
       const poner = () => {
         const fuera = paso > 0, abierto = paso >= 2;
         grande.classList.toggle('ver', paso >= 3);
@@ -2110,13 +2128,15 @@
         bis.style.transform = `translate3d(0,${yTope}px,${-hd / 2}px) rotateX(${abierto ? 100 : 0}deg)`;
       };
       poner();
-      V._abrirCerrar = () => {
+      V._abrirCerrar = enCert => { // enCert: true = tocó el certificado, false = tocó el estuche, sin dato = paso siguiente (varios a la vez)
+        if (paso === 2 && enCert !== undefined) { suelto = enCert; paso = enCert ? 3 : 4; if (enCert) V._certT = Date.now(); poner(); return; }
+        if (paso === 3 && suelto) { suelto = false; paso = 2; poner(); return; }
         if (paso === 5) { paso = 1; poner(); setTimeout(() => { if (paso === 1) { paso = 0; poner(); } }, 1150); }
         else { paso++; poner(); }
       };
       caja.append(funda, cajaG);
-      V._rx0 = -28; V._ry0 = 0;
-      V.querySelector('.vtNota').textContent = 'Estuche ' + E.largo + ' × ' + E.ancho + ' × ' + E.alto + ' mm, en su funda · moneda ' + mm(M.d) + ' mm, a la misma escala · gira solo · clic: sacar de la funda → abrir → ver el certificado → abrir la funda de color → verla por detrás → cerrar y guardar · arrástrelo para inclinarlo';
+      V._rx0 = -28; V._ry0 = 0; desarmable(V, M.d * P, yTope + zs, true, () => paso === 2);
+      V.querySelector('.vtNota').textContent = 'Estuche ' + E.largo + ' × ' + E.ancho + ' × ' + E.alto + ' mm, en su funda · moneda ' + mm(M.d) + ' mm, a la misma escala · gira solo · clic en el certificado: verlo en grande · clic en el estuche: sacar de la funda → abrir → abrir la funda de color → verla por detrás → cerrar y guardar · arrástrelo para inclinarlo';
     }
     if (V._modo !== (enAcrilico ? 'a' : 'e')) { V._modo = enAcrilico ? 'a' : 'e'; V._rx = V._rx0; V._ry = V._ry0; }
     V.giro();
@@ -3817,10 +3837,13 @@
     return { anio: den === 500 ? nombre.replace('Fundacion', 'Fundación').replace('Republica', 'República').replace('Abolicion', 'Abolición').replace('Ejercito', 'Ejército').replace('Anexion', 'Anexión') : den === 100 ? g[1] : g[0], items: [], sub: den + ' colones · ' + i.anio, hito: i.texto, vit: { nombre, archivo, den } }; });
   function vitrinaAlbum95({ nombre, archivo, den }) { const f = el('div', 'a95Vit');
     for (const [modo, acabado, t, sub] of ESP_VERS) { if (acabado !== 'color' && !caraSinColor(nombre)) continue;
-      const c = el('button', 'a95VitUna'), V = nuevaEscena(), pl = el('div', 'a95Placa'); c.type = 'button'; c.title = 'Un toque: gira. Doble toque: en grande'; V.classList.add('pausa'); llenarEscena(V, nombre, archivo, den, modo, acabado);
+      const c = el('button', 'a95VitUna'), V = nuevaEscena(), pl = el('div', 'a95Placa'); c.type = 'button'; c.title = 'Tocar la moneda: verla sola. Tocar lo demás: gira. Doble toque: en grande'; V.classList.add('pausa'); llenarEscena(V, nombre, archivo, den, modo, acabado);
       if (modo === 'estuche') { V._abrirCerrar(); V._abrirCerrar(); } // fuera de la funda y abierto
       pl.append(el('b', '', t), el('small', '', sub)); c.append(V, pl); { let t = 0, antes = true; const quieta = q => { V.classList.toggle('pausa', q); if (q) { const v = V.querySelector('.vtVaiven'); v.style.animation = 'none'; v.offsetWidth; v.style.animation = ''; } };
-        c.onclick = () => { const ya = Date.now(); if (ya - t < 350) { t = 0; quieta(antes); pantallaCompleta(V._params, V); } else { t = ya; antes = V.classList.contains('pausa'); quieta(!antes); } }; } f.appendChild(c); }
+        const grande = (cert, sola) => { pantallaCompleta(V._params, V); if (sola) { const W = pantalla._V; setTimeout(() => { if (pantalla._V === W && W._desarmar) W._desarmar(); }, modo === 'estuche' ? 1300 : 600); } if (modo === 'estuche') { const W = pantalla._V, paso = W._abrirCerrar; W.classList.add('soloCaja'); W.zoom = .56; W.aplicarK(); paso(); paso(); if (cert) paso(true); W._abrirCerrar = enCert => enCert === false ? pantalla.pausar() : paso(enCert);
+          W.querySelector('.vtNota').textContent = 'Toque la moneda: verla sola · toque el certificado: verlo en grande · toque el estuche: detenerlo o que gire · rueda o pellizco: acercar · doble toque o ✕: cerrar'; } }; // el estuche se abre en grande ya destapado, con la moneda a la vista y sin la funda
+        c.onclick = e => { const ya = Date.now(); c.classList.add('mira'); const cert = e.detail && tocaCert(e), sola = e.detail && !cert && tocaMoneda(e); c.classList.remove('mira'); if ((cert || sola) && ya - t >= 350) { grande(cert, sola); return; }
+          if (ya - t < 350) { t = 0; quieta(antes); grande(); } else { t = ya; antes = V.classList.contains('pausa'); quieta(!antes); } }; } f.appendChild(c); }
     return f; }
   const ALBUM_ESP = { titulo: 'Ediciones especiales', anios: 'conmemorativas, 1970 – 2025', A: ['Antaño: plata y oro', hojasEsp], B: ['Actuales: acrílico y estuche', presentaciones], ant: { billetes: {}, aviso: 'Las monedas guardan su tamaño real entre ellas.' } };
   let a95Hojas = [], a95Idx = 0, a95Antes = null, a95Alb = ALBUM_1995, a95Sec = 'A', a95T = 0, a95Toca = false, a95Luz = null;
