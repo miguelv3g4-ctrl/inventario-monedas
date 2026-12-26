@@ -142,7 +142,7 @@
   .sello3d canvas { display: block; width: 100%; height: 100%; }
   .escudoHoja3d { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); }
   #menu h1 { font: 24px "Copperplate Gothic Bold", Copperplate, Georgia, serif; color: var(--oro); margin: 6px 0 14px; }
-  #aBotones .boton-seccion { min-height: 150px; }
+  #aBotones .boton-seccion { min-height: 150px; } #aBotones .aTodos { grid-column: 1 / -1; min-height: 0; text-align: center; }
   #mBotones, #aBotones { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; text-align: left; }
   #mTotal { margin: -8px auto 12px; padding: 14px 18px 12px; max-width: 520px; border: 1px solid var(--oro2); border-radius: 10px; background: linear-gradient(180deg, #221b0c, #0b0a09); }
   #mTotal .rot { color: var(--oro2); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
@@ -3340,7 +3340,8 @@
     return deSeccion('cono-1995-2021').sort((a, b) => anio(a) - anio(b) || val(a) - val(b) || a.moneda.localeCompare(b.moneda, 'es', { numeric: true }))
       .map(p => { const x = item3d(p); return x && { ...x, anio: anio(p), tengo: tengo(p.id) && !reg(p.id).vendida }; }).filter(Boolean); }
   function pintarAlbumes() {
-    $('aBotones').replaceChildren(...ALBUMES.map(a => { const b = el('button', 'boton-seccion'), im = new Image(); b.type = 'button'; b.append(el('span', 'nom', a.nombre), el('span', 'desc', a.desc)); b.onclick = a.abrir;
+    const to = el('button', 'boton-seccion aTodos'); to.type = 'button'; to.append(el('span', 'nom', '▶ Ver todos los álbumes'), el('span', 'desc', 'De corrido, desde 1825 hasta hoy: al terminar uno sigue solo el otro')); to.onclick = () => { abrirAlbum95(ALBUM_1800, true); tocarAlbum95(true); };
+    $('aBotones').replaceChildren(to, ...ALBUMES.map(a => { const b = el('button', 'boton-seccion'), im = new Image(); b.type = 'button'; b.append(el('span', 'nom', a.nombre), el('span', 'desc', a.desc)); b.onclick = a.abrir;
       im.onload = () => { b.style.background = `linear-gradient(180deg, rgba(10,8,4,.55), rgba(10,8,4,.9) 70%), url("${im.src}")`; }; ponerRef(im, a.fondo); return b; })); }
   function pintarSeccion() {
     const sc = SECCIONES.find(x => x.id === seccionActual); if (!sc) return;
@@ -3830,7 +3831,11 @@
     else { const cab = el('div'); cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : sub));
       const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'); ba.append(cab, el('span'), el('div', 'a95Hito', hitoHoja)); cu.append(ba, billetesAlbum95(anio, rev)); d.append(cu); }
     h.appendChild(d); return h; }
+  // Miguel: ver todos los álbumes de corrido. Al pasar la última hoja sigue la sección B y luego el álbum siguiente
+  let a95Todos = false;
+  const sigueAlbum95 = () => { const l = [ALBUM_1800, ALBUM_1900, ALBUM_1950, ALBUM_1995, ALBUM_2021]; const s = a95Sec === 'A' ? [a95Alb, 'B'] : [l[l.indexOf(a95Alb) + 1], 'A']; return a95Todos && s[0] ? s : null; };
   function irAlbum95(i) {
+    if (i === a95Hojas.length) { const s = sigueAlbum95(), t = a95Toca; if (s) { ponerAlbum95(s[0]); seccionAlbum95(s[1]); if (t) tocarAlbum95(true); } return; }
     if (i < 0 || i >= a95Hojas.length || (i === a95Idx && $('album95').querySelector('.a95Hoja'))) return;
     const L = $('album95').querySelector('.a95Libro'), viejas = [...L.children], vieja = viejas.pop(), adelante = i > a95Idx, nueva = hojaAlbum95(i); for (const v of viejas) v.remove(); a95Idx = i;
     if (!vieja || matchMedia('(prefers-reduced-motion: reduce)').matches) { L.replaceChildren(nueva); acomodarAlbum95(nueva); }
@@ -3838,21 +3843,22 @@
       if (adelante) { L.prepend(nueva); acomodarAlbum95(nueva); a = vieja.animate({ transform: giro }, op); } else { L.append(nueva); acomodarAlbum95(nueva); a = nueva.animate({ transform: giro.slice().reverse() }, op); }
       a.onfinish = () => { vieja.remove(); if (!adelante) a.cancel(); }; }
     turnoAlbum95();
-    const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio && !(H.firmas && H.firmas.cs[1]); $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1;
+    const H = a95Hojas[i]; $('a95Rev').hidden = !H.anio && !(H.firmas && H.firmas.cs[1]); $('a95Rev').textContent = H.rev ? 'Ver frente' : 'Ver reverso'; $('a95Ant').disabled = i === 0; $('a95Sig').disabled = i === a95Hojas.length - 1 && !sigueAlbum95();
     [...$('album95').querySelector('.a95Anios').children].forEach(b => { if (b.i === (H.rev ? i - 1 : i)) { b.setAttribute('aria-current', 'page'); const c = b.parentNode; c.scrollLeft = b.offsetLeft - c.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2; } else b.removeAttribute('aria-current'); }); }
   // Miguel: las hojas pasan solas; la portada 1 segundo y las demás 3 por cada año (más lo que tarda en voltearse). Espera si está abierto el visor 3D y se detiene al final de la sección
   function turnoAlbum95() { clearTimeout(a95T); if (!a95Toca) return; if (a95Hojas[a95Idx + 1]) hojaAlbum95(a95Idx + 1); /* va bajando las imágenes de la siguiente */
-    a95T = setTimeout(() => { if (window.VISOR3D_ABIERTO || document.hidden) turnoAlbum95(); else if (a95Idx < a95Hojas.length - 1) irAlbum95(a95Idx + 1); else tocarAlbum95(false); }, a95Idx ? 750 + 3000 * new Set((a95Hojas[a95Idx].grupos || [0]).map(g => g.anio)).size : 1000); } /* Miguel: 3 s por cada año que tenga la hoja, más lo que dura el paso de página */
+    a95T = setTimeout(() => { if (window.VISOR3D_ABIERTO || document.hidden) turnoAlbum95(); else if (a95Idx < a95Hojas.length - 1 || sigueAlbum95()) irAlbum95(a95Idx + 1); else tocarAlbum95(false); }, a95Idx ? 750 + 3000 * new Set((a95Hojas[a95Idx].grupos || [0]).map(g => g.anio)).size : 1000); } /* Miguel: 3 s por cada año que tenga la hoja, más lo que dura el paso de página */
   function tocarAlbum95(si) { a95Toca = si; $('a95Play').textContent = si ? '❚❚ Pausar' : '▶ Reproducir'; $('a95Play').setAttribute('aria-pressed', si);
     if (a95Luz) a95Luz.then(l => l && l.release()); a95Luz = si && navigator.wakeLock ? navigator.wakeLock.request('screen').catch(() => null) : null; // que la tablet no se apague mientras pasan
-    if (si && a95Idx === a95Hojas.length - 1) irAlbum95(0); else turnoAlbum95(); }
+    if (si && a95Idx === a95Hojas.length - 1 && !sigueAlbum95()) irAlbum95(0); else turnoAlbum95(); }
   // Miguel: sección A, monedas y billetes por año; sección B, firmas. Cada hoja tiene frente y reverso, como en un álbum
   function seccionAlbum95(sec) {
     const A = $('album95'); a95Sec = sec; tocarAlbum95(false); a95Crudas = sec === 'A' ? a95Alb.A[1]() : null; hojasA95(); A.querySelector('.a95Libro').textContent = ''; a95Idx = 0; irAlbum95(0); }
   function hojasA95() { const A = $('album95'), sec = a95Sec; a95Hojas = [{ items: [] }, ...(a95Crudas ? repartirAlbum95(a95Crudas) : a95Alb.B[1]())];
     for (const b of A.querySelectorAll('[data-sec]')) { b.textContent = b.dataset.sec + ' · ' + a95Alb[b.dataset.sec][0]; b.setAttribute('aria-pressed', b.dataset.sec === sec); }
     A.querySelector('.a95Anios').replaceChildren(...a95Hojas.flatMap((h, i) => { if (h.rev) return []; const b = el('button', '', h.firmas ? h.firmas.valor.replace(' colones', '') + ' · ' + h.firmas.t.replace(' a ', '-') : h.anio || 'Portada'); b.type = 'button'; b.i = i; b.title = h.firmas ? 'Diferentes fechas y firmas de ' + h.firmas.valor + ', ' + h.firmas.t : ''; b.onclick = () => irAlbum95(i); return b; })); }
-  function abrirAlbum95(alb) { a95Alb = alb; $('album95').setAttribute('aria-label', 'Álbum ' + alb.titulo + ' ' + alb.anios); a95Antes = document.activeElement; $('album95').hidden = false; pantalla95(true); seccionAlbum95('A'); $('a95Sig').focus(); }
+  const ponerAlbum95 = alb => { a95Alb = alb; $('album95').setAttribute('aria-label', 'Álbum ' + alb.titulo + ' ' + alb.anios); };
+  function abrirAlbum95(alb, todos) { a95Todos = !!todos; ponerAlbum95(alb); a95Antes = document.activeElement; $('album95').hidden = false; pantalla95(true); seccionAlbum95('A'); $('a95Sig').focus(); }
   // pantalla completa de todo el documento, para que el visor 3D también se vea encima; el iPhone no la tiene y se queda en la ventana
   const pantalla95 = si => { const p = si ? document.fullscreenElement || !document.documentElement.requestFullscreen ? null : document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); if (p) p.catch(() => {}); };
   document.addEventListener('fullscreenchange', () => { $('a95Full').hidden = !!document.fullscreenElement; });
