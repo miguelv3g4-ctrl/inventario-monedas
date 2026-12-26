@@ -5,6 +5,7 @@ App web estática en GitHub Pages (https://miguelv3g4-ctrl.github.io/inventario-
 ## Reglas que no se rompen
 - El repo es PÚBLICO. Imágenes de internet o catálogo, precios de WhatsApp, recibos y documentos van solo al KV privado (`privado:<clave>`); las fotos propias de Miguel son públicas en `fotos/`.
 - No inventar precios, KM# ni fechas: solo lo que da Miguel o el catálogo.
+- Lo que se encuentre mal (fecha, número, reverso) se corrige sin preguntar, comprobado en la foto original, dejando en notas qué decía antes; precios y cantidades solo los cambia Miguel (regla, 26/12/2026).
 - El 3D va primero en toda tarjeta que lo tenga.
 - Probar sin navegador (jsdom, `node --check`). Nada de Playwright sin el visto bueno de Miguel. Un solo wrangler a la vez.
 - `git pull --rebase` antes de publicar: la app también guarda sola en el repo.
