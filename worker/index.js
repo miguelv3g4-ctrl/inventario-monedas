@@ -178,13 +178,18 @@ export default {
         }
         if (!r.ok) return json({ error: 'GitHub respondió ' + r.status }, 502);
         const j = await r.json();
-        return json({ datos: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0))) || '{}'), sha: j.sha });
+        // de mas de 1 MB GitHub manda "content" vacio: se pide el mismo archivo (por su sha) en crudo
+        const b = await fetch('https://api.github.com/repos/' + REPO + '/git/blobs/' + j.sha, { headers: { Authorization: 'Bearer ' + String(env.GITHUB_TOKEN).trim(), 'User-Agent': 'inventario-monedas-worker', Accept: 'application/vnd.github.raw' } });
+        if (!b.ok) return json({ error: 'GitHub respondió ' + b.status + ' al leer los datos.' }, 502);
+        const datos = await b.json();
+        if (!Object.keys(datos.piezas || {}).length) return json({ error: 'Los datos llegaron vacíos. No se perdió nada: recarga la página.' }, 502);
+        return json({ datos, sha: j.sha });
       }
       if (ruta === '/datos' && req.method === 'PUT') {
         const texto = await req.text();
         if (texto.length > MAX_DATOS) return json({ error: 'Datos demasiado grandes.' }, 413);
         const { contenido, sha, mensaje } = JSON.parse(texto);
-        JSON.parse(contenido); // solo se guarda JSON valido
+        if (!Object.keys(JSON.parse(contenido).piezas || {}).length) return json({ error: 'No se guardó: la colección venía vacía. Recarga la página.' }, 400); // solo JSON valido y nunca una coleccion vacia
         const cuerpo = { message: String(mensaje || 'Cambio en el inventario').slice(0, 200), content: b64(enc.encode(contenido)) };
         if (sha) cuerpo.sha = sha;
         const r = await github(env, 'PUT', 'datos.json', cuerpo);
