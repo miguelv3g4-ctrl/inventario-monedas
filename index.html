@@ -210,7 +210,15 @@
   .a95Especial .a95Hueco { box-shadow: 0 0 0 2px #a3172b, 0 0 22px 5px rgba(255, 70, 80, .75); }
   .a95Cinta { display: block; width: max-content; margin: 5px auto 0; padding: 2px 4px; border: 1px solid #f0d680; border-radius: 3px; background: linear-gradient(160deg, #c4253c, #7d0f20); color: #fff3c4; font: 700 11px/1.2 Georgia, serif; white-space: nowrap; box-shadow: 0 2px 6px #000; }
   .a95Especial .a95Placa { margin-top: 2px; border-color: #f0d680; background: linear-gradient(160deg, #a81d33, #6d0c1b); color: #fff3c4; box-shadow: 0 3px 6px rgba(0, 0, 0, .6); } .a95Especial .a95Placa small { color: #ffe9b0; }
-  .a95Solas .a95Monedas { display: flex; flex-wrap: wrap; justify-content: center; max-width: calc(var(--c) * var(--cel) + 2px); } .a95Solas .a95Pieza { width: var(--cel); grid-template-rows: calc((var(--dm) + 4) * var(--u)) auto; } .a95Solas { gap: 20px; } .a95Solas .a95Placa { max-width: calc(var(--cel) - 6px); } .a95Solas .a95Placa b, .a95Solas .a95Placa small { display: block; white-space: normal; text-wrap: balance; } .a95Solas .a95Hito { max-width: min(88cqw, 760px); } .a95Solas .a95Anio { font-size: clamp(34px, 8cqh, 60px); letter-spacing: .05em; }
+  /* hoja con varios años: cada año es un grupo; --u = píxeles por milímetro de las monedas y --ub los de los billetes */
+  .a95Grupos { width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-evenly; align-content: space-evenly; align-items: stretch; gap: 10px; padding: 0 6px; flex: 1 0 auto; } .a95Dentro > .a95Grupos { margin: 0; } .a95Dentro > .a95Aviso { flex: none; margin: 0; } .a95Grupos.a95Medir { position: absolute; inset: 0 14px auto; width: auto; visibility: hidden; align-content: flex-start; justify-content: flex-start; }
+  .a95Grupo { box-sizing: border-box; max-width: 100%; min-width: min(100%, 210px); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 12px 10px; border: 1px solid rgba(231, 200, 110, .32); border-radius: 8px; background: rgba(0, 0, 0, .28); }
+  .a95Cab { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; } .a95Fila { margin-block: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; }
+  .a95Grupo .a95Anio { font-size: 32px; line-height: 1.2; letter-spacing: .05em; } .a95Grupo.a95Nom .a95Anio { font-size: 26px; } .a95Grupo .a95Filete { margin: 0; font-size: 13px; } .a95Grupo .a95Filete::before, .a95Grupo .a95Filete::after { display: none; }
+  .a95Grupo .a95Monedas { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px 10px; } .a95Grupo .a95Pieza { display: flex; flex-direction: column; align-items: center; }
+  .a95Grupo .a95Placa { min-width: 84px; max-width: max(120px, calc(var(--d) * var(--u) + 14px)); padding: 4px 8px 5px; } .a95Grupo .a95Placa b, .a95Grupo .a95Placa small { white-space: normal; text-wrap: balance; }
+  .a95Grupo .a95Bills { gap: 2px; } .a95Grupo .a95Bills h3 { font-size: 14px; line-height: 18px; } #album95 .a95Grupo .a95Bill { width: max(188px, calc(var(--w) * var(--ub))); } .a95Grupo .a95Bill i { width: calc(var(--w) * var(--ub)); } .a95Grupo .a95Txt { height: auto; min-height: 20px; white-space: normal; }
+  .a95Grupo .a95Hito { width: 0; min-width: 100%; max-width: none; font-size: 13px; }
   .a95Cuerpo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .a95Bills { display: grid; gap: 6px; justify-items: center; } .a95Bills h3 { margin: 0; font: italic 16px/22px Georgia, serif; color: #f0d680; }
   .a95BillGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
@@ -647,7 +655,7 @@
       const im = tx.image, c = document.createElement('canvas'), n = 64; c.width = c.height = n; const g = c.getContext('2d'); g.drawImage(im, 0, 0, n, n); const p = g.getImageData(0, 0, n, n).data;
       let r = 0, gg = 0, b = 0, k = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const d = Math.hypot(x - n / 2 + .5, y - n / 2 + .5) / (n / 2); if (d < .8 || d > .95) continue; const o = (y * n + x) * 4; r += p[o]; gg += p[o + 1]; b += p[o + 2]; k++; }
       return new THREE.Color(r / k / 255, gg / k / 255, b / k / 255).convertSRGBToLinear(); }
-    // ----- relieve trazado (cono 1995): caras3d.relieve = [escudo, número] con la pendiente en rojo y verde y la altura en azul; metal liso, sin foto
+    // ----- relieve trazado (cono 1995 y antaño de cuño repetido): caras3d.relieve = [escudo, número] con la pendiente en rojo y verde y la altura en azul; metal liso, sin foto
     function luzEstudio(x, y, z) { // luces de estudio para el metal en la dirección (x, y, z): ventana grande arriba a la izquierda, sombra al otro lado y dos paneles angostos
       const paso = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
       const f = .02 + .26 * (1 - paso(.3, 1, z)) + .34 * paso(.1, 1, z) + .55 * paso(-.02, .42, .6 * y - .5 * x) * Math.max(0, z) - .12 * paso(0, .5, .5 * x - .5 * y) * z, v = 1.3 * paso(.3, .9, -.62 * x + .72 * y + .15 * z), c = [f + v, f * .99 + v * .97, f * .97 + v * .92];
@@ -657,7 +665,8 @@
     function envMetal(pm) { const w = 512, h = 256, p = new Uint16Array(w * h * 4), f = THREE.DataUtils.toHalfFloat;
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = ((i + .5) / w - .5) * 2 * Math.PI, e = ((j + .5) / h - .5) * Math.PI, c = luzEstudio(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), o = (j * w + i) * 4; for (let k = 0; k < 3; k++) p[o + k] = f(c[k]); p[o + 3] = f(1); }
       const t = new THREE.DataTexture(p, w, h, THREE.RGBAFormat, THREE.HalfFloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; const r = pm.fromEquirectangular(t).texture; t.dispose(); return r; }
-    const METALES = { 'latón': [1, .70, .22], 'bronce': [1, .63, .17], 'aluminio': [.95, .955, .965] };
+    const METALES = { 'latón': [1, .70, .22], 'bronce': [1, .63, .17], 'aluminio': [.95, .955, .965],
+      'níquel': [.82, .79, .75], 'cobreníquel': [.86, .70, .52], 'cobre': [.93, .52, .33], 'plata': [.93, .925, .90], 'acero': [.79, .83, .89] }; // antaño
     const luzSinLamparas = THREE.ShaderChunk.lights_fragment_begin.replace(/NUM_(DIR|POINT|SPOT|RECT_AREA|HEMI)_LIGHTS/g, '0'); // solo el estudio ilumina el metal
     // destello en abanico de la moneda recién acuñada (líneas finísimas del centro al borde); las luces van fijas a la cámara y por eso gira al moverla
     const ABANICO = `{ vec3 vv = normalize(vViewPosition), ra = normalMatrix * vec3(pr / (rr + 1e-5), 0.); ra = normalize(ra - normal * dot(ra, normal)); vec3 h1 = normalize(normalize(vec3(-.45, .6, .66)) + vv), h2 = normalize(normalize(vec3(.62, .25, .74)) + vv); float p1 = dot(h1, ra), p2 = dot(h2, ra);
@@ -670,6 +679,42 @@
         for (int i = 1; i <= 44; i++) { float t = float(i) / n; if (1. - t <= altoRel(p + d * t, dx, dy)) { b = t; break; } a = t; if (t >= 1.) break; }
         for (int i = 0; i < 5; i++) { float m = (a + b) * .5; if (1. - m <= altoRel(p + d * m, dx, dy)) b = m; else a = m; }
         return p + d * b; }`;
+    // ----- relieve sacado de la foto (monedas sin relieve trazado): las luces y sombras de la foto dicen cómo sube y baja el metal. p: píxeles de n x n (n potencia de 2); devuelve la altura de 0 a 1
+    // shortcut: si la luz de una foto venía de abajo, el relieve sale hundido; a esa moneda hacerle su relieve trazado
+    function alturaDeFoto(p, n) {
+      const N = n * n, F = Float32Array, L = new F(N), rad = new F(N), paso = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+      let mu = 0, k = 0; for (let i = 0; i < N; i++) { L[i] = Math.log(.08 + (p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11) / 255); rad[i] = Math.hypot(i % n + .5 - n / 2, (i / n | 0) + .5 - n / 2) / (n / 2); if (rad[i] < .94) { mu += L[i]; k++; } } mu /= k;
+      for (let i = 0; i < N; i++) L[i] = (L[i] - mu) * (1 - paso(.94, .97, rad[i]));
+      // de dónde venía la luz de la foto: por ahí cambia más el brillo; si no está claro, de arriba (como fotografían los catálogos)
+      let xx = 0, yy = 0, xy = 0; const bor = new F(N);
+      for (let i = n; i < N - n; i++) if (rad[i] < .92) { const a = L[i + 1] - L[i - 1], b = L[i + n] - L[i - n]; xx += a * a; yy += b * b; xy += a * b; bor[i] = Math.hypot(a, b); }
+      const an = .5 * Math.atan2(2 * xy, xx - yy); let ux = Math.cos(an), uy = Math.sin(an); if (uy > 0) { ux = -ux; uy = -uy; }
+      if (Math.hypot(xx - yy, 2 * xy) < .08 * (xx + yy) || uy > -.35) { ux = -.35; uy = -.94; }
+      const cs = new Float64Array(n), sn = new Float64Array(n); for (let i = 0; i < n; i++) { cs[i] = Math.cos(2 * Math.PI * i / n); sn[i] = Math.sin(2 * Math.PI * i / n); }
+      const linea = (re, im, s) => { for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+        for (let l = 2; l <= n; l <<= 1) { const h = l >> 1, z = n / l; for (let q = 0; q < h; q++) { const c = cs[q * z], d = s * sn[q * z]; for (let i = q; i < n; i += l) { const j = i + h, x = re[j] * c - im[j] * d, y = re[j] * d + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; } } } };
+      const fourier = (re, im, s) => { const a = new Float64Array(n), b = new Float64Array(n); for (const [u, v] of [[1, n], [n, 1]]) for (let q = 0; q < n; q++) { for (let j = 0; j < n; j++) { a[j] = re[q * v + j * u]; b[j] = im[q * v + j * u]; } linea(a, b, s); for (let j = 0; j < n; j++) { re[q * v + j * u] = a[j]; im[q * v + j * u] = b[j]; } } };
+      const filtro = (s, f) => { const re = Float64Array.from(s), im = new Float64Array(N); fourier(re, im, -1); for (let i = 0; i < N; i++) { const x = i % n, y = i / n | 0, wx = 2 * Math.PI * (x < n / 2 ? x : x - n) / n, wy = 2 * Math.PI * (y < n / 2 ? y : y - n) / n, [r, m] = f(wx, wy, wx * wx + wy * wy), a = re[i], b = im[i]; re[i] = a * r - b * m; im[i] = a * m + b * r; } fourier(re, im, 1); return re.map(v => v / N); };
+      const suave = (s, r) => { let a = s; for (let v = 0; v < 2; v++) for (const [u, w] of [[1, n], [n, 1]]) { const d = new F(N); for (let y = 0; y < n; y++) { const o = y * w; let t = 0; for (let j = -r; j <= r; j++) t += a[o + Math.max(0, j) * u]; for (let j = 0; j < n; j++) { d[o + j * u] = t / (2 * r + 1); t += a[o + Math.min(n - 1, j + r + 1) * u] - a[o + Math.max(0, j - r) * u]; } } a = d; } return a; };
+      // brillo = pendiente hacia la luz; se suma para volver a la altura (sin las manchas grandes ni el grano)
+      const h = filtro(L, (wx, wy, w2) => { const wu = -(wx * ux + wy * uy); return [0, w2 ? -w2 / (w2 + .008) * Math.exp(-w2 * 1.2) * wu / (wu * wu + .16 * w2) : 0]; });
+      const act = suave(bor, 5), o = act.filter((v, i) => rad[i] < .9).sort(), a0 = o[o.length * .25 | 0], a1 = o[o.length * .75 | 0];
+      let sd = 0; for (let i = 0; i < N; i++) if (rad[i] < .94) sd += h[i] * h[i]; sd = Math.sqrt(sd / k);
+      const g = act.map(v => .12 + .88 * paso(a0, a1, v)), G = suave(g, 8); // campo liso casi plano
+      return h.map((v, i) => { const t = paso(.955, .985, rad[i]); return Math.max(0, Math.min(1, (.3 + .15 * G[i] + .36 * Math.tanh(v / (2.2 * sd)) * G[i]) * (1 - t) + .9 * t)); });
+    }
+    function relieveDeFoto(foto) { if (foto.userData.relieve) return foto.userData.relieve;
+      const n = 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(foto.image, 0, 0, n, n);
+      const im = g.getImageData(0, 0, n, n), p = im.data, H = alturaDeFoto(p, n); let luz = 0, k = 0; for (let i = 0; i < n * n; i++) if (Math.hypot(i % n - n / 2, (i / n | 0) - n / 2) < n * .45) { luz += (p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11) / 255; k++; }
+      foto.userData.tono = Math.min(2, Math.max(1, 1 + (luz / k - .55) * 3)); // fotos muy claras: un poco más oscuras, para que el brillo del metal no las queme
+      for (let i = 0; i < n * n; i++) { const x = i % n, y = i / n | 0; p[i * 4] = 127.5 + (H[i + (x < n - 1 ? 1 : 0)] - H[i - (x ? 1 : 0)]) * 63 * 5; p[i * 4 + 1] = 127.5 + (H[i + (y < n - 1 ? n : 0)] - H[i - (y ? n : 0)]) * 63 * 5; p[i * 4 + 2] = H[i] * 255; p[i * 4 + 3] = 255; }
+      g.putImageData(im, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.NoColorSpace; tx.anisotropy = 8; return (foto.userData.relieve = tx); }
+    function matRelieveFoto(foto) { const tx = relieveDeFoto(foto), m = new THREE.MeshStandardMaterial({ map: foto, metalness: .85, roughness: .34, envMapIntensity: 1.2 }); m.defines.USE_UV = '';
+      m.onBeforeCompile = s => { s.uniforms.tRel = { value: tx }; s.fragmentShader = s.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform sampler2D tRel; uniform mat3 normalMatrix;').replace('void main() {', ALTURA + '\nvoid main() {')
+        .replace('#include <map_fragment>', 'vec2 uvR = tocaRel(vUv), dxR = dFdx(vUv), dyR = dFdy(vUv); vec3 rel = textureGrad(tRel, uvR, dxR, dyR).rgb * 255.; diffuseColor.rgb *= pow(textureGrad(map, uvR, dxR, dyR).rgb, vec3(' + foto.userData.tono.toFixed(2) + ')); float hueco = clamp((textureGrad(tRel, uvR, dxR * 8. + vec2(.006, 0.), dyR * 8. + vec2(0., .006)).b - rel.b / 255.) * 4., 0., 1.); diffuseColor.rgb *= 1. - .45 * hueco;')
+        .replace('#include <normal_fragment_maps>', 'vec2 pend = (rel.rg - 127.5) / 63.; normal = normalize(normalMatrix * vec3(vec2(-pend.x, pend.y) * 1.45, 1.));'); };
+      m.customProgramCacheKey = () => 'foto' + foto.userData.tono.toFixed(2); return m; }
     function matRelieve(tx, metal, env) {
       const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...(METALES[metal] || METALES['latón'])), metalness: 1, roughness: .09, envMap: env, envMapIntensity: 1.05 }); m.defines.USE_UV = '';
       m.onBeforeCompile = s => { s.uniforms.tRel = { value: tx }; s.fragmentShader = s.fragmentShader
@@ -680,7 +725,7 @@
       return m; }
     function armarMoneda(M, txE, txR, medalla, metal, env) {
       const R = M.diametro / 2, H = M.grosor3d || M.grosor, g = new THREE.Group(), seg = 160; // grosor promedio real (por peso y metal): la de 1 colón se ve gruesa y las demás más delgadas
-      const caraMat = tx => metal ? matRelieve(tx, metal, env) : new THREE.MeshPhysicalMaterial({ map: tx, bumpMap: tx, bumpScale: 1.2, metalness: .85, roughness: .36, clearcoat: .25, clearcoatRoughness: .2, envMapIntensity: 1.2 });
+      const caraMat = tx => metal ? matRelieve(tx, metal, env) : matRelieveFoto(tx);
       const frente = new THREE.Mesh(new THREE.CircleGeometry(R, seg), caraMat(txE)); frente.position.z = H / 2; g.add(frente); // cara principal: el escudo, derecho (Miguel: lo atrayente es el escudo)
       const atras = new THREE.Mesh(new THREE.CircleGeometry(R, seg), caraMat(txR)); atras.position.z = -H / 2; g.add(atras);
       // regla de Miguel: alineación de moneda, el valor va girado 180° respecto al escudo (al darle vuelta de lado el número sale de cabeza; de arriba hacia abajo, derecho).
@@ -3470,10 +3515,14 @@
   // un clic los deja fijos (otro clic los suelta), al quitar el cursor vuelven al frente; doble clic: el billete en grande
   window.V3D = '20261224d'; // subir este número cuando se rehagan las caras 3D, para que el navegador no use las viejas guardadas
   const urlCara = rf => window.urlRef(rf).then(u => u && /^fotos-3d\//.test(u) ? u + '?v=' + window.V3D : u);
+  // una foto grande reducida de golpe por el navegador se ve con puntitos: se achica antes, con suavizado, al ancho que ocupa en la pantalla
+  const achicadas = new Map(), achicarCara = (u, px) => { const k = px + u; if (!achicadas.has(k)) achicadas.set(k, fetch(u).then(r => r.blob()).then(async b => { const i = await createImageBitmap(b); if (i.width <= px) return u;
+    const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * i.height / i.width); const g = c.getContext('2d'); let f = i; for (let w = i.width; w / 2 > px; w /= 2) { const m = document.createElement('canvas'); m.width = Math.round(w / 2); m.height = Math.round(m.width * i.height / i.width); m.getContext('2d').drawImage(f, 0, 0, m.width, m.height); f = m; }
+    g.imageSmoothingQuality = 'high'; g.drawImage(f, 0, 0, c.width, c.height); return URL.createObjectURL(await new Promise(z => c.toBlob(z, 'image/webp', .95))); }).catch(() => u)); return achicadas.get(k); };
   function billeteVolteable(x, grande) {
     const b = el('div', 'g3Bil' + (x.moneda ? ' g3Moneda' + (x.medalla ? ' g3Medalla' : '') : '')), inn = el('div', 'g3In'), fa = el('div', 'g3Cara'), fr = el('div', 'g3Cara g3Atras');
     inn.style.aspectRatio = (x.M && x.M.ancho || 155) + ' / ' + (x.M && x.M.alto || 67);
-    const pon = (div, rf) => urlCara(rf).then(u => { if (u) div.style.backgroundImage = 'url("' + u + '")'; else div.textContent = 'Entra con la clave para ver esta cara'; });
+    const pon = (div, rf) => urlCara(rf).then(u => u && x.px ? achicarCara(u, x.px) : u).then(u => { if (u) div.style.backgroundImage = 'url("' + u + '")'; else div.textContent = 'Entra con la clave para ver esta cara'; });
     pon(fa, x.a); pon(fr, x.r); let armarCanto = () => {};
     if (x.moneda && x.g > 0) { // Miguel: las monedas de la galería tienen grosor y canto de verdad (estriado o liso, color del metal), no son planas
       inn.style.setProperty('--g', Math.max(x.g, .045).toFixed(4));
@@ -3504,7 +3553,7 @@
     return b;
   }
   // ---------- coleccionador del cono 1995 (Miguel): portada y una hoja por año; un toque en la moneda la abre en el visor 3D
-  // Miguel: cada hoja es un solo año de monedas (nunca mezclar años de monedas); los billetes cubren desde el año siguiente a la hoja anterior hasta el de esta hoja, para no saltarse ninguno.
+  // Miguel (26/12/2026): varios años por hoja, cada uno en su grupo; los billetes de un grupo cubren desde el año siguiente al grupo anterior, para no saltarse ninguno.
   // [cara (de una tarjeta o de A95_BASE), valor, fechas impresas]. Fechas: catálogo banknote.ws (Pick 236-284) y tarjetas de Miguel (24/12/2026)
   const A95_BILLETES = {
     1995: { de: 1990, l: [['O-b5d64204999', '5 colones', '1990 a 1992'], ['O-b50e48426412', '50 colones', '1991 a 1993'], ['O-3b57f770', '100 colones', '1990, 1992 y 1993'], ['O-4054b4c8', '500 colones', '1994'], ['O-1cdfe314', '1 000 colones', '1990, 1991 y 1994'], ['O-0b550b44', '5 000 colones', '1991 a 1995']] },
@@ -3594,13 +3643,13 @@
       b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info); im.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; caraAlbum(info, rev || atras ? 1 : 0).then(u => { if (u) im.style.backgroundImage = 'url("' + u + '")'; });
       tx.append(...(atras ? [el('b', '', 'Reverso')] : [el('b', '', fechaB(k)), el('em', '', 'Serie ' + serie)]), ...(quienes ? quienes.split(' y ').map(q => el('small', '', q)) : [])); b.append(im, tx); g.appendChild(b); }
     return g; }
-  function billetesAlbum95(anio, rev) {
+  function billetesAlbum95(anio, rev, medir) {
     const ant = a95Alb.ant, R = (ant ? ant.billetes : A95_BILLETES)[anio] || { l: [] }, l = R.l.map(b => [...b.slice(0, 3), infoB(b[0], b[1]), b[3]]).filter(b => b[3]); if (!l.length) return null;
-    const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'); c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : /\D/.test(anio) ? 'Sus billetes' : 'Billetes de ' + anio), g);
+    const c = el('aside', 'a95Bills'), g = el('div', 'a95BillGrid'), banco = /\D/.test(anio); if (R.de || banco) c.append(el('h3', '', R.de ? 'Billetes de ' + R.de + ' a ' + anio : 'Sus billetes')); c.append(g);
     for (const [k, valor, fecha, info, nota] of l) { const b = el('button', 'a95Bill'), i = el('i'), s = el('span'), rango = / [ay] /.test(fecha), tx = el('span', 'a95Txt'); b.type = 'button'; b.title = 'Ver el billete en 3D'; b.onclick = () => window.abrirMoneda3D(info);
-      b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; caraAlbum(info, rev ? 1 : 0).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
+      b.style.setProperty('--w', info.M.ancho); s.style.aspectRatio = info.M.ancho + ' / ' + info.M.alto; if (!medir) caraAlbum(info, rev ? 1 : 0).then(u => { if (u) s.style.backgroundImage = 'url("' + u + '")'; });
       i.appendChild(s); if (ant) { b.append(tx, i); tx.append(el('b', '', valor), el('small', '', fecha), el('small', 'a95Foto', nota)); g.appendChild(b); continue; } b.append(tx, i); tx.append(el('b', '', valor), el('small', '', rango ? 'con fechas de ' + fecha : fecha), el('small', 'a95Foto', (rango ? 'en la foto: ' : 'fecha impresa: ') + A95_FECHA[k] + (/años/.test(fecha) ? ' · sello de los 50 años: 2000' : ''))); g.appendChild(b); }
-    c.appendChild(avisoAlbum()); return c; }
+    if (banco) c.appendChild(avisoAlbum()); return c; }
   // ---------- álbum del nuevo cono (Miguel): aparte del de 1995, una hoja por valor. [cara, nombre, fecha acuñada]. Fuente: BCCR (25/12/2026)
   const A23_BASE = { 10: 'O-7c90e7c8', 25: 'O-ms1be002f96', 50: 'O-ms6183d92ac', 100: 'O-msde9df0025', 500: 'O-msacfccd037' }; // de estas tarjetas salen las medidas y el canto
   const A23_HOJAS = [
@@ -3708,7 +3757,7 @@
   const A50_HITOS = { 1950: 'Nació el Banco Central. Empezó con billetes del Banco Nacional resellados: la serie provisional.', 1951: 'El Banco Central estrenó sus propios billetes.', 1967: 'El de 2 colones es del Banco Nacional, con resello del Banco Central.', 1971: 'Costa Rica cumplió 150 años de independencia: los billetes llevan un sello redondo que lo recuerda.', 1975: 'El Banco Central cumplió 25 años, con monedas de plata y un sello en el billete de 5 colones.', 1979: '«Fecha gringa»: algunos billetes la traen con el mes primero, como en Estados Unidos.', 1981: 'El de 50 colones recuerda los 100 años del Banco de Costa Rica (1877 – 1977).', 1982: 'Las monedas de 50 céntimos, 1 colón y 2 colones se hicieron más pequeñas.', 1983: 'Salieron las monedas de 5, 10 y 20 colones.', 1991: 'Un billete nuevo: el de 5 000 colones.', 1994: 'El último año antes del cono monetario de 1995, que tiene su propio álbum.' };
   const infoAnt = ([k, valor, fecha, , asp]) => { const { pref, ancho, exactos } = a95Alb.ant, b = window.infoPieza3d('O-4467cbac'), c = s => 'privado:' + pref + 'b' + k + '-' + s + '.jpg'; return b && { ...b, r: {}, M: { ancho, alto: Math.round(ancho / asp), grosor: .1 }, clave: pref + 'b' + k, nombre: valor + ' · ' + fecha + (exactos || k === '5-1899' ? '' : ' · tamaño aproximado'), caras: [c('a'), c('r')], vieja: [] }; };
   const oroAnt = ([k, valor, nota, d, grosor, metal]) => { const pref = a95Alb.ant.pref, b = window.infoPieza3d('O-x9d354d99e'), c = s => 'privado:' + pref + k + '-' + s + '.jpg', anio = k.slice(-4); if (!b) return null;
-    return { anio, v: d, a: c('a-m'), r: c('r-m'), M: { ancho: 1, alto: 1 }, moneda: true, d, g: grosor / d, canto: 'Estriado', metal, nombre: valor + ' ' + anio, placa: [valor, nota, String(d).replace('.', ',') + ' mm'].filter(Boolean), info: { ...b, r: {}, M: { diametro: d, grosor, grosor3d: grosor, canto: 'Estriado', metal }, metal, relieve: undefined, medalla: false, caras: [c('a'), c('r')], clave: pref + k, nombre: valor + ' ' + anio } }; };
+    return { anio, v: d, a: c('a'), r: c('r'), M: { ancho: 1, alto: 1 }, moneda: true, d, g: grosor / d, canto: 'Estriado', metal, nombre: valor + ' ' + anio, placa: [valor, nota, String(d).replace('.', ',') + ' mm'].filter(Boolean), info: { ...b, r: {}, M: { diametro: d, grosor, grosor3d: grosor, canto: 'Estriado', metal }, metal, relieve: undefined, medalla: false, caras: [c('a'), c('r')], clave: pref + k, nombre: valor + ' ' + anio } }; };
   // qué distingue a dos monedas del mismo valor y año
   const A19_VAR = { 'O-x1ca9dd607': 'canto estriado', 'O-x9dcbdff87': 'canto liso', 'O-x6ecf97344': 'canto con letras' };
   const varAnt = (id, valor, anio, txt) => { if (A19_VAR[id]) return A19_VAR[id]; if (anio === '1864') return /peq/.test(txt) ? 'números pequeños' : 'números grandes'; if (/resell/.test(txt)) return anio < '1900' ? 'con resello' : 'resello sobre plata'; if (/25 Aniversario/.test(txt)) return '25 años del Banco Central';
@@ -3722,7 +3771,7 @@
     for (const k in billetes) if (/^\d+$/.test(k) && dentro(+k)) por[k] = por[k] || [];
     return Object.keys(por).sort().flatMap(anio => { const items = por[anio].sort((x, y) => /oro/.test(x.metal) - /oro/.test(y.metal) || x.v - y.v), n = items.length, sub = n ? undefined : 'ese año solo hay billetes', h = { anio, items, sub, hito: hitos[anio] || ' ' }; return [h, { ...h, rev: true, sub: undefined }]; }); }
   const bancosAnt = () => a95Alb.ant.bancos.flatMap(([anio, sub, hito]) => [{ anio, items: [], sub, hito }, { anio, items: [], hito, rev: true }]);
-  const aviso18 = 'Las monedas guardan su tamaño real entre ellas; el de los billetes es aproximado.';
+  const aviso18 = 'Las monedas guardan su tamaño real entre ellas; el tamaño de los billetes es aproximado.';
   // un billete por valor y año (los demás de ese año, en su letra pequeña) y, en la sección por banco, todos
   function armarAnt(o, sueltos = []) { const B = o.billetes = {};
     for (const x of [...Object.keys(o.bi).map(k => [k, ...o.bi[k]]), ...sueltos]) { const y = !o.bi[x[0]] ? x[2].slice(-4) : x[0].split('-')[1].slice(0, 4); if (!/^\d{4}$/.test(y)) continue; const l = (B[y] = B[y] || { l: [] }).l, g = l.find(b => b[1] === x[1]); if (g) g[2] = g[2].replace(' ' + y, '').replace(/ y /, ', ') + ' y ' + x[2]; else l.push([...x]); }
@@ -3736,12 +3785,11 @@
   const hojas95 = () => { const por = {}; for (const x of piezasAlbum95()) (por[x.anio] = por[x.anio] || []).push(x); return Object.keys(por).sort().flatMap(anio => [{ anio, items: por[anio] }, { anio, items: por[anio], rev: true }]); };
   const ALBUM_1800 = { titulo: 'Los años 1800', anios: '1825 – 1899', A: ['Monedas y billetes', hojasAnt], B: ['Billetes por banco', bancosAnt], ant: armarAnt({ de: 1825, a: 1899, pref: 'album18-', ancho: 184, aviso: aviso18, piezas: A18_PIEZAS, bi: A18_BI, bancos: A18_BANCOS, hitos: A18_HITOS }) };
   const ALBUM_1900 = { titulo: 'Los primeros colones', anios: '1900 – 1949', A: ['Monedas y billetes', hojasAnt], B: ['Billetes por banco', bancosAnt], ant: armarAnt({ de: 1900, a: 1949, pref: 'album19-', ancho: 156, aviso: aviso18, piezas: A19_PIEZAS, bi: A19_BI, bancos: A19_BANCOS, hitos: A19_HITOS }) };
-  const ALBUM_1950 = { titulo: 'Banco Central', anios: '1950 – 1994', A: ['Monedas y billetes', hojasAnt], B: ['Billetes por valor', fechas50], ant: armarAnt({ de: 1950, a: 1994, pref: 'album19-', ancho: 156, exactos: true, aviso: 'Monedas y billetes a su tamaño real entre ellos.', piezas: [], bi: A50_BI, hitos: A50_HITOS }, A50_SUELTOS) };
+  const ALBUM_1950 = { titulo: 'Banco Central', anios: '1950 – 1994', A: ['Monedas y billetes', hojasAnt], B: ['Billetes por valor', fechas50], ant: armarAnt({ de: 1950, a: 1994, pref: 'album19-', ancho: 156, exactos: true, aviso: 'Las monedas guardan su tamaño real entre ellas, y los billetes entre ellos.', piezas: [], bi: A50_BI, hitos: A50_HITOS }, A50_SUELTOS) };
   const ALBUM_1995 = { titulo: 'Cono monetario', anios: '1995 – 2021', A: ['Monedas y billetes', hojas95], B: ['Firmas', hojasFirmas] };
-  const ALBUM_2021 = { titulo: 'Nuevo cono monetario', anios: 'desde 2021', A: ['Monedas', hojas23], B: ['Billetes y firmas', billetes23], solas: true };
+  const ALBUM_2021 = { titulo: 'Nuevo cono monetario', anios: 'desde 2021', A: ['Monedas', hojas23], B: ['Billetes y firmas', billetes23], escala: 1.35 };
   let a95Hojas = [], a95Idx = 0, a95Antes = null, a95Alb = ALBUM_1995, a95Sec = 'A', a95T = 0, a95Toca = false, a95Luz = null;
   const A95_ESQ = '<svg class="a95Esq" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 57V14Q3 3 14 3H57"/><path d="M9 44Q9 22 24 24Q33 26 29 33Q25 37 21 32M44 9Q22 9 24 24"/><path d="M9 9Q19 11 24 24Q11 19 9 9Z" fill="currentColor" stroke="none"/><circle cx="9" cy="50" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="9" r="1.8" fill="currentColor" stroke="none"/></svg>'.repeat(4);
-  const mini95 = u => /^fotos-3d\/cono\//.test(u) ? u.replace(/\.webp$/, '-mini.webp') : u; // copia de 256 px: la grande, reducida de golpe, se ve con puntitos
   // Miguel: cada año en una sola página, billetes enteros y sin taparse, y monedas y billetes a la misma escala (1:1 entre ellos: no agrandar las monedas).
   // La escala sale de la pantalla y de la hoja más llena (6 billetes), así es la misma en todo el álbum
   function acomodarAlbum95(h) {
@@ -3750,36 +3798,37 @@
       const W = d.clientWidth - 40 - (lado ? 2 * lado + 48 : 0), H = d.clientHeight - (abajo && seg ? 250 : 60) - (h.querySelector('.a95AnioF') || d).parentNode.offsetHeight + 40, cel = W < 560, col = !cel && W > H && n > 3 ? 2 : 1, filas = Math.ceil(n / col), prop = Math.min(...[...fi.querySelectorAll('i')].map(x => { const [a, b] = x.style.aspectRatio.split('/').map(Number); return a / b; })); // lo más grande que quepan todas enteras, una encima de otra
       fi.style.setProperty('--col', col); fi.style.setProperty('--fil', filas); fi.classList.toggle('a95Cel', cel); fi.style.setProperty('--an', Math.floor(cel ? W : Math.min(W / col - 215, (H / filas - 14) * prop)) + 'px'); return; }
     if (!cu) return;
-    if (a95Alb.solas) { const W = d.clientWidth - 30, H = d.clientHeight - 175; let u = 99, col = 1, ancho = 0;
-      for (const o of a95Hojas) { const n = o.items.length, D = Math.max(...o.items.map(x => x.d)); let mejor = [0, 1]; if (!n) continue;
-        for (let c = 1; c <= n; c++) { const f = Math.ceil(n / c), v = Math.min(W / (c * (D + 7)), (H - f * 78) / (f * (D + 5))); if (v > mejor[0]) mejor = [v, c]; }
-        u = Math.min(u, Math.max(mejor[0], 2.6)); if (o === a95Hojas[a95Idx]) { col = mejor[1]; ancho = D; } }
-      cu.classList.add('a95Vert', 'a95Solas'); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--cel', Math.max(108, (ancho + 7) * u).toFixed(1) + 'px'); cu.style.setProperty('--dm', ancho); cu.style.setProperty('--c', col); return; }
-    if (a95Alb.ant) { // la misma escala en toda la sección: la da la hoja más llena
-      const { billetes, ancho } = a95Alb.ant, k = ancho / 184, W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H, col = (nb, nm) => cel ? 1 : vert ? (nb > 3 ? 2 : 1) : nm && nb < 5 ? nb : nb > 4 ? 3 : Math.min(2, nb); /* ancha y con monedas: billetes en una sola fila */ let u = cel ? W / (190 * k) : 2.6;
-      if (!cel) for (const o of a95Hojas) { const nb = ((billetes[o.anio] || {}).l || []).length, nm = Math.ceil(o.items.length / Math.floor((W - (vert ? 0 : 420)) / 112)) /* filas de monedas */, c = col(nb, nm), f = nb ? Math.ceil(nb / c) : 0; if (o.anio) u = Math.min(u, nb ? (W - 30) / (c * 190 * k) : 2.6, (H - (vert ? 235 : f > 1 ? 185 : 150) - nm * 80 - f * 70) / (nm * 38 + f * k * (nb === 1 ? 100 : 94))); }
-      const nb = cu.querySelectorAll('.a95Bill').length, nm = cu.querySelectorAll('.a95Pieza').length; if (!nb) u = cel ? Math.min(4, W / 86) : Math.min(2 * u, (W - (vert ? 0 : 420)) / 210); /* sin billetes sobra hoja: el doble de grandes, todas esas hojas con la misma escala */ const ce = Math.max(112, 42 * u); cu.classList.toggle('a95Vert', vert); cu.classList.add('a95De18'); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--wb', ancho + 4); cu.querySelector('.a95Monedas').style.setProperty('--c', Math.ceil(nm / Math.ceil(nm / Math.max(1, Math.floor((W - (vert ? 0 : 420)) / ce)))) || 1); // filas parejas
-      if (nb) cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil(col(nb, nm) * ((ancho + 4) * u + 14)) + 'px'; return; }
-    const n = cu.querySelectorAll('.a95Pieza').length, nb = cu.querySelectorAll('.a95Bill').length, W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H;
-    const u = cel ? W / 160 : vert ? Math.min((W - 14) / 320, (H - 410) / 240) : Math.max(1.2, Math.min((W - 28) / 480, (H - 242) / 173)); // cel: una columna y la hoja se desliza
-    const cols = cel ? 1 : vert || nb === 4 ? 2 : 3;
-    cu.classList.toggle('a95Vert', vert); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.querySelector('.a95Monedas').style.setProperty('--c', Math.min(n, Math.floor((W - (vert ? 0 : 380)) / Math.max(112, 43 * u))));
-    if (nb) cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil(cols * (160 * u + 14)) + 'px'; }
-  window.addEventListener('resize', () => { if (!$('album95').hidden) for (const h of $('album95').querySelectorAll('.a95Hoja')) acomodarAlbum95(h); });
+    // sección B por banco: billetes solos, a la misma escala en toda la sección (la da la hoja más llena)
+    const { billetes, ancho } = a95Alb.ant, k = ancho / 184, W = d.clientWidth - 40, H = d.clientHeight - 16, cel = W < 560, vert = cel || W < H, col = nb => cel ? 1 : vert ? (nb > 3 ? 2 : 1) : nb > 4 ? 3 : Math.min(2, nb); let u = cel ? W / (190 * k) : 2.6;
+    if (!cel) for (const o of a95Hojas) { const nb = ((billetes[o.anio] || {}).l || []).length, c = col(nb), f = Math.ceil(nb / c); if (nb) u = Math.min(u, (W - 30) / (c * 190 * k), (H - (vert ? 235 : f > 1 ? 185 : 150) - f * 70) / (f * k * (nb === 1 ? 100 : 94))); }
+    cu.classList.toggle('a95Vert', vert); cu.classList.add('a95De18'); cu.style.setProperty('--u', u.toFixed(2) + 'px'); cu.style.setProperty('--wb', ancho + 4); cu.querySelector('.a95BillGrid').style.maxWidth = Math.ceil(col(cu.querySelectorAll('.a95Bill').length) * ((ancho + 4) * u + 14)) + 'px'; }
+  // Miguel: monedas al doble de como estaban y varios años por hoja. Se arman todos los grupos en una hoja invisible, el navegador los acomoda en filas y las filas se reparten en hojas
+  function repartirAlbum95(crudas) { const L = $('album95').querySelector('.a95Libro'), h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'), g = el('div', 'a95Grupos a95Medir'); d.append(g); h.append(d); h.style.visibility = 'hidden'; L.append(h);
+    const W = d.clientWidth, H = d.clientHeight - 34, cel = W < 560, u = cel ? W / 100 : Math.min(H / 180, W / 230) * (a95Alb.escala || 1), ub = cel ? (W - 50) / 160 : Math.max(1.35, Math.min(H / 180, W / 230) * .45), pon = (e, b) => { e.style.setProperty('--u', u.toFixed(2) + 'px'); e.style.setProperty('--ub', b.toFixed(2) + 'px'); };
+    const gs = crudas.filter(c => !c.rev), els = gs.map(c => grupoAlbum95(c, false, true)); els.forEach(e => pon(e, ub)); g.append(...els);
+    els.forEach((e, i) => { gs[i].ub = ub; for (let b = ub; !cel && e.offsetHeight > H && b > .7; b *= .93) pon(e, gs[i].ub = b); }); // un año muy lleno: sus billetes un poco más pequeños
+    const filas = []; els.forEach((e, i) => { const f = filas[filas.length - 1]; if (f && Math.abs(f.y - e.offsetTop) < 2) { f.g.push(gs[i]); f.h = Math.max(f.h, e.offsetHeight); } else filas.push({ y: e.offsetTop, h: e.offsetHeight, g: [gs[i]] }); }); h.remove();
+    const hojas = []; let alto = Infinity; for (const f of filas) { if (alto + f.h + 10 > H) { hojas.push([]); alto = -10; } alto += f.h + 10; hojas[hojas.length - 1].push(...f.g); }
+    return hojas.flatMap(grupos => { const a = grupos[0].anio, z = grupos[grupos.length - 1].anio, o = { grupos, u, anio: a === z ? a : /^\d+$/.test(a) ? a + '–' + z : a + ' a ' + z }; return [o, { ...o, rev: true }]; }); }
+  let a95Mide = 0, a95Crudas = null; window.addEventListener('resize', () => { if ($('album95').hidden) return; if (!a95Crudas) { for (const h of $('album95').querySelectorAll('.a95Hoja')) acomodarAlbum95(h); return; }
+    clearTimeout(a95Mide); a95Mide = setTimeout(() => { if ($('album95').hidden || !a95Crudas) return; const { grupos, rev } = a95Hojas[a95Idx], g = grupos && grupos[0]; hojasA95(); const i = g ? a95Hojas.findIndex(h => h.grupos && h.grupos.includes(g)) + (rev ? 1 : 0) : 0; $('album95').querySelector('.a95Libro').textContent = ''; a95Idx = 0; irAlbum95(i); }, 200); });
   // Miguel: las piezas fuera de lo común llevan cinta y placa roja: [cinta, qué la hace distinta]. La 500 de 2003 de ceros redondos es una variante conocida; no hay fuente que diga que sea error de acuñación
   const A95_ESPECIAL = { 'O-x7a50c185a': ['Variante rara', 'ceros redondos'], 'O-xe27fb207b': ['Edición especial', '50 años BCCR'] };
+  function piezaAlbum95(x, rev, medir) { const p = el('div', 'a95Pieza'), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.info || x.id); };
+    const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
+    p.style.setProperty('--d', x.d); hu.tabIndex = 0; hu.setAttribute('role', 'button'); hu.setAttribute('aria-label', x.nombre + ': verla en 3D'); hu.addEventListener('click', abrir, true); hu.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } };
+    if (!medir) hu.appendChild(billeteVolteable({ ...x, a: rev ? x.r : x.a, r: rev ? x.a : x.r, px: Math.ceil(x.d * a95Hojas[a95Hojas.length - 1].u * devicePixelRatio) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm'].join(' · '))); if (x.placa) pl.replaceChildren(...x.placa.map((s, j) => el(j ? 'small' : 'b', '', s))); const es = A95_ESPECIAL[x.id]; let cinta = ''; if (es) { p.classList.add('a95Especial'); cinta = el('span', 'a95Cinta', '★ ' + es[0]); pl.lastChild.textContent = es[1] + ' · ' + String(x.d).replace('.', ',') + ' mm'; }
+    p.append(hu, cinta, pl); return p; }
+  function grupoAlbum95({ anio, items, sub, hito }, rev, medir) { const g = el('section', 'a95Grupo' + (/^\d+$/.test(anio) ? '' : ' a95Nom')), m = el('div', 'a95Monedas'), n = items.length, bi = billetesAlbum95(anio, rev, medir), t = (hito || A95_HITOS[anio] || '').trim();
+    const cab = el('div', 'a95Cab'), f = el('div', 'a95Fila'); cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', sub || n + (n === 1 ? ' moneda' : ' monedas'))); g.append(cab, f); if (n) { m.append(...items.map(x => piezaAlbum95(x, rev, medir))); f.append(m); } if (bi) f.append(bi); if (t) g.append(el('div', 'a95Hito', t)); return g; }
   function hojaAlbum95(i) {
-    const { anio, items, rev, firmas, sub, hito: hitoHoja } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ; if (rev) h.classList.add('a95Reverso');
+    const { anio, items, rev, firmas, sub, hito: hitoHoja, grupos, u } = a95Hojas[i], h = el('section', 'a95Hoja'), d = el('div', 'a95Dentro'); h.innerHTML = A95_ESQ; if (rev) h.classList.add('a95Reverso');
     if (!anio && !firmas) { h.classList.add('a95Portada'); const im = new Image(); im.src = 'img/escudo-familia.png?v=2'; im.alt = 'Escudo de la familia Vega'; const tx = el('div'); tx.append(el('h2', 'a95Anio', a95Alb.titulo), el('div', 'a95Filete', a95Alb.anios), el('div', 'a95Hito', 'Sección ' + a95Sec + ' · ' + a95Alb[a95Sec][0])); d.append(im, tx); }
     else if (firmas) { const cab = el('div'); cab.append(el('h2', 'a95Anio a95AnioF', firmas.valor), el('div', 'a95Filete', (rev ? 'reverso · ' : firmas.cs[1] ? 'diferentes fechas y firmas · ' : 'una sola fecha · ') + firmas.t)); const me = el('div', 'a95Mesa'), [iz, de] = seguridadAlbum95(firmas.seg, firmas.cs, firmas.valor), av = avisoAlbum(); if ((A95_SEG[firmas.seg] || []).some(s => s[6] || typeof s[0] === 'string')) av.textContent += ' La marca de agua es un dibujo: en el billete solo se ve a contraluz.'; me.append(iz, firmasAlbum95(firmas, rev), de); d.append(cab, me, av); }
-    else { const cab = el('div'), m = el('div', 'a95Monedas'), n = items.length; cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : sub || n + (n === 1 ? ' moneda' : ' monedas')));
-      for (const x of items) { const p = el('div', 'a95Pieza'), hu = el('div', 'a95Hueco'), pl = el('div', 'a95Placa'), abrir = e => { e.stopPropagation(); window.abrirMoneda3D(x.info || x.id); };
-        const [nom, ...mas] = x.nombre.replace(/\s*\b(19|20)\d\d\b/, '').replace(/\s*\((.*?)\)/, ' · $1').split(' · ');
-        hu.style.setProperty('--d', x.d); hu.tabIndex = 0; hu.setAttribute('role', 'button'); hu.setAttribute('aria-label', x.nombre + ': verla en 3D'); hu.addEventListener('click', abrir, true); hu.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } };
-        hu.appendChild(billeteVolteable({ ...x, a: mini95(rev ? x.r : x.a), r: mini95(rev ? x.a : x.r) }, true)); pl.append(el('b', '', nom), el('small', '', [...mas, String(x.d).replace('.', ',') + ' mm'].join(' · '))); if (x.placa) pl.replaceChildren(...x.placa.map((s, j) => el(j ? 'small' : 'b', '', s))); const es = A95_ESPECIAL[x.id]; let cinta = ''; if (es) { p.classList.add('a95Especial'); cinta = el('span', 'a95Cinta', '★ ' + es[0]); pl.lastChild.textContent = es[1] + ' · ' + String(x.d).replace('.', ',') + ' mm'; }
-        p.append(hu, cinta, pl); m.appendChild(p); }
-      const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'), bi = billetesAlbum95(anio, rev), hito = hitoHoja || A95_HITOS[anio] || (bi ? '' : 'Ese año no hubo billetes con fecha nueva.');
-      ba.append(cab, m); if (hito) ba.append(el('div', 'a95Hito', hito)); cu.append(ba); if (bi) cu.append(bi); else if (a95Alb.ant) cu.append(el('p', 'a95Aviso', 'En las hojas sin billetes las monedas se ven más grandes, siempre a su tamaño real entre ellas.')); d.append(cu); }
+    else if (grupos) { const c = el('div', 'a95Grupos'); for (const g of grupos) { const e = grupoAlbum95(g, rev); e.style.setProperty('--u', u.toFixed(2) + 'px'); e.style.setProperty('--ub', g.ub.toFixed(2) + 'px'); c.append(e); }
+      d.append(c, el('p', 'a95Aviso', (rev ? 'Reverso. ' : '') + ((a95Alb.ant || {}).aviso || 'Las monedas guardan su tamaño real entre ellas.'))); }
+    else { const cab = el('div'); cab.append(el('h2', 'a95Anio', anio), el('div', 'a95Filete', rev ? 'reverso' : sub));
+      const cu = el('div', 'a95Cuerpo'), ba = el('div', 'a95Banda'); ba.append(cab, el('span'), el('div', 'a95Hito', hitoHoja)); cu.append(ba, billetesAlbum95(anio, rev)); d.append(cu); }
     h.appendChild(d); return h; }
   function irAlbum95(i) {
     if (i < 0 || i >= a95Hojas.length || (i === a95Idx && $('album95').querySelector('.a95Hoja'))) return;
@@ -3799,10 +3848,10 @@
     if (si && a95Idx === a95Hojas.length - 1) irAlbum95(0); else turnoAlbum95(); }
   // Miguel: sección A, monedas y billetes por año; sección B, firmas. Cada hoja tiene frente y reverso, como en un álbum
   function seccionAlbum95(sec) {
-    const A = $('album95'); a95Sec = sec; tocarAlbum95(false); a95Hojas = [{ items: [] }, ...a95Alb[sec][1]()];
+    const A = $('album95'); a95Sec = sec; tocarAlbum95(false); a95Crudas = sec === 'A' ? a95Alb.A[1]() : null; hojasA95(); A.querySelector('.a95Libro').textContent = ''; a95Idx = 0; irAlbum95(0); }
+  function hojasA95() { const A = $('album95'), sec = a95Sec; a95Hojas = [{ items: [] }, ...(a95Crudas ? repartirAlbum95(a95Crudas) : a95Alb.B[1]())];
     for (const b of A.querySelectorAll('[data-sec]')) { b.textContent = b.dataset.sec + ' · ' + a95Alb[b.dataset.sec][0]; b.setAttribute('aria-pressed', b.dataset.sec === sec); }
-    A.querySelector('.a95Anios').replaceChildren(...a95Hojas.flatMap((h, i) => { if (h.rev) return []; const b = el('button', '', h.firmas ? h.firmas.valor.replace(' colones', '') + ' · ' + h.firmas.t.replace(' a ', '-') : h.anio || 'Portada'); b.type = 'button'; b.i = i; b.title = h.firmas ? 'Diferentes fechas y firmas de ' + h.firmas.valor + ', ' + h.firmas.t : ''; b.onclick = () => irAlbum95(i); return b; }));
-    A.querySelector('.a95Libro').textContent = ''; a95Idx = 0; irAlbum95(0); }
+    A.querySelector('.a95Anios').replaceChildren(...a95Hojas.flatMap((h, i) => { if (h.rev) return []; const b = el('button', '', h.firmas ? h.firmas.valor.replace(' colones', '') + ' · ' + h.firmas.t.replace(' a ', '-') : h.anio || 'Portada'); b.type = 'button'; b.i = i; b.title = h.firmas ? 'Diferentes fechas y firmas de ' + h.firmas.valor + ', ' + h.firmas.t : ''; b.onclick = () => irAlbum95(i); return b; })); }
   function abrirAlbum95(alb) { a95Alb = alb; $('album95').setAttribute('aria-label', 'Álbum ' + alb.titulo + ' ' + alb.anios); a95Antes = document.activeElement; $('album95').hidden = false; pantalla95(true); seccionAlbum95('A'); $('a95Sig').focus(); }
   // pantalla completa de todo el documento, para que el visor 3D también se vea encima; el iPhone no la tiene y se queda en la ventana
   const pantalla95 = si => { const p = si ? document.fullscreenElement || !document.documentElement.requestFullscreen ? null : document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); if (p) p.catch(() => {}); };

@@ -2261,11 +2261,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
-    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-h-bl.jpg",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-xe851380f9-reverso.jpg",
     "reversoAnterior": "fotos-3d/m-O-xbfc96e95d-v2.webp",
-    "escudoAnterior": "privado:cara3d-O-xbfc96e95d-escudo-g.jpg"
+    "escudoAnterior": "privado:cara3d-O-xbfc96e95d-escudo-g.jpg",
+    "escudoFoto": "privado:cara3d-O-xbfc96e95d-escudo-h-bl.jpg"
    },
    "cantidad": 1,
    "fotosAnteriores": [
@@ -2347,12 +2348,13 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc48e91c0a-escudo-h-bl.jpg",
+    "escudo": "privado:cara3d-O-xc48e91c0a-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-xc48e91c0a-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-xc48e91c0a-escudo-e-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-xc48e91c0a-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xc48e91c0a-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xc48e91c0a-escudo-h-bl.jpg"
    },
    "fotosAnteriores": [
     "privado:carton-O-xc48e91c0a.jpg",
@@ -2405,12 +2407,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x259014684-escudo-h-bl.jpg",
+    "escudo": "privado:cara3d-O-x259014684-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x259014684-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-x259014684-escudo-r2.jpg",
-    "reversoAnterior": "privado:cara3d-O-x259014684-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x259014684-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x259014684-escudo-h-bl.jpg"
    },
    "fotosAnteriores": [
     "privado:carton-O-x259014684.jpg",
@@ -2438,12 +2441,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x63c69a828-escudo-r2-bl.jpg",
+    "escudo": "privado:cara3d-O-x63c69a828-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x63c69a828-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1922",
+    "fuenteEscudo": "Foto real de una moneda de 1922; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-x63c69a828-escudo-r2.jpg",
-    "reversoAnterior": "privado:cara3d-O-x63c69a828-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x63c69a828-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x63c69a828-escudo-r2-bl.jpg"
    },
    "fotos": [
     "privado:carton-O-x63c69a828.jpg",
@@ -2470,11 +2474,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x67a29eb8e-escudo-bl.jpg",
+    "escudo": "privado:cara3d-O-x67a29eb8e-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x67a29eb8e-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x67a29eb8e-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-x67a29eb8e-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x67a29eb8e-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x67a29eb8e-escudo-bl.jpg",
+    "fuenteEscudo": "foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)"
    },
    "fotos": [
     "privado:carton-O-x67a29eb8e.jpg",
@@ -3383,12 +3389,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xc51d3a03e-escudo-b-bl.jpg",
+    "escudo": "privado:cara3d-O-xc51d3a03e-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-xc51d3a03e-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde",
+    "fuenteEscudo": "Foto del año que mandó Miguel, recortada de nuevo justo al borde; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-xc51d3a03e-escudo-r-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-xc51d3a03e-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xc51d3a03e-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xc51d3a03e-escudo-b-bl.jpg"
    },
    "fotos": [
     "privado:carton-O-xc51d3a03e.jpg",
@@ -3682,12 +3689,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x26a905aee-escudo-r2-bl.jpg",
+    "escudo": "privado:cara3d-O-xc48e91c0a-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x26a905aee-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1920",
+    "fuenteEscudo": "Foto real de una moneda de 1920; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-x26a905aee-escudo-r2.jpg",
-    "reversoAnterior": "privado:cara3d-O-x26a905aee-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x26a905aee-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x26a905aee-escudo-r2-bl.jpg"
    },
    "fotos": [
     "privado:carton-O-x26a905aee.jpg"
@@ -3714,12 +3722,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x92c19e6f8-escudo-r2-e-bl.jpg",
+    "escudo": "privado:cara3d-O-x259014684-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x92c19e6f8-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Foto real de una moneda de 1921",
+    "fuenteEscudo": "Foto real de una moneda de 1921; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-x92c19e6f8-escudo-r2-e.jpg",
-    "reversoAnterior": "privado:cara3d-O-x92c19e6f8-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x92c19e6f8-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-x92c19e6f8-escudo-r2-e-bl.jpg"
    },
    "fotos": [
     "privado:carton-O-x92c19e6f8.jpg"
@@ -3746,11 +3755,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-xb16bfbae6-escudo-bl.jpg",
+    "escudo": "privado:cara3d-O-x63c69a828-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-xb16bfbae6-reverso-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-xb16bfbae6-escudo.jpg",
-    "reversoAnterior": "privado:cara3d-O-xb16bfbae6-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xb16bfbae6-reverso.jpg",
+    "escudoFoto": "privado:cara3d-O-xb16bfbae6-escudo-bl.jpg",
+    "fuenteEscudo": "foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)"
    },
    "fotos": [
     "privado:carton-O-xb16bfbae6.jpg"
@@ -6809,13 +6820,14 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "escudo": "privado:cara3d-O-x7276031e9-escudo-h-w-bl.jpg",
+    "escudo": "privado:cara3d-O-x7276031e9-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x7276031e9-reverso-w-bl.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; sin el borde blanco de más (07/12/2026)",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; sin el borde blanco de más (07/12/2026); foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
     "escudoAnterior": "privado:cara3d-O-x7276031e9-escudo-r.jpg",
     "reversoAnterior": "privado:cara3d-O-x7276031e9-reverso.jpg",
-    "fuenteReverso": "sin el borde blanco de más (07/12/2026)"
+    "fuenteReverso": "sin el borde blanco de más (07/12/2026)",
+    "escudoFoto": "privado:cara3d-O-x7276031e9-escudo-h-w-bl.jpg"
    },
    "fotosAnteriores": [
     "O-x7276031e9-video-escudo.jpg",
@@ -11432,9 +11444,11 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-xa5dfea8bb-escudo.jpg",
-    "reverso": "privado:cara3d-O-xa5dfea8bb-reverso-bl.jpg",
+    "reverso": "privado:cara3d-O-xa5dfea8bb-reverso-ia.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
-    "reversoAnterior": "privado:cara3d-O-xa5dfea8bb-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-xa5dfea8bb-reverso.jpg",
+    "reversoFoto": "privado:cara3d-O-xa5dfea8bb-reverso-bl.jpg",
+    "fuenteReverso": "foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)"
    }
   },
   "O-xefc64ffa6": {
@@ -11960,12 +11974,13 @@
     "motivo": "La cara del escudo tenía la fecha reconstruida (cifras copiadas de otro año). Falta una foto real de su año; mientras tanto la pieza se ve con su foto plana."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1892 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); enderezada",
-    "escudo": "fotos-3d/m-O-x1eac818a3-e3.webp",
+    "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1892 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); enderezada; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-xfde480533-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x7656eee09-reverso-bl.jpg",
     "reversoAnterior": "fotos-3d/m-O-xfde480533-v2.webp",
     "fuenteReverso": "Lado del valor más limpio del mismo tipo (la foto anterior tenía el plástico del portamonedas).",
-    "escudoAnterior": "fotos-3d/m-O-xfde480533-e2.webp"
+    "escudoAnterior": "fotos-3d/m-O-xfde480533-e2.webp",
+    "escudoFoto": "fotos-3d/m-O-x1eac818a3-e3.webp"
    },
    "fotos": [
     "O-xfde480533-propia-1.jpg"
@@ -11992,11 +12007,13 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x122553906-escudo-r-bl.jpg",
-    "reverso": "privado:cara3d-O-x122553906-reverso-bl.jpg",
+    "reverso": "privado:cara3d-O-x122553906-reverso-ia.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Foto real del mismo año de internet: allnumis.com (10 Centavos 1865 GW)",
     "escudoAnterior": "privado:cara3d-O-x122553906-escudo-r.jpg",
-    "reversoAnterior": "privado:cara3d-O-x122553906-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x122553906-reverso.jpg",
+    "reversoFoto": "privado:cara3d-O-x122553906-reverso-bl.jpg",
+    "fuenteReverso": "foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)"
    }
   },
   "O-x02fb29662": {
@@ -12019,11 +12036,12 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-x02fb29662-escudo-r.jpg",
-    "reverso": "privado:cara3d-O-x6e6c3cea2-reverso-b-bl.jpg",
+    "reverso": "privado:cara3d-O-x122553906-reverso-ia.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "fuenteEscudo": "Imagen editada con IA por Miguel a partir del 10 centavos 1872; el diseño es aproximado, no foto de la moneda real de 1868",
     "reversoAnterior": "privado:cara3d-O-x02fb29662-reverso.jpg",
-    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872)"
+    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872); foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "reversoFoto": "privado:cara3d-O-x6e6c3cea2-reverso-b-bl.jpg"
    }
   },
   "O-x5c359e4db": {
@@ -12046,11 +12064,13 @@
    },
    "caras3d": {
     "escudo": "privado:cara3d-O-xefa3a31e0-escudo-bl.jpg",
-    "reverso": "privado:cara3d-O-x5c359e4db-reverso-bl.jpg",
+    "reverso": "privado:cara3d-O-x122553906-reverso-ia.jpg",
     "montaje": "El escudo va girado 180° respecto al lado del valor (alineación de moneda).",
     "escudoAnterior": "privado:cara3d-O-x5c359e4db-escudo.jpg",
     "fuenteEscudo": "Escudo del mismo año tomado de 5 centavos 1870 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026)",
-    "reversoAnterior": "privado:cara3d-O-x5c359e4db-reverso.jpg"
+    "reversoAnterior": "privado:cara3d-O-x5c359e4db-reverso.jpg",
+    "reversoFoto": "privado:cara3d-O-x5c359e4db-reverso-bl.jpg",
+    "fuenteReverso": "foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)"
    }
   },
   "O-x6e6c3cea2": {
@@ -12093,12 +12113,14 @@
     "fuente": "Numista (KM 111): 19 mm y 2,536 g; grosor3d = peso / (densidad × área). Canto: catálogo Krause citado en coinvarieties (KM 111: reeded edge)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
-    "escudo": "privado:cara3d-O-x6e6c3cea2-escudo-h-bl.jpg",
-    "reverso": "privado:cara3d-O-x6e6c3cea2-reverso-b-bl.jpg",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-x6e6c3cea2-escudo-ia.jpg",
+    "reverso": "privado:cara3d-O-x122553906-reverso-ia.jpg",
     "escudoAnterior": "fotos-3d/m-O-x6e6c3cea2-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-x6e6c3cea2-v2.webp",
-    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872)"
+    "fuenteReverso": "Valor nítido de catálogo (Numista, 10 centavos 1865-1872); foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "reversoFoto": "privado:cara3d-O-x6e6c3cea2-reverso-b-bl.jpg",
+    "escudoFoto": "privado:cara3d-O-x6e6c3cea2-escudo-h-bl.jpg"
    },
    "fotos": [
     "O-x6e6c3cea2-propia-1.jpg",
@@ -12467,11 +12489,12 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1892 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); enderezada",
-    "escudo": "fotos-3d/m-O-x1eac818a3-e3.webp",
+    "fuenteEscudo": "Escudo del mismo año tomado de 25 centavos 1892 (más nítido), ajustado al diámetro (regla de Miguel 06/12/2026); enderezada; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-xfde480533-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x6d548f835-reverso-bl.jpg",
     "escudoAnterior": "fotos-3d/m-O-xc9d18facf-e2.webp",
-    "reversoAnterior": "fotos-3d/m-O-xc9d18facf-v2.webp"
+    "reversoAnterior": "fotos-3d/m-O-xc9d18facf-v2.webp",
+    "escudoFoto": "fotos-3d/m-O-x1eac818a3-e3.webp"
    },
    "fotos": [
     "O-xc9d18facf-propia-1.jpg",
@@ -13148,12 +13171,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área). Canto: Numista (KM 130: reeded)."
    },
    "caras3d": {
-    "fuenteEscudo": "Foto propia de Miguel (29/11/2026); enderezada",
-    "escudo": "fotos-3d/m-O-x1eac818a3-e3.webp",
+    "fuenteEscudo": "Foto propia de Miguel (29/11/2026); enderezada; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-xfde480533-escudo-ia.jpg",
     "reverso": "fotos-3d/m-O-x363d6a360-v3.webp",
     "escudoAnterior": "fotos-3d/m-O-x1eac818a3-e2.webp",
     "reversoAnterior": "fotos-3d/m-O-x1eac818a3-v2.webp",
-    "fuenteReverso": "enderezada"
+    "fuenteReverso": "enderezada",
+    "escudoFoto": "fotos-3d/m-O-x1eac818a3-e3.webp"
    },
    "fotos": [
     "O-x1eac818a3-propia-1.jpg"
@@ -16337,12 +16361,13 @@
     "fuente": "Diámetro y peso de las notas; grosor3d = peso / (densidad del metal × área)."
    },
    "caras3d": {
-    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).",
-    "escudo": "privado:cara3d-O-x21bc2c58c-escudo-h-bl.jpg",
+    "fuenteEscudo": "Escudo nítido de una moneda huésped del mismo tipo; si era de otro año, solo se cambió la fecha (regla de Miguel, 06/12/2026).; foto retocada con IA (Dola) para que se vean el relieve y las letras, aprobada por Miguel (26/12/2026)",
+    "escudo": "privado:cara3d-O-xbfc96e95d-escudo-ia.jpg",
     "reverso": "privado:cara3d-O-x21bc2c58c-reverso-nu-bl.jpg",
     "reversoAnterior": "fotos-3d/m-O-x21bc2c58c-v2.webp",
     "escudoAnterior": "privado:cara3d-O-x21bc2c58c-escudo-g.jpg",
-    "fuenteReverso": "Valor nítido de catálogo (Numista), mismo tipo de latón 1917-1919"
+    "fuenteReverso": "Valor nítido de catálogo (Numista), mismo tipo de latón 1917-1919",
+    "escudoFoto": "privado:cara3d-O-x21bc2c58c-escudo-h-bl.jpg"
    },
    "fotosAnteriores": [
     "O-x21bc2c58c-propia-4.jpg",
