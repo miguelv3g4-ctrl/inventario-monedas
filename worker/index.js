@@ -189,7 +189,7 @@ export default {
         const texto = await req.text();
         if (texto.length > MAX_DATOS) return json({ error: 'Datos demasiado grandes.' }, 413);
         const { contenido, sha, mensaje } = JSON.parse(texto);
-        if (!Object.keys(JSON.parse(contenido).piezas || {}).length) return json({ error: 'No se guardó: la colección venía vacía. Recarga la página.' }, 400); // solo JSON valido y nunca una coleccion vacia
+        if (Object.keys(JSON.parse(contenido).piezas || {}).length < 500) return json({ error: 'No se guardó: la colección venía incompleta. Recarga la página.' }, 400); // shortcut: hay 704 piezas; 500 es el minimo fijo para no guardar una coleccion a medias, bajarlo si algun dia tiene menos
         const cuerpo = { message: String(mensaje || 'Cambio en el inventario').slice(0, 200), content: b64(enc.encode(contenido)) };
         if (sha) cuerpo.sha = sha;
         const r = await github(env, 'PUT', 'datos.json', cuerpo);
