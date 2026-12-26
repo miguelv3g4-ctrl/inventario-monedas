@@ -42,5 +42,5 @@ Regla de Miguel (dic 2026) para subir valores: `subir_mercado.js` lleva cada ofe
 - Publicar: pull --rebase, commit en español con Co-Authored-By, push a `main`.
 
 ## Pendientes
-- Lectura diaria de WhatsApp: del 5 al 19-dic falló (la app de Windows pedía aprobación). Desde el 19-dic vuelve a WhatsApp Web en Chrome, que corre sola; Chrome debe estar abierto a las 7:10 p. m.
+- Lectura diaria de WhatsApp: del 5 al 19-dic falló (la app de Windows pedía aprobación). Desde el 19-dic vuelve a WhatsApp Web en Chrome, que corre sola; Chrome debe estar abierto a las 7:10 p. m. Regla de Miguel (26-dic-2026): corre sola cada vez que se enciende la compu; la tarea `precios-numismatica-cr-recuperar` compara la última lectura con la hora de encendido.
 - Precios de los billetes de EE. UU.; combo de los ₡20 000 papel serie A.
