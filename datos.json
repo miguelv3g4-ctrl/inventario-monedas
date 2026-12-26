@@ -1852,7 +1852,7 @@
   },
   "O-74a0cea4": {
    "tengo": true,
-   "cantidad": 1,
+   "cantidad": 2,
    "valor": 7000,
    "costo": 7000,
    "fotos": [
@@ -1865,7 +1865,7 @@
     "5-colones-1981-serie-d-37485492-2.jpg",
     "O-74a0cea4-billete-3.jpg"
    ],
-   "notas": "Código: 5 colones 81 Serie D\nBillete de 5 colones, año 1981. Serie D 37485492. Producto: 5 colones 1981. Serie D 37485492. Categoría: Sin categoria. Código: 5 colones 81 Serie D. Precio de venta: ₡7 000. Disponibles: 1.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 35 a AU 55. Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Arrugas leves en el frente, colores vivos; foto recortada y desenfocada.\nFoto nueva del álbum (29/11/2026): es otro billete igual, número D 37485498.\nCorrección (26/12/2026): el 3D mostraba el frente del otro billete en vez del reverso.",
+   "notas": "Código: 5 colones 81 Serie D\nBillete de 5 colones, año 1981. Serie D 37485492. Producto: 5 colones 1981. Serie D 37485492. Categoría: Sin categoria. Código: 5 colones 81 Serie D. Precio de venta: ₡7 000. Disponibles: 2.\nGrado estimado (escala PMG, por foto, 21/11/2026): VF 35 a AU 55. Nivel: Muy fino (VF: circulado, con varios dobleces pero papel aún firme) a Casi sin circular (AU: solo un doblez leve o manejo mínimo). Detalle: Arrugas leves en el frente, colores vivos; foto recortada y desenfocada.\nFoto nueva del álbum (29/11/2026): es otro billete igual, número D 37485498.\nCorrección (26/12/2026): el 3D mostraba el frente del otro billete en vez del reverso.\nMiguel confirmó que tiene los dos billetes (26/12/2026).",
    "origen": "reventa",
    "caras3d": {
     "anverso": "fotos-3d/b-O-74a0cea4-r.webp",
@@ -22939,7 +22939,7 @@
   },
   {
    "id": "O-74a0cea4",
-   "nombre": "5 colones 1981. Serie D 37485492",
+   "nombre": "5 colones 12 de marzo de 1981. Serie D 37485492 y D 37485498",
    "categoria": "Billetes",
    "seccion": "billetes",
    "ref": "referencias/billete-5-colones-1968-1992.jpg"
