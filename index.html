@@ -396,6 +396,7 @@
   .vtImanLado { position: absolute; left: 0; top: 0; -webkit-backface-visibility: visible; backface-visibility: visible; }
   .vtTornillo { border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #b8bcc2 45%, #6d7178 100%); box-shadow: 0 0 2px rgba(0, 0, 0, .6); }
   .vtGrabado { display: flex; flex-direction: column; align-items: center; color: rgba(245, 248, 255, .82); text-align: center; line-height: 1.25; font-family: Calibri, "Segoe UI", Arial, sans-serif; pointer-events: none; }
+  .vtEtiqueta { background: #f4f3ef; color: #4a4a50; text-align: center; font-family: 'Segoe Print', 'Comic Sans MS', cursive; pointer-events: none; } /* papelito pegado, escrito a mano */
   .vtGrabado img { display: block; margin-bottom: .5em; opacity: .85; }
   .vtGrabado b, .vtGrabado span { font-weight: 600; }
   .vtGrabado .it { font-style: italic; font-weight: 400; }
@@ -1958,9 +1959,9 @@
   const SET_ACRILICO = {
     // fauna: acostado, 2 filas de 6 (arriba PROOF a color, abajo BU), como en las fotos de Miguel
     'O-8b56f948': { titulo: 'Set Acrílico Fauna PROOF y BU', den: 50, cols: 6, piezas: ['color', 'espejo'].flatMap(ac => ['Mariposa Amorfo', 'Rana Calzonuda', 'Tortuga Carey', 'Lagartija o Anolis', 'Cangrejo Marinera', 'Conejo de Monte'].map(n => [n, ac])) },
-    // hitos: acostado, 2 filas de 6, leido de las fotos de Miguel (5 PROOF a color, 4 BU y 3 MS; no trae MS de Nicoya)
-    'O-788b93d2': { titulo: 'Set Hitos Históricos PROOF, BU y MS', den: 500, cols: 6, piezas: (([I, F, A, N]) => [[I, 'color'], [F, 'color'], [A, 'color'], [N, 'color'], [I, 'mate'], [F, 'mate'],
-      [I, 'espejo'], [F, 'espejo'], [A, 'espejo'], [N, 'espejo'], [A, 'mate'], [A, 'color']])(['200 años de Independencia', '175 años de Fundacion de la Republica', '75 años de Abolicion del Ejercito', '200 años de Anexion del Partido de Nicoya']) }
+    // hitos: acostado, 2 filas de 6, leido de la foto de Miguel del 26/12/2026: columnas 1-2 BU, 3-4 PROOF a color y 5-6 MS (4 de cada una);
+    // el BU de la Fundacion lleva su etiqueta «BU»; caja de acrilico transparente con espuma negra
+    'O-788b93d2': { titulo: 'Set Hitos Históricos PROOF, BU y MS', den: 500, cols: 6, espuma: true, piezas: (([I, F, A, N]) => [[I, F], [A, N]].flatMap(([x, y]) => ['espejo', 'color', 'mate'].flatMap(ac => [[x, ac], [y, ac, ac === 'espejo' && y === F ? 'BU' : '']])))(['200 años de Independencia', '175 años de Fundacion de la Republica', '75 años de Abolicion del Ejercito', '200 años de Anexion del Partido de Nicoya']) }
   };
   // Miguel: el set aparece de una sola vez, completo, cuando ya cargaron todas sus fotos (en la tablet salía a medias);
   // mientras tanto se ve «Armando el set… x de n fotos». Si algo tarda más de 20 s se muestra igual.
@@ -1994,11 +1995,20 @@
     // bandeja: placa de atras transparente con orilla de madera
     const bw = (W + 14) * P, bh = (Hh + 14) * P, bd = 6 * P, madera = 'background:linear-gradient(90deg,#6b4a2b,#8a6340 50%,#5e4126);border:1px solid rgba(0,0,0,.3)';
     const placa = cubo(bw, bh, bd, { f: 'background:rgba(255,255,255,.06);border:1px solid rgba(235,245,255,.4)', b: 'background:rgba(255,255,255,.06)', l: madera, r: madera, t: madera, u: madera });
-    placa.style.transform = `translateZ(${-(A.grueso / 2 + 3.5) * P}px)`; g.appendChild(placa);
-    S.piezas.forEach(([n, acabado], i) => {
+    if (!S.espuma) { placa.style.transform = `translateZ(${-(A.grueso / 2 + 3.5) * P}px)`; g.appendChild(placa); }
+    else {
+      const claro = 'background:rgba(225,240,250,.1);border:1px solid rgba(235,245,255,.55);-webkit-backface-visibility:visible;backface-visibility:visible', negro = 'background:#141416';
+      g.append(cubo((W + 22) * P, (Hh + 22) * P, (A.grueso + 8) * P, { b: claro, l: claro, r: claro, t: claro, u: claro }), cubo((W + 9) * P, (Hh + 9) * P, A.grueso * P, { l: negro, r: negro, t: negro, u: negro }));
+      const plano = (w, h, x, y, z, css) => { const e = el('div', 'vtCara'); e.style.cssText = `width:${w * P}px;height:${h * P}px;margin:${-h / 2 * P}px 0 0 ${-w / 2 * P}px;transform:translate3d(${x * P}px,${y * P}px,${z * P}px);pointer-events:none;${css}`; g.appendChild(e); };
+      plano(W + 9, Hh + 9, 0, 0, -A.grueso / 2 - 1, 'background:#1b1b1e'); // fondo negro: solo se ve de frente, para que por detras se vea el valor de las monedas
+      plano(W + 9, Hh + 9, 0, 0, A.grueso / 2 + .3, `border:${4 * P}px solid #141416`);
+      for (let c = 0; c < cols; c++) for (const s of [-1, 1]) plano(23, 13, c * (A.ancho + sep) - W / 2 + A.ancho / 2, s * (Hh / 2 - 5.5), A.grueso / 2 + .5, `background:#141416;border-radius:${s < 0 ? '0 0 11.5em 11.5em' : '11.5em 11.5em 0 0'};font-size:${P}px`); // lenguetas de la espuma
+    }
+    S.piezas.forEach(([n, acabado, etiqueta], i) => {
       const par = Object.values(MONEDA_IMG).find(x => x[0] === n); if (!par) return;
       const ac = acabado !== 'color' && !caraSinColor(n) ? 'color' : acabado, c = i % cols, f = Math.floor(i / cols);
       const a = acrilicoPieza(n, par[1], S.den, ac, V.hd), pos = `translate3d(${(c * (A.ancho + sep) - W / 2 + A.ancho / 2) * P}px,${(f * (A.alto + sep) - Hh / 2 + A.alto / 2) * P}px,`;
+      if (etiqueta) { const e = el('div', 'vtCara vtEtiqueta', etiqueta); e.style.cssText = `width:${10 * P}px;height:${12 * P}px;margin:${-6 * P}px 0 0 ${-5 * P}px;font-size:${5 * P}px;line-height:${12 * P}px;transform:translate3d(${(A.ancho / 2 - 5.5) * P}px,${.245 * A.alto * P}px,${(A.grueso / 2 + .4) * P}px) rotateZ(-2deg)`; a.appendChild(e); }
       // Miguel: al pasar el cursor por un acrílico, ese sobresale un poco del resto (se adelanta y crece un poquito)
       a.style.transform = pos + '0)'; a.style.transition = 'transform .25s ease-out';
       a.addEventListener('pointerenter', () => { a.style.transform = pos + (28 * P).toFixed(1) + 'px) scale(1.06)'; });
